@@ -1,0 +1,1865 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp1410264wrx;
+        Sat, 12 Dec 2026 12:00:06 -0800 (PST)
+X-Received: by 2002:a05:651c:b0d:b0:3b0:2172:9c08 with SMTP id 38308e7fff4ca-3b4c285465cmr4520481fa.14.1797105606661;
+        Sat, 12 Dec 2026 12:00:06 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797105606; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=XwL1YlM//tl97IzSj/U5qeK9xQAO5gutehBRY7OSpgEQfo1XC2cVICD0XtPHiCbUvV
+         TXGYCUnuePsb9TyrZaQlax13pBnA1BSg6GWP8Lr3DAHr5HUaHPHKRq28caU+gsTHHZr5
+         sbZdNGkXrrRFIdU+rFO8Cp6hBi9CJALsKa+Ev0xq/goVe/Bd/b5FVAUZOXTvLzTc9/ni
+         HZtCPM7G7CpHJMmQNi0ixRG3zIzmVUqCECfCdzfvb2lJaQxfaQd54HtnDiMAhHEUD18A
+         5wO1XZfLA0aan9nWvjbetfTxLSK3G98wrr0suFzyCS5p4yw1vKxyC6+sfJ8BpP3sXyCr
+         6kdA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=fd93usskC+EbzMBY/ocO9T8K23DUygVxUXrk9J9o8V4=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=l2qCjxBZLYcUB6DijfX5K3Hrwa3IOqc1pjN+rmSrj0sYURKFhe8CPIBiYQzyT4EDIw
+         ELJuVKfowEV7Wa/B2dE0/8wwZTLsKjNfVj8RrgJwo8t7UgaEFKWgbQjEhGKRQRHt8thC
+         i0j+GsF1GPsE+mm2fMN8Ia8OcAS6JsuNTaP6fo+2D883fNb6Ch3j8zemYHQy1TT+wUXT
+         4CBDFx/Dk7DydGPS0wPTT1biOesWDFSDPCl6cvW7GgeUsi3uWOQB2UsBDBuxWf1i1b7F
+         O6Qn5K910AIjtOTeXqw+d8YO3CruSC1w5u+03egPt+pVXPaFfrAVAlUzy41IgDaB5TS8
+         a0GQ==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=aW3UvKzd;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 38308e7fff4ca-3b58b6fc504sor196031fa.1.2026.12.12.12.00.06
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Sat, 12 Dec 2026 12:00:06 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=aW3UvKzd;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797105606; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PG9YwuRU4ztpMXpEd/OpUd3NDB1b/zdw0Yi+7LZfeHuHFlyryh+/YZgBTw9Tx8OzuP
+         GVBuhOWodzRUDZZPc3CtFGiPt974LOsFC8mfolPcjQEqRhzEbKeIaloopWYor8KMU1g3
+         ELpbbHR3uF47IL94dpkmKa4bobkCa5q5NmdSg4yuaUEJYQPgryHzPGMBzjaW0vdRSgl8
+         ydnMuprCUL7tNBdMX4lsaa2I3UTrrXf/1sqgM6T1S2zcbqVwNFFIo9pQ4k+Zc0cPrqiK
+         aWMqL+bv7h2jFHi0qfzesEkKCU7MbFfWdOO6Qmu2/KNsQtH1/hFqCeQGwtCZksGB0s8h
+         ToPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=fd93usskC+EbzMBY/ocO9T8K23DUygVxUXrk9J9o8V4=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=V0quq4YMV9jEy7O2fqearmCxiMbzia9b6hcdD/r5Bp/tWtpAewpoAgwVwuyqMFBxjx
+         pop2hQ9aDJ1D0LNZAF6TgUQMKevW61OvB2750eUqp71w+PVlwHBW8o4lspsB/kkvyDBw
+         ksGlHR86TOkFE+Ry3WKrw5cyp7Gv2rCpod74kRB8aEJqxElNR17DrQDTZkvGGLAlLkN3
+         NHw/EAqNkzD3SickxlEGlCpmrM4vv93JQ9jcP/9Zo74auDa56hfStXYeMn4fX6nf2WGJ
+         d/8y9jaTqVEVCyvgI+X4Y51fKvzLK7Bq3UoEBO9dNg+PWLIN1etTpYsxcU/mWyFtzH3j
+         qNOA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797105606; x=1797710406; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fd93usskC+EbzMBY/ocO9T8K23DUygVxUXrk9J9o8V4=;
+        b=aW3UvKzdqY30ximgnfh0SwYTpOvlmcL7CPQDWtlyzkgvSufCf2d/icWck6jkghNAmo
+         8MAjySv9Kr6+vpKuclM5xM7EAvKhv7H57/8+hKV8pPt111ctlY8zp8Mi74+qGoTnIhQW
+         dF6hu2j3erGYM67P91PY01oVJkpiLMbZqYWSbrBnzIPij3Vd933QC4Odf+Kl8S6PVMaW
+         vBduFLenWG7cV6wUa7Ji1VyMGKSGjRVG1JoQMhvUuoR6pq3czslDH/reWXm0LVqfE+zI
+         s3H0RNVNOZMPEAk3boRAPxi3AqkHWerufBuj2Tnjnm9Ys8ADHleQQvzeM6eeRAIirTyJ
+         HfSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797105606; x=1797710406;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fd93usskC+EbzMBY/ocO9T8K23DUygVxUXrk9J9o8V4=;
+        b=ka3Md7LPc2cjHusqSJUH2Zgxpw2nFdMQNTUldG4xYp1OPJHnZCVvdyn0Y1GtJD1a7A
+         NAtqexcqx0LnURE6rFtwsF1He1mwkyjwP4pGtOvpfhUiEyU6jsAuCV8UI21FR0ndpKn0
+         k2QcMK3sDajAGLkL//jNjmmpUoYtmVRc4rE07oBTJfojRs5nEnZiyAYiV/otEWxIWPar
+         XEgE2AXHHmrD3Q+pXXjGZdzNGvnGfVZBhSrcVMaXo0RvmVRo4uTFJBUY+1HFLw4TGX2R
+         mFlAJ9OvgEFFtJkZQ1monvqAjPkCQ0JDBp9zNNUzQ73tvwHzsE+fqHVGFXFAxrrxZMeY
+         m+Ag==
+X-Gm-Message-State: AB4q+uF+3Cp9+4ddfjqW/hWltp0GJmpfFUEkL/+aBQ7KWg3KXZMQHoqz
+	pcmohaHuDUgll8GlvXpwKjuHmOXJJ6vDEe6HuutSv6NZGzD3T0gMAlKiSDhozM2fjzt5K5m7KlW
+	6xvG5kK5HTdf29VMbqvK4BOPrpdxIdmUF
+X-Gm-Gg: AZFdTZdhmdXciweISndqgd451moyRJOEubD8XKDYAdSsLZMIp9x79CgbZTrltGHtaCV
+	wbsJWuN6wPGmRwiVaQnjv470GiBkludB1x5v91E7ghk7AlJ4We5Y2i3HY6wXy9e5i1ngPcV/mCJ
+	aiUCETBglGcLeoxpX90DS/YN/bKvCpoxRPHTM+cWkJm/fv6qygPwW3e40/5h5dj6nfkgYeHMEhX
+	rXq15FFLYwWTlRTRCSgX/gdJ2EpmmPx6EkqlWlrzvFqUFdWj9L1IS6I6cZBeVfCIi4uJbcHu4FU
+	visa711dRQbNsZNZOBNuixI9B9F+UQ0L+qrU7QjGdZ171nUqAgAww/b+X9GLK27XI7L6TqxQS97
+	1dZJZuKnw1g6nN6uHOZ5b9EMkmfE/RQ==
+X-Received: by 2002:a05:651c:a183:b0:3ac:e902:f22d with SMTP id
+ 38308e7fff4ca-3b4c34022f8mr4634371fa.27.1797105605749; Sat, 12 Dec 2026
+ 12:00:05 -0800 (PST)
+MIME-Version: 1.0
+References: <CAEXpEyO2=WpLVqfSumVPNFPa4CkVCzWJzQ0X4sZwBsehOHJbsg@mail.gmail.com>
+In-Reply-To: <CAEXpEyO2=WpLVqfSumVPNFPa4CkVCzWJzQ0X4sZwBsehOHJbsg@mail.gmail.com>
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sun, 13 Dec 2026 02:59:54 +0700
+X-Gm-Features: Aa3M54qZE9iLUwbatcZ55U92u4SQZpzNfbWW6olL0L5tFKko_Hidrbqa5zN8v3A
+Message-ID: <CAEXpEyMgSQL7VF2nwW-8yWhFkJm5VdH=wzwtF-Ntv7hv0rgqbQ@mail.gmail.com>
+Subject: Fwd: Marja'iyah
+To: ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000412e3406627541b0"
+
+--000000000000412e3406627541b0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Tue, 8 Dec 2026 at 06.45
+Subject: Marja'iyah
+To: <mulamuhsin@gmail.com>
+
+
+Dari *Marja'iyah* ke *Wil=C4=81yah*: Rekonstruksi *A'lamiyah*, Otoritas Pol=
+itik,
+dan Spiritualitas *Amanah* dalam Pemikiran Imam Khomeini serta Dinamika
+Warisannya
+
+*From Marja'iyyah to Wil=C4=81yah: Reconstructing A'lamiyyah, Political
+Authority, and the Spirituality of Trust in Imam Khomeini's Thought and Its
+Legacy*
+Abstrak
+
+Doktrin *Im=C4=81mah* dalam Syiah Imamiyah menyandarkan otoritas absolut pa=
+da
+kesucian (*'i=E1=B9=A3mah*), sehingga menimbulkan persoalan kevakuman kepem=
+impinan
+publik pada masa kegaiban besar (*al-ghaybah al-kubr=C4=81*). *Wil=C4=81yat=
+ al-Faq=C4=ABh
+al-Mu=E1=B9=ADlaqah* yang dirumuskan Ayatullah Ruhollah Khomeini menjawab p=
+ersoalan
+ini sekaligus memicu perdebatan epistemologis, yurisprudensial, dan
+geopolitik. Artikel ini menganalisis dua pergeseran dalam pemikiran Imam
+Khomeini: pemaknaan ulang *a'lamiyah* dan pelepasan syarat *marja'iyah*
+bagi pemimpin tertinggi, sambil menegaskan bahwa otoritas kenabian dan
+keimaman yang maksum tidak hilang melainkan berbeda peran dari *wil=C4=81ya=
+t
+al-faq=C4=ABh*. Artikel ini juga menyusun kerangka analitis tentang *amanah=
+*,
+penyucian jiwa, dan pengetahuan *=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB*, menguji=
+ pola suksesi 2026 sebagai
+kasus awal, dan membahas keberatan teologis-politis. Penelitian ini berupa
+studi kepustakaan kualitatif dengan pendekatan sejarah intelektual terhadap
+karya Imam Khomeini, konstitusi Iran 1979 dan 1989, pemberitaan 2026, dan
+literatur akademik. Hasilnya, *a'lamiyah* dalam pemerintahan bergeser dari
+keunggulan *istinb=C4=81=E1=B9=AD* tekstual menuju kecakapan membaca realit=
+as
+sosio-politik dan manajemen strategis (*tadb=C4=ABr*). Pelepasan syarat
+*marja'iyah* memisahkan ambang kompetensi (*ijtih=C4=81d*) dari status
+komparatif-sosial (*marja'iyah*). Suksesi 2026 konsisten dengan pola bahwa
+otoritas *wil=C4=81yah* dapat mendahului pengakuan *marja'iyah*, tetapi
+kesimpulan ini bersifat awal karena bertumpu pada satu kasus dan pada
+pernyataan dari lingkaran yang dekat dengan struktur negara. Secara
+geopolitik, sentralisasi otoritas memunculkan "Poros Perlawanan", sementara
+doktrin otoritas terbatas berisiko melemahkan kemandirian bila tak
+diimbangi kepemimpinan aktif pada masa *ghaybah*.
+
+*Kata Kunci:* *a'lamiyah*, *amanah*, *al-'ilm al-=E1=B8=A5u=E1=B8=8D=C5=ABr=
+=C4=AB*, Imam Khomeini,
+*marja'iyah*, Mojtaba Khamenei, pasivitas eskatologis, *Wil=C4=81yat al-Faq=
+=C4=ABh*.
+Abstract
+
+Twelver Shi'i doctrine grounds absolute authority in infallibility (*'i=E1=
+=B9=A3mah*),
+which leaves public leadership in question during the Major Occultation.
+Ayatollah Khomeini's *Wil=C4=81yat al-Faq=C4=ABh al-Mu=E1=B9=ADlaqah* answe=
+rs this problem
+and provokes epistemological, juristic, and geopolitical debate. Using
+library research and intellectual history, this article analyses two shifts
+in Khomeini's thought: the redefinition of *a'lamiyyah* (superior learning)
+and the removal of *marja'iyyah* as a requirement for the Supreme Leader,
+while clarifying that the infallible authority of prophets and Imams is not
+displaced by *wil=C4=81yat al-faq=C4=ABh* because their roles are distinct.=
+ In
+governance, *a'lamiyyah* moves from textual deduction (*istinb=C4=81=E1=B9=
+=AD*) to the
+ability to read socio-political reality and manage strategically (*tadb=C4=
+=ABr*).
+Dropping *marja'iyyah* separates the threshold of competence (*ijtih=C4=81d=
+*)
+from a comparative and social status. The article also builds an analytical
+framework linking trust (*am=C4=81nah*), self-purification, and knowledge b=
+y
+presence, and examines the 2026 succession as a preliminary case. It finds
+the case consistent with the pattern that *wil=C4=81yah* can precede recogn=
+ition
+of *marja'iyyah*, while stressing that the evidence rests on a single case
+and on statements from circles close to the state.
+
+*Keywords:* *a'lamiyyah*, *am=C4=81nah*, Khomeini, *marja'iyyah*, Mojtaba
+Khamenei, eschatological passivity, *wil=C4=81yat al-faq=C4=ABh*.
+1. Pendahuluan 1.1. Latar Belakang dan Rumusan Masalah
+
+Doktrin otoritas (*wil=C4=81yah*) merupakan poros epistemologis dan sosiolo=
+gis
+yang membentuk identitas serta struktur kekuasaan komunitas Muslim sejak
+periode formatif Islam (Enayat, 1982). Dalam teologi politik Islam klasik,
+kalangan Sunni pada umumnya memandang otoritas yang mutlak, universal, dan
+terpandu wahyu, sebagaimana direpresentasikan Nabi Muhammad SAW, sebagai
+fenomena yang berakhir seiring wafatnya Nabi. Tata kelola pasca-kenabian
+beralih pada mekanisme konsensus komunal (*khil=C4=81fah* atau *im=C4=81mah
+siy=C4=81siyyah*) (Crone & Hinds, 1986). Tradisi Syiah Itsna 'Asyariah (
+*Im=C4=81miyah*) sebaliknya meyakini bahwa otoritas ilahiah itu berlanjut s=
+ecara
+ontologis dan yurisprudensial melalui institusi *Im=C4=81mah* yang dipegang=
+ dua
+belas Imam suci dari garis Ahlul Bait (Amir-Moezzi, 1994).
+
+Persoalan teologis dan praksis muncul ketika otoritas mutlak disyaratkan
+oleh kesucian (*'i=E1=B9=A3mah*), sementara kesucian adalah anugerah eksklu=
+sif bagi
+pribadi-pribadi pilihan Tuhan. Sejak kegaiban besar Imam kedua belas,
+Muhammad al-Mahdi (329 H/941 M), komunitas Syiah menghadapi dilema
+struktural tentang kevakuman otoritas publik (Sachedina, 1981). Siapa yang
+berhak mengendalikan urusan sosial-politik umat, dan sejauh mana batas
+kewenangan yurisprudensialnya, menjadi pergulatan intelektual yang
+berevolusi selama lebih dari satu milenium.
+1.2. Tinjauan Studi Terdahulu, Celah Penelitian, dan Kebaruan
+
+Kajian tentang *Wil=C4=81yat al-Faq=C4=ABh* cenderung terfragmentasi ke dal=
+am tiga
+klaster.
+
+   - *Klaster yurisprudensial dan konstitusional.* Kajian ini berfokus pada
+   evolusi hukum dan syarat formal pemimpin tertinggi, misalnya analisis Go=
+rji
+   Azandariyani dan Ghoddousi (2024) tentang kualifikasi keilmuan *Wal=C4=
+=AB
+   al-Faq=C4=ABh*, serta telaah Enayat (1982) dan Arjomand (1988) tentang
+   transformasi institusi keulamaan ke dalam negara modern Iran.
+   - *Klaster kritik internal dan teologi politik.* Kajian ini menyoroti
+   perdebatan antara pendukung otoritas absolut *faq=C4=ABh* dan kalangan
+   tradisionalis atau reformis, seperti kritik Kadivar (2015) terhadap
+   pelembagaan *marja'iyah* negara dan analisis Sachedina (1988) tentang
+   otoritas *faq=C4=ABh* dalam fikih Imamiyah klasik.
+   - *Klaster geopolitik.* Kajian ini menganalisis dampak kebijakan luar
+   negeri Iran dan jaringan "Poros Perlawanan" (*Mi=E1=B8=A5war al-Muq=C4=
+=81wamah*)
+   terhadap stabilitas Timur Tengah (misalnya Nasr, 2006).
+
+Literatur tersebut umumnya memisahkan analisis yurisprudensi-konstitusional
+dari dimensi spiritual kepemimpinan, dan dari dinamika suksesi serta
+geopolitik kontemporer. Sepanjang penelusuran penulis, belum ada studi yang
+menjelaskan bagaimana pergeseran syarat yurisprudensial (dari *marja'iyah*
+ke *ijtih=C4=81d* plus *tadb=C4=ABr*) berinteraksi dengan kerangka *amanah*=
+,
+penyucian jiwa, dan pengetahuan *=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB*, sambil =
+membedakan tegas antara
+fakta institusional dan penafsiran teologis-spiritual, serta menguji
+kerangka itu pada suksesi 2026.
+
+Artikel ini menawarkan kerangka integratif atas tiga lapis. Pertama,
+transformasi epistemologi hukum *U=E1=B9=A3=C5=ABl=C4=AB* melalui pemaknaan=
+ ulang *a'lamiyah*
+dan pelepasan syarat *marja'iyah*, disertai pembedaan peran antara figur
+maksum sebagai sumber/penjaga ajaran dan *wal=C4=AB al-faq=C4=ABh* sebagai =
+pemberlaku
+hukum. Kedua, konstruksi analitis penulis atas relasi *amanah*, *tazkiyat
+al-nafs*, dan *al-'ilm al-=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB*, yang disusun d=
+ari unsur-unsur tradisi
+Imam Khomeini dan *=E1=B8=A5ikmah muta'=C4=81liyah*, disertai pengujian awa=
+l pada
+suksesi 2026, ketika otoritas *wil=C4=81yah* Ayatullah Sayyid Mojtaba Al-Hu=
+saini
+Al-Khamenei diikuti pernyataan pengakuan *marja'iyah* dari puluhan ulama
+dan tokoh *=E1=B8=A5awzah*. Ketiga, evaluasi kritis atas dialektika antara
+sentralisasi otoritas *wil=C4=81yah* dan risiko pasivitas eskatologis. Tiga
+pertanyaan penelitian mengarahkannya:
+
+   1. Bagaimana Imam Khomeini merekonstruksi *a'lamiyah* dan melepaskan
+   syarat *marja'iyah* sebagai kelanjutan rasionalitas *U=E1=B9=A3=C5=ABl=
+=C4=AB*?
+   2. Bagaimana kerangka *amanah* dan dinamika *wil=C4=81yah=E2=80=93marja'=
+iyah* bekerja
+   dalam suksesi kepemimpinan pasca-Imam Khomeini hingga 2026?
+   3. Bagaimana dampak geopolitik otoritas tunggal *Wil=C4=81yat al-Faq=C4=
+=ABh*, dan
+   bagaimana menjawab keberatan teologis maupun politis dari internal Syiah=
+?
+
+2. Kerangka Teoretis dan Metodologi 2.1. Rasionalitas *U=E1=B9=A3=C5=ABl=C4=
+=AB* dan
+Arsitektur Otoritas Pasca-*Ghaybah*
+
+Jawaban tradisi intelektual Syiah terhadap kevakuman otoritas bertumpu pada
+rasionalitas. Logika (*man=E1=B9=ADiq*) dan filsafat hadir sebagai instrume=
+n
+metodologis untuk menguji validitas argumentasi, konsistensi premis, dan
+penafsiran teks secara terstruktur, bukan sebagai otoritas dogmatis
+tandingan (Gutas, 1998). Keduanya menjembatani teks wahyu yang partikular
+dengan nalar yang universal.
+
+Dalam sejarah kekuasaan Islam, instrumen keadilan epistemik ini kerap
+dicurigai rezim yang legitimasi keagamaannya rapuh. Otoritas yang bertumpu
+pada legitimasi politis-komunal rentan terhadap nalar kritis yang menggugat
+kebijakan penguasa. Karena itu, dalam banyak narasi ortodoksi Sunni masa
+klasik, logika dan filsafat distigma sebagai bidah atau "produk asing
+Yunani" dan terpinggirkan dari arus utama kurikulum (Goldziher, 1981).
+Dalam tradisi Syiah, akal (*al-'aql*) tidak dipandang sebagai ancaman
+karena otoritas tertinggi (para Imam Maksum) telah mapan melalui dalil
+naqli maupun aqli. Akal justru berfungsi menyelami kedalaman ajaran para
+Imam (Modarressi, 1984). Nasib filsafat dalam sejarah Islam dengan demikian
+tak terpisahkan dari pergulatan kekuasaan atas wacana otoritas.
+
+Pada tingkat fikih, ketegangan tentang peran akal ini memuncak dalam
+konflik *Akhb=C4=81r=C4=AB=E2=80=93U=E1=B9=A3=C5=ABl=C4=AB* pada abad ke-11=
+ H (abad ke-17 M). Perdebatannya
+mencakup keabsahan *ijtih=C4=81d*, sumber hukum yang diakui, penalaran rasi=
+onal,
+otentisitas kitab hadis utama, dan batas otoritas ulama non-maksum.
+*Akhb=C4=81r=C4=AB*, yang dipelopori Muhammad Amin al-Astarabadi (w. 1036 H=
+/1626 M),
+membatasi ulama pada penyampai literal teks riwayat (*akhb=C4=81r*) dan men=
+olak
+*ijtih=C4=81d* spekulatif (Gleave, 2007). *U=E1=B9=A3=C5=ABl=C4=AB* berakar=
+ pada pemikiran
+al-Syaikh al-Mufid (w. 413 H), al-Syarif al-Murtadha (w. 436 H), dan
+al-Syaikh al-Thusi (w. 460 H). Mazhab ini dimenangkan secara historis oleh
+al-Wahid al-Bihbahani (w. 1205 H) dan disistematisasi Syaikh Murtadha
+al-Anshari (w. 1281 H), dengan menegaskan sentralitas akal dan keharusan
+*ijtih=C4=81d* dinamis (Cole, 1983; Gleave, 2007).
+
+Kemenangan *U=E1=B9=A3=C5=ABl=C4=AB* melampaui kemenangan metodologis. Ia m=
+eletakkan
+arsitektur hukum bagi otoritas keagamaan pasca-*ghaybah* dalam tiga tahap.
+
+   - *Legitimasi ijtih=C4=81d.* Otoritas penafsiran tak lagi terikat litera=
+litas
+   teks, melainkan berpindah kepada individu berkualifikasi metodologis (
+   *mujtahid*).
+   - *Kewajiban taql=C4=ABd.* Awam (*muqallid*) yang tak mencapai derajat
+   *ijtih=C4=81d* wajib merujuk pada fatwa *mujtahid* yang memenuhi syarat.
+   - *Institusionalisasi marja' al-taql=C4=ABd.* *Mujtahid* yang diakui pal=
+ing
+   berilmu (*a'lam*) menempati puncak piramida otoritas (Moussavi, 1996).
+
+Otoritas *marja'* tidak sakral atau maksum, melainkan bertumpu pada
+kedalaman kealiman dan penguasaan metodologi *ijtih=C4=81d*. Inovasi politi=
+k
+Imam Khomeini adalah kelanjutan logis dan radikalisasi konstruktif dari
+dinamika *U=E1=B9=A3=C5=ABl=C4=AB* ini.
+2.2. Metode Penelitian dan Distingsi Sumber Bukti
+
+Penelitian ini berupa studi kualitatif deskriptif-analitis dengan
+pendekatan sejarah intelektual (*history of ideas*). Data primer berupa
+karya Imam Khomeini: *Kasyf al-Asr=C4=81r* (1323 HS/1944), *Ta=E1=B8=A5r=C4=
+=ABr
+al-Was=C4=ABlah*, *Kit=C4=81b
+al-Bay'* (1352 HS/1973), *Chihil =E1=B8=A4ad=C4=ABth*, dan kompilasi pidato=
+ serta surat
+dalam *=E1=B9=A2a=E1=B8=A5=C4=ABfeh-ye Im=C4=81m*, ditambah Konstitusi Repu=
+blik Islam Iran 1979 dan
+amandemen 1989. Data sekunder mencakup literatur akademik tentang pemikiran
+politik dan epistemologi Syiah (Gorji Azandariyani & Ghoddousi, 2024;
+Kadivar, 2015; Ha'iri Yazdi, 1992; Zadeh, t.t.), pemberitaan serta
+dokumentasi pernyataan ulama *=E1=B8=A5awzah* 2026 tentang *marja'iyah* Aya=
+tullah
+Sayyid Mojtaba Al-Husaini Al-Khamenei, dan pemberitaan geopolitik.
+
+Artikel ini membedakan dua kategori bukti secara eksplisit.
+
+   - *Fakta institusional dan pemberitaan publik.* Ini mencakup penetapan
+   suksesi melalui Majelis Pakar, pernyataan ulama dan tokoh *=E1=B8=A5awza=
+h*
+   sebagaimana dilaporkan kanal media seperti Tasnim News Agency dan Mehr N=
+ews
+   Agency, serta kebijakan resmi negara dan sanksi yang berdampak publik.
+   Kategori ini dapat diperiksa terhadap sumber yang dirujuk.
+   - *Interpretasi teologis-spiritual dan filosofis.* Ini mencakup
+   pembacaan atas *tazkiyat al-nafs*, kematangan ruhani akibat
+*amanah*, *al-'ilm
+   al-=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB*, dan bobot moral-historis kesyahida=
+n. Kategori ini merupakan
+   penafsiran, bukan klaim empiris-positivistik.
+
+Penelitian ini punya satu keterbatasan. Pesan-pesan akhir 1367 HS dan
+sejumlah rujukan karya fikih Imam Khomeini dibaca melalui kutipan dalam
+literatur sekunder, terutama Gorji Azandariyani dan Ghoddousi (2024) dan
+Kadivar (2015). Nomor halaman karya primer mengikuti rujukan literatur
+tersebut.
+
+Analisis dilakukan dalam tiga tahap: (1) pelacakan kronologis-diakronis
+evolusi pemikiran Imam Khomeini tentang syarat keilmuan pemimpin sejak
+1940-an hingga 1989; (2) analisis komparatif-konseptual antara *marja'iyah*
+tradisional dan *Wil=C4=81yat al-Faq=C4=ABh al-Mu=E1=B9=ADlaqah*, termasuk =
+pengujian awal
+pada suksesi 2026; dan (3) evaluasi dialektis atas keberatan
+teologis-politis, dengan kontekstualisasi geopolitik.
+3. Hasil dan Pembahasan 3.1. Keterbatasan *Marja'iyah Taql=C4=ABd*, Diferen=
+siasi
+Peran Kemaksuman, dan Reklasifikasi Otoritas
+
+*Marja'iyah* sejak masa *ghaybah* hingga era modern punya dua keterbatasan
+struktural. Pertama, yurisdiksinya terbatas pada hukum privat (*al-a=E1=B8=
+=A5k=C4=81m
+al-fardiyyah*) dan urusan sosial non-litigasi (*al-um=C5=ABr al-=E1=B8=A5is=
+biyyah*),
+seperti pengelolaan wakaf, harta tanpa ahli waris, dan perlindungan anak
+yatim (Sachedina, 1988).[^1] Kedua, secara sosiologis umat terfragmentasi
+ke dalam *muqallid* dari berbagai *marja'* yang berbeda secara geografis
+dan fatwa. Akibatnya, visi tentang otoritas sentral, tunggal, dan
+menyeluruh yang mempersatukan umat serta mengaktualisasikan hukum Islam
+sebagai sistem tata kelola tak pernah terwujud.
+
+Memahami persoalan ini menuntut pembedaan peran sejak awal antara otoritas
+figur maksum (Nabi dan para Imam) dan otoritas *wal=C4=AB al-faq=C4=ABh*. K=
+emaksuman (
+*'i=E1=B9=A3mah*) tidak lenyap atau dianulir oleh *Wil=C4=81yat al-Faq=C4=
+=ABh*, karena
+keduanya tidak bekerja pada peran dan fungsi yang sama. Kesucian Nabi dan
+para Imam berkaitan dengan kedudukan mereka sebagai peletak, penjaga, dan
+sumber ajaran serta hukum ilahiah: Nabi sebagai penerima wahyu/kitab suci,
+penyampai ajaran suci, dan pemberlaku pertamanya; sedangkan Imam bukan
+penerima wahyu kenabian, melainkan penjaga kemurnian wahyu dan ajaran suci,
+penafsir otoritatifnya, serta pemberlakunya. Keduanya merupakan sumber dan
+penetap hukum. Sebaliknya, *wal=C4=AB al-faq=C4=ABh* bukan sumber hukum, bu=
+kan
+pembuat atau penyimpul hukum baru yang menyaingi sumber ilahiah,
+melainkan *penerap
+dan pemberlaku hukum* (*ta=E1=B9=ADb=C4=ABq* dan *tadb=C4=ABr* tata kelola =
+publik dalam batas
+syariat) yang berlakunya bersyarat pada terpenuhinya kriteria kompetensi,
+keadilan, dan kecakapan.
+
+Bila setiap kepemimpinan publik mengharuskan kesucian mutlak (*'i=E1=B9=A3m=
+ah*),
+maka otoritas kepemimpinan sosial-politik akan terputus di luar figur
+maksum yang jumlahnya terbatas secara teologis (Nabi dan Dua Belas Imam),
+seolah tata kelola umat hanya sah pada masa kehadiran langsung mereka atau
+pada titik eskatologis tertentu. Karena itu, otoritas dapat hadir *dengan
+kemaksuman* (pada ranah kenabian dan keimaman sebagai sumber serta penjaga
+ajaran suci) maupun *tanpa kemaksuman* (pada ranah *wil=C4=81yat al-faq=C4=
+=ABh*
+sebagai pemberlaku dan pengelola hukum dalam sejarah), sesuai peran dan
+fungsinya masing-masing.
+
+Imam Khomeini merespons celah tata kelola pasca-*ghaybah* ini dengan
+reklasifikasi epistemologis atas konsep *wil=C4=81yah* (Tabel 1).
+
+*Tabel 1. Tipologi Otoritas dalam Pemikiran Politik Imam Khomeini*
+Dimensi *Wil=C4=81yat al-Ma'=E1=B9=A3=C5=ABm* (suci-ontologis) *Wil=C4=81ya=
+t al-Faq=C4=ABh al-Mu=E1=B9=ADlaqah*
+(fungsional-politis)
+Pemegang Nabi Muhammad SAW dan Dua Belas Imam Ahlul Bait *Faq=C4=ABh* yang =
+adil,
+cakap, dan memenuhi kualifikasi
+Peran dan fungsi Penerima/penjaga wahyu dan ajaran suci; sumber dan penetap
+hukum Penerap dan pemberlaku hukum serta pengelola tata kelola publik dalam
+batas syariat
+Syarat dasar Kesucian mutlak (*'i=E1=B9=A3mah*) dan penunjukan tekstual
+(*na=E1=B9=A3=E1=B9=A3*) Keadilan
+(*'ad=C4=81lah*), kapasitas *ijtih=C4=81d*, dan kecakapan manajerial (*tadb=
+=C4=ABr*)
+Sifat dan legitimasi Eternal, transenden, melekat secara eksistensial Tempo=
+ral,
+bersyarat pada keselarasan syariat, memerlukan keterterimaan sosial (
+*maqb=C5=ABliyyah*)
+Cakupan Mutlak atas seluruh dimensi kosmik, spiritual, dan sumber hukum Mut=
+lak
+(*mu=E1=B9=ADlaqah*) dalam kelengkapan yurisdiksi tata kelola publik dan hu=
+kum
+negara demi kemaslahatan Islam
+
+*Sumber: diolah dari Khomeini (1388 HS/2009) dan Zadeh (t.t.).*
+
+Keyakinan pada *Wil=C4=81yat al-Ma'=E1=B9=A3=C5=ABm* tetap menjadi sumber o=
+toritas substantif
+dalam teologi Syiah. Namun tanpa otoritas teo-antropologis yang
+menjembatani dimensi transenden dan imanen dan mengisi jeda temporal
+*ghaybah*, doktrin *Im=C4=81mah* berisiko menjadi narasi sejarah yang roman=
+tis
+atau dogma sektarian yang tidak fungsional. Inovasi Imam Khomeini menjaga
+relevansi, kontinuitas, dan vitalitas doktrin itu dengan mengubahnya dari
+konsep teologis menjadi praksis tata negara melalui pendirian Republik
+Islam Iran pada 1979 (Khomeini, 1981).
+
+Inovasi ini membelah pemikiran ulama Syiah kontemporer menjadi Khomeinisme
+dan Khoisme. Khomeinisme memperluas yurisdiksi *faq=C4=ABh* hingga tata kel=
+ola
+negara secara penuh demi menjaga eksistensi Islam. Khoisme dipelopori
+Ayatullah Abu al-Qasim al-Khoei (w. 1992) di Najaf dan diwarisi Ayatullah
+Ali al-Sistani. Mazhab ini membatasi peran *faq=C4=ABh* pada bimbingan
+spiritual, sosial, dan urusan *=E1=B8=A5isbiyyah*, dengan argumen bahwa oto=
+ritas
+politik absolut hanya layak bagi Imam yang maksum (Walbridge, 2001). Selain
+penentang terbuka seperti Ayatullah Muhammad Kazem Shariatmadari (w. 1986),
+ada posisi kritis internal seperti Ayatullah Hussein-Ali Montazeri (w.
+2009). Montazeri mulanya salah satu teoretikus utama *wil=C4=81yat al-faq=
+=C4=ABh*,
+lalu mengkritik bentuk absolutnya dari sudut musyawarah, akuntabilitas
+publik, dan pembatasan kekuasaan (von Schwerin, 2015).
+3.2. Pemaknaan Ulang *A'lamiyah* dalam Kepemimpinan Negara
+
+Dalam fikih klasik, *a'lamiyah* adalah keunggulan komparatif seorang
+*mujtahid* dalam *istinb=C4=81=E1=B9=AD* dari Al-Qur'an dan Sunnah. Dalam r=
+anah *taql=C4=ABd*
+dan peradilan (*qa=E1=B8=8D=C4=81'*), Imam Khomeini sendiri memegang standa=
+r klasik ini.
+Dalam *Ta=E1=B8=A5r=C4=ABr al-Was=C4=ABlah*, beliau mewajibkan *taql=C4=ABd=
+* kepada *mujtahid*
+yang paling *a'lam* menurut *i=E1=B8=A5tiy=C4=81=E1=B9=AD w=C4=81jib* dan m=
+ensyaratkan *a'lamiyah* di
+negerinya menurut *i=E1=B8=A5tiy=C4=81=E1=B9=AD* bagi *q=C4=81=E1=B8=8D=C4=
+=AB* (Khomeini, 1392 HS, hlm. 435=E2=80=93436,
+dikutip dalam Gorji Azandariyani & Ghoddousi, 2024).
+
+Dalam kepemimpinan politik, pemikiran beliau bergeser secara signifikan.
+Evolusinya terlacak melalui tiga tonggak.
+
+   - *Kasyf al-Asr=C4=81r (1323 HS/1944).* Pada fase awal ini beliau mulai
+   merumuskan konsep pemerintahan *faq=C4=ABh*, tetapi belum menyatakan apa=
+kah
+   *faq=C4=ABh* penguasa harus *a'lam* dalam pengertian fikih tradisional
+   (Khomeini, 1323 HS/1944, hlm. 179=E2=80=93203 dan 221=E2=80=93255, sebag=
+aimana dirujuk
+   Gorji Azandariyani & Ghoddousi, 2024).
+   - *Kit=C4=81b al-Bay' (1352 HS/1973).* Dalam risalah fikih tingkat lanju=
+t
+   ini, "ilmu" dan "keadilan" ditetapkan sebagai dua pilar pemerintahan Isl=
+am.
+   *Kif=C4=81yah* (kecakapan manajerial, administratif, dan eksekutif)
+   dimasukkan ke dalam makna luas syarat "ilmu" (Khomeini, 1388 HS/2009, hl=
+m.
+   465 dan 624, dikutip dalam Gorji Azandariyani & Ghoddousi, 2024).
+   - *Pesan-pesan akhir 1367 HS (1988=E2=80=9389).* Imam menegaskan bahwa *=
+ijtih=C4=81d*
+   konvensional di *=E1=B8=A5awzah* tak memadai untuk mengelola masyarakat.
+   Seseorang yang paling unggul dalam ilmu-ilmu *=E1=B8=A5awzah* tetapi tak=
+ mampu
+   menilai kemaslahatan masyarakat, tak dapat membedakan orang cakap dari y=
+ang
+   tidak, dan tak berpandangan sosio-politik yang tepat, bukanlah *mujtahid=
+*
+   dalam urusan pemerintahan (Khomeini, 1389 HS/2010, hlm. 177=E2=80=93178,=
+ dikutip
+   dalam Gorji Azandariyani & Ghoddousi, 2024, hlm. 96=E2=80=9397).
+
+Beliau tidak meninggalkan metodologi fikih tradisional (*ijtih=C4=81d jaw=
+=C4=81hir=C4=AB*).
+Beliau memperkayanya dengan menjadikan ruang (*mak=C4=81n*) dan waktu (*zam=
+=C4=81n*)
+sebagai dua variabel penentu *ijtih=C4=81d*, sehingga *mujtahid* dituntut
+menguasai kompleksitas isu zamannya (pesan-pesan Imam akhir 1367 HS, yakni
+surat 10 Aban 1367 dan pesan 3 Esfand 1367, sebagaimana dikutip dalam
+Kadivar, 2015). Pesan-pesan ini bukan karya fikih sistematis, dan bobotnya
+dalam menafsir pandangan Imam diperdebatkan. Kadivar (2015) memperlakukan
+pandangan yang dinyatakan dalam pesan politik akhir hayat sebagai pandangan
+fikih yang setara, sedangkan pembacaan yang lebih hati-hati memberi
+prioritas pada karya fikih (Gorji Azandariyani & Ghoddousi, 2024).
+Pandangan non-fikih pada akhir hayat memang bukan fatwa formal, tetapi
+dalam tradisi *=E1=B8=A5awzah* pandangan akhir seorang *faq=C4=ABh* dapat d=
+ibaca sebagai
+penyempurnaan atau penegasan orientasi=E2=80=94sebagaimana Kadivar (2015) m=
+erujuk
+preseden Akhund Khurasani=E2=80=94selama tetap dibedakan status genre teksn=
+ya.
+Dengan demikian, *a'lamiyah* dalam kepemimpinan negara menjadi kompetensi
+tiga lapis: (1) penguasaan yurisprudensi Islam, (2) ketajaman membaca
+realitas sosio-politik, dan (3) kapasitas memimpin serta mengambil
+keputusan strategis (Zadeh, t.t.).
+3.3. Penghapusan Syarat *Marja'iyah* dan Revisi Konstitusi 1989
+
+Konstitusi 1979 pada awalnya mengaitkan secara ketat posisi Pemimpin
+Tertinggi (*Rahbar*) dengan *marja'iyah*. Pada 4 Ordibehesht 1368 HS (24
+April 1989), Imam Khomeini memerintahkan pembentukan Dewan Revisi
+Konstitusi. Lima hari kemudian, pada 9 Ordibehesht 1368 HS (29 April 1989),
+dalam surat kepada Ketua Dewan, Ayatullah Ali Meshkini, beliau menegaskan
+bahwa sejak awal meyakini *marja'iyah* tak diperlukan. Menurutnya,
+*mujtahid* adil yang dipilih Majelis Pakar (*Majles-e Khobregan*) sudah
+mencukupi (Khomeini, 1389 HS/2010, hlm. 371). Beliau mengakui pernah
+mengalah pada desakan kolega saat konstitusi 1979 disusun, meski sadar
+syarat itu akan sulit diterapkan. Lembaga Imam Khomeini menegaskan batas
+konseptual pernyataan ini: yang dilepas adalah kewajiban mencantumkan
+*marja'iyah* sebagai syarat konstitusional, bukan keharusan memisahkan
+kedua posisi bila keduanya menyatu dalam satu pribadi (Imam Khomeini
+Institute, t.t.).
+
+Alasan epistemologisnya terletak pada pembedaan antara ambang kompetensi
+dan status komparatif-sosial. *Ijtih=C4=81d* adalah ambang kompetensi yang
+bersifat absolut: seseorang mampu meng-*istinb=C4=81=E1=B9=AD* hukum atau t=
+idak.
+*Marja'iyah* menambahkan dua hal di atasnya. Pertama, keunggulan komparatif
+(*a'lamiyah*), yang bersifat relasional karena bergantung pada siapa para
+pesaingnya dan dinilai oleh ahli. Kedua, penerimaan kolektif *muqallid*
+yang terbentuk dalam waktu panjang. Karena itu *marja'iyah* bukan ambang
+kompetensi intelektual, melainkan status yang menandai posisi seorang
+*mujtahid* dalam peringkat dan pengakuan komunitasnya. Dengan menaruh
+standar keilmuan pada *ijtih=C4=81d* yang disertai keadilan (*'ad=C4=81lah*=
+), Imam
+Khomeini membuka ruang konstitusional bagi *mujtahid* yang kompeten secara
+manajerial meski belum menyandang status *marja'*, termasuk *mujtahid* yang
+lebih muda.
+
+Perbedaan ini dapat dijelaskan dengan analogi akademik: *mujtahid* setara
+doktor, *marja'* setara profesor. Seorang doktor telah memenuhi ambang
+kualifikasi ilmiah untuk riset dan deduksi mandiri. Jabatan profesor
+menandai akumulasi rekam jejak pemikiran, publikasi, pengabdian sosial, dan
+pengakuan institusional yang lebih luas, sehingga umumnya mewakili
+kapasitas yang lebih dalam dan luas. Namun, doktor yang belum menjadi
+profesor tidak otomatis lebih rendah kapasitas kepemimpinannya, sebab
+sebagian memang tak menempuh jalur pengakuan itu. Analogi ini punya batas,
+karena *marja'iyah* terbentuk secara organik tanpa birokrasi akreditasi
+atau penilaian kepangkatan formal seperti di perguruan tinggi.
+
+Revisi 1989 (Pasal 109) mengafirmasi arah ini dengan tiga syarat utama
+pemimpin: (1) kompetensi ilmiah untuk berfatwa dalam berbagai bab fikih,
+(2) keadilan dan ketakwaan yang diperlukan untuk memimpin umat, dan (3)
+pandangan sosio-politik yang tepat, *tadb=C4=ABr*, keberanian, serta kecaka=
+pan
+manajemen. Bila ada beberapa calon yang memenuhi syarat, didahulukan yang
+pandangan fikih dan politiknya lebih kuat (Konstitusi Republik Islam Iran,
+amandemen 1989, Pasal 109).
+
+Tafsir hati-hati Gorji Azandariyani dan Ghoddousi (2024) melengkapi
+analisis ini. Menurut mereka, *faq=C4=ABh* penguasa idealnya tetap paling *=
+a'lam*
+dalam *istinb=C4=81=E1=B9=AD* dan manajemen urusan publik menurut *i=E1=B8=
+=A5tiy=C4=81=E1=B9=AD w=C4=81jib*. Bila
+tak ada figur yang menyatukan semua keunggulan itu, keunggulan *tadb=C4=ABr=
+*
+politik boleh didahulukan. Ketegangan antara *a'lamiyah* sebagai *i=E1=B8=
+=A5tiy=C4=81=E1=B9=AD
+w=C4=81jib* dan *marja'iyah* yang tak disyaratkan terurai bila keduanya
+dibedakan secara kategoris. *A'lamiyah* adalah keunggulan kompetensi
+substantif, *marja'iyah* adalah status komparatif-sosial. Imam Khomeini
+melepas yang kedua sambil mempertahankan, dalam format yang diperluas, yang
+pertama.
+3.4. Kerangka Analitis *Amanah*, Penyucian Jiwa, dan Pengetahuan *=E1=B8=A4=
+u=E1=B8=8D=C5=ABr=C4=AB*
+
+Pergeseran dari *marja'iyah* ke *wil=C4=81yah* juga menyentuh dimensi spiri=
+tual
+kepemimpinan. Tradisi yang dirujuk artikel ini menyediakan unsur-unsurnya
+secara terpisah. Penyucian jiwa (*tazkiyat al-nafs* atau *jih=C4=81d al-naf=
+s*)
+dibahas dalam *Chihil =E1=B8=A4ad=C4=ABth* (Khomeini, 1371 HS/1992). Penget=
+ahuan
+hadir (*al-'ilm
+al-=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB*) dikembangkan dalam tradisi iluminasio=
+nis dan *=E1=B8=A5ikmah
+muta'=C4=81liyah* (Ha'iri Yazdi, 1992). Rangkaian tiga tahap yang menghubun=
+gkan
+pemikulan *amanah*, penyucian jiwa, dan pengetahuan *=E1=B8=A5u=E1=B8=8D=C5=
+=ABr=C4=AB* adalah
+konstruksi analitis penulis atas unsur-unsur itu, bukan rumusan yang
+dinyatakan Imam Khomeini atau para filsuf tersebut. *Al-'Ilm al-=E1=B8=A5u=
+=E1=B8=8D=C5=ABr=C4=AB*
+dalam kerangka ini bukan akumulasi informasi diskursif (*al-'ilm al-=E1=B8=
+=A5u=E1=B9=A3=C5=ABl=C4=AB*)
+dan bukan rutinitas jabatan publik, melainkan pengetahuan langsung ketika
+subjek mengetahui objeknya melalui kehadiran eksistensial, setelah hambatan
+ego (*an=C4=81niyyah*) dan dorongan hawa nafsu terurai lewat latihan batin =
+dan
+ujian nyata.
+
+Agar tidak sekadar menjadi romantisasi karier politik atau narasi yang tak
+dapat diuji, tempaan eksistensial perlu dibedakan dari sekadar pengalaman
+jabatan melalui tiga kriteria: (1) adanya pengorbanan kepentingan atau
+keamanan pribadi ketika memilih prinsip, bukan sekadar kalkulasi kenaikan
+posisi; (2) keteguhan sikap dalam situasi krisis atau tekanan berat tanpa
+mengorbankan integritas; dan (3) perubahan orientasi tindakan yang
+konsisten dari kepentingan diri menuju tanggung jawab publik. Pengalaman
+administratif dapat menambah kecakapan teknis dan keahlian negosiasi,
+tetapi tanpa memenuhi kriteria tersebut ia tetap sebatas akumulasi
+pengalaman jabatan, bukan transformasi ruhani. Dalam kerangka ini,
+*amanah*=E2=80=94baik
+kepemimpinan publik maupun tanggung jawab hidup sehari-hari=E2=80=94berfung=
+si
+sebagai medan uji yang membangkitkan potensi batin: ujian memurnikan motif,
+dan keteguhan menyingkap kebijaksanaan yang tak lahir dari kalkulasi nyaman
+semata. Hukum ini bersifat universal bagi manusia yang berpotensi setara.
+Yang membedakan adalah keberanian memikul *amanah*, termasuk *amanah* yang
+tak tercatat sejarah.
+
+Pola ini tampak dalam perbandingan jalur seminari dan jalur
+praksis-perjuangan. Dalam hierarki *=E1=B8=A5awzah* tradisional pada akhir =
+1980-an,
+Ayatullah Ali Khamenei tidak berada pada barisan *marja'* paling senior.
+Ini berbeda dari ulama yang kemudian menjadi *marja'* terkemuka, seperti
+Ayatullah Ali al-Sistani di Najaf dan Syekh Wahid Khorasani di Qom, yang
+memusatkan hidup pada pengajaran *Ba=E1=B8=A5ts al-Kh=C4=81rij*, penulisan =
+fikih, dan
+pembinaan murid. Ayatullah Khamenei menempuh lintasan berbeda: pemenjaraan
+pada masa rezim Shah, aktivitas revolusi, upaya pembunuhan 1981 yang
+melumpuhkan lengan kanannya, kepresidenan selama perang delapan tahun,
+hingga kepemimpinan tertinggi. Lintasan ini sering dibaca semata sebagai
+karier politik dan memicu perdebatan tentang kapasitas *marja'iyah*-nya
+serta kritik prosedural atas suksesi 1989 (Kadivar, 2015). Menurut
+penuturan pengikutnya, ia sendiri semula menolak pencalonan karena merasa
+belum layak, tidak memproklamirkan diri sebagai *marja'*, dan tidak
+menerbitkan *ris=C4=81lah 'amaliyyah* pribadi; kompilasi fatwanya dihimpun =
+para
+pengikutnya. Bahwa ia menjalankan fungsi *Wal=C4=AB al-Faq=C4=ABh* sebelum =
+pengakuan
+*marja'iyah*-nya meluas sejalan dengan penghapusan syarat *marja'iyah* oleh
+Imam Khomeini.
+
+Dalam pembacaan teologis-spiritual artikel ini, beban tanggung jawab di
+tengah tekanan dan konflik berkepanjangan, hingga puncaknya ketika
+Ayatullah Khamenei gugur bersama sejumlah anggota keluarganya pada 28
+Februari 2026 (Al Jazeera, 2026a), dipahami sebagai ujian eksistensial dan
+pengorbanan. Penerimaan sosial (*maqb=C5=ABliyyah*) yang luas di kalangan
+masyarakat dan pusat keilmuan Syiah pada Juli 2026 (Associated Press, 2026)
+perlu dibedakan dari klaim tentang pengetahuan *=E1=B8=A5u=E1=B8=8D=C5=ABr=
+=C4=AB*. Yang pertama dapat
+diamati, sedangkan yang kedua, karena sifatnya sebagai pengetahuan
+langsung, tidak dapat diperiksa dari luar. Penilaian tentang "purifikasi
+jiwa" dan "ilmu iluminatif" pada titik ini karenanya adalah penafsiran
+teologis-spiritual atas realitas sejarah, bukan klaim empiris. Dalam
+perspektif ini, kesyahidan adalah puncak jenjang pengorbanan, dan jiwa yang
+tersucikan menjadi wadah pengetahuan iluminatif.
+3.5. Pengujian Awal pada Suksesi 2026: *Wil=C4=81yah* Mendahului *Marja'iya=
+h*
+
+Pada level fakta institusional, suksesi 2026 memberi pengujian awal
+terhadap arsitektur Konstitusi 1989. Ayatullah Sayyid Mojtaba Al-Husaini
+Al-Khamenei menggantikan ayahnya sebagai pemimpin tertinggi melalui
+mekanisme Majelis Pakar, yang mensyaratkan *ijtih=C4=81d*, keadilan, dan *t=
+adb=C4=ABr*
+tanpa mewajibkan *marja'iyah* sebagai prasyarat awal (Associated Press,
+2026). Sesudahnya, pemberitaan Tasnim News Agency dan Mehr News Agency
+mencatat gelombang pernyataan dari 41 ulama dan tokoh senior *=E1=B8=A5awza=
+h* yang
+mendukung pengumuman *marja'iyah* beliau. Di antaranya Ayatullah Hashem
+Hosseini Bushehri, Ayatullah Ghulam Ali Safaei Bushehri, dan Ayatullah
+Abbas Ka'bi, ditambah keterlibatan kalangan yang berafiliasi dengan *J=C4=
+=81mi'ah-ye
+Modarres=C4=ABn-e =E1=B8=A4awzeh-ye 'Ilmiyyah-ye Qom* (Mehr News Agency, 20=
+26; Tasnim
+News Agency, 2026).[^2]
+
+Urutannya memperlihatkan arah yang berbeda dari pola pra-revolusi: otoritas
+*wil=C4=81yah* yang ditetapkan lewat jalur *ijtih=C4=81d* dan *tadb=C4=ABr*=
+ berjalan
+terlebih dahulu, lalu diikuti pernyataan pengakuan *marja'iyah*. Pola ini
+konsisten dengan rancangan 1989 yang membedakan syarat awal kepemimpinan
+publik dari pengakuan *marja'iyah* sebagai rujukan hukum.
+
+Kesimpulan ini harus dibaca dengan tiga kehati-hatian. Pertama, ia bertumpu
+pada satu kasus, dan artikel ini tidak menilai kualifikasi keilmuan
+pemimpin yang bersangkutan. Kedua, pernyataan-pernyataan yang dicatat
+datang dari lingkaran *=E1=B8=A5awzah* yang dekat dengan struktur Republik =
+Islam,
+dan bahan yang tersedia bagi penulis belum memuat tanggapan dari lingkaran
+di luar itu, sehingga klaim bahwa pengakuan tumbuh "organik" masih bersifat
+awal. Ketiga, kritik atas suksesi ini, yakni kekhawatiran bahwa ia
+menyerupai pewarisan kekuasaan dan minimnya kemunculan publik pemimpin baru
+pada fase awal transisi (Associated Press, 2026), harus ditimbang bersama
+klaim legitimasi.
+3.6. Dampak Geopolitik Otoritas Tunggal dan Pasivitas Eskatologis
+
+Penyatuan otoritas *marja'iyah*, *Wil=C4=81yat al-Faq=C4=ABh*, dan kepemimp=
+inan
+negara memungkinkan komunitas Syiah, yang hanya sekitar 10=E2=80=9315% popu=
+lasi
+Muslim dunia, menggalang respons terkoordinasi atas isu strategis kawasan,
+terutama konflik Palestina=E2=80=93Israel (Nasr, 2006).
+
+Bentuk paling nyata koordinasi itu adalah "Poros Perlawanan", yang mencakup
+Hizbullah di Lebanon, Ansarullah di Yaman, dan faksi-faksi di kawasan.
+Sejak eskalasi Gaza pada Oktober 2023, jaringan ini menunjukkan keterpaduan
+sikap melalui tekanan militer dan gangguan pelayaran di Laut Merah, dengan
+dukungan strategis, pelatihan, dan logistik dari Teheran. Secara ideologis,
+etos perlawanan terhadap penindasan yang berakar pada Karbala dipadukan
+dengan isu Palestina. Hasilnya, solidaritas lintas sektarian terbangun,
+termasuk dengan kelompok Sunni seperti Hamas, dan diaspora Syiah di
+berbagai benua tergerak. Posisi konfrontatif ini membawa beban nyata:
+sanksi ekonomi berkepanjangan dan ketegangan sektarian yang mempersulit
+rekonsiliasi Sunni=E2=80=93Syiah.
+
+Dalam lingkungan Syiah sendiri, sikap terhadap otoritas tunggal ini
+terbelah tiga: pasif dan diam, aktif memproduksi narasi skeptis, atau
+mengambil posisi yang selaras dengan kepentingan kekuatan luar. Polarisasi
+ini menyingkap ketegangan antara otonomi lokal, legitimasi keulamaan, dan
+orientasi politik kawasan.
+
+Dinamika kebijakan regional pada September=E2=80=93Oktober 2026=E2=80=94ket=
+ika pembatasan
+penerbangan akibat sanksi eksternal baru berujung pada penyesuaian
+operasional hingga tercapainya pengecualian berbasis pertimbangan
+kemanusiaan dan keagamaan (Al Jazeera, 2026b, 2026c)=E2=80=94menjadi ilustr=
+asi
+struktural tentang ketegangan antara retorika kedaulatan dan kerentanan
+terhadap tekanan eksternal. Kasus ini dipakai sebagai ilustrasi struktural,
+bukan sebagai bukti hubungan kausal antara doktrin keagamaan tertentu dan
+kebijakan negara tertentu, yang juga dipengaruhi kalkulasi ekonomi-politik
+dan tekanan eksternal. Kontradiksinya menonjol: klaim kedaulatan yang
+bergantung pada restu kekuatan jauh bertabrakan dengan ketidakmampuan
+mengisi jeda *ghaybah* secara aktif pada tingkat tata kelola publik.
+Kedaulatan tak cukup dimaknai sebagai kebebasan memilih mitra, melainkan
+menuntut kemandirian menentukan corak hubungan regional tanpa bergantung
+pada persetujuan kekuatan jauh tersebut. Pada tataran konseptual, doktrin
+yang membatasi peran *faq=C4=ABh* pada *um=C5=ABr =E1=B8=A5isbiyyah* dan me=
+nyerahkan tata
+kelola publik pada penantian Imam Mahdi, bila tak diimbangi kerangka
+kepemimpinan aktif pada masa *ghaybah*, berisiko tergelincir ke pasivitas
+eskatologis. Risiko ini tidak berarti Khoisme identik dengan pasivitas,
+sebagaimana dibahas pada bagian berikut. *Wil=C4=81yat al-Faq=C4=ABh*, dala=
+m bacaan
+artikel ini, berupaya mengisi jeda *ghaybah* secara aktif agar umat
+memiliki instrumen kolektif untuk mempertahankan martabat dan
+kemandiriannya.
+4. Keberatan Teologis-Politis dan Bantahannya
+
+Bagian ini menguji ketahanan tesis dengan mempertemukan keberatan utama
+dari kalangan Khoisme dan pemikir reformis dengan jawaban analitisnya.
+
+*Tabel 2. Keberatan terhadap Wil=C4=81yat al-Faq=C4=ABh dan Bantahannya*
+No. Fokus Argumen pengkritik Jawaban analitis
+1 Absolutisme vs. kesucian (*'i=E1=B9=A3mah*) Otoritas mutlak hanya layak b=
+agi Nabi
+dan Imam Maksum. Wewenang mutlak bagi *faq=C4=ABh* yang tak maksum berisiko
+melahirkan otoritarianisme teokratis (Al-Khoei; Montazeri). Kesucian maksum
+berkaitan dengan peran sebagai penerima/penjaga wahyu serta sumber dan
+penetap hukum, sedangkan *wal=C4=AB al-faq=C4=ABh* berperan sebagai pemberl=
+aku dan
+pengelola hukum dalam batas syariat. Kata *mu=E1=B9=ADlaqah* bermakna kelen=
+gkapan
+yurisdiksi tata negara, tidak terbatas pada *um=C5=ABr =E1=B8=A5isbiyyah*, =
+supaya
+pemerintahan tak lumpuh=E2=80=94bukan kekuasaan di luar syariat. *Faq=C4=AB=
+h* tetap
+terikat syariat, konstitusi, dan keadilan, serta berada di bawah pengawasan
+Majelis Pakar.
+2 Degradasi standar keilmuan Penghapusan syarat *marja'iyah* dan
+pendahuluan *tadb=C4=ABr* atas *a'lamiyah* fikih menurunkan kualitas otorit=
+as
+keagamaan dan mempolitisasi *=E1=B8=A5awzah* (Kadivar, 2015). *Marja'iyah* =
+adalah
+status komparatif-sosial, bukan ambang kompetensi intelektual. Ambang
+keilmuan tetap pada *ijtih=C4=81d*, dan *a'lamiyah* dalam pemerintahan dipe=
+rluas
+mencakup pembacaan *zam=C4=81n wa mak=C4=81n* dan *tadb=C4=ABr* agar keputu=
+san publik
+relevan dengan realitas.
+3 Legitimasi prosedural dan suksesi Penetapan Ayatullah Khamenei oleh
+Majelis Pakar pada 14 Khordad 1368 HS (4 Juni 1989) mendahului referendum
+revisi konstitusi (Juli 1989), padahal Konstitusi 1979 masih mensyaratkan
+*marja'iyah*, sehingga prosedurnya dipersoalkan (Kadivar, 2015). Suksesi
+2026 dikritik karena menyerupai pewarisan kekuasaan, dan minimnya
+kemunculan publik pemimpin baru pada fase awal transisi menuai sorotan
+(Associated Press, 2026). Majelis Pakar bertumpu pada pandangan Imam
+Khomeini dalam surat 9 Ordibehesht bahwa *marja'iyah* bukan syarat syar'i
+kepemimpinan. Status surat itu, apakah sekadar pendapat atau hukum
+pemerintahan, diperdebatkan (Kadivar, 2015). Pada 2026, pernyataan 41 ulama
+dan tokoh *=E1=B8=A5awzah* mendukung *marja'iyah* beliau, tetapi sebagian b=
+esar
+datang dari lingkaran yang dekat dengan struktur negara, sehingga bobot
+independennya masih perlu diuji.
+4 Kontraproduktivitas geopolitik Sentralisasi *wil=C4=81yah* dan "Poros
+Perlawanan" memicu sanksi, isolasi, dan memperdalam ketegangan sektarian
+Sunni=E2=80=93Syiah. Dalam bacaan pendukung doktrin ini, sanksi dan tekanan=
+ adalah
+konsekuensi struktural resistensi terhadap dominasi global, bukan semata
+produk doktrin. Otoritas terpusat memungkinkan solidaritas lintas sektarian
+dan kemandirian politik di tengah tekanan eksternal.
+5 *Khoisme* bukan pasivitas Fatwa jihad *kifa'i* Sayyid Sistani melawan
+ISIS (Juni 2014) menunjukkan otoritas terbatas pun dapat memobilisasi umat,
+dan ia berperan dalam proses konstitusi dan pemilu Irak pasca-2003 (Nasr,
+2006). Keberatan ini diterima: *Khoisme* tidak identik dengan kebisuan
+politik. Namun fatwa 2014 bersifat responsif dan temporer, bertumpu pada
+kewajiban *kifa'i* membela negeri dalam keadaan darurat, bukan pada
+kerangka kepemimpinan berkelanjutan. Yang diajukan artikel ini adalah
+risiko ketiadaan kerangka kepemimpinan aktif yang melembaga pada masa
+*ghaybah*, bukan ketiadaan aksi sama sekali. 5. Kesimpulan
+
+Inovasi Imam Khomeini dari *marja'iyah* menuju *wil=C4=81yah* tidak menghap=
+us
+*a'lamiyah* maupun kedudukan khas kemaksuman dalam tradisi Syiah Imamiyah.
+Ia merekonstruksi substansi dan lokus penerapannya sambil membedakan peran:
+Nabi dan para Imam adalah penerima/penjaga ajaran serta sumber hukum yang
+meniscayakan kemaksuman, sedangkan *wal=C4=AB al-faq=C4=ABh* adalah pemberl=
+aku dan
+pengelola hukum dalam ruang sejarah (*mak=C4=81n* dan *zam=C4=81n*) secara =
+bersyarat.
+Dalam tata kelola pemerintahan, *a'lamiyah* bergeser dari keunggulan
+deduksi tekstual (*istinb=C4=81=E1=B9=AD*) menjadi kecakapan komprehensif y=
+ang mencakup
+pembacaan realitas sosio-politik, kepemimpinan strategis (*tadb=C4=ABr*), d=
+an
+keterterimaan publik (*maqb=C5=ABliyyah*). Penghapusan syarat *marja'iyah* =
+pada
+revisi 1989 menempatkan ambang keilmuan pada *ijtih=C4=81d* dan memisahkan
+ambang kompetensi tersebut dari status komparatif-sosial seorang *marja'*.
+
+Dari pergeseran-pergeseran ini lahir empat implikasi. Pertama, terbentuk
+otoritas keagamaan-politik yang tunggal dan fungsional pada ranah
+pemberlakuan hukum tanpa menggantikan otoritas sumber ajaran para Imam.
+Kedua, terbuka jalan spiritualitas kepemimpinan berbasis *amanah*,
+penyucian jiwa, dan pengetahuan *=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB*, yang da=
+lam tafsir teologis
+artikel ini teruji melalui pengorbanan historis hingga kesyahidan. Ketiga,
+suksesi 2026 memberi pengujian awal bahwa otoritas *wil=C4=81yah* dapat
+mendahului pengakuan *marja'iyah*, dengan catatan bahwa bukti baru
+bersumber dari satu kasus dan dari lingkaran yang dekat dengan struktur
+negara. Keempat, muncul dialektika dengan doktrin otoritas terbatas yang,
+bila tak diimbangi kepemimpinan aktif, berisiko menggeser tata kelola
+publik ke penantian eskatologis.
+
+Proyek Imam Khomeini adalah ikhtiar menjaga relevansi praksis doktrin
+*Im=C4=81mah* pada masa *ghaybah*, memadukan konstruksi teoretis dengan rek=
+ayasa
+peradaban, sembari menanggung konsekuensi geopolitik dan kritik intelektual
+yang menyertainya. Penelitian lanjutan perlu menguji pola suksesi 2026
+dengan sumber primer dari berbagai pusat *=E1=B8=A5awzah* secara lebih luas=
+.
+Catatan
+
+[^1]: Dalam fikih Imamiyah klasik, *al-um=C5=ABr al-=E1=B8=A5isbiyyah* adal=
+ah urusan
+sosial yang tak boleh dibiarkan telantar oleh syariat, tetapi tidak
+otomatis memberi *faq=C4=ABh* kekuasaan politik menyeluruh tanpa dalil tamb=
+ahan.
+
+[^2]: Selain tiga nama yang disebut dalam teks, daftar yang dilaporkan
+mencakup Ayatullah Syekh Ghulam Reza Fayyazi, Syekh Muhsin Al-Araki, Syekh
+Najmuddin Ath-Thabasi, Sayyid Ali Al-Husaini Al-Asykuri, Syekh Abdul Karim
+Al-Farhani, Sayyid Ahmad Al-Husaini Al-Khurasani, Syekh Mahdi Zamanifar,
+Syekh Muhsin Al-Haidari, Syekh Asad Muhammad Qashir Al-'Amili, Syekh Muhsin
+Faqihi, Sayyid Ja'far Syubairi Az-Zanjani, Sayyid Ali Asghar Dastghaib,
+Sayyid Abulfadhl Ath-Thabathaba'i Asykadzari, Syekh Abbas Ali Zari'i
+As-Sabzawari, Syekh Ali Akbar Rasyad, dan Syekh Ahmad Behesyti.
+Daftar Pustaka
+
+Al Jazeera. (2026a, 28 Februari). *Iran confirms Supreme Leader Ali
+Khamenei dead after US-Israeli attacks*.
+https://www.aljazeera.com/news/2026/2/28/irans-supreme-leader-ali-khamenei-=
+killed-in-us-israeli-attacks-reports
+
+Al Jazeera. (2026b, 25 September). *Iraqi airports halt Iranian flights
+after new US aviation sanctions*.
+https://www.aljazeera.com/news/2026/9/25/iraqi-airports-halt-iranian-flight=
+s-after-new-us-aviation-sanctions
+
+Al Jazeera. (2026c, 2 Oktober). *Iraq grants Iranian airlines 40 daily
+Najaf flights after US exemption*.
+https://aljazeera.com/news/2026/10/2/iraq-grants-iranian-flights-after-us-e=
+xemption
+<https://www.google.com/search?q=3Dhttps://aljazeera.com/news/2026/10/2/ira=
+q-grants-iranian-flights-after-us-exemption>
+
+Amir-Moezzi, M. A. (1994). *The divine guide in early Shi'ism: The sources
+of esotericism in Islam*. State University of New York Press.
+
+Arjomand, S. A. (1988). *The turban for the crown: The Islamic Revolution
+in Iran*. Oxford University Press.
+
+Associated Press. (2026, 8 Juli). *Funeral processions held in holy Iraqi
+cities for Iran's late Supreme Leader Ayatollah Ali Khamenei*.
+https://www.yahoo.com/news/world/articles/funeral-prayers-iraq-iranian-supr=
+eme-060653796.html
+
+Cole, J. R. I. (1983). Imami jurisprudence and the role of the ulama:
+Mortaza Ansari on emulation of the supreme exemplar. Dalam N. R. Keddie
+(Ed.), *Religion and politics in Iran: Shi'ism from quietism to revolution*
+(hlm. 33=E2=80=9346). Yale University Press.
+
+Crone, P., & Hinds, M. (1986). *God's caliph: Religious authority in the
+first centuries of Islam*. Cambridge University Press.
+
+Enayat, H. (1982). *Modern Islamic political thought*. University of Texas
+Press.
+
+Gleave, R. (2007). *Scripturalist Islam: The history and doctrines of the
+Akhb=C4=81r=C4=AB Sh=C4=AB'=C4=AB school*. Brill.
+
+Goldziher, I. (1981). The attitude of orthodox Islam toward the "ancient
+sciences". Dalam M. L. Swartz (Ed.), *Studies on Islam* (hlm. 185=E2=80=932=
+15).
+Oxford University Press.
+
+Gorji Azandariyani, A. A., & Ghoddousi, M. A. (2024). Scholarly
+requirements of the guardian jurist (*Wal=C4=AB al-Faq=C4=ABh*) according t=
+o Imam
+Khomeini. *Journal of Imamiyyah Studies, 9*(18), 83=E2=80=93106.
+
+Gutas, D. (1998). *Greek thought, Arabic culture: The Graeco-Arabic
+translation movement in Baghdad and early 'Abb=C4=81sid society*. Routledge=
+.
+
+Ha'iri Yazdi, M. (1992). *The principles of epistemology in Islamic
+philosophy: Knowledge by presence*. State University of New York Press.
+
+Imam Khomeini Institute. (t.t.). *Marja'iyat va rahbari: Tafkik ya wahdat?*
+https://www.imam-khomeini.ir
+
+Kadivar, M. (2015, 15 Januari). *'Omq-e ibtidhal-e marja'iyat-e Shi'a*.
+https://kadivar.com/14235
+
+Khomeini, R. (1323 HS/1944). *Kasyf al-asr=C4=81r*. Mu'assasah-ye Tanzim va
+Nashr-e Athar-e Imam Khomeini.
+
+Khomeini, R. (1371 HS/1992). *Chihil =E1=B8=A5ad=C4=ABth*. Mu'assasah-ye Ta=
+nzim va
+Nashr-e Athar-e Imam Khomeini.
+
+Khomeini, R. (1388 HS/2009). *Kit=C4=81b al-bay'* (Jld. 2). Mu'assasah-ye T=
+anzim
+va Nashr-e Athar-e Imam Khomeini.
+
+Khomeini, R. (1389 HS/2010). *=E1=B9=A2a=E1=B8=A5=C4=ABfeh-ye Im=C4=81m* (J=
+ld. 21). Mu'assasah-ye
+Tanzim va Nashr-e Athar-e Imam Khomeini.
+
+Khomeini, R. (1392 HS/2013). *Ta=E1=B8=A5r=C4=ABr al-was=C4=ABlah*. Mu'assa=
+sah-ye Tanzim va
+Nashr-e Athar-e Imam Khomeini.
+
+Khomeini, R. (1981). *Islam and revolution: Writings and declarations of
+Imam Khomeini* (H. Algar, Terj.). Mizan Press.
+
+Konstitusi Republik Islam Iran. (1979, diamandemen 1989).
+
+Mehr News Agency. (2026). *Laporan pernyataan ulama dan tokoh =E1=B8=A5awza=
+h
+tentang marja'iyah Ayatullah Sayyid Mojtaba Al-Husaini Al-Khamenei*.
+
+Modarressi, H. (1984). *An introduction to Sh=C4=AB'=C4=AB law: A bibliogra=
+phical
+study*. Ithaca Press.
+
+Moussavi, A. K. (1996). *Religious authority in Shi'ite Islam: From the
+office of mufti to the institution of marja'*. ISTAC.
+
+Nasr, V. (2006). *The Shia revival: How conflicts within Islam will shape
+the future*. W. W. Norton.
+
+Sachedina, A. A. (1981). *Islamic messianism: The idea of the Mahdi in
+Twelver Shi'ism*. State University of New York Press.
+
+Sachedina, A. A. (1988). *The just ruler (al-sultan al-'adil) in Shi'ite
+Islam: The comprehensive authority of the jurist in Imamite jurisprudence*.
+Oxford University Press.
+
+Tasnim News Agency. (2026). *Laporan pernyataan ulama tentang pengumuman
+marja'iyah Rahbar Ayatullah Sayyid Mojtaba Al-Husaini Al-Khamenei*.
+
+von Schwerin, U. (2015). *The dissident mullah: Ayatollah Montazeri and the
+struggle for reform in revolutionary Iran*. I.B. Tauris.
+
+Walbridge, L. S. (Ed.). (2001). *The most learned of the Shi'a: The
+institution of the marja' taqlid*. Oxford University Press.
+
+Zadeh, M. (t.t.). General principles of Imam Khomeini's political
+thought. *Message
+of Thaqalayn, 2*(3=E2=80=934).
+
+--000000000000412e3406627541b0
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><div><br><div class=3D"gmail_quote gmail_quote_container"><d=
+iv dir=3D"ltr" class=3D"gmail_attr">---------- Forwarded message ---------<=
+br>From: <strong class=3D"gmail_sendername" dir=3D"auto">Muhsin Labib</stro=
+ng> <span dir=3D"auto">&lt;<a href=3D"mailto:labibmuhsin@gmail.com">labibmu=
+hsin@gmail.com</a>&gt;</span><br>Date: Tue, 8 Dec 2026 at 06.45<br>Subject:=
+ Marja&#39;iyah<br>To:  &lt;<a href=3D"mailto:mulamuhsin@gmail.com">mulamuh=
+sin@gmail.com</a>&gt;<br></div><br><br><div style=3D"font-size:inherit"><h1=
+ style=3D"font-size:inherit">Dari <em>Marja&#39;iyah</em> ke <em>Wil=C4=81y=
+ah</em>: Rekonstruksi <em>A&#39;lamiyah</em>, Otoritas Politik, dan Spiritu=
+alitas <em>Amanah</em> dalam Pemikiran Imam Khomeini serta Dinamika Warisan=
+nya</h1>
+<p style=3D"font-size:inherit"><em>From Marja&#39;iyyah to Wil=C4=81yah: Re=
+constructing A&#39;lamiyyah, Political Authority, and the Spirituality of T=
+rust in Imam Khomeini&#39;s Thought and Its Legacy</em></p>
+<h2 style=3D"font-size:inherit">Abstrak</h2>
+<p style=3D"font-size:inherit">Doktrin <em>Im=C4=81mah</em> dalam Syiah Ima=
+miyah menyandarkan otoritas absolut pada kesucian (<em>&#39;i=E1=B9=A3mah</=
+em>), sehingga menimbulkan persoalan kevakuman kepemimpinan publik pada mas=
+a kegaiban besar (<em>al-ghaybah al-kubr=C4=81</em>). <em>Wil=C4=81yat al-F=
+aq=C4=ABh al-Mu=E1=B9=ADlaqah</em> yang dirumuskan Ayatullah Ruhollah Khome=
+ini menjawab persoalan ini sekaligus memicu perdebatan epistemologis, yuris=
+prudensial, dan geopolitik. Artikel ini menganalisis dua pergeseran dalam p=
+emikiran Imam Khomeini: pemaknaan ulang <em>a&#39;lamiyah</em> dan pelepasa=
+n syarat <em>marja&#39;iyah</em> bagi pemimpin tertinggi, sambil menegaskan=
+ bahwa otoritas kenabian dan keimaman yang maksum tidak hilang melainkan be=
+rbeda peran dari <em>wil=C4=81yat al-faq=C4=ABh</em>. Artikel ini juga meny=
+usun kerangka analitis tentang <em>amanah</em>, penyucian jiwa, dan pengeta=
+huan <em>=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB</em>, menguji pola suksesi 2026 s=
+ebagai kasus awal, dan membahas keberatan teologis-politis. Penelitian ini =
+berupa studi kepustakaan kualitatif dengan pendekatan sejarah intelektual t=
+erhadap karya Imam Khomeini, konstitusi Iran 1979 dan 1989, pemberitaan 202=
+6, dan literatur akademik. Hasilnya, <em>a&#39;lamiyah</em> dalam pemerinta=
+han bergeser dari keunggulan <em>istinb=C4=81=E1=B9=AD</em> tekstual menuju=
+ kecakapan membaca realitas sosio-politik dan manajemen strategis (<em>tadb=
+=C4=ABr</em>). Pelepasan syarat <em>marja&#39;iyah</em> memisahkan ambang k=
+ompetensi (<em>ijtih=C4=81d</em>) dari status komparatif-sosial (<em>marja&=
+#39;iyah</em>). Suksesi 2026 konsisten dengan pola bahwa otoritas <em>wil=
+=C4=81yah</em> dapat mendahului pengakuan <em>marja&#39;iyah</em>, tetapi k=
+esimpulan ini bersifat awal karena bertumpu pada satu kasus dan pada pernya=
+taan dari lingkaran yang dekat dengan struktur negara. Secara geopolitik, s=
+entralisasi otoritas memunculkan &quot;Poros Perlawanan&quot;, sementara do=
+ktrin otoritas terbatas berisiko melemahkan kemandirian bila tak diimbangi =
+kepemimpinan aktif pada masa <em>ghaybah</em>.</p>
+<p style=3D"font-size:inherit"><strong>Kata Kunci:</strong> <em>a&#39;lamiy=
+ah</em>, <em>amanah</em>, <em>al-&#39;ilm al-=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=
+=AB</em>, Imam Khomeini, <em>marja&#39;iyah</em>, Mojtaba Khamenei, pasivit=
+as eskatologis, <em>Wil=C4=81yat al-Faq=C4=ABh</em>.</p>
+<h2 style=3D"font-size:inherit">Abstract</h2>
+<p style=3D"font-size:inherit">Twelver Shi&#39;i doctrine grounds absolute =
+authority in infallibility (<em>&#39;i=E1=B9=A3mah</em>), which leaves publ=
+ic leadership in question during the Major Occultation. Ayatollah Khomeini&=
+#39;s <em>Wil=C4=81yat al-Faq=C4=ABh al-Mu=E1=B9=ADlaqah</em> answers this =
+problem and provokes epistemological, juristic, and geopolitical debate. Us=
+ing library research and intellectual history, this article analyses two sh=
+ifts in Khomeini&#39;s thought: the redefinition of <em>a&#39;lamiyyah</em>=
+ (superior learning) and the removal of <em>marja&#39;iyyah</em> as a requi=
+rement for the Supreme Leader, while clarifying that the infallible authori=
+ty of prophets and Imams is not displaced by <em>wil=C4=81yat al-faq=C4=ABh=
+</em> because their roles are distinct. In governance, <em>a&#39;lamiyyah</=
+em> moves from textual deduction (<em>istinb=C4=81=E1=B9=AD</em>) to the ab=
+ility to read socio-political reality and manage strategically (<em>tadb=C4=
+=ABr</em>). Dropping <em>marja&#39;iyyah</em> separates the threshold of co=
+mpetence (<em>ijtih=C4=81d</em>) from a comparative and social status. The =
+article also builds an analytical framework linking trust (<em>am=C4=81nah<=
+/em>), self-purification, and knowledge by presence, and examines the 2026 =
+succession as a preliminary case. It finds the case consistent with the pat=
+tern that <em>wil=C4=81yah</em> can precede recognition of <em>marja&#39;iy=
+yah</em>, while stressing that the evidence rests on a single case and on s=
+tatements from circles close to the state.</p>
+<p style=3D"font-size:inherit"><strong>Keywords:</strong> <em>a&#39;lamiyya=
+h</em>, <em>am=C4=81nah</em>, Khomeini, <em>marja&#39;iyyah</em>, Mojtaba K=
+hamenei, eschatological passivity, <em>wil=C4=81yat al-faq=C4=ABh</em>.</p>
+<h2 style=3D"font-size:inherit">1. Pendahuluan</h2>
+<h3 style=3D"font-size:inherit">1.1. Latar Belakang dan Rumusan Masalah</h3=
+>
+<p style=3D"font-size:inherit">Doktrin otoritas (<em>wil=C4=81yah</em>) mer=
+upakan poros epistemologis dan sosiologis yang membentuk identitas serta st=
+ruktur kekuasaan komunitas Muslim sejak periode formatif Islam (Enayat, 198=
+2). Dalam teologi politik Islam klasik, kalangan Sunni pada umumnya memanda=
+ng otoritas yang mutlak, universal, dan terpandu wahyu, sebagaimana direpre=
+sentasikan Nabi Muhammad SAW, sebagai fenomena yang berakhir seiring wafatn=
+ya Nabi. Tata kelola pasca-kenabian beralih pada mekanisme konsensus komuna=
+l (<em>khil=C4=81fah</em> atau <em>im=C4=81mah siy=C4=81siyyah</em>) (Crone=
+ &amp; Hinds, 1986). Tradisi Syiah Itsna &#39;Asyariah (<em>Im=C4=81miyah</=
+em>) sebaliknya meyakini bahwa otoritas ilahiah itu berlanjut secara ontolo=
+gis dan yurisprudensial melalui institusi <em>Im=C4=81mah</em> yang dipegan=
+g dua belas Imam suci dari garis Ahlul Bait (Amir-Moezzi, 1994).</p>
+<p style=3D"font-size:inherit">Persoalan teologis dan praksis muncul ketika=
+ otoritas mutlak disyaratkan oleh kesucian (<em>&#39;i=E1=B9=A3mah</em>), s=
+ementara kesucian adalah anugerah eksklusif bagi pribadi-pribadi pilihan Tu=
+han. Sejak kegaiban besar Imam kedua belas, Muhammad al-Mahdi (329 H/941 M)=
+, komunitas Syiah menghadapi dilema struktural tentang kevakuman otoritas p=
+ublik (Sachedina, 1981). Siapa yang berhak mengendalikan urusan sosial-poli=
+tik umat, dan sejauh mana batas kewenangan yurisprudensialnya, menjadi perg=
+ulatan intelektual yang berevolusi selama lebih dari satu milenium.</p>
+<h3 style=3D"font-size:inherit">1.2. Tinjauan Studi Terdahulu, Celah Peneli=
+tian, dan Kebaruan</h3>
+<p style=3D"font-size:inherit">Kajian tentang <em>Wil=C4=81yat al-Faq=C4=AB=
+h</em> cenderung terfragmentasi ke dalam tiga klaster.</p>
+<ul style=3D"font-size:inherit"><li><strong>Klaster yurisprudensial dan kon=
+stitusional.</strong> Kajian ini berfokus pada evolusi hukum dan syarat for=
+mal pemimpin tertinggi, misalnya analisis Gorji Azandariyani dan Ghoddousi =
+(2024) tentang kualifikasi keilmuan <em>Wal=C4=AB al-Faq=C4=ABh</em>, serta=
+ telaah Enayat (1982) dan Arjomand (1988) tentang transformasi institusi ke=
+ulamaan ke dalam negara modern Iran.</li><li><strong>Klaster kritik interna=
+l dan teologi politik.</strong> Kajian ini menyoroti perdebatan antara pend=
+ukung otoritas absolut <em>faq=C4=ABh</em> dan kalangan tradisionalis atau =
+reformis, seperti kritik Kadivar (2015) terhadap pelembagaan <em>marja&#39;=
+iyah</em> negara dan analisis Sachedina (1988) tentang otoritas <em>faq=C4=
+=ABh</em> dalam fikih Imamiyah klasik.</li><li><strong>Klaster geopolitik.<=
+/strong> Kajian ini menganalisis dampak kebijakan luar negeri Iran dan jari=
+ngan &quot;Poros Perlawanan&quot; (<em>Mi=E1=B8=A5war al-Muq=C4=81wamah</em=
+>) terhadap stabilitas Timur Tengah (misalnya Nasr, 2006).</li></ul>
+<p style=3D"font-size:inherit">Literatur tersebut umumnya memisahkan analis=
+is yurisprudensi-konstitusional dari dimensi spiritual kepemimpinan, dan da=
+ri dinamika suksesi serta geopolitik kontemporer. Sepanjang penelusuran pen=
+ulis, belum ada studi yang menjelaskan bagaimana pergeseran syarat yurispru=
+densial (dari <em>marja&#39;iyah</em> ke <em>ijtih=C4=81d</em> plus <em>tad=
+b=C4=ABr</em>) berinteraksi dengan kerangka <em>amanah</em>, penyucian jiwa=
+, dan pengetahuan <em>=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB</em>, sambil membeda=
+kan tegas antara fakta institusional dan penafsiran teologis-spiritual, ser=
+ta menguji kerangka itu pada suksesi 2026.</p>
+<p style=3D"font-size:inherit">Artikel ini menawarkan kerangka integratif a=
+tas tiga lapis. Pertama, transformasi epistemologi hukum <em>U=E1=B9=A3=C5=
+=ABl=C4=AB</em> melalui pemaknaan ulang <em>a&#39;lamiyah</em> dan pelepasa=
+n syarat <em>marja&#39;iyah</em>, disertai pembedaan peran antara figur mak=
+sum sebagai sumber/penjaga ajaran dan <em>wal=C4=AB al-faq=C4=ABh</em> seba=
+gai pemberlaku hukum. Kedua, konstruksi analitis penulis atas relasi <em>am=
+anah</em>, <em>tazkiyat al-nafs</em>, dan <em>al-&#39;ilm al-=E1=B8=A5u=E1=
+=B8=8D=C5=ABr=C4=AB</em>, yang disusun dari unsur-unsur tradisi Imam Khomei=
+ni dan <em>=E1=B8=A5ikmah muta&#39;=C4=81liyah</em>, disertai pengujian awa=
+l pada suksesi 2026, ketika otoritas <em>wil=C4=81yah</em> Ayatullah Sayyid=
+ Mojtaba Al-Husaini Al-Khamenei diikuti pernyataan pengakuan <em>marja&#39;=
+iyah</em> dari puluhan ulama dan tokoh <em>=E1=B8=A5awzah</em>. Ketiga, eva=
+luasi kritis atas dialektika antara sentralisasi otoritas <em>wil=C4=81yah<=
+/em> dan risiko pasivitas eskatologis. Tiga pertanyaan penelitian mengarahk=
+annya:</p>
+<ol style=3D"font-size:inherit"><li>Bagaimana Imam Khomeini merekonstruksi =
+<em>a&#39;lamiyah</em> dan melepaskan syarat <em>marja&#39;iyah</em> sebaga=
+i kelanjutan rasionalitas <em>U=E1=B9=A3=C5=ABl=C4=AB</em>?</li><li>Bagaima=
+na kerangka <em>amanah</em> dan dinamika <em>wil=C4=81yah=E2=80=93marja&#39=
+;iyah</em> bekerja dalam suksesi kepemimpinan pasca-Imam Khomeini hingga 20=
+26?</li><li>Bagaimana dampak geopolitik otoritas tunggal <em>Wil=C4=81yat a=
+l-Faq=C4=ABh</em>, dan bagaimana menjawab keberatan teologis maupun politis=
+ dari internal Syiah?</li></ol>
+<h2 style=3D"font-size:inherit">2. Kerangka Teoretis dan Metodologi</h2>
+<h3 style=3D"font-size:inherit">2.1. Rasionalitas <em>U=E1=B9=A3=C5=ABl=C4=
+=AB</em> dan Arsitektur Otoritas Pasca-<em>Ghaybah</em></h3>
+<p style=3D"font-size:inherit">Jawaban tradisi intelektual Syiah terhadap k=
+evakuman otoritas bertumpu pada rasionalitas. Logika (<em>man=E1=B9=ADiq</e=
+m>) dan filsafat hadir sebagai instrumen metodologis untuk menguji validita=
+s argumentasi, konsistensi premis, dan penafsiran teks secara terstruktur, =
+bukan sebagai otoritas dogmatis tandingan (Gutas, 1998). Keduanya menjembat=
+ani teks wahyu yang partikular dengan nalar yang universal.</p>
+<p style=3D"font-size:inherit">Dalam sejarah kekuasaan Islam, instrumen kea=
+dilan epistemik ini kerap dicurigai rezim yang legitimasi keagamaannya rapu=
+h. Otoritas yang bertumpu pada legitimasi politis-komunal rentan terhadap n=
+alar kritis yang menggugat kebijakan penguasa. Karena itu, dalam banyak nar=
+asi ortodoksi Sunni masa klasik, logika dan filsafat distigma sebagai bidah=
+ atau &quot;produk asing Yunani&quot; dan terpinggirkan dari arus utama kur=
+ikulum (Goldziher, 1981). Dalam tradisi Syiah, akal (<em>al-&#39;aql</em>) =
+tidak dipandang sebagai ancaman karena otoritas tertinggi (para Imam Maksum=
+) telah mapan melalui dalil naqli maupun aqli. Akal justru berfungsi menyel=
+ami kedalaman ajaran para Imam (Modarressi, 1984). Nasib filsafat dalam sej=
+arah Islam dengan demikian tak terpisahkan dari pergulatan kekuasaan atas w=
+acana otoritas.</p>
+<p style=3D"font-size:inherit">Pada tingkat fikih, ketegangan tentang peran=
+ akal ini memuncak dalam konflik <em>Akhb=C4=81r=C4=AB=E2=80=93U=E1=B9=A3=
+=C5=ABl=C4=AB</em> pada abad ke-11 H (abad ke-17 M). Perdebatannya mencakup=
+ keabsahan <em>ijtih=C4=81d</em>, sumber hukum yang diakui, penalaran rasio=
+nal, otentisitas kitab hadis utama, dan batas otoritas ulama non-maksum. <e=
+m>Akhb=C4=81r=C4=AB</em>, yang dipelopori Muhammad Amin al-Astarabadi (w. 1=
+036 H/1626 M), membatasi ulama pada penyampai literal teks riwayat (<em>akh=
+b=C4=81r</em>) dan menolak <em>ijtih=C4=81d</em> spekulatif (Gleave, 2007).=
+ <em>U=E1=B9=A3=C5=ABl=C4=AB</em> berakar pada pemikiran al-Syaikh al-Mufid=
+ (w. 413 H), al-Syarif al-Murtadha (w. 436 H), dan al-Syaikh al-Thusi (w. 4=
+60 H). Mazhab ini dimenangkan secara historis oleh al-Wahid al-Bihbahani (w=
+. 1205 H) dan disistematisasi Syaikh Murtadha al-Anshari (w. 1281 H), denga=
+n menegaskan sentralitas akal dan keharusan <em>ijtih=C4=81d</em> dinamis (=
+Cole, 1983; Gleave, 2007).</p>
+<p style=3D"font-size:inherit">Kemenangan <em>U=E1=B9=A3=C5=ABl=C4=AB</em> =
+melampaui kemenangan metodologis. Ia meletakkan arsitektur hukum bagi otori=
+tas keagamaan pasca-<em>ghaybah</em> dalam tiga tahap.</p>
+<ul style=3D"font-size:inherit"><li><strong>Legitimasi <em>ijtih=C4=81d</em=
+>.</strong> Otoritas penafsiran tak lagi terikat literalitas teks, melainka=
+n berpindah kepada individu berkualifikasi metodologis (<em>mujtahid</em>).=
+</li><li><strong>Kewajiban <em>taql=C4=ABd</em>.</strong> Awam (<em>muqalli=
+d</em>) yang tak mencapai derajat <em>ijtih=C4=81d</em> wajib merujuk pada =
+fatwa <em>mujtahid</em> yang memenuhi syarat.</li><li><strong>Institusional=
+isasi <em>marja&#39; al-taql=C4=ABd</em>.</strong> <em>Mujtahid</em> yang d=
+iakui paling berilmu (<em>a&#39;lam</em>) menempati puncak piramida otorita=
+s (Moussavi, 1996).</li></ul>
+<p style=3D"font-size:inherit">Otoritas <em>marja&#39;</em> tidak sakral at=
+au maksum, melainkan bertumpu pada kedalaman kealiman dan penguasaan metodo=
+logi <em>ijtih=C4=81d</em>. Inovasi politik Imam Khomeini adalah kelanjutan=
+ logis dan radikalisasi konstruktif dari dinamika <em>U=E1=B9=A3=C5=ABl=C4=
+=AB</em> ini.</p>
+<h3 style=3D"font-size:inherit">2.2. Metode Penelitian dan Distingsi Sumber=
+ Bukti</h3>
+<p style=3D"font-size:inherit">Penelitian ini berupa studi kualitatif deskr=
+iptif-analitis dengan pendekatan sejarah intelektual (<em>history of ideas<=
+/em>). Data primer berupa karya Imam Khomeini: <em>Kasyf al-Asr=C4=81r</em>=
+ (1323 HS/1944), <em>Ta=E1=B8=A5r=C4=ABr al-Was=C4=ABlah</em>, <em>Kit=C4=
+=81b al-Bay&#39;</em> (1352 HS/1973), <em>Chihil =E1=B8=A4ad=C4=ABth</em>, =
+dan kompilasi pidato serta surat dalam <em>=E1=B9=A2a=E1=B8=A5=C4=ABfeh-ye =
+Im=C4=81m</em>, ditambah Konstitusi Republik Islam Iran 1979 dan amandemen =
+1989. Data sekunder mencakup literatur akademik tentang pemikiran politik d=
+an epistemologi Syiah (Gorji Azandariyani &amp; Ghoddousi, 2024; Kadivar, 2=
+015; Ha&#39;iri Yazdi, 1992; Zadeh, t.t.), pemberitaan serta dokumentasi pe=
+rnyataan ulama <em>=E1=B8=A5awzah</em> 2026 tentang <em>marja&#39;iyah</em>=
+ Ayatullah Sayyid Mojtaba Al-Husaini Al-Khamenei, dan pemberitaan geopoliti=
+k.</p>
+<p style=3D"font-size:inherit">Artikel ini membedakan dua kategori bukti se=
+cara eksplisit.</p>
+<ul style=3D"font-size:inherit"><li><strong>Fakta institusional dan pemberi=
+taan publik.</strong> Ini mencakup penetapan suksesi melalui Majelis Pakar,=
+ pernyataan ulama dan tokoh <em>=E1=B8=A5awzah</em> sebagaimana dilaporkan =
+kanal media seperti Tasnim News Agency dan Mehr News Agency, serta kebijaka=
+n resmi negara dan sanksi yang berdampak publik. Kategori ini dapat diperik=
+sa terhadap sumber yang dirujuk.</li><li><strong>Interpretasi teologis-spir=
+itual dan filosofis.</strong> Ini mencakup pembacaan atas <em>tazkiyat al-n=
+afs</em>, kematangan ruhani akibat <em>amanah</em>, <em>al-&#39;ilm al-=E1=
+=B8=A5u=E1=B8=8D=C5=ABr=C4=AB</em>, dan bobot moral-historis kesyahidan. Ka=
+tegori ini merupakan penafsiran, bukan klaim empiris-positivistik.</li></ul=
+>
+<p style=3D"font-size:inherit">Penelitian ini punya satu keterbatasan. Pesa=
+n-pesan akhir 1367 HS dan sejumlah rujukan karya fikih Imam Khomeini dibaca=
+ melalui kutipan dalam literatur sekunder, terutama Gorji Azandariyani dan =
+Ghoddousi (2024) dan Kadivar (2015). Nomor halaman karya primer mengikuti r=
+ujukan literatur tersebut.</p>
+<p style=3D"font-size:inherit">Analisis dilakukan dalam tiga tahap: (1) pel=
+acakan kronologis-diakronis evolusi pemikiran Imam Khomeini tentang syarat =
+keilmuan pemimpin sejak 1940-an hingga 1989; (2) analisis komparatif-konsep=
+tual antara <em>marja&#39;iyah</em> tradisional dan <em>Wil=C4=81yat al-Faq=
+=C4=ABh al-Mu=E1=B9=ADlaqah</em>, termasuk pengujian awal pada suksesi 2026=
+; dan (3) evaluasi dialektis atas keberatan teologis-politis, dengan kontek=
+stualisasi geopolitik.</p>
+<h2 style=3D"font-size:inherit">3. Hasil dan Pembahasan</h2>
+<h3 style=3D"font-size:inherit">3.1. Keterbatasan <em>Marja&#39;iyah Taql=
+=C4=ABd</em>, Diferensiasi Peran Kemaksuman, dan Reklasifikasi Otoritas</h3=
+>
+<p style=3D"font-size:inherit"><em>Marja&#39;iyah</em> sejak masa <em>ghayb=
+ah</em> hingga era modern punya dua keterbatasan struktural. Pertama, yuris=
+diksinya terbatas pada hukum privat (<em>al-a=E1=B8=A5k=C4=81m al-fardiyyah=
+</em>) dan urusan sosial non-litigasi (<em>al-um=C5=ABr al-=E1=B8=A5isbiyya=
+h</em>), seperti pengelolaan wakaf, harta tanpa ahli waris, dan perlindunga=
+n anak yatim (Sachedina, 1988).[^1] Kedua, secara sosiologis umat terfragme=
+ntasi ke dalam <em>muqallid</em> dari berbagai <em>marja&#39;</em> yang ber=
+beda secara geografis dan fatwa. Akibatnya, visi tentang otoritas sentral, =
+tunggal, dan menyeluruh yang mempersatukan umat serta mengaktualisasikan hu=
+kum Islam sebagai sistem tata kelola tak pernah terwujud.</p>
+<p style=3D"font-size:inherit">Memahami persoalan ini menuntut pembedaan pe=
+ran sejak awal antara otoritas figur maksum (Nabi dan para Imam) dan otorit=
+as <em>wal=C4=AB al-faq=C4=ABh</em>. Kemaksuman (<em>&#39;i=E1=B9=A3mah</em=
+>) tidak lenyap atau dianulir oleh <em>Wil=C4=81yat al-Faq=C4=ABh</em>, kar=
+ena keduanya tidak bekerja pada peran dan fungsi yang sama. Kesucian Nabi d=
+an para Imam berkaitan dengan kedudukan mereka sebagai peletak, penjaga, da=
+n sumber ajaran serta hukum ilahiah: Nabi sebagai penerima wahyu/kitab suci=
+, penyampai ajaran suci, dan pemberlaku pertamanya; sedangkan Imam bukan pe=
+nerima wahyu kenabian, melainkan penjaga kemurnian wahyu dan ajaran suci, p=
+enafsir otoritatifnya, serta pemberlakunya. Keduanya merupakan sumber dan p=
+enetap hukum. Sebaliknya, <em>wal=C4=AB al-faq=C4=ABh</em> bukan sumber huk=
+um, bukan pembuat atau penyimpul hukum baru yang menyaingi sumber ilahiah, =
+melainkan <strong>penerap dan pemberlaku hukum</strong> (<em>ta=E1=B9=ADb=
+=C4=ABq</em> dan <em>tadb=C4=ABr</em> tata kelola publik dalam batas syaria=
+t) yang berlakunya bersyarat pada terpenuhinya kriteria kompetensi, keadila=
+n, dan kecakapan.</p>
+<p style=3D"font-size:inherit">Bila setiap kepemimpinan publik mengharuskan=
+ kesucian mutlak (<em>&#39;i=E1=B9=A3mah</em>), maka otoritas kepemimpinan =
+sosial-politik akan terputus di luar figur maksum yang jumlahnya terbatas s=
+ecara teologis (Nabi dan Dua Belas Imam), seolah tata kelola umat hanya sah=
+ pada masa kehadiran langsung mereka atau pada titik eskatologis tertentu. =
+Karena itu, otoritas dapat hadir <strong>dengan kemaksuman</strong> (pada r=
+anah kenabian dan keimaman sebagai sumber serta penjaga ajaran suci) maupun=
+ <strong>tanpa kemaksuman</strong> (pada ranah <em>wil=C4=81yat al-faq=C4=
+=ABh</em> sebagai pemberlaku dan pengelola hukum dalam sejarah), sesuai per=
+an dan fungsinya masing-masing.</p>
+<p style=3D"font-size:inherit">Imam Khomeini merespons celah tata kelola pa=
+sca-<em>ghaybah</em> ini dengan reklasifikasi epistemologis atas konsep <em=
+>wil=C4=81yah</em> (Tabel 1).</p>
+<p style=3D"font-size:inherit"><strong>Tabel 1. Tipologi Otoritas dalam Pem=
+ikiran Politik Imam Khomeini</strong></p>
+<table style=3D"font-size:inherit"><tbody><tr><th>Dimensi</th><th><em>Wil=
+=C4=81yat al-Ma&#39;=E1=B9=A3=C5=ABm</em> (suci-ontologis)</th><th><em>Wil=
+=C4=81yat al-Faq=C4=ABh al-Mu=E1=B9=ADlaqah</em> (fungsional-politis)</th><=
+/tr><tr><td>Pemegang</td><td>Nabi Muhammad SAW dan Dua Belas Imam Ahlul Bai=
+t</td><td><em>Faq=C4=ABh</em> yang adil, cakap, dan memenuhi kualifikasi</t=
+d></tr><tr><td>Peran dan fungsi</td><td>Penerima/penjaga wahyu dan ajaran s=
+uci; sumber dan penetap hukum</td><td>Penerap dan pemberlaku hukum serta pe=
+ngelola tata kelola publik dalam batas syariat</td></tr><tr><td>Syarat dasa=
+r</td><td>Kesucian mutlak (<em>&#39;i=E1=B9=A3mah</em>) dan penunjukan teks=
+tual (<em>na=E1=B9=A3=E1=B9=A3</em>)</td><td>Keadilan (<em>&#39;ad=C4=81lah=
+</em>), kapasitas <em>ijtih=C4=81d</em>, dan kecakapan manajerial (<em>tadb=
+=C4=ABr</em>)</td></tr><tr><td>Sifat dan legitimasi</td><td>Eternal, transe=
+nden, melekat secara eksistensial</td><td>Temporal, bersyarat pada keselara=
+san syariat, memerlukan keterterimaan sosial (<em>maqb=C5=ABliyyah</em>)</t=
+d></tr><tr><td>Cakupan</td><td>Mutlak atas seluruh dimensi kosmik, spiritua=
+l, dan sumber hukum</td><td>Mutlak (<em>mu=E1=B9=ADlaqah</em>) dalam keleng=
+kapan yurisdiksi tata kelola publik dan hukum negara demi kemaslahatan Isla=
+m</td></tr></tbody></table>
+<p style=3D"font-size:inherit"><em>Sumber: diolah dari Khomeini (1388 HS/20=
+09) dan Zadeh (t.t.).</em></p>
+<p style=3D"font-size:inherit">Keyakinan pada <em>Wil=C4=81yat al-Ma&#39;=
+=E1=B9=A3=C5=ABm</em> tetap menjadi sumber otoritas substantif dalam teolog=
+i Syiah. Namun tanpa otoritas teo-antropologis yang menjembatani dimensi tr=
+ansenden dan imanen dan mengisi jeda temporal <em>ghaybah</em>, doktrin <em=
+>Im=C4=81mah</em> berisiko menjadi narasi sejarah yang romantis atau dogma =
+sektarian yang tidak fungsional. Inovasi Imam Khomeini menjaga relevansi, k=
+ontinuitas, dan vitalitas doktrin itu dengan mengubahnya dari konsep teolog=
+is menjadi praksis tata negara melalui pendirian Republik Islam Iran pada 1=
+979 (Khomeini, 1981).</p>
+<p style=3D"font-size:inherit">Inovasi ini membelah pemikiran ulama Syiah k=
+ontemporer menjadi Khomeinisme dan Khoisme. Khomeinisme memperluas yurisdik=
+si <em>faq=C4=ABh</em> hingga tata kelola negara secara penuh demi menjaga =
+eksistensi Islam. Khoisme dipelopori Ayatullah Abu al-Qasim al-Khoei (w. 19=
+92) di Najaf dan diwarisi Ayatullah Ali al-Sistani. Mazhab ini membatasi pe=
+ran <em>faq=C4=ABh</em> pada bimbingan spiritual, sosial, dan urusan <em>=
+=E1=B8=A5isbiyyah</em>, dengan argumen bahwa otoritas politik absolut hanya=
+ layak bagi Imam yang maksum (Walbridge, 2001). Selain penentang terbuka se=
+perti Ayatullah Muhammad Kazem Shariatmadari (w. 1986), ada posisi kritis i=
+nternal seperti Ayatullah Hussein-Ali Montazeri (w. 2009). Montazeri mulany=
+a salah satu teoretikus utama <em>wil=C4=81yat al-faq=C4=ABh</em>, lalu men=
+gkritik bentuk absolutnya dari sudut musyawarah, akuntabilitas publik, dan =
+pembatasan kekuasaan (von Schwerin, 2015).</p>
+<h3 style=3D"font-size:inherit">3.2. Pemaknaan Ulang <em>A&#39;lamiyah</em>=
+ dalam Kepemimpinan Negara</h3>
+<p style=3D"font-size:inherit">Dalam fikih klasik, <em>a&#39;lamiyah</em> a=
+dalah keunggulan komparatif seorang <em>mujtahid</em> dalam <em>istinb=C4=
+=81=E1=B9=AD</em> dari Al-Qur&#39;an dan Sunnah. Dalam ranah <em>taql=C4=AB=
+d</em> dan peradilan (<em>qa=E1=B8=8D=C4=81&#39;</em>), Imam Khomeini sendi=
+ri memegang standar klasik ini. Dalam <em>Ta=E1=B8=A5r=C4=ABr al-Was=C4=ABl=
+ah</em>, beliau mewajibkan <em>taql=C4=ABd</em> kepada <em>mujtahid</em> ya=
+ng paling <em>a&#39;lam</em> menurut <em>i=E1=B8=A5tiy=C4=81=E1=B9=AD w=C4=
+=81jib</em> dan mensyaratkan <em>a&#39;lamiyah</em> di negerinya menurut <e=
+m>i=E1=B8=A5tiy=C4=81=E1=B9=AD</em> bagi <em>q=C4=81=E1=B8=8D=C4=AB</em> (K=
+homeini, 1392 HS, hlm. 435=E2=80=93436, dikutip dalam Gorji Azandariyani &a=
+mp; Ghoddousi, 2024).</p>
+<p style=3D"font-size:inherit">Dalam kepemimpinan politik, pemikiran beliau=
+ bergeser secara signifikan. Evolusinya terlacak melalui tiga tonggak.</p>
+<ul style=3D"font-size:inherit"><li><strong><em>Kasyf al-Asr=C4=81r</em> (1=
+323 HS/1944).</strong> Pada fase awal ini beliau mulai merumuskan konsep pe=
+merintahan <em>faq=C4=ABh</em>, tetapi belum menyatakan apakah <em>faq=C4=
+=ABh</em> penguasa harus <em>a&#39;lam</em> dalam pengertian fikih tradisio=
+nal (Khomeini, 1323 HS/1944, hlm. 179=E2=80=93203 dan 221=E2=80=93255, seba=
+gaimana dirujuk Gorji Azandariyani &amp; Ghoddousi, 2024).</li><li><strong>=
+<em>Kit=C4=81b al-Bay&#39;</em> (1352 HS/1973).</strong> Dalam risalah fiki=
+h tingkat lanjut ini, &quot;ilmu&quot; dan &quot;keadilan&quot; ditetapkan =
+sebagai dua pilar pemerintahan Islam. <em>Kif=C4=81yah</em> (kecakapan mana=
+jerial, administratif, dan eksekutif) dimasukkan ke dalam makna luas syarat=
+ &quot;ilmu&quot; (Khomeini, 1388 HS/2009, hlm. 465 dan 624, dikutip dalam =
+Gorji Azandariyani &amp; Ghoddousi, 2024).</li><li><strong>Pesan-pesan akhi=
+r 1367 HS (1988=E2=80=9389).</strong> Imam menegaskan bahwa <em>ijtih=C4=81=
+d</em> konvensional di <em>=E1=B8=A5awzah</em> tak memadai untuk mengelola =
+masyarakat. Seseorang yang paling unggul dalam ilmu-ilmu <em>=E1=B8=A5awzah=
+</em> tetapi tak mampu menilai kemaslahatan masyarakat, tak dapat membedaka=
+n orang cakap dari yang tidak, dan tak berpandangan sosio-politik yang tepa=
+t, bukanlah <em>mujtahid</em> dalam urusan pemerintahan (Khomeini, 1389 HS/=
+2010, hlm. 177=E2=80=93178, dikutip dalam Gorji Azandariyani &amp; Ghoddous=
+i, 2024, hlm. 96=E2=80=9397).</li></ul>
+<p style=3D"font-size:inherit">Beliau tidak meninggalkan metodologi fikih t=
+radisional (<em>ijtih=C4=81d jaw=C4=81hir=C4=AB</em>). Beliau memperkayanya=
+ dengan menjadikan ruang (<em>mak=C4=81n</em>) dan waktu (<em>zam=C4=81n</e=
+m>) sebagai dua variabel penentu <em>ijtih=C4=81d</em>, sehingga <em>mujtah=
+id</em> dituntut menguasai kompleksitas isu zamannya (pesan-pesan Imam akhi=
+r 1367 HS, yakni surat 10 Aban 1367 dan pesan 3 Esfand 1367, sebagaimana di=
+kutip dalam Kadivar, 2015). Pesan-pesan ini bukan karya fikih sistematis, d=
+an bobotnya dalam menafsir pandangan Imam diperdebatkan. Kadivar (2015) mem=
+perlakukan pandangan yang dinyatakan dalam pesan politik akhir hayat sebaga=
+i pandangan fikih yang setara, sedangkan pembacaan yang lebih hati-hati mem=
+beri prioritas pada karya fikih (Gorji Azandariyani &amp; Ghoddousi, 2024).=
+ Pandangan non-fikih pada akhir hayat memang bukan fatwa formal, tetapi dal=
+am tradisi <em>=E1=B8=A5awzah</em> pandangan akhir seorang <em>faq=C4=ABh</=
+em> dapat dibaca sebagai penyempurnaan atau penegasan orientasi=E2=80=94seb=
+agaimana Kadivar (2015) merujuk preseden Akhund Khurasani=E2=80=94selama te=
+tap dibedakan status genre teksnya. Dengan demikian, <em>a&#39;lamiyah</em>=
+ dalam kepemimpinan negara menjadi kompetensi tiga lapis: (1) penguasaan yu=
+risprudensi Islam, (2) ketajaman membaca realitas sosio-politik, dan (3) ka=
+pasitas memimpin serta mengambil keputusan strategis (Zadeh, t.t.).</p>
+<h3 style=3D"font-size:inherit">3.3. Penghapusan Syarat <em>Marja&#39;iyah<=
+/em> dan Revisi Konstitusi 1989</h3>
+<p style=3D"font-size:inherit">Konstitusi 1979 pada awalnya mengaitkan seca=
+ra ketat posisi Pemimpin Tertinggi (<em>Rahbar</em>) dengan <em>marja&#39;i=
+yah</em>. Pada 4 Ordibehesht 1368 HS (24 April 1989), Imam Khomeini memerin=
+tahkan pembentukan Dewan Revisi Konstitusi. Lima hari kemudian, pada 9 Ordi=
+behesht 1368 HS (29 April 1989), dalam surat kepada Ketua Dewan, Ayatullah =
+Ali Meshkini, beliau menegaskan bahwa sejak awal meyakini <em>marja&#39;iya=
+h</em> tak diperlukan. Menurutnya, <em>mujtahid</em> adil yang dipilih Maje=
+lis Pakar (<em>Majles-e Khobregan</em>) sudah mencukupi (Khomeini, 1389 HS/=
+2010, hlm. 371). Beliau mengakui pernah mengalah pada desakan kolega saat k=
+onstitusi 1979 disusun, meski sadar syarat itu akan sulit diterapkan. Lemba=
+ga Imam Khomeini menegaskan batas konseptual pernyataan ini: yang dilepas a=
+dalah kewajiban mencantumkan <em>marja&#39;iyah</em> sebagai syarat konstit=
+usional, bukan keharusan memisahkan kedua posisi bila keduanya menyatu dala=
+m satu pribadi (Imam Khomeini Institute, t.t.).</p>
+<p style=3D"font-size:inherit">Alasan epistemologisnya terletak pada pembed=
+aan antara ambang kompetensi dan status komparatif-sosial. <em>Ijtih=C4=81d=
+</em> adalah ambang kompetensi yang bersifat absolut: seseorang mampu meng-=
+<em>istinb=C4=81=E1=B9=AD</em> hukum atau tidak. <em>Marja&#39;iyah</em> me=
+nambahkan dua hal di atasnya. Pertama, keunggulan komparatif (<em>a&#39;lam=
+iyah</em>), yang bersifat relasional karena bergantung pada siapa para pesa=
+ingnya dan dinilai oleh ahli. Kedua, penerimaan kolektif <em>muqallid</em> =
+yang terbentuk dalam waktu panjang. Karena itu <em>marja&#39;iyah</em> buka=
+n ambang kompetensi intelektual, melainkan status yang menandai posisi seor=
+ang <em>mujtahid</em> dalam peringkat dan pengakuan komunitasnya. Dengan me=
+naruh standar keilmuan pada <em>ijtih=C4=81d</em> yang disertai keadilan (<=
+em>&#39;ad=C4=81lah</em>), Imam Khomeini membuka ruang konstitusional bagi =
+<em>mujtahid</em> yang kompeten secara manajerial meski belum menyandang st=
+atus <em>marja&#39;</em>, termasuk <em>mujtahid</em> yang lebih muda.</p>
+<p style=3D"font-size:inherit">Perbedaan ini dapat dijelaskan dengan analog=
+i akademik: <em>mujtahid</em> setara doktor, <em>marja&#39;</em> setara pro=
+fesor. Seorang doktor telah memenuhi ambang kualifikasi ilmiah untuk riset =
+dan deduksi mandiri. Jabatan profesor menandai akumulasi rekam jejak pemiki=
+ran, publikasi, pengabdian sosial, dan pengakuan institusional yang lebih l=
+uas, sehingga umumnya mewakili kapasitas yang lebih dalam dan luas. Namun, =
+doktor yang belum menjadi profesor tidak otomatis lebih rendah kapasitas ke=
+pemimpinannya, sebab sebagian memang tak menempuh jalur pengakuan itu. Anal=
+ogi ini punya batas, karena <em>marja&#39;iyah</em> terbentuk secara organi=
+k tanpa birokrasi akreditasi atau penilaian kepangkatan formal seperti di p=
+erguruan tinggi.</p>
+<p style=3D"font-size:inherit">Revisi 1989 (Pasal 109) mengafirmasi arah in=
+i dengan tiga syarat utama pemimpin: (1) kompetensi ilmiah untuk berfatwa d=
+alam berbagai bab fikih, (2) keadilan dan ketakwaan yang diperlukan untuk m=
+emimpin umat, dan (3) pandangan sosio-politik yang tepat, <em>tadb=C4=ABr</=
+em>, keberanian, serta kecakapan manajemen. Bila ada beberapa calon yang me=
+menuhi syarat, didahulukan yang pandangan fikih dan politiknya lebih kuat (=
+Konstitusi Republik Islam Iran, amandemen 1989, Pasal 109).</p>
+<p style=3D"font-size:inherit">Tafsir hati-hati Gorji Azandariyani dan Ghod=
+dousi (2024) melengkapi analisis ini. Menurut mereka, <em>faq=C4=ABh</em> p=
+enguasa idealnya tetap paling <em>a&#39;lam</em> dalam <em>istinb=C4=81=E1=
+=B9=AD</em> dan manajemen urusan publik menurut <em>i=E1=B8=A5tiy=C4=81=E1=
+=B9=AD w=C4=81jib</em>. Bila tak ada figur yang menyatukan semua keunggulan=
+ itu, keunggulan <em>tadb=C4=ABr</em> politik boleh didahulukan. Ketegangan=
+ antara <em>a&#39;lamiyah</em> sebagai <em>i=E1=B8=A5tiy=C4=81=E1=B9=AD w=
+=C4=81jib</em> dan <em>marja&#39;iyah</em> yang tak disyaratkan terurai bil=
+a keduanya dibedakan secara kategoris. <em>A&#39;lamiyah</em> adalah keungg=
+ulan kompetensi substantif, <em>marja&#39;iyah</em> adalah status komparati=
+f-sosial. Imam Khomeini melepas yang kedua sambil mempertahankan, dalam for=
+mat yang diperluas, yang pertama.</p>
+<h3 style=3D"font-size:inherit">3.4. Kerangka Analitis <em>Amanah</em>, Pen=
+yucian Jiwa, dan Pengetahuan <em>=E1=B8=A4u=E1=B8=8D=C5=ABr=C4=AB</em></h3>
+<p style=3D"font-size:inherit">Pergeseran dari <em>marja&#39;iyah</em> ke <=
+em>wil=C4=81yah</em> juga menyentuh dimensi spiritual kepemimpinan. Tradisi=
+ yang dirujuk artikel ini menyediakan unsur-unsurnya secara terpisah. Penyu=
+cian jiwa (<em>tazkiyat al-nafs</em> atau <em>jih=C4=81d al-nafs</em>) diba=
+has dalam <em>Chihil =E1=B8=A4ad=C4=ABth</em> (Khomeini, 1371 HS/1992). Pen=
+getahuan hadir (<em>al-&#39;ilm al-=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB</em>) d=
+ikembangkan dalam tradisi iluminasionis dan <em>=E1=B8=A5ikmah muta&#39;=C4=
+=81liyah</em> (Ha&#39;iri Yazdi, 1992). Rangkaian tiga tahap yang menghubun=
+gkan pemikulan <em>amanah</em>, penyucian jiwa, dan pengetahuan <em>=E1=B8=
+=A5u=E1=B8=8D=C5=ABr=C4=AB</em> adalah konstruksi analitis penulis atas uns=
+ur-unsur itu, bukan rumusan yang dinyatakan Imam Khomeini atau para filsuf =
+tersebut. <em>Al-&#39;Ilm al-=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB</em> dalam ke=
+rangka ini bukan akumulasi informasi diskursif (<em>al-&#39;ilm al-=E1=B8=
+=A5u=E1=B9=A3=C5=ABl=C4=AB</em>) dan bukan rutinitas jabatan publik, melain=
+kan pengetahuan langsung ketika subjek mengetahui objeknya melalui kehadira=
+n eksistensial, setelah hambatan ego (<em>an=C4=81niyyah</em>) dan dorongan=
+ hawa nafsu terurai lewat latihan batin dan ujian nyata.</p>
+<p style=3D"font-size:inherit">Agar tidak sekadar menjadi romantisasi karie=
+r politik atau narasi yang tak dapat diuji, tempaan eksistensial perlu dibe=
+dakan dari sekadar pengalaman jabatan melalui tiga kriteria: (1) adanya pen=
+gorbanan kepentingan atau keamanan pribadi ketika memilih prinsip, bukan se=
+kadar kalkulasi kenaikan posisi; (2) keteguhan sikap dalam situasi krisis a=
+tau tekanan berat tanpa mengorbankan integritas; dan (3) perubahan orientas=
+i tindakan yang konsisten dari kepentingan diri menuju tanggung jawab publi=
+k. Pengalaman administratif dapat menambah kecakapan teknis dan keahlian ne=
+gosiasi, tetapi tanpa memenuhi kriteria tersebut ia tetap sebatas akumulasi=
+ pengalaman jabatan, bukan transformasi ruhani. Dalam kerangka ini, <em>ama=
+nah</em>=E2=80=94baik kepemimpinan publik maupun tanggung jawab hidup sehar=
+i-hari=E2=80=94berfungsi sebagai medan uji yang membangkitkan potensi batin=
+: ujian memurnikan motif, dan keteguhan menyingkap kebijaksanaan yang tak l=
+ahir dari kalkulasi nyaman semata. Hukum ini bersifat universal bagi manusi=
+a yang berpotensi setara. Yang membedakan adalah keberanian memikul <em>ama=
+nah</em>, termasuk <em>amanah</em> yang tak tercatat sejarah.</p>
+<p style=3D"font-size:inherit">Pola ini tampak dalam perbandingan jalur sem=
+inari dan jalur praksis-perjuangan. Dalam hierarki <em>=E1=B8=A5awzah</em> =
+tradisional pada akhir 1980-an, Ayatullah Ali Khamenei tidak berada pada ba=
+risan <em>marja&#39;</em> paling senior. Ini berbeda dari ulama yang kemudi=
+an menjadi <em>marja&#39;</em> terkemuka, seperti Ayatullah Ali al-Sistani =
+di Najaf dan Syekh Wahid Khorasani di Qom, yang memusatkan hidup pada penga=
+jaran <em>Ba=E1=B8=A5ts al-Kh=C4=81rij</em>, penulisan fikih, dan pembinaan=
+ murid. Ayatullah Khamenei menempuh lintasan berbeda: pemenjaraan pada masa=
+ rezim Shah, aktivitas revolusi, upaya pembunuhan 1981 yang melumpuhkan len=
+gan kanannya, kepresidenan selama perang delapan tahun, hingga kepemimpinan=
+ tertinggi. Lintasan ini sering dibaca semata sebagai karier politik dan me=
+micu perdebatan tentang kapasitas <em>marja&#39;iyah</em>-nya serta kritik =
+prosedural atas suksesi 1989 (Kadivar, 2015). Menurut penuturan pengikutnya=
+, ia sendiri semula menolak pencalonan karena merasa belum layak, tidak mem=
+proklamirkan diri sebagai <em>marja&#39;</em>, dan tidak menerbitkan <em>ri=
+s=C4=81lah &#39;amaliyyah</em> pribadi; kompilasi fatwanya dihimpun para pe=
+ngikutnya. Bahwa ia menjalankan fungsi <em>Wal=C4=AB al-Faq=C4=ABh</em> seb=
+elum pengakuan <em>marja&#39;iyah</em>-nya meluas sejalan dengan penghapusa=
+n syarat <em>marja&#39;iyah</em> oleh Imam Khomeini.</p>
+<p style=3D"font-size:inherit">Dalam pembacaan teologis-spiritual artikel i=
+ni, beban tanggung jawab di tengah tekanan dan konflik berkepanjangan, hing=
+ga puncaknya ketika Ayatullah Khamenei gugur bersama sejumlah anggota kelua=
+rganya pada 28 Februari 2026 (Al Jazeera, 2026a), dipahami sebagai ujian ek=
+sistensial dan pengorbanan. Penerimaan sosial (<em>maqb=C5=ABliyyah</em>) y=
+ang luas di kalangan masyarakat dan pusat keilmuan Syiah pada Juli 2026 (As=
+sociated Press, 2026) perlu dibedakan dari klaim tentang pengetahuan <em>=
+=E1=B8=A5u=E1=B8=8D=C5=ABr=C4=AB</em>. Yang pertama dapat diamati, sedangka=
+n yang kedua, karena sifatnya sebagai pengetahuan langsung, tidak dapat dip=
+eriksa dari luar. Penilaian tentang &quot;purifikasi jiwa&quot; dan &quot;i=
+lmu iluminatif&quot; pada titik ini karenanya adalah penafsiran teologis-sp=
+iritual atas realitas sejarah, bukan klaim empiris. Dalam perspektif ini, k=
+esyahidan adalah puncak jenjang pengorbanan, dan jiwa yang tersucikan menja=
+di wadah pengetahuan iluminatif.</p>
+<h3 style=3D"font-size:inherit">3.5. Pengujian Awal pada Suksesi 2026: <em>=
+Wil=C4=81yah</em> Mendahului <em>Marja&#39;iyah</em></h3>
+<p style=3D"font-size:inherit">Pada level fakta institusional, suksesi 2026=
+ memberi pengujian awal terhadap arsitektur Konstitusi 1989. Ayatullah Sayy=
+id Mojtaba Al-Husaini Al-Khamenei menggantikan ayahnya sebagai pemimpin ter=
+tinggi melalui mekanisme Majelis Pakar, yang mensyaratkan <em>ijtih=C4=81d<=
+/em>, keadilan, dan <em>tadb=C4=ABr</em> tanpa mewajibkan <em>marja&#39;iya=
+h</em> sebagai prasyarat awal (Associated Press, 2026). Sesudahnya, pemberi=
+taan Tasnim News Agency dan Mehr News Agency mencatat gelombang pernyataan =
+dari 41 ulama dan tokoh senior <em>=E1=B8=A5awzah</em> yang mendukung pengu=
+muman <em>marja&#39;iyah</em> beliau. Di antaranya Ayatullah Hashem Hossein=
+i Bushehri, Ayatullah Ghulam Ali Safaei Bushehri, dan Ayatullah Abbas Ka&#3=
+9;bi, ditambah keterlibatan kalangan yang berafiliasi dengan <em>J=C4=81mi&=
+#39;ah-ye Modarres=C4=ABn-e =E1=B8=A4awzeh-ye &#39;Ilmiyyah-ye Qom</em> (Me=
+hr News Agency, 2026; Tasnim News Agency, 2026).[^2]</p>
+<p style=3D"font-size:inherit">Urutannya memperlihatkan arah yang berbeda d=
+ari pola pra-revolusi: otoritas <em>wil=C4=81yah</em> yang ditetapkan lewat=
+ jalur <em>ijtih=C4=81d</em> dan <em>tadb=C4=ABr</em> berjalan terlebih dah=
+ulu, lalu diikuti pernyataan pengakuan <em>marja&#39;iyah</em>. Pola ini ko=
+nsisten dengan rancangan 1989 yang membedakan syarat awal kepemimpinan publ=
+ik dari pengakuan <em>marja&#39;iyah</em> sebagai rujukan hukum.</p>
+<p style=3D"font-size:inherit">Kesimpulan ini harus dibaca dengan tiga keha=
+ti-hatian. Pertama, ia bertumpu pada satu kasus, dan artikel ini tidak meni=
+lai kualifikasi keilmuan pemimpin yang bersangkutan. Kedua, pernyataan-pern=
+yataan yang dicatat datang dari lingkaran <em>=E1=B8=A5awzah</em> yang deka=
+t dengan struktur Republik Islam, dan bahan yang tersedia bagi penulis belu=
+m memuat tanggapan dari lingkaran di luar itu, sehingga klaim bahwa pengaku=
+an tumbuh &quot;organik&quot; masih bersifat awal. Ketiga, kritik atas suks=
+esi ini, yakni kekhawatiran bahwa ia menyerupai pewarisan kekuasaan dan min=
+imnya kemunculan publik pemimpin baru pada fase awal transisi (Associated P=
+ress, 2026), harus ditimbang bersama klaim legitimasi.</p>
+<h3 style=3D"font-size:inherit">3.6. Dampak Geopolitik Otoritas Tunggal dan=
+ Pasivitas Eskatologis</h3>
+<p style=3D"font-size:inherit">Penyatuan otoritas <em>marja&#39;iyah</em>, =
+<em>Wil=C4=81yat al-Faq=C4=ABh</em>, dan kepemimpinan negara memungkinkan k=
+omunitas Syiah, yang hanya sekitar 10=E2=80=9315% populasi Muslim dunia, me=
+nggalang respons terkoordinasi atas isu strategis kawasan, terutama konflik=
+ Palestina=E2=80=93Israel (Nasr, 2006).</p>
+<p style=3D"font-size:inherit">Bentuk paling nyata koordinasi itu adalah &q=
+uot;Poros Perlawanan&quot;, yang mencakup Hizbullah di Lebanon, Ansarullah =
+di Yaman, dan faksi-faksi di kawasan. Sejak eskalasi Gaza pada Oktober 2023=
+, jaringan ini menunjukkan keterpaduan sikap melalui tekanan militer dan ga=
+ngguan pelayaran di Laut Merah, dengan dukungan strategis, pelatihan, dan l=
+ogistik dari Teheran. Secara ideologis, etos perlawanan terhadap penindasan=
+ yang berakar pada Karbala dipadukan dengan isu Palestina. Hasilnya, solida=
+ritas lintas sektarian terbangun, termasuk dengan kelompok Sunni seperti Ha=
+mas, dan diaspora Syiah di berbagai benua tergerak. Posisi konfrontatif ini=
+ membawa beban nyata: sanksi ekonomi berkepanjangan dan ketegangan sektaria=
+n yang mempersulit rekonsiliasi Sunni=E2=80=93Syiah.</p>
+<p style=3D"font-size:inherit">Dalam lingkungan Syiah sendiri, sikap terhad=
+ap otoritas tunggal ini terbelah tiga: pasif dan diam, aktif memproduksi na=
+rasi skeptis, atau mengambil posisi yang selaras dengan kepentingan kekuata=
+n luar. Polarisasi ini menyingkap ketegangan antara otonomi lokal, legitima=
+si keulamaan, dan orientasi politik kawasan.</p>
+<p style=3D"font-size:inherit">Dinamika kebijakan regional pada September=
+=E2=80=93Oktober 2026=E2=80=94ketika pembatasan penerbangan akibat sanksi e=
+ksternal baru berujung pada penyesuaian operasional hingga tercapainya peng=
+ecualian berbasis pertimbangan kemanusiaan dan keagamaan (Al Jazeera, 2026b=
+, 2026c)=E2=80=94menjadi ilustrasi struktural tentang ketegangan antara ret=
+orika kedaulatan dan kerentanan terhadap tekanan eksternal. Kasus ini dipak=
+ai sebagai ilustrasi struktural, bukan sebagai bukti hubungan kausal antara=
+ doktrin keagamaan tertentu dan kebijakan negara tertentu, yang juga dipeng=
+aruhi kalkulasi ekonomi-politik dan tekanan eksternal. Kontradiksinya menon=
+jol: klaim kedaulatan yang bergantung pada restu kekuatan jauh bertabrakan =
+dengan ketidakmampuan mengisi jeda <em>ghaybah</em> secara aktif pada tingk=
+at tata kelola publik. Kedaulatan tak cukup dimaknai sebagai kebebasan memi=
+lih mitra, melainkan menuntut kemandirian menentukan corak hubungan regiona=
+l tanpa bergantung pada persetujuan kekuatan jauh tersebut. Pada tataran ko=
+nseptual, doktrin yang membatasi peran <em>faq=C4=ABh</em> pada <em>um=C5=
+=ABr =E1=B8=A5isbiyyah</em> dan menyerahkan tata kelola publik pada penanti=
+an Imam Mahdi, bila tak diimbangi kerangka kepemimpinan aktif pada masa <em=
+>ghaybah</em>, berisiko tergelincir ke pasivitas eskatologis. Risiko ini ti=
+dak berarti Khoisme identik dengan pasivitas, sebagaimana dibahas pada bagi=
+an berikut. <em>Wil=C4=81yat al-Faq=C4=ABh</em>, dalam bacaan artikel ini, =
+berupaya mengisi jeda <em>ghaybah</em> secara aktif agar umat memiliki inst=
+rumen kolektif untuk mempertahankan martabat dan kemandiriannya.</p>
+<h2 style=3D"font-size:inherit">4. Keberatan Teologis-Politis dan Bantahann=
+ya</h2>
+<p style=3D"font-size:inherit">Bagian ini menguji ketahanan tesis dengan me=
+mpertemukan keberatan utama dari kalangan Khoisme dan pemikir reformis deng=
+an jawaban analitisnya.</p>
+<p style=3D"font-size:inherit"><strong>Tabel 2. Keberatan terhadap <em>Wil=
+=C4=81yat al-Faq=C4=ABh</em> dan Bantahannya</strong></p>
+<table style=3D"font-size:inherit"><tbody><tr><th>No.</th><th>Fokus</th><th=
+>Argumen pengkritik</th><th>Jawaban analitis</th></tr><tr><td>1</td><td>Abs=
+olutisme vs. kesucian (<em>&#39;i=E1=B9=A3mah</em>)</td><td>Otoritas mutlak=
+ hanya layak bagi Nabi dan Imam Maksum. Wewenang mutlak bagi <em>faq=C4=ABh=
+</em> yang tak maksum berisiko melahirkan otoritarianisme teokratis (Al-Kho=
+ei; Montazeri).</td><td>Kesucian maksum berkaitan dengan peran sebagai pene=
+rima/penjaga wahyu serta sumber dan penetap hukum, sedangkan <em>wal=C4=AB =
+al-faq=C4=ABh</em> berperan sebagai pemberlaku dan pengelola hukum dalam ba=
+tas syariat. Kata <em>mu=E1=B9=ADlaqah</em> bermakna kelengkapan yurisdiksi=
+ tata negara, tidak terbatas pada <em>um=C5=ABr =E1=B8=A5isbiyyah</em>, sup=
+aya pemerintahan tak lumpuh=E2=80=94bukan kekuasaan di luar syariat. <em>Fa=
+q=C4=ABh</em> tetap terikat syariat, konstitusi, dan keadilan, serta berada=
+ di bawah pengawasan Majelis Pakar.</td></tr><tr><td>2</td><td>Degradasi st=
+andar keilmuan</td><td>Penghapusan syarat <em>marja&#39;iyah</em> dan penda=
+huluan <em>tadb=C4=ABr</em> atas <em>a&#39;lamiyah</em> fikih menurunkan ku=
+alitas otoritas keagamaan dan mempolitisasi <em>=E1=B8=A5awzah</em> (Kadiva=
+r, 2015).</td><td><em>Marja&#39;iyah</em> adalah status komparatif-sosial, =
+bukan ambang kompetensi intelektual. Ambang keilmuan tetap pada <em>ijtih=
+=C4=81d</em>, dan <em>a&#39;lamiyah</em> dalam pemerintahan diperluas menca=
+kup pembacaan <em>zam=C4=81n wa mak=C4=81n</em> dan <em>tadb=C4=ABr</em> ag=
+ar keputusan publik relevan dengan realitas.</td></tr><tr><td>3</td><td>Leg=
+itimasi prosedural dan suksesi</td><td>Penetapan Ayatullah Khamenei oleh Ma=
+jelis Pakar pada 14 Khordad 1368 HS (4 Juni 1989) mendahului referendum rev=
+isi konstitusi (Juli 1989), padahal Konstitusi 1979 masih mensyaratkan <em>=
+marja&#39;iyah</em>, sehingga prosedurnya dipersoalkan (Kadivar, 2015). Suk=
+sesi 2026 dikritik karena menyerupai pewarisan kekuasaan, dan minimnya kemu=
+nculan publik pemimpin baru pada fase awal transisi menuai sorotan (Associa=
+ted Press, 2026).</td><td>Majelis Pakar bertumpu pada pandangan Imam Khomei=
+ni dalam surat 9 Ordibehesht bahwa <em>marja&#39;iyah</em> bukan syarat sya=
+r&#39;i kepemimpinan. Status surat itu, apakah sekadar pendapat atau hukum =
+pemerintahan, diperdebatkan (Kadivar, 2015). Pada 2026, pernyataan 41 ulama=
+ dan tokoh <em>=E1=B8=A5awzah</em> mendukung <em>marja&#39;iyah</em> beliau=
+, tetapi sebagian besar datang dari lingkaran yang dekat dengan struktur ne=
+gara, sehingga bobot independennya masih perlu diuji.</td></tr><tr><td>4</t=
+d><td>Kontraproduktivitas geopolitik</td><td>Sentralisasi <em>wil=C4=81yah<=
+/em> dan &quot;Poros Perlawanan&quot; memicu sanksi, isolasi, dan memperdal=
+am ketegangan sektarian Sunni=E2=80=93Syiah.</td><td>Dalam bacaan pendukung=
+ doktrin ini, sanksi dan tekanan adalah konsekuensi struktural resistensi t=
+erhadap dominasi global, bukan semata produk doktrin. Otoritas terpusat mem=
+ungkinkan solidaritas lintas sektarian dan kemandirian politik di tengah te=
+kanan eksternal.</td></tr><tr><td>5</td><td><em>Khoisme</em> bukan pasivita=
+s</td><td>Fatwa jihad <em>kifa&#39;i</em> Sayyid Sistani melawan ISIS (Juni=
+ 2014) menunjukkan otoritas terbatas pun dapat memobilisasi umat, dan ia be=
+rperan dalam proses konstitusi dan pemilu Irak pasca-2003 (Nasr, 2006).</td=
+><td>Keberatan ini diterima: <em>Khoisme</em> tidak identik dengan kebisuan=
+ politik. Namun fatwa 2014 bersifat responsif dan temporer, bertumpu pada k=
+ewajiban <em>kifa&#39;i</em> membela negeri dalam keadaan darurat, bukan pa=
+da kerangka kepemimpinan berkelanjutan. Yang diajukan artikel ini adalah ri=
+siko ketiadaan kerangka kepemimpinan aktif yang melembaga pada masa <em>gha=
+ybah</em>, bukan ketiadaan aksi sama sekali.</td></tr></tbody></table>
+<h2 style=3D"font-size:inherit">5. Kesimpulan</h2>
+<p style=3D"font-size:inherit">Inovasi Imam Khomeini dari <em>marja&#39;iya=
+h</em> menuju <em>wil=C4=81yah</em> tidak menghapus <em>a&#39;lamiyah</em> =
+maupun kedudukan khas kemaksuman dalam tradisi Syiah Imamiyah. Ia merekonst=
+ruksi substansi dan lokus penerapannya sambil membedakan peran: Nabi dan pa=
+ra Imam adalah penerima/penjaga ajaran serta sumber hukum yang meniscayakan=
+ kemaksuman, sedangkan <em>wal=C4=AB al-faq=C4=ABh</em> adalah pemberlaku d=
+an pengelola hukum dalam ruang sejarah (<em>mak=C4=81n</em> dan <em>zam=C4=
+=81n</em>) secara bersyarat. Dalam tata kelola pemerintahan, <em>a&#39;lami=
+yah</em> bergeser dari keunggulan deduksi tekstual (<em>istinb=C4=81=E1=B9=
+=AD</em>) menjadi kecakapan komprehensif yang mencakup pembacaan realitas s=
+osio-politik, kepemimpinan strategis (<em>tadb=C4=ABr</em>), dan keterterim=
+aan publik (<em>maqb=C5=ABliyyah</em>). Penghapusan syarat <em>marja&#39;iy=
+ah</em> pada revisi 1989 menempatkan ambang keilmuan pada <em>ijtih=C4=81d<=
+/em> dan memisahkan ambang kompetensi tersebut dari status komparatif-sosia=
+l seorang <em>marja&#39;</em>.</p>
+<p style=3D"font-size:inherit">Dari pergeseran-pergeseran ini lahir empat i=
+mplikasi. Pertama, terbentuk otoritas keagamaan-politik yang tunggal dan fu=
+ngsional pada ranah pemberlakuan hukum tanpa menggantikan otoritas sumber a=
+jaran para Imam. Kedua, terbuka jalan spiritualitas kepemimpinan berbasis <=
+em>amanah</em>, penyucian jiwa, dan pengetahuan <em>=E1=B8=A5u=E1=B8=8D=C5=
+=ABr=C4=AB</em>, yang dalam tafsir teologis artikel ini teruji melalui peng=
+orbanan historis hingga kesyahidan. Ketiga, suksesi 2026 memberi pengujian =
+awal bahwa otoritas <em>wil=C4=81yah</em> dapat mendahului pengakuan <em>ma=
+rja&#39;iyah</em>, dengan catatan bahwa bukti baru bersumber dari satu kasu=
+s dan dari lingkaran yang dekat dengan struktur negara. Keempat, muncul dia=
+lektika dengan doktrin otoritas terbatas yang, bila tak diimbangi kepemimpi=
+nan aktif, berisiko menggeser tata kelola publik ke penantian eskatologis.<=
+/p>
+<p style=3D"font-size:inherit">Proyek Imam Khomeini adalah ikhtiar menjaga =
+relevansi praksis doktrin <em>Im=C4=81mah</em> pada masa <em>ghaybah</em>, =
+memadukan konstruksi teoretis dengan rekayasa peradaban, sembari menanggung=
+ konsekuensi geopolitik dan kritik intelektual yang menyertainya. Penelitia=
+n lanjutan perlu menguji pola suksesi 2026 dengan sumber primer dari berbag=
+ai pusat <em>=E1=B8=A5awzah</em> secara lebih luas.</p>
+<h2 style=3D"font-size:inherit">Catatan</h2>
+<p style=3D"font-size:inherit">[^1]: Dalam fikih Imamiyah klasik, <em>al-um=
+=C5=ABr al-=E1=B8=A5isbiyyah</em> adalah urusan sosial yang tak boleh dibia=
+rkan telantar oleh syariat, tetapi tidak otomatis memberi <em>faq=C4=ABh</e=
+m> kekuasaan politik menyeluruh tanpa dalil tambahan.</p>
+<p style=3D"font-size:inherit">[^2]: Selain tiga nama yang disebut dalam te=
+ks, daftar yang dilaporkan mencakup Ayatullah Syekh Ghulam Reza Fayyazi, Sy=
+ekh Muhsin Al-Araki, Syekh Najmuddin Ath-Thabasi, Sayyid Ali Al-Husaini Al-=
+Asykuri, Syekh Abdul Karim Al-Farhani, Sayyid Ahmad Al-Husaini Al-Khurasani=
+, Syekh Mahdi Zamanifar, Syekh Muhsin Al-Haidari, Syekh Asad Muhammad Qashi=
+r Al-&#39;Amili, Syekh Muhsin Faqihi, Sayyid Ja&#39;far Syubairi Az-Zanjani=
+, Sayyid Ali Asghar Dastghaib, Sayyid Abulfadhl Ath-Thabathaba&#39;i Asykad=
+zari, Syekh Abbas Ali Zari&#39;i As-Sabzawari, Syekh Ali Akbar Rasyad, dan =
+Syekh Ahmad Behesyti.</p>
+<h2 style=3D"font-size:inherit">Daftar Pustaka</h2>
+<p style=3D"font-size:inherit">Al Jazeera. (2026a, 28 Februari). <em>Iran c=
+onfirms Supreme Leader Ali Khamenei dead after US-Israeli attacks</em>. <a =
+href=3D"https://www.aljazeera.com/news/2026/2/28/irans-supreme-leader-ali-k=
+hamenei-killed-in-us-israeli-attacks-reports" target=3D"_blank">https://www=
+.aljazeera.com/news/2026/2/28/irans-supreme-leader-ali-khamenei-killed-in-u=
+s-israeli-attacks-reports</a></p>
+<p style=3D"font-size:inherit">Al Jazeera. (2026b, 25 September). <em>Iraqi=
+ airports halt Iranian flights after new US aviation sanctions</em>. <a hre=
+f=3D"https://www.aljazeera.com/news/2026/9/25/iraqi-airports-halt-iranian-f=
+lights-after-new-us-aviation-sanctions" target=3D"_blank">https://www.aljaz=
+eera.com/news/2026/9/25/iraqi-airports-halt-iranian-flights-after-new-us-av=
+iation-sanctions</a></p>
+<p style=3D"font-size:inherit">Al Jazeera. (2026c, 2 Oktober). <em>Iraq gra=
+nts Iranian airlines 40 daily Najaf flights after US exemption</em>. <a hre=
+f=3D"https://www.google.com/search?q=3Dhttps://aljazeera.com/news/2026/10/2=
+/iraq-grants-iranian-flights-after-us-exemption" target=3D"_blank">https://=
+aljazeera.com/news/2026/10/2/iraq-grants-iranian-flights-after-us-exemption=
+</a></p>
+<p style=3D"font-size:inherit">Amir-Moezzi, M. A. (1994). <em>The divine gu=
+ide in early Shi&#39;ism: The sources of esotericism in Islam</em>. State U=
+niversity of New York Press.</p>
+<p style=3D"font-size:inherit">Arjomand, S. A. (1988). <em>The turban for t=
+he crown: The Islamic Revolution in Iran</em>. Oxford University Press.</p>
+<p style=3D"font-size:inherit">Associated Press. (2026, 8 Juli). <em>Funera=
+l processions held in holy Iraqi cities for Iran&#39;s late Supreme Leader =
+Ayatollah Ali Khamenei</em>. <a href=3D"https://www.yahoo.com/news/world/ar=
+ticles/funeral-prayers-iraq-iranian-supreme-060653796.html" target=3D"_blan=
+k">https://www.yahoo.com/news/world/articles/funeral-prayers-iraq-iranian-s=
+upreme-060653796.html</a></p>
+<p style=3D"font-size:inherit">Cole, J. R. I. (1983). Imami jurisprudence a=
+nd the role of the ulama: Mortaza Ansari on emulation of the supreme exempl=
+ar. Dalam N. R. Keddie (Ed.), <em>Religion and politics in Iran: Shi&#39;is=
+m from quietism to revolution</em> (hlm. 33=E2=80=9346). Yale University Pr=
+ess.</p>
+<p style=3D"font-size:inherit">Crone, P., &amp; Hinds, M. (1986). <em>God&#=
+39;s caliph: Religious authority in the first centuries of Islam</em>. Camb=
+ridge University Press.</p>
+<p style=3D"font-size:inherit">Enayat, H. (1982). <em>Modern Islamic politi=
+cal thought</em>. University of Texas Press.</p>
+<p style=3D"font-size:inherit">Gleave, R. (2007). <em>Scripturalist Islam: =
+The history and doctrines of the Akhb=C4=81r=C4=AB Sh=C4=AB&#39;=C4=AB scho=
+ol</em>. Brill.</p>
+<p style=3D"font-size:inherit">Goldziher, I. (1981). The attitude of orthod=
+ox Islam toward the &quot;ancient sciences&quot;. Dalam M. L. Swartz (Ed.),=
+ <em>Studies on Islam</em> (hlm. 185=E2=80=93215). Oxford University Press.=
+</p>
+<p style=3D"font-size:inherit">Gorji Azandariyani, A. A., &amp; Ghoddousi, =
+M. A. (2024). Scholarly requirements of the guardian jurist (<em>Wal=C4=AB =
+al-Faq=C4=ABh</em>) according to Imam Khomeini. <em>Journal of Imamiyyah St=
+udies, 9</em>(18), 83=E2=80=93106.</p>
+<p style=3D"font-size:inherit">Gutas, D. (1998). <em>Greek thought, Arabic =
+culture: The Graeco-Arabic translation movement in Baghdad and early &#39;A=
+bb=C4=81sid society</em>. Routledge.</p>
+<p style=3D"font-size:inherit">Ha&#39;iri Yazdi, M. (1992). <em>The princip=
+les of epistemology in Islamic philosophy: Knowledge by presence</em>. Stat=
+e University of New York Press.</p>
+<p style=3D"font-size:inherit">Imam Khomeini Institute. (t.t.). <em>Marja&#=
+39;iyat va rahbari: Tafkik ya wahdat?</em> <a href=3D"https://www.imam-khom=
+eini.ir" target=3D"_blank">https://www.imam-khomeini.ir</a></p>
+<p style=3D"font-size:inherit">Kadivar, M. (2015, 15 Januari). <em>&#39;Omq=
+-e ibtidhal-e marja&#39;iyat-e Shi&#39;a</em>. <a href=3D"https://kadivar.c=
+om/14235" target=3D"_blank">https://kadivar.com/14235</a></p>
+<p style=3D"font-size:inherit">Khomeini, R. (1323 HS/1944). <em>Kasyf al-as=
+r=C4=81r</em>. Mu&#39;assasah-ye Tanzim va Nashr-e Athar-e Imam Khomeini.</=
+p>
+<p style=3D"font-size:inherit">Khomeini, R. (1371 HS/1992). <em>Chihil =E1=
+=B8=A5ad=C4=ABth</em>. Mu&#39;assasah-ye Tanzim va Nashr-e Athar-e Imam Kho=
+meini.</p>
+<p style=3D"font-size:inherit">Khomeini, R. (1388 HS/2009). <em>Kit=C4=81b =
+al-bay&#39;</em> (Jld. 2). Mu&#39;assasah-ye Tanzim va Nashr-e Athar-e Imam=
+ Khomeini.</p>
+<p style=3D"font-size:inherit">Khomeini, R. (1389 HS/2010). <em>=E1=B9=A2a=
+=E1=B8=A5=C4=ABfeh-ye Im=C4=81m</em> (Jld. 21). Mu&#39;assasah-ye Tanzim va=
+ Nashr-e Athar-e Imam Khomeini.</p>
+<p style=3D"font-size:inherit">Khomeini, R. (1392 HS/2013). <em>Ta=E1=B8=A5=
+r=C4=ABr al-was=C4=ABlah</em>. Mu&#39;assasah-ye Tanzim va Nashr-e Athar-e =
+Imam Khomeini.</p>
+<p style=3D"font-size:inherit">Khomeini, R. (1981). <em>Islam and revolutio=
+n: Writings and declarations of Imam Khomeini</em> (H. Algar, Terj.). Mizan=
+ Press.</p>
+<p style=3D"font-size:inherit">Konstitusi Republik Islam Iran. (1979, diama=
+ndemen 1989).</p>
+<p style=3D"font-size:inherit">Mehr News Agency. (2026). <em>Laporan pernya=
+taan ulama dan tokoh =E1=B8=A5awzah tentang marja&#39;iyah Ayatullah Sayyid=
+ Mojtaba Al-Husaini Al-Khamenei</em>.</p>
+<p style=3D"font-size:inherit">Modarressi, H. (1984). <em>An introduction t=
+o Sh=C4=AB&#39;=C4=AB law: A bibliographical study</em>. Ithaca Press.</p>
+<p style=3D"font-size:inherit">Moussavi, A. K. (1996). <em>Religious author=
+ity in Shi&#39;ite Islam: From the office of mufti to the institution of ma=
+rja&#39;</em>. ISTAC.</p>
+<p style=3D"font-size:inherit">Nasr, V. (2006). <em>The Shia revival: How c=
+onflicts within Islam will shape the future</em>. W. W. Norton.</p>
+<p style=3D"font-size:inherit">Sachedina, A. A. (1981). <em>Islamic messian=
+ism: The idea of the Mahdi in Twelver Shi&#39;ism</em>. State University of=
+ New York Press.</p>
+<p style=3D"font-size:inherit">Sachedina, A. A. (1988). <em>The just ruler =
+(al-sultan al-&#39;adil) in Shi&#39;ite Islam: The comprehensive authority =
+of the jurist in Imamite jurisprudence</em>. Oxford University Press.</p>
+<p style=3D"font-size:inherit">Tasnim News Agency. (2026). <em>Laporan pern=
+yataan ulama tentang pengumuman marja&#39;iyah Rahbar Ayatullah Sayyid Mojt=
+aba Al-Husaini Al-Khamenei</em>.</p>
+<p style=3D"font-size:inherit">von Schwerin, U. (2015). <em>The dissident m=
+ullah: Ayatollah Montazeri and the struggle for reform in revolutionary Ira=
+n</em>. I.B. Tauris.</p>
+<p style=3D"font-size:inherit">Walbridge, L. S. (Ed.). (2001). <em>The most=
+ learned of the Shi&#39;a: The institution of the marja&#39; taqlid</em>. O=
+xford University Press.</p>
+<p style=3D"font-size:inherit">Zadeh, M. (t.t.). General principles of Imam=
+ Khomeini&#39;s political thought. <em>Message of Thaqalayn, 2</em>(3=E2=80=
+=934).</p>
+</div>
+</div></div>
+
+--000000000000412e3406627541b0--

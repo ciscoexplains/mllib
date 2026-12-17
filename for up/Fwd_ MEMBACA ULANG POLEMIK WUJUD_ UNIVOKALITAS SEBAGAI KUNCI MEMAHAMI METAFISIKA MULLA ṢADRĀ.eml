@@ -1,0 +1,2343 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp5417389wrx;
+        Wed, 16 Dec 2026 15:10:09 -0800 (PST)
+X-Received: by 2002:a05:6122:6081:b0:5d0:1207:b693 with SMTP id 71dfb90a1353d-5f1ab3ce623mr2935174e0c.1.1797462608888;
+        Wed, 16 Dec 2026 15:10:08 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797462608; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=QoohFqiiX4BVvPJxFOvUVSdZMvDNnTzE+16N7LldU2BBbrVkFYiIWAThn/PUaLH0bz
+         rW2Hgj3aJWu+dL8r7IgZDelFEM9YMHXJn3KejXD4j7MnEeWokPmU9vDo0b2k5Yg+KmMH
+         gKlll+9SKoXkRzCve8qmoAImEGiJ10udNRizOANvtdK2keWJCfX9rVIO31Qy1Ywd53Sw
+         m0bHXHEc/teO93GexHUPbAsnJi6ododna9PBrWTfNKm42RqSUXXTjbcRYpsfgEWOFIor
+         q3LGdCByimls57sIvw9glm3r+UV3vXHPx67ZEcqW8IZFk9dRrs92POeLkcDekCs7ZrG9
+         qrfQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=GbAXGfS9DJtsNo9fmaj3kxLGk+3pu25XzZgOAwi9njA=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=qb+L/J2Nx10ti5Y4Cy1QMNNi9xjL1D5rULa6NeBGONfE3cgWB5wtz1NrJh1/u+SW0z
+         mhHXOwIvzyujlmq18hdSiL6bf8XwhfJU1auJ8fLpiIs47UrT/ZXJ0OQEZj+hZbEg9e0y
+         PwUARwx0LaPK1CkuiEvLN3oyp6nAJwD4xzlN/1rsnwXMJezAuzrwik40jQ3sDCrArk56
+         1ADC8t+DPGZlg7Ul4eqSmbYZbTqUMo4Pl6PvVvz47vBZftwLR9si98LEao4z0yXyLf2L
+         sqLTsQfCFrnA0EVYmNtjX/Y48FakUevppkqSFNIlCU5ap6Bvxo0cte88UGEFOtTzYIUO
+         PvEg==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b="PK2Tnk/I";
+       arc=pass (i=1);
+       spf=pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=muhsinlabib.tv@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <muhsinlabib.tv@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 71dfb90a1353d-5f1a3629cf1sor6309150e0c.5.2026.12.16.15.10.08
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Wed, 16 Dec 2026 15:10:08 -0800 (PST)
+Received-SPF: pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b="PK2Tnk/I";
+       arc=pass (i=1);
+       spf=pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=muhsinlabib.tv@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797462608; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VVWpn4ut+Afow11k/VHEUdmdk1tUeZsZd56GLx9TfnwdGqoWT7jErnaH/wK7gkIErF
+         OpfH7hQzZrLLos3usJqs1szqxpGtx3+8fzkWZhQQYBY15I82b5G11Y1lI5kKkRz1RXh9
+         FEzVEmlixUSWZOqSRA+CD6nXhwExyUMfmRouAcAhW3Cxp9kd2SNsbwXUwxbmPbx+vY4+
+         kdYVt99CaFDqEMNprNXSvbOOqWDSSC0tNCsnjVPGYm6Q9FV+AYAmjdk44VUaIaDV1hOA
+         g2vVlfQ2YFT8M1/hCnqNX3Swf0qYcKJbSuaCUzG5w4U1CgCfgeXtA+1xEYm3ha+FSdi4
+         oHyg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=GbAXGfS9DJtsNo9fmaj3kxLGk+3pu25XzZgOAwi9njA=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=fe7WYtePtZY6jxNO2GNmMGCZJyRX5LFnJTrUbreybAxlkSs3h6ZzN9ZmkN+Fi/4CdR
+         +SUwco6DD4HsK1FrSVTYyAYEeyjOIdgP5X8jQapTsAXZqj8YslJ3bzxLeIog2g7q0NhU
+         FydxP0m5XnZoX+GulrZXdohyebMasQgrXw0zBAHltxxYXy8HKqrLo4HQ5slG90tACjVj
+         eZW7dZaBAuom/kF7BYn35lswTfnVFSV4Fuk4TpKinjBtghR9XlYS1hB68jsHnzy9I58j
+         Vmf9QAyOKMEwXIW2oyN1uaToXlkgydlSSlwMmb1CTCtuOX7XKYZfzNq9SLNe1l330d6X
+         jF3Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797462608; x=1798067408; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GbAXGfS9DJtsNo9fmaj3kxLGk+3pu25XzZgOAwi9njA=;
+        b=PK2Tnk/INKPl4cI59NmyBuFXSHiGiQB0kx4HQm1p81mE3mUvga5lZkB5+bZVism+Ts
+         v8JFbzGaGdOV8zqFLq+XZf2Lpmv+wHHsFvONawrN4G6KiK2xAumjCueEdyOTG4UwH5zk
+         k1Jv7wWUDzyC7sUX+uD8EZxKJ8vMy9TNLddJlm71XEX0cQKfTT+YYx6BvNc+dSMIaCJD
+         N9ERZBm/3GNhDEVScKaI1rG97/MSyOcB9aks8Ic0GSnRqBSqayuD4YdpBatfkpKbSL2B
+         owIFMRkoj8WIJ7f0KDOPIgUTpV4tv6BxwUFIv5vaJO74tu+ZIYGwOiPKEa4h5ErEVJIq
+         P0xQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797462608; x=1798067408;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GbAXGfS9DJtsNo9fmaj3kxLGk+3pu25XzZgOAwi9njA=;
+        b=Hb3M06Sx+qRYi3U1/eoWVciexPFct+HYnWCbfJUW5ScjDsG1cErhmjCt0I1j/oYPgv
+         5APQOjT5pAbhfUl/RA+CY/vzHR1pULCdkWXGxCQWIN975QDSzV46ls1iIaFgE6iRmvnI
+         7Akb/EIYe/LliMD1rH33yt8u1sbEhUxqUUbdTrxTY4a87GzHtRbUiKNQ3R3kK7SDWyud
+         gGwmJaPNZNKX2KuwR0SGPvHuSuxCCOI+6uqJxmTtP74IaT23kpUgqn7vEOH0l0xZM1Th
+         jW0TJmukpNn3abUEJNg4A1wwkX2AgkpJgSvTyd2eKjWTDs5SoTMLQLQ8zkcy6xsuLNe2
+         8/lQ==
+X-Gm-Message-State: AB4q+uHMZ1rPnWP3Q40gs9NhflH+2BH0x2XTbq8yw2OqzkH5ZjJIqUjc
+	yhpQF+VNmdqyn9eNBoUHeEZ1d+Rw8d6uGZ2d9zehA30WNURFS6gaUvjaARnThlGKT0tKLPVZ+yv
+	bMZkxqQ7H5CNNxj3OAs/6msQOEBPi6y4idA==
+X-Gm-Gg: AZFdTZcdf8Rq+pwcvOHj/zpPjvnSxVSrzHTGJGyDNSizFwIVpfR9NMWOmR7uZr14fbB
+	HYm/zorRVe4P/+sDsgpeqJ1bGYfhjv/wCxBamFDnXRe0kMf1SmzlwuAj2s2cd+lxqU/7YEoZo0e
+	dgOmViUzySJKhM2+n+oTfLKZTj+taABtdcZgZPGIbcPp5OoT1/yikTuVhysHRNt4KmVdBFDpZQq
+	Is3HOyxW4d/+hDU1+3NRc2VG/qFCJVOpiIUuS+0T4OILBcdmX0OeEy1rXhd/esWoScB8BJBoXWh
+	PoXscd2MoJrDCOPHikwZNt0w3x1PzUVihTVlH+4A1JbA78LmTSO8q6kipAXPRnwNQEC2ECv3ZBp
+	TH+GJmuWURm1tANXUkzoJYpH9Am1lJJ6AZydmPmmW58P0Yyzc2/PtPDgVOCnoBMU9hDaJUKG+NR
+	o=
+X-Received: by 2002:a05:6123:2ca:b0:5f0:3a4c:dc2b with SMTP id
+ 71dfb90a1353d-5f1ab695c75mr2519393e0c.9.1797462603276; Wed, 16 Dec 2026
+ 15:10:03 -0800 (PST)
+MIME-Version: 1.0
+References: <CAEXpEyP4KzKdMaxqP7FyL4rXMnYCS2rGed6dGkn=SJ47TKzJyQ@mail.gmail.com>
+In-Reply-To: <CAEXpEyP4KzKdMaxqP7FyL4rXMnYCS2rGed6dGkn=SJ47TKzJyQ@mail.gmail.com>
+From: MULA TV <muhsinlabib.tv@gmail.com>
+Date: Thu, 17 Dec 2026 06:09:52 +0700
+X-Gm-Features: Aa3M54qmbDndpXbEuqc8-ocMGa31_PY6V66ia7ymV5np1J0uLcUX2WlhycJPuGk
+Message-ID: <CA+mPFPYrCzeQ-RqCjnTkS-oPR3eJSV6=1Bz3azSzYS6opSzXcQ@mail.gmail.com>
+Subject: =?UTF-8?Q?Fwd=3A_MEMBACA_ULANG_POLEMIK_WUJUD=3A_UNIVOKALITAS_SEBAG?=
+	=?UTF-8?Q?AI_KUNCI_MEMAHAMI_METAFISIKA_MULLA_=E1=B9=A2ADR=C4=80?=
+To: ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000f7269a0662c85f4a"
+
+--000000000000f7269a0662c85f4a
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Thu, Dec 17, 2026, 12:22=E2=80=AFAM
+Subject: MEMBACA ULANG POLEMIK WUJUD: UNIVOKALITAS SEBAGAI KUNCI MEMAHAMI
+METAFISIKA MULLA =E1=B9=A2ADR=C4=80
+To: <muhsinlabib.tv@gmail.com>
+
+
+
+MEMBACA ULANG POLEMIK WUJUD: UNIVOKALITAS SEBAGAI KUNCI MEMAHAMI METAFISIKA
+MULLA =E1=B9=A2ADR=C4=80
+
+Rekonstruksi Semantik, Epistemologis, dan Ontologis atas Akar Perdebatan
+Kesatuan dan Keragaman Eksistensi
+
+*Abstrak*
+
+Perdebatan mengenai kesatuan dan keragaman wujud merupakan salah satu
+persoalan paling mendasar dalam sejarah metafisika Islam. Peripatetik,
+tradisi metafisika Ibn =E2=80=98Arab=C4=AB, dan Hikmah Isyr=C4=81qiyyah men=
+gembangkan
+pendekatan berbeda dalam memahami hubungan antara wujud, m=C4=81hiyyah, dan
+realitas. Perbedaan tersebut tidak hanya menyangkut apakah wujud itu satu
+atau banyak, tetapi juga menyangkut pengertian wujud yang sedang
+dibicarakan. Artikel ini berargumen bahwa salah satu akar polemik tersebut
+terletak pada belum tegasnya pembedaan antara wujud sebagai lafaz, konsep
+mental, dan realitas objektif. Melalui rekonstruksi semantik atas isytir=C4=
+=81k
+laf=E1=BA=93=C4=AB dan isytir=C4=81k ma=E2=80=98naw=C4=AB, artikel ini menu=
+njukkan bahwa pertanyaan
+mengenai kesatuan dan keragaman wujud harus didahului oleh klarifikasi
+tentang kesatuan atau keragaman makna wujud. Pembedaan tersebut selanjutnya
+digunakan untuk menelaah hubungan antara prioritas epistemologis wujud dan
+prioritas ontologisnya. Dengan menempatkan pemikiran Mulla =E1=B9=A2adr=C4=
+=81 sebagai
+rekonstruksi atas persoalan tersebut, artikel ini menjelaskan mengapa =E1=
+=B9=A2adr=C4=81
+memulai ontologinya dari klarifikasi univokalitas dan ekuivokalitas wujud,
+serta bagaimana klarifikasi itu mengungkap mekanisme yang membuat analisis
+metafisika terjebak dalam kecenderungan a=E1=B9=A3=C4=81lat al-m=C4=81hiyya=
+h meskipun
+kecenderungan itu tidak diyakini secara tegas. Artikel ini juga menjelaskan
+hubungan antara isytir=C4=81k ma=E2=80=98naw=C4=AB, a=E1=B9=A3=C4=81lat al-=
+wuj=C5=ABd, dan tasyk=C4=ABk al-wuj=C5=ABd.
+Kebaruan artikel ini terletak pada penempatan klarifikasi semantik sebagai
+pintu masuk untuk membaca kembali akar polemik metafisika Islam, bukan
+sebagai persoalan terminologis yang berdiri sendiri. Artikel ini
+menyimpulkan bahwa univokalitas wujud memungkinkan kesatuan makna dipahami
+tanpa menghapus keragaman realitas, sekaligus membuka jalan bagi penjelasan
+ontologis mengenai gradasi eksistensi.
+
+Kata kunci: Mulla =E1=B9=A2adr=C4=81, wuj=C5=ABd, isytir=C4=81k ma=E2=80=98=
+naw=C4=AB, isytir=C4=81k laf=E1=BA=93=C4=AB, a=E1=B9=A3=C4=81lat
+al-wuj=C5=ABd, a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah, tasyk=C4=ABk al-wuj=C5=
+=ABd, metafisika Islam.
+
+*1. Pendahuluan*
+
+Dalam sejarah filsafat Islam, persoalan wujud tidak pernah berhenti sebagai
+persoalan mengenai keberadaan sesuatu. Ia berkembang menjadi pertanyaan
+mendasar mengenai struktur realitas itu sendiri. Apakah realitas pada
+dasarnya beragam sebagaimana benda-benda yang kita jumpai? Apakah seluruh
+keberadaan pada hakikatnya satu, sedangkan keragaman yang tampak merupakan
+manifestasi dari realitas tunggal? Apakah wujud merupakan realitas objektif
+atau hanya konsep yang dibentuk oleh pikiran setelah mengenali berbagai
+kuiditas?
+
+Pertanyaan-pertanyaan tersebut melahirkan perdebatan panjang di antara
+berbagai tradisi pemikiran Islam. Filsafat Peripatetik mengembangkan
+pembedaan antara wujud dan m=C4=81hiyyah, sekaligus membahas status keberad=
+aan
+dalam hubungannya dengan esensi sesuatu. Tradisi metafisika Ibn =E2=80=98Ar=
+ab=C4=AB
+menempatkan wujud hakiki dalam kesatuan al-=E1=B8=A4aqq, sedangkan keragama=
+n alam
+dipahami melalui konsep tajall=C4=AB. Suhraward=C4=AB mengembangkan metafis=
+ika cahaya
+yang menjadikan n=C5=ABr sebagai prinsip fundamental untuk menjelaskan stru=
+ktur
+realitas. Mulla =E1=B9=A2adr=C4=81 kemudian menyusun metafisika yang menemp=
+atkan wujud
+sebagai realitas fundamental sekaligus menjelaskan keragaman melalui
+prinsip gradasi.
+
+Perbedaan tersebut lazim dipahami sebagai perdebatan ontologis mengenai
+satu atau banyaknya wujud. Namun, sebelum menentukan apakah wujud itu satu
+atau banyak, terdapat pertanyaan yang lebih mendasar dan secara metodologis
+harus dijawab terlebih dahulu: apa yang dimaksud dengan wujud?
+
+Apakah wujud yang sedang dibicarakan merupakan lafaz bahasa Arab wuj=C5=ABd=
+,
+konsep mental tentang keberadaan, atau realitas keberadaan itu sendiri?
+Apakah ketika kata wuj=C5=ABd digunakan untuk Tuhan, manusia, dan alam, kat=
+a
+tersebut menunjukkan satu makna yang sama atau beberapa makna berbeda?
+Apakah kesamaan penyebutan keberadaan hanya merupakan kesamaan lafaz, atau
+benar-benar menunjukkan kesatuan makna?
+
+Pertanyaan ini membawa pembahasan pada dua kategori semantik, yaitu
+isytir=C4=81k laf=E1=BA=93=C4=AB dan isytir=C4=81k ma=E2=80=98naw=C4=AB. Ke=
+duanya bukan sekadar persoalan
+bahasa. Status semantik wujud menentukan bagaimana predikasi keberadaan
+dipahami dan, pada tahap berikutnya, bagaimana hubungan antara kesatuan dan
+keragaman realitas dirumuskan.
+
+Artikel ini mengajukan tesis bahwa klarifikasi semantik mengenai wujud
+merupakan syarat metodologis untuk membongkar akar polemik metafisika Islam
+tentang kesatuan dan keragaman eksistensi. Kesalahan membedakan lafaz,
+konsep, dan realitas dapat menyebabkan persoalan semantik diperlakukan
+sebagai persoalan ontologis, atau sebaliknya. Kesamaan kata dianggap
+sebagai kesatuan realitas, sedangkan keragaman objek dianggap sebagai
+keragaman makna keberadaan.
+
+Dalam konteks tersebut, pembahasan Mulla =E1=B9=A2adr=C4=81 tidak cukup dip=
+ahami sebagai
+pemilihan terhadap isytir=C4=81k ma=E2=80=98naw=C4=AB. Yang lebih penting a=
+dalah bagaimana
+klarifikasi semantik itu membuka jalan bagi rekonstruksi ontologi. Kesatuan
+makna wujud tidak identik dengan kesatuan numerik realitas, sebagaimana
+keragaman realitas tidak mengharuskan keragaman makna keberadaan. Melalui
+pembedaan tersebut, hubungan antara isytir=C4=81k ma=E2=80=98naw=C4=AB, a=
+=E1=B9=A3=C4=81lat al-wuj=C5=ABd, dan
+tasyk=C4=ABk al-wuj=C5=ABd dapat dibaca sebagai rangkaian yang bertumpu pad=
+a
+klarifikasi semantik tersebut.
+
+Klarifikasi itu juga memungkinkan pembacaan diagnostik atas satu persoalan
+yang jarang dibahas secara tersendiri: mengapa analisis metafisika dapat
+bekerja seolah-olah kuiditas yang fundamental, padahal hampir tidak ada
+orang yang secara tegas meyakini bahwa sesuatu selain keberadaan merupakan
+realitas. Artikel ini mengajukan bahwa jebakan tersebut terletak pada
+tingkat analisis, bukan pada tingkat keyakinan, dan bahwa =E1=B9=A2adr=C4=
+=81 memulai
+ontologinya dari klarifikasi univokalitas dan ekuivokalitas karena di
+sanalah jebakan itu dapat dikenali.
+
+Artikel ini membatasi diri pada klarifikasi semantik, mekanisme jebakan
+tersebut, dan jembatannya menuju ontologi. Doktrin-doktrin yang berdiri di
+atas fondasi itu, terutama al-=E1=B8=A5arakah al-jawhariyyah, tidak dibahas=
+ karena
+merupakan konsekuensi lanjutan dari isytir=C4=81k ma=E2=80=98naw=C4=AB dan =
+a=E1=B9=A3=C4=81lat al-wuj=C5=ABd,
+bukan bagian dari pokok persoalan yang diperiksa di sini.
+
+*2. Latar Historis Polemik Wujud dalam Metafisika Islam*
+
+*2.1. Tradisi Peripatetik dan persoalan wujud=E2=80=93m=C4=81hiyyah*
+
+Filsafat Peripatetik, terutama melalui pemikiran Ibn S=C4=ABn=C4=81, member=
+ikan
+fondasi penting bagi perkembangan metafisika Islam. Salah satu kontribusi
+utamanya adalah pembedaan antara wujud dan m=C4=81hiyyah. Wujud menjawab
+pertanyaan apakah sesuatu ada, sedangkan m=C4=81hiyyah menjawab pertanyaan
+apakah sesuatu itu. Pertanyaan tentang keberadaan tidak identik dengan
+pertanyaan tentang hakikat sesuatu.
+
+Ibn S=C4=ABn=C4=81 menempatkan konsep mawj=C5=ABd sebagai salah satu konsep=
+ primer yang
+tidak dapat didefinisikan melalui konsep lain yang lebih mendasar. Segala
+sesuatu yang dapat dipikirkan telah mengandaikan konsep keberadaan dalam
+pengertian tertentu. Ketika seseorang bertanya apakah sesuatu itu,
+pertanyaan tersebut telah mengandaikan bahwa sesuatu yang dibicarakan dapat
+dipahami sebagai objek pemikiran.=C2=B9
+
+Pembedaan tersebut memungkinkan analisis mengenai entitas-entitas yang
+berbeda. Manusia, pohon, batu, dan benda lainnya memiliki kuiditas yang
+berlainan. Namun, semuanya dapat dibicarakan sebagai sesuatu yang ada.
+Dengan demikian, terdapat kesamaan tertentu dalam predikasi keberadaan
+tanpa menghapus perbedaan esensial di antara berbagai entitas.
+
+Meskipun demikian, perkembangan tradisi Peripatetik setelah Ibn S=C4=ABn=C4=
+=81
+memperlihatkan perdebatan yang lebih kompleks mengenai hubungan antara
+konsep wujud dan realitas eksternal. Perlu dibedakan antara posisi Ibn S=C4=
+=ABn=C4=81
+sendiri, pengembangan para komentatornya, dan klasifikasi ontologis yang
+muncul dalam perdebatan filsafat Islam belakangan. Tidak tepat jika seluruh
+tradisi Peripatetik diseragamkan sebagai satu posisi yang tidak berubah.
+
+Dari sudut pandang rekonstruksi yang diajukan artikel ini, persoalan
+pentingnya adalah kemungkinan terjadinya pergeseran perhatian. Para filsuf
+dapat mengakui wujud sebagai konsep umum yang dipredikasikan kepada
+berbagai entitas, tetapi analisis mereka terhadap realitas tetap didominasi
+oleh perbedaan kuiditas. Dalam keadaan demikian, wujud berisiko
+diperlakukan sebagai konsep umum yang mengikuti identifikasi berbagai
+esensi, sedangkan realitas partikular seolah-olah lebih dahulu menjadi
+pusat penjelasan.
+
+Kritik tersebut tidak berarti bahwa Ibn S=C4=ABn=C4=81 secara sederhana men=
+ganut
+a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah. Justru Ibn S=C4=ABn=C4=81 mengakui pr=
+ioritas konseptual mawj=C5=ABd
+dan membedakan keberadaan eksternal dari hakikat sesuatu. Persoalan yang
+hendak diperiksa adalah apakah sebagian perkembangan Peripatetik kemudian
+telah mempertahankan konsekuensi ontologis dari pembedaan tersebut secara
+konsisten.
+
+Dengan demikian, kritik terhadap kecenderungan esensialis dalam tradisi
+Peripatetik harus ditempatkan sebagai persoalan interpretatif yang
+membutuhkan pembuktian tekstual, bukan sebagai kesimpulan historis yang
+dapat diberlakukan kepada seluruh filsuf Peripatetik.
+
+*2.2. Ibn =E2=80=98Arab=C4=AB dan kesatuan wujud*
+
+Tradisi metafisika Ibn =E2=80=98Arab=C4=AB mengembangkan pendekatan yang be=
+rbeda
+terhadap persoalan keberadaan. Dalam pemikiran ini, wujud hakiki secara
+mutlak adalah al-=E1=B8=A4aqq. Tuhan bukan salah satu entitas yang berada s=
+ejajar
+dengan entitas-entitas lain. Dia merupakan realitas yang tidak dibatasi
+oleh kategori keberadaan sebagaimana makhluk.
+
+Keragaman alam dipahami melalui konsep tajall=C4=AB, yaitu penyingkapan ata=
+u
+manifestasi diri al-=E1=B8=A4aqq melalui berbagai bentuk dan determinasi. A=
+lam
+tidak berdiri sebagai realitas yang sepenuhnya mandiri dari Tuhan. Namun,
+hal itu juga tidak berarti bahwa Tuhan dan alam dapat disamakan begitu saja
+sebagai satu benda atau satu entitas numerik.
+
+Dalam tradisi ini, hubungan antara al-=E1=B8=A4aqq dan alam harus dipahami =
+melalui
+pembedaan antara realitas wujud yang mutlak dan berbagai bentuk
+manifestasinya. Keragaman tidak meniadakan kesatuan, tetapi kesatuan juga
+tidak menghapus perbedaan pada tingkat manifestasi.
+
+Istilah wa=E1=B8=A5dat al-wuj=C5=ABd kemudian menjadi sebutan yang sangat b=
+erpengaruh
+dalam pembahasan tradisi Ibn =E2=80=98Arab=C4=AB. Namun, secara historis, i=
+stilah
+tersebut tidak dapat begitu saja diperlakukan sebagai istilah teknis yang
+secara eksplisit dirumuskan oleh Ibn =E2=80=98Arab=C4=AB sendiri. Literatur=
+ akademik
+menunjukkan bahwa istilah itu memperoleh bentuk dan penggunaan tertentu
+dalam perkembangan tradisi sesudahnya.=C2=B2
+
+Perbedaan antara tradisi Peripatetik dan tradisi metafisika Ibn =E2=80=98Ar=
+ab=C4=AB
+dengan demikian tidak cukup dirumuskan sebagai pertentangan antara wujud
+yang banyak dan wujud yang satu. Persoalan yang lebih mendasar menyangkut
+bagaimana hubungan antara realitas mutlak dan berbagai bentuk keberadaan
+dipahami.
+
+Tradisi Peripatetik mengembangkan analisis mengenai berbagai entitas dan
+hubungan wujud dengan m=C4=81hiyyah. Sementara itu, tradisi Ibn =E2=80=98Ar=
+ab=C4=AB
+menekankan kesatuan realitas hakiki dan keragaman manifestasi. Kedua
+pendekatan tersebut memiliki titik tekan yang berbeda dalam menjelaskan
+hubungan antara kesatuan dan keragaman.
+
+*2.3. Suhraward=C4=AB dan metafisika cahaya*
+
+Suhraward=C4=AB menghadirkan pendekatan lain melalui Hikmah Isyr=C4=81qiyya=
+h. Ia
+mengembangkan metafisika yang menjadikan cahaya (n=C5=ABr) sebagai prinsip
+fundamental dalam memahami struktur realitas. Realitas dijelaskan melalui
+hierarki cahaya, mulai dari Cahaya Segala Cahaya hingga berbagai tingkatan
+cahaya dan kegelapan.
+
+Dalam kerangka tersebut, Suhraward=C4=AB mengkritik kedudukan wujud sebagai
+realitas objektif yang dibedakan dari kuiditas. Konsep keberadaan dipandang
+sebagai sesuatu yang diperoleh melalui abstraksi mental, sedangkan realitas
+konkret dijelaskan melalui struktur cahaya. Dengan demikian, persoalan yang
+sebelumnya dirumuskan melalui hubungan wujud dan m=C4=81hiyyah dialihkan ke
+dalam kerangka ontologi cahaya. Perlu dicatat bahwa pembacaan atas
+Suhraward=C4=AB sebagai penolak realitas wujud itu lazim bersumber dari kri=
+tik
+=E1=B9=A2adrian terhadapnya, dan telah mendapat tanggapan dari sudut pandan=
+g
+Suhrawardian sendiri.=C2=B3
+
+Pendekatan Suhraward=C4=AB tidak tepat jika disederhanakan sebagai penggant=
+ian
+kata wujud dengan kata cahaya. Cahaya dalam metafisikanya bukan sekadar
+istilah alternatif, melainkan prinsip ontologis yang memiliki struktur,
+hierarki, dan karakteristik tersendiri. Cahaya menjelaskan intensitas,
+manifestasi, dan hubungan antartingkatan realitas.
+
+Namun, dari perspektif kritik yang dikembangkan artikel ini, muncul
+pertanyaan mendasar: apakah peralihan dari wujud menuju cahaya benar-benar
+menyelesaikan persoalan mengenai realitas keberadaan, atau justru
+memindahkan pusat persoalan ke prinsip lain yang juga membutuhkan
+penjelasan ontologis?
+
+Jika wujud dipandang hanya sebagai konsep mental, sedangkan cahaya
+dijadikan prinsip realitas, maka perlu dijelaskan mengapa cahaya memiliki
+status ontologis yang tidak diberikan kepada wujud. Pertanyaan berikutnya
+adalah apakah penjelasan tentang cahaya telah menjawab persoalan hubungan
+antara konsep dan realitas, atau hanya menyusun ulang persoalan tersebut
+dalam terminologi yang berbeda.
+
+Kritik ini tidak dimaksudkan untuk menyamakan a=E1=B9=A3=C4=81lat al-n=C5=
+=ABr dengan a=E1=B9=A3=C4=81lat
+al-m=C4=81hiyyah. Keduanya merupakan posisi yang berbeda dan harus dianalis=
+is
+berdasarkan teks serta struktur argumentasinya masing-masing. Kritik yang
+lebih tepat adalah bahwa metafisika cahaya tetap menghadapi persoalan
+tentang hubungan antara apa yang dipahami pikiran dan apa yang
+sungguh-sungguh menjadi realitas.
+
+*2.4. Mulla =E1=B9=A2adr=C4=81 dan perubahan titik berangkat*
+
+Mulla =E1=B9=A2adr=C4=81 mewarisi berbagai perdebatan tersebut, tetapi tida=
+k sekadar
+memilih salah satu posisi atau menggabungkan semuanya secara kompromistis.
+Ia mengubah titik berangkat persoalan dengan memberikan perhatian khusus
+pada perbedaan antara konsep wujud dan realitas wujud.
+
+Menurut =E1=B9=A2adr=C4=81, salah satu sumber kekeliruan metafisika adalah =
+kegagalan
+membedakan mafh=C5=ABm al-wuj=C5=ABd, yaitu konsep keberadaan yang dipahami=
+ pikiran,
+dari =E1=B8=A5aq=C4=ABqat al-wuj=C5=ABd, yaitu realitas keberadaan itu send=
+iri. Konsep wujud
+dapat dipahami dan dipredikasikan secara umum, tetapi realitas wujud tidak
+dapat direduksi menjadi konsep umum tersebut.
+
+Pembedaan ini memungkinkan =E1=B9=A2adr=C4=81 mengakui kesatuan makna wujud=
+ sekaligus
+menegaskan bahwa realitas wujud memiliki struktur ontologis yang tidak
+identik dengan konsep mentalnya. Dari sini berkembang gagasan a=E1=B9=A3=C4=
+=81lat
+al-wuj=C5=ABd dan tasyk=C4=ABk al-wuj=C5=ABd sebagai dua prinsip utama meta=
+fisikanya.=E2=81=B4
+
+Dengan demikian, posisi =E1=B9=A2adr=C4=81 bukan sekadar kompromi antara pl=
+uralitas
+Peripatetik dan kesatuan metafisika sufi. Ia membangun kerangka yang
+memungkinkan kesatuan dan keragaman dipahami pada tingkat yang berbeda.
+Kesatuan makna berada pada tingkat konseptual, sedangkan kesatuan dan
+keragaman realitas dijelaskan melalui struktur ontologis wujud.
+
+*3. Klarifikasi Semantik: Lafaz, Konsep, dan Realitas Wujud*
+
+Sebelum membahas kesatuan dan keragaman wujud, tiga tingkat pengertian
+harus dipisahkan. Ketiganya sering digunakan secara bergantian, padahal
+memiliki status yang berbeda.
+
+*3.1. Wujud sebagai lafaz*
+
+Secara kebahasaan, wuj=C5=ABd merupakan bentuk masdar dari akar kata Arab w=
+-j-d,
+yang memiliki medan makna antara lain menemukan, mendapati, dan memperoleh.
+Dalam perkembangan terminologi filsafat, wuj=C5=ABd digunakan untuk menunju=
+k
+keberadaan atau eksistensi.
+
+Dalam bahasa Indonesia, istilah yang lazim digunakan adalah ada dan
+keberadaan. Dalam bahasa Inggris, istilah yang digunakan antara lain being
+dan existence. Perbedaan bentuk kata dalam berbagai bahasa tidak dengan
+sendirinya menunjukkan perbedaan makna. Kata-kata tersebut dapat menunjuk
+kepada konsep yang sama meskipun memiliki asal-usul dan struktur kebahasaan
+berbeda.
+
+Sebaliknya, kesamaan bentuk kata juga tidak menjamin kesamaan makna. Satu
+lafaz dapat digunakan untuk menunjukkan beberapa pengertian yang berlainan.
+Karena itu, analisis etimologis harus dibedakan dari analisis terminologis.
+Etimologi menjelaskan asal-usul dan perkembangan pemakaian kata, sedangkan
+terminologi menjelaskan pengertian yang disepakati atau digunakan dalam
+suatu disiplin ilmu.
+
+Kekeliruan terjadi jika perbedaan lafaz dianggap sebagai bukti perbedaan
+realitas, atau kesamaan lafaz dianggap sebagai bukti kesatuan makna.
+
+*3.2. Wujud sebagai konsep mental*
+
+Wujud juga dapat dipahami sebagai konsep yang dibentuk atau ditangkap oleh
+akal. Ketika seseorang mengatakan bahwa meja ada, manusia ada, dan pohon
+ada, pikiran menggunakan konsep keberadaan untuk mengafirmasi ketiganya.
+
+Konsep tersebut bersifat umum karena dapat diterapkan kepada berbagai
+subjek yang berbeda. Meja tidak memiliki kuiditas yang sama dengan manusia,
+dan manusia tidak memiliki kuiditas yang sama dengan pohon. Namun, semuanya
+dapat dipahami melalui konsep bahwa masing-masing ada.
+
+Di sini harus dibedakan antara konsep mental tentang wujud dan realitas
+wujud yang menjadi rujukannya. Fakta bahwa konsep keberadaan berada dalam
+pikiran tidak berarti keberadaan yang ditunjuk oleh konsep tersebut juga
+hanya berada dalam pikiran.
+
+Pembedaan ini sangat penting. Jika konsep wujud dianggap identik dengan
+realitas wujud, maka keberadaan berisiko direduksi menjadi konstruksi
+intelektual. Sebaliknya, jika realitas wujud dipahami tanpa memperhatikan
+bagaimana konsepnya dibentuk dan digunakan, analisis metafisika dapat
+kehilangan ketelitian semantik.
+
+*3.3. Wujud sebagai realitas objektif*
+
+Pengertian ketiga adalah wujud sebagai realitas yang sungguh-sungguh
+terealisasi, bukan sekadar konsep yang terdapat dalam pikiran. Ketika
+seseorang menunjuk gelas di atas meja, ia tidak hanya mengenali konsep
+gelas. Ia mengakui bahwa sesuatu yang disebut gelas itu benar-benar ada.
+
+Pengenalan terhadap kuiditas gelas mengandaikan pengakuan bahwa objek
+tersebut memiliki aktualitas tertentu. Pertanyaan mengenai apakah benda itu
+gelas, kayu, logam, atau kaca merupakan pertanyaan mengenai hakikat dan
+karakteristiknya. Namun, sebelum berbagai karakteristik tersebut dapat
+dianalisis sebagai karakteristik suatu objek aktual, keberadaan objek itu
+telah diandaikan.
+
+Prioritas ini bukan urutan kronologis dalam aktivitas mental. Manusia tidak
+harus terlebih dahulu mengucapkan kata ada sebelum mengenali sebuah benda.
+Yang dimaksud adalah prioritas struktural: pengenalan terhadap sesuatu
+sebagai objek aktual mengandaikan afirmasi keberadaannya.
+
+Di sinilah perbedaan antara konsep dan realitas menjadi menentukan. Konsep
+keberadaan memang merupakan instrumen intelektual, tetapi realitas yang
+ditunjuknya tidak otomatis menjadi produk instrumen tersebut.
+
+*4. Isytir=C4=81k Laf=E1=BA=93=C4=AB dan Isytir=C4=81k Ma=E2=80=98naw=C4=AB=
+*
+
+Pembedaan antara lafaz, konsep, dan realitas membawa pembahasan kepada dua
+kategori semantik utama dalam persoalan wujud.
+
+*4.1. Isytir=C4=81k laf=E1=BA=93=C4=AB*
+
+Isytir=C4=81k laf=E1=BA=93=C4=AB adalah keadaan ketika satu lafaz digunakan=
+ untuk menunjukkan
+beberapa makna yang berbeda. Kesamaan yang terdapat di antara berbagai
+penggunaan tersebut hanya terletak pada bentuk lafaz, bukan pada kesatuan
+maknanya.
+
+Jika wujud dipahami secara ekuivokal, maka penyebutan wujud pada Tuhan,
+manusia, dan alam tidak mesti menunjuk kepada satu pengertian yang sama.
+Kata yang digunakan sama, tetapi makna yang dimaksudkan berbeda.
+
+Konsekuensinya cukup mendasar. Ketika seseorang mengatakan Tuhan ada dan
+manusia ada, kedua pernyataan itu tidak dapat langsung dipahami sebagai
+predikasi satu konsep keberadaan yang sama. Jika maknanya sepenuhnya
+berbeda, hubungan antara keberadaan Tuhan dan keberadaan manusia juga tidak
+dapat dijelaskan hanya melalui kesamaan istilah.
+
+Namun, perlu ditegaskan bahwa isytir=C4=81k laf=E1=BA=93=C4=AB tidak otomat=
+is membuktikan
+a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah. Ekuivokalitas merupakan tesis semanti=
+k, sedangkan
+a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah merupakan tesis ontologis. Hubungan ke=
+duanya memerlukan
+premis tambahan mengenai status realitas kuiditas dan keberadaan.
+Ekuivokalitas dapat membuka ruang bagi pendekatan yang menempatkan kuiditas
+sebagai pusat analisis, tetapi tidak dengan sendirinya membuktikan bahwa
+kuiditas merupakan realitas fundamental.
+
+*4.2. Isytir=C4=81k ma=E2=80=98naw=C4=AB*
+
+Isytir=C4=81k ma=E2=80=98naw=C4=AB berarti satu makna yang sama digunakan u=
+ntuk menunjukkan
+berbagai subjek yang berbeda. Dalam konteks wujud, keberadaan dipahami
+sebagai satu konsep yang dapat dipredikasikan kepada berbagai entitas.
+
+Ketika dikatakan bahwa Tuhan ada, manusia ada, dan alam ada, konsep
+keberadaan yang digunakan tidak berubah menjadi makna yang sepenuhnya
+berbeda. Ketiganya dapat dipahami melalui satu konsep wujud, meskipun
+realitas, modus, dan derajat keberadaannya tidak sama.
+
+Univokalitas ini tidak berarti bahwa Tuhan, manusia, dan alam memiliki
+hakikat yang sama. Ia juga tidak berarti bahwa seluruh entitas merupakan
+satu benda atau satu realitas numerik. Kesatuan makna tidak boleh
+dicampuradukkan dengan kesatuan objek yang dirujuk oleh makna tersebut.
+
+Perbedaan itu dapat dirumuskan secara sederhana. Kata manusia dapat
+dipredikasikan kepada banyak individu tanpa membuat seluruh individu
+menjadi satu manusia secara numerik. Demikian pula, konsep keberadaan dapat
+dipredikasikan kepada berbagai entitas tanpa membuat seluruh entitas
+menjadi satu objek yang identik.
+
+Namun, wujud memiliki kedudukan yang lebih mendasar daripada konsep-konsep
+umum lainnya. Ia bukan genus yang membagi realitas ke dalam
+spesies-spesies. Wujud tidak dapat diperlakukan sebagai kategori umum yang
+mempunyai anggota sebagaimana genus memiliki spesies. Karena itu,
+univokalitas wujud harus dipahami sebagai kesatuan makna, bukan sebagai
+kesamaan esensial dalam pengertian klasifikasi logis.
+
+*4.3. Kesatuan makna tidak identik dengan kesatuan realitas*
+
+Pembedaan ini menjadi kunci untuk membaca polemik metafisika Islam.
+Terdapat lima macam kesatuan yang tidak boleh dicampuradukkan.
+
+Pertama, kesatuan lafaz, yaitu penggunaan kata yang sama.
+
+Kedua, kesatuan makna, yaitu penggunaan satu konsep yang sama untuk
+berbagai subjek.
+
+Ketiga, kesatuan realitas, yaitu klaim ontologis mengenai satu realitas
+yang menjadi dasar keberadaan.
+
+Keempat, kesatuan numerik, yaitu satu entitas individual yang secara
+kuantitatif tidak terbilang banyak.
+
+Kelima, kesatuan hakikat atau prinsip, yaitu kesatuan pada tingkat
+fundamental yang memungkinkan adanya berbagai tingkatan atau manifestasi.
+
+Kesatuan makna wujud tidak otomatis menghasilkan kesatuan numerik realitas.
+Sebaliknya, keragaman entitas tidak otomatis membuktikan keragaman makna
+keberadaan.
+
+Kesalahan mencampuradukkan berbagai macam kesatuan tersebut dapat membuat
+perdebatan metafisika berlangsung tanpa titik temu. Satu pihak mungkin
+berbicara tentang kesatuan makna, sedangkan pihak lain berbicara tentang
+kesatuan realitas. Keduanya tampak berlawanan, padahal sebenarnya sedang
+membicarakan tingkat persoalan yang berbeda.
+
+*5. Prioritas Wujud dalam Pengenalan dan Predikasi*
+
+Klarifikasi semantik harus dilanjutkan dengan pemeriksaan terhadap struktur
+pengenalan manusia. Persoalan ini penting untuk menjelaskan mengapa wujud
+tidak dapat diperlakukan semata-mata sebagai label yang dilekatkan setelah
+pikiran mengenali kuiditas.
+
+*5.1. Pengenalan kuiditas mengandaikan keberadaan*
+
+Ketika seseorang melihat gelas, ia dapat mengenali bentuk, warna, bahan,
+ukuran, dan fungsi benda tersebut. Seluruh karakteristik itu merupakan
+bagian dari proses pengenalan terhadap kuiditas atau hakikat benda.
+
+Namun, pengenalan tersebut mengandaikan bahwa terdapat sesuatu yang menjadi
+objek pengenalan. Jika tidak ada sesuatu yang diakui sebagai objek aktual,
+tidak ada dasar untuk menyebutnya sebagai gelas yang berada di hadapan
+pengamat.
+
+Dengan demikian, pengenalan terhadap kuiditas sebagai karakteristik suatu
+objek aktual mengandaikan afirmasi keberadaan objek tersebut. Prioritas ini
+bersifat struktural dan ontologis, bukan urutan waktu dalam kesadaran.
+
+Pikiran dapat membayangkan gelas yang tidak pernah ada secara eksternal.
+Dalam kasus demikian, konsep gelas tetap memiliki keberadaan mental. Hal
+ini menunjukkan bahwa keberadaan mental dan keberadaan eksternal harus
+dibedakan, bukan bahwa keberadaan dapat direduksi menjadi konstruksi
+pikiran.
+
+*5.2. Predikasi satu dan banyak mengandaikan keberadaan*
+
+Argumen yang sama dapat diterapkan pada persoalan kesatuan dan keragaman.
+Sebelum mengatakan bahwa sesuatu itu satu atau banyak, kita telah
+mengandaikan bahwa sesuatu yang dibicarakan memiliki keberadaan dalam
+pengertian tertentu.
+
+Pernyataan bahwa ada satu pohon dan ada banyak pohon sama-sama mengandaikan
+keberadaan pohon. Predikasi satu atau banyak tidak menciptakan keberadaan
+objek yang dibicarakan. Ia menjelaskan kuantitas atau struktur objek yang
+sudah diandaikan ada.
+
+Secara argumentatif, hubungan tersebut dapat dirumuskan sebagai berikut.
+
+   1. Setiap predikasi mengenai satu atau banyak sesuatu mengandaikan
+   adanya sesuatu yang menjadi subjek predikasi.
+   2. Pengenalan terhadap kuiditas sebagai kuiditas suatu objek aktual
+   mengandaikan afirmasi keberadaan objek tersebut.
+   3. Dengan demikian, keberadaan merupakan prasyarat struktural bagi
+   pengenalan dan predikasi mengenai kuiditas, kesatuan, maupun keragaman.
+
+Konklusi ini tidak berarti bahwa wujud sama sekali tidak dapat dibicarakan
+sebagai satu atau banyak. Mulla =E1=B9=A2adr=C4=81 sendiri mengembangkan pe=
+mbahasan
+mengenai kesatuan dan keragaman wujud. Maksudnya adalah bahwa kesatuan dan
+keragaman tidak boleh diperlakukan sebagai prinsip yang lebih dasar
+daripada afirmasi keberadaan.
+
+Dengan kata lain, kita tidak dapat menjelaskan keberadaan hanya melalui
+kategori satu dan banyak, seolah-olah kategori tersebut lebih dahulu
+menentukan apakah sesuatu ada. Justru kategori satu dan banyak memperoleh
+penerapan setelah keberadaan sesuatu diakui.
+
+Perlu ditegaskan apa yang ditetapkan argumen ini dan apa yang belum.
+Argumen ini menetapkan prioritas afirmasi keberadaan atas pengenalan dan
+predikasi. Ia belum menetapkan bahwa keberadaan itu sendiri merupakan
+prinsip realitas yang berdiri tersendiri dan bukan sekadar keadaan kuiditas
+yang terealisasi. Langkah kedua itu memerlukan argumen ontologis
+tersendiri, yang dibahas pada bagian 8.
+
+*5.3. Batas argumen prioritas epistemologis*
+
+Argumen mengenai prioritas keberadaan dalam pengenalan tidak boleh langsung
+dianggap sebagai bukti final a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Prioritas e=
+pistemologis dan
+prioritas ontologis merupakan dua persoalan yang berbeda.
+
+Bahwa konsep keberadaan diperlukan dalam setiap pengenalan tidak dengan
+sendirinya membuktikan bahwa realitas keberadaan merupakan prinsip
+fundamental di luar pikiran. Untuk sampai pada kesimpulan tersebut,
+diperlukan argumen tambahan yang menunjukkan bahwa keberadaan bukan hanya
+konsep primer, melainkan realitas yang menjadi dasar aktualitas segala
+sesuatu.
+
+Pembedaan ini justru memperkuat argumentasi. Artikel ini tidak menyamakan
+kebutuhan konseptual terhadap wujud dengan realitas objektif wujud. Ia
+menunjukkan bahwa prioritas konseptual merupakan pintu masuk untuk menguji
+status ontologisnya, bukan pengganti bagi pembuktian ontologis.
+
+*6. Mulla =E1=B9=A2adr=C4=81 dan Rekonstruksi Semantik Wujud*
+
+*6.1. Pembedaan konsep dan realitas wujud*
+
+Salah satu kontribusi penting Mulla =E1=B9=A2adr=C4=81 adalah penegasan bah=
+wa konsep
+wujud harus dibedakan dari realitas wujud. Konsep keberadaan dapat
+ditangkap oleh akal dan diterapkan kepada berbagai entitas. Namun, realitas
+keberadaan tidak identik dengan konsep umum yang digunakan pikiran untuk
+memahaminya.
+
+Dalam Kit=C4=81b al-Mash=C4=81=E2=80=98ir, =E1=B9=A2adr=C4=81 membahas wuju=
+d dari beberapa sudut pandang,
+termasuk realitas konkret, kuiditas, konsep, dan individualitas aktualnya.
+Pembedaan ini memperlihatkan bahwa wujud tidak dapat dibicarakan secara
+tepat tanpa memperhatikan tingkat pengertian yang sedang digunakan.=E2=81=
+=B5
+
+Dalam konteks tersebut, konsep wujud bersifat umum dan dapat dipredikasikan
+kepada berbagai subjek. Sebaliknya, realitas wujud tidak dapat dipahami
+sebagai konsep universal yang sekadar berada di dalam pikiran. Ia merupakan
+prinsip aktualitas yang menjadikan sesuatu benar-benar ada.
+
+Karena itu, pernyataan bahwa konsep wujud bersifat mental tidak dapat
+dijadikan alasan untuk menyimpulkan bahwa realitas wujud juga bersifat
+mental. Yang berada dalam pikiran adalah representasi atau pemahaman
+mengenai wujud, bukan realitas eksternal yang direpresentasikan.
+
+*6.2. Univokalitas sebagai dasar predikasi*
+
+Dalam kerangka tersebut, isytir=C4=81k ma=E2=80=98naw=C4=AB menjadi sangat =
+penting. Wujud
+memiliki satu makna konseptual yang dapat diterapkan kepada berbagai
+entitas. Kesamaan makna ini memungkinkan pernyataan mengenai keberadaan
+Tuhan, manusia, dan alam dipahami dalam satu medan konseptual.
+
+Namun, kesamaan makna tersebut tidak mengharuskan kesamaan derajat atau
+modus realitas. Tuhan tidak memiliki modus keberadaan yang sama dengan
+manusia. Manusia tidak memiliki modus keberadaan yang sama dengan benda
+mati. Kesatuan konsep tidak menghapus perbedaan ontologis.
+
+Di sinilah univokalitas harus dibedakan dari predikasi yang sama rata. Satu
+konsep dapat diterapkan kepada berbagai subjek, tetapi penerapannya tidak
+harus menunjukkan kesetaraan dalam intensitas, prioritas, kesempurnaan,
+atau ketergantungan.
+
+Dengan demikian, univokalitas wujud tidak berarti bahwa wujud Tuhan dan
+wujud makhluk memiliki derajat yang sama. Ia hanya menegaskan bahwa konsep
+keberadaan yang digunakan untuk membicarakan keduanya tidak sepenuhnya
+berbeda makna.
+
+*6.3. Univokalitas bukan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd*
+
+Satu hal yang harus ditegaskan adalah bahwa isytir=C4=81k ma=E2=80=98naw=C4=
+=AB tidak identik
+dengan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Univokalitas merupakan tesis sema=
+ntik tentang
+kesatuan makna, sedangkan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd merupakan tesis=
+ ontologis
+mengenai realitas fundamental keberadaan.
+
+Seseorang dapat menerima bahwa wujud memiliki satu makna yang sama, tetapi
+masih harus menjelaskan apakah realitas wujud atau kuiditas yang secara
+fundamental menjadi dasar keberadaan sesuatu.
+
+Sebaliknya, pembahasan mengenai realitas fundamental wujud membutuhkan
+kejelasan mengenai apa yang dimaksud dengan wujud. Jika konsep wujud
+sendiri diperlakukan sebagai ekuivokal tanpa penjelasan lebih lanjut, maka
+hubungan antara berbagai bentuk keberadaan menjadi sulit dirumuskan.
+
+Dengan demikian, univokalitas menyediakan landasan semantik bagi pembahasan
+ontologis, tetapi tidak menggantikan argumen ontologis itu sendiri. A=E1=B9=
+=A3=C4=81lat
+al-wuj=C5=ABd memerlukan pembuktian yang lebih jauh mengenai hubungan antar=
+a
+wujud dan m=C4=81hiyyah.
+
+*7. Mekanisme Jebakan: Mengapa Analisis Terjatuh pada Kecenderungan A=E1=B9=
+=A3=C4=81lat
+al-M=C4=81hiyyah*
+
+Klarifikasi semantik di atas memunculkan pertanyaan diagnostik. Hampir
+tidak ada orang yang secara tegas meyakini bahwa sesuatu selain keberadaan
+merupakan realitas. Namun, analisis metafisika sering berjalan seolah-olah
+kuiditas yang fundamental dan wujud hanya menyusul sebagai label. Bagian
+ini tidak bermaksud membuktikan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Tujuanny=
+a menjelaskan di
+mana kesalahan analisis itu terjadi dan mengapa ia sulit dikenali.
+
+*7.1. Keyakinan praktis dan kerangka analisis*
+
+Dalam praktik pengenalan, setiap orang memperlakukan keberadaan sebagai
+sesuatu yang nyata. Tidak ada orang yang menganggap gelas fiktif sama
+nyatanya dengan gelas di atas meja. Membedakan keduanya berarti sudah
+mengandaikan bahwa keberadaan adalah perkara realitas, bukan sekadar
+perkara konsep.
+
+Pernyataan ini adalah klaim tentang praktik pengenalan, bukan bukti
+ontologis. Ia tidak menggantikan argumen yang dibahas pada bagian 5 dan 8.
+Fungsinya terbatas: menunjukkan bahwa yang perlu dijelaskan bukan keyakinan
+orang, melainkan mengapa kerangka analisis mereka menyimpang dari
+pengandaian praktis yang sebenarnya mereka pakai.
+
+*7.2. Kuiditas hadir lebih dahulu dalam analisis*
+
+Dalam analisis mental, yang pertama tampak adalah kuiditas, yaitu apa
+sesuatu itu. Hanya kuiditas yang dapat didefinisikan, dibedakan dari yang
+lain, dan diklasifikasikan. Manusia, pohon, dan batu dikenali melalui
+perbedaan kuiditasnya.
+
+Wujud tidak memiliki isi kuidditatif semacam itu. Ia tidak dapat
+didefinisikan melalui genus dan diferensia, dan tidak membedakan satu hal
+dari hal lain. Karena itu, dalam analisis yang berpusat pada definisi dan
+klasifikasi, wujud tampak kosong dan sekunder. Kesan ini muncul dari cara
+analisis bekerja, bukan dari keadaan realitas.
+
+*7.3. Penyeberangan dari sifat konseptual ke status ontologis*
+
+Konsep wujud adalah konsep yang paling umum dan paling tipis isinya. Karena
+sifat-sifat itu, ia mudah diperlakukan sebagai predikat tambahan yang
+dikenakan setelah kuiditas dikenali. Di sini terjadi penyeberangan: sifat
+konseptual wujud (umum, abstrak, tanpa definisi) dibawa menjadi status
+ontologisnya (tambahan, sekunder, tidak mandiri).
+
+Penyeberangan inilah yang oleh =E1=B9=A2adr=C4=81 dirumuskan sebagai kegaga=
+lan
+membedakan mafh=C5=ABm al-wuj=C5=ABd dari =E1=B8=A5aq=C4=ABqat al-wuj=C5=AB=
+d (bagian 6.1). Bahwa sebuah
+konsep tipis dan umum tidak berarti realitas yang dirujuknya tipis dan
+sekunder. Kesimpulan semacam itu hanya muncul jika konsep dan realitas
+tidak dibedakan.
+
+*7.4. Peran ekuivokalitas*
+
+Penyeberangan tersebut menjadi lebih mulus jika wujud dibaca secara
+ekuivokal. Jika kata wuj=C5=ABd pada berbagai subjek menunjuk makna yang
+berbeda, tidak ada alasan semantik untuk mencari satu realitas di balik
+kata itu. Yang tersisa hanyalah kuiditas-kuiditas yang berlainan, dan wujud
+menjadi sebutan yang menyertai masing-masing.
+
+Sesuai bagian 4.1, ekuivokalitas tidak membuktikan a=E1=B9=A3=C4=81lat al-m=
+=C4=81hiyyah. Ia
+hanya menghilangkan hambatan yang seharusnya menghentikan penyeberangan di
+atas. Sebaliknya, univokalitas menutup jalan itu. Jika satu makna yang sama
+dipredikasikan kepada Tuhan, manusia, dan alam, maka pertanyaan tentang apa
+yang dirujuk oleh makna itu tidak dapat dihindari, dan pertanyaan tersebut
+tidak dapat dijawab hanya dengan menunjuk kuiditas-kuiditas yang berbeda.
+
+Di sinilah letak alasan mengapa =E1=B9=A2adr=C4=81 memulai ontologinya dari=
+ klarifikasi
+univokalitas dan ekuivokalitas. Klarifikasi itu bukan pendahuluan
+terminologis. Ia adalah langkah yang memaksa persoalan referensi wujud
+muncul ke permukaan.
+
+*7.5. Jebakan pada tingkat analisis, bukan keyakinan*
+
+Dengan demikian, ada dua tingkat yang harus dibedakan. Pada tingkat
+keyakinan praktis, wujud diperlakukan sebagai yang nyata. Pada tingkat
+kerangka analisis, kuiditas diperlakukan sebagai titik berangkat
+penjelasan. Jebakan terjadi karena tingkat kedua bekerja tanpa disadari
+menyimpang dari tingkat pertama.
+
+Kritik =E1=B9=A2adrian, dibaca dengan cara ini, bukan tuduhan bahwa lawan-l=
+awannya
+meyakini a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah. Kritik itu menunjuk bahwa ke=
+rangka analisis
+yang berpusat pada kuiditas, ditambah ketidaktegasan membedakan lafaz,
+konsep, dan realitas, menghasilkan kesimpulan yang bertentangan dengan
+pengandaian praktis para penganutnya sendiri. Ini menjelaskan salah satu
+sebab mengapa perdebatan tentang wujud sulit berakhir: kesalahan terjadi
+pada tahap yang tidak lazim diperiksa.
+
+*8. A=E1=B9=A3=C4=81lat al-Wuj=C5=ABd: Jembatan dari Kesatuan Makna ke Real=
+itas Fundamental*
+
+A=E1=B9=A3=C4=81lat al-wuj=C5=ABd menyatakan bahwa wujud, bukan m=C4=81hiyy=
+ah, merupakan realitas
+fundamental. Segala sesuatu menjadi aktual karena keberadaannya, sedangkan
+kuiditas merupakan cara pikiran memahami dan membatasi sesuatu yang ada.
+
+Pembedaan ini menjadi penting karena sesuatu dapat dipahami dari segi
+hakikatnya tanpa harus dipastikan keberadaan eksternalnya. Manusia dapat
+memahami konsep burung phoenix atau lingkaran persegi, tetapi kemampuan
+memahami kuiditas tersebut tidak membuktikan bahwa objeknya memiliki
+realitas eksternal. Definisi pohon tidak membuat pohon hadir dalam
+realitas. Pernyataan ini tidak berarti kuiditas tidak berfungsi. Kuiditas
+tetap penting dalam pengenalan, klasifikasi, dan penjelasan perbedaan
+antarbenda, tetapi fungsi konseptual itu tidak menjadikannya prinsip yang
+membuat sesuatu benar-benar ada.
+
+Dengan demikian, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd mengubah orientasi anali=
+sis. Realitas
+tidak lagi dijelaskan seolah-olah pertama-tama terdiri atas berbagai
+kuiditas yang kemudian memperoleh label keberadaan. Keberadaan merupakan
+prinsip aktualitas, sedangkan kuiditas merupakan determinasi konseptual
+yang memungkinkan pikiran mengenali keragaman. Koreksi ini berkesesuaian
+dengan diagnosis pada bagian 7: ia mengembalikan kerangka analisis kepada
+pengandaian praktis yang sebenarnya sudah dipakai.
+
+A=E1=B9=A3=C4=81lat al-wuj=C5=ABd menjawab persoalan yang tidak dapat disel=
+esaikan hanya
+melalui klarifikasi semantik. Univokalitas menjelaskan bagaimana konsep
+wujud dapat digunakan secara konsisten, sedangkan a=E1=B9=A3=C4=81lat al-wu=
+j=C5=ABd
+menjelaskan status realitas yang dirujuk oleh konsep tersebut.
+
+*9. Tasyk=C4=ABk al-Wuj=C5=ABd: Univokalitas dan Keragaman Realitas*
+
+Jika wujud merupakan realitas fundamental dan maknanya satu, muncul
+pertanyaan: bagaimana menjelaskan keragaman yang nyata? Apakah manusia,
+hewan, tumbuhan, dan benda mati harus dipahami sebagai realitas yang
+identik?
+
+Mulla =E1=B9=A2adr=C4=81 menjawab melalui tasyk=C4=ABk al-wuj=C5=ABd, yaitu=
+ gradasi atau modulasi
+keberadaan. Wujud merupakan satu realitas yang memiliki tingkatan,
+intensitas, dan kesempurnaan yang berbeda. Kesatuan wujud tidak berarti
+keseragaman seluruh entitas, dan keragaman tidak harus dijelaskan melalui
+keberadaan yang sepenuhnya terpisah satu sama lain. Dalam metafisika
+=E1=B9=A2adrian, wujud bukan genus yang memiliki anggota dengan sifat-sifat
+tambahan. Perbedaan antartingkatnya memiliki dasar dalam realitas, bukan
+hanya dalam konsep.=E2=81=B6
+
+Di sini tampak hubungan antara isytir=C4=81k ma=E2=80=98naw=C4=AB dan tasyk=
+=C4=ABk al-wuj=C5=ABd.
+Univokalitas menjelaskan kesatuan makna wujud, sedangkan tasyk=C4=ABk
+menjelaskan keragaman realitas wujud. Keduanya tidak boleh disamakan,
+tetapi juga tidak dapat dipisahkan.
+
+Pada titik ini muncul keberatan yang wajar: jika wujud bertingkat, apakah
+maknanya masih dapat dikatakan satu? Jawabannya terletak pada pembedaan
+tingkat persoalan yang telah dirumuskan di atas. Univokalitas berlaku pada
+tingkat makna, sedangkan tasyk=C4=ABk berlaku pada tingkat realitas yang di=
+rujuk
+makna itu. Perbedaan antartingkat wujud tidak berupa perbedaan makna,
+melainkan perbedaan intensitas, kesempurnaan, dan ketergantungan. Bahkan
+sebaliknya, tasyk=C4=ABk mengandaikan univokalitas. Tingkat-tingkat yang be=
+rbeda
+hanya dapat dibandingkan sebagai lebih kuat atau lebih lemah, lebih mandiri
+atau lebih bergantung, jika yang dibandingkan adalah satu hal yang sama
+dalam kadar yang berbeda. Jika makna wujud pada setiap tingkat sepenuhnya
+berbeda, tidak ada dasar untuk menyebut satu tingkat sebagai tingkat yang
+lebih sempurna dari wujud yang sama. Dalam hal ini perbedaan tingkat justru
+tidak dapat lagi dinyatakan sebagai perbedaan tingkat.
+
+Kesatuan makna tidak menghapus keragaman realitas. Sebaliknya, keragaman
+realitas tidak membatalkan kesatuan makna.
+
+*10. Rekonstruksi Akar Polemik: Dari Persoalan Makna Menuju Persoalan
+Realitas*
+
+Berdasarkan pembahasan sebelumnya, polemik metafisika mengenai kesatuan dan
+keragaman wujud dapat direkonstruksi melalui beberapa tingkat persoalan.
+
+Pertama, terdapat persoalan kebahasaan. Lafaz wuj=C5=ABd digunakan untuk
+menunjuk berbagai bentuk keberadaan. Namun, kesamaan lafaz tidak otomatis
+menjamin kesatuan makna. Karena itu, analisis harus menentukan apakah wujud
+bersifat ekuivokal atau univokal.
+
+Kedua, terdapat persoalan konseptual. Wujud sebagai konsep mental dapat
+diterapkan kepada berbagai subjek. Namun, konsep tersebut harus dibedakan
+dari realitas objektif yang ditunjuknya. Kegagalan membedakan keduanya
+dapat menyebabkan realitas keberadaan direduksi menjadi konstruksi pikiran.
+
+Ketiga, terdapat persoalan epistemologis. Pengenalan terhadap kuiditas
+sebagai hakikat suatu objek aktual dan predikasi satu atau banyak
+mengandaikan afirmasi keberadaan. Dengan demikian, wujud memiliki prioritas
+struktural dalam pengenalan dan predikasi.
+
+Keempat, terdapat persoalan ontologis. Setelah makna wujud diperjelas dan
+konsepnya dibedakan dari realitasnya, pertanyaan berikutnya adalah apakah
+wujud atau m=C4=81hiyyah yang merupakan realitas fundamental.
+
+Kelima, terdapat persoalan mengenai struktur realitas. Jika wujud merupakan
+prinsip fundamental, bagaimana menjelaskan kesatuan dan keragaman? Mulla
+=E1=B9=A2adr=C4=81 menjawabnya melalui tasyk=C4=ABk al-wuj=C5=ABd.
+
+Rekonstruksi ini menunjukkan bahwa perdebatan mengenai kesatuan dan
+keragaman tidak seharusnya langsung dimulai dari pertanyaan apakah wujud
+itu satu atau banyak. Pertanyaan tersebut harus didahului oleh penentuan
+mengenai wujud dalam pengertian apa yang sedang dibicarakan.
+
+Jika yang dimaksud adalah lafaz, persoalannya adalah kesamaan atau
+perbedaan penggunaan kata. Jika yang dimaksud adalah konsep, persoalannya
+adalah kesatuan atau keragaman makna. Jika yang dimaksud adalah realitas,
+persoalannya adalah struktur ontologis keberadaan.
+
+Rekonstruksi ini juga membantu menjelaskan mengapa persoalan tersebut sulit
+dikenali. Sebagaimana diuraikan pada bagian 7, kecenderungan analisis untuk
+berangkat dari kuiditas dapat berlangsung tanpa disadari, sehingga
+persoalan semantik dan konseptual tidak tampak sebagai persoalan tersendiri=
+.
+
+Pemisahan tersebut tidak menghilangkan seluruh perbedaan antara berbagai
+tradisi metafisika. Perbedaan mengenai hubungan Tuhan dan alam, status
+kuiditas, realitas cahaya, dan struktur eksistensi tetap membutuhkan
+analisis tersendiri. Namun, pemisahan tersebut dapat mencegah terjadinya
+perdebatan yang sesungguhnya muncul karena para pemikir menggunakan istilah
+yang sama untuk tingkat persoalan yang berbeda.
+
+Dengan demikian, kontribusi rekonstruksi ini bukan klaim bahwa seluruh
+polemik metafisika Islam telah selesai. Klaim yang lebih terukur adalah
+bahwa salah satu akar konseptual polemik tersebut dapat diidentifikasi
+melalui pembedaan antara lafaz, konsep, dan realitas wujud.
+
+*11. State of the Art, Research Gap, dan Kebaruan Penelitian*
+
+Kajian mengenai metafisika Mulla =E1=B9=A2adr=C4=81 telah berkembang dalam =
+berbagai
+arah. Fazlur Rahman membahas struktur filsafat =E1=B9=A2adrian, terutama hu=
+bungan
+antara wujud, pengetahuan, dan gerak. Seyyed Hossein Nasr menempatkan
+pemikiran =E1=B9=A2adr=C4=81 dalam sejarah intelektual dan tradisi hikmah I=
+slam. Ibrahim
+Kalin membahas hubungan antara konsep dan realitas wujud dalam kerangka
+a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Sajjad H. Rizvi secara khusus mengkaji t=
+ashk=C4=ABk al-wuj=C5=ABd
+sebagai prinsip yang menjelaskan kesatuan dan keragaman dalam metafisika
+=E1=B9=A2adrian.=E2=81=B7
+
+Kajian mengenai Ibn S=C4=ABn=C4=81 juga telah menjelaskan status konsep keb=
+eradaan
+sebagai konsep primer, hubungan wujud dengan m=C4=81hiyyah, serta perbedaan
+antara keberadaan mental dan eksternal. Kajian mengenai Suhraward=C4=AB tel=
+ah
+menguraikan kritiknya terhadap metafisika Peripatetik dan pengembangan
+ontologi cahaya. Sementara itu, kajian tentang Ibn =E2=80=98Arab=C4=AB tela=
+h menunjukkan
+kompleksitas hubungan antara kesatuan wujud, tajall=C4=AB, dan perbedaan an=
+tara
+al-=E1=B8=A4aqq dan alam.=E2=81=B8
+
+Berdasarkan literatur tersebut, penelitian ini tidak mengklaim bahwa
+pembahasan mengenai univokalitas wujud belum pernah dilakukan.
+Univokalitas, pembedaan konsep dan realitas, serta gradasi keberadaan telah
+menjadi bagian dari kajian filsafat Islam dan studi khusus tentang Mulla
+=E1=B9=A2adr=C4=81.
+
+Kesenjangan penelitian yang hendak diisi terletak pada cara menempatkan
+persoalan semantik tersebut dalam rekonstruksi historis dan argumentatif
+atas polemik kesatuan dan keragaman wujud. Pembahasan mengenai isytir=C4=81=
+k
+ma=E2=80=98naw=C4=AB kerap ditempatkan sebagai salah satu doktrin dalam sis=
+tem =E1=B9=A2adrian,
+tetapi relevansinya sebagai pintu masuk untuk mengidentifikasi akar
+konseptual pertentangan antara tradisi Peripatetik, metafisika Ibn =E2=80=
+=98Arab=C4=AB,
+dan Hikmah Isyr=C4=81qiyyah masih perlu disusun secara lebih sistematis.
+
+Penelitian ini menawarkan tiga bentuk kebaruan.
+
+Pertama, kebaruan konseptual, yaitu menempatkan pembedaan antara lafaz,
+konsep mental, dan realitas objektif sebagai kerangka untuk membaca
+persoalan wujud. Dengan demikian, pertanyaan mengenai univokalitas dan
+ekuivokalitas tidak diperlakukan sebagai persoalan bahasa yang terpisah
+dari metafisika.
+
+Kedua, kebaruan argumentatif, yaitu mengembangkan hubungan antara prioritas
+wujud dalam pengenalan dan predikasi dengan persoalan status ontologisnya.
+Argumen bahwa pengenalan kuiditas dan predikasi satu atau banyak
+mengandaikan afirmasi keberadaan digunakan untuk menunjukkan mengapa wujud
+tidak dapat begitu saja diperlakukan sebagai label yang muncul setelah
+identifikasi kuiditas. Argumen tersebut tidak dianggap sebagai bukti final
+a=E1=B9=A3=C4=81lat al-wuj=C5=ABd, tetapi sebagai dasar untuk menguji konse=
+kuensi
+ontologisnya.
+
+Ketiga, kebaruan historis-hermeneutis, yaitu membaca kembali polemik
+Peripatetik, tradisi Ibn =E2=80=98Arab=C4=AB, dan Suhraward=C4=AB melalui p=
+ersoalan yang
+lebih mendasar: apakah perbedaan mereka menyangkut lafaz, makna, konsep,
+atau realitas wujud? Melalui kerangka tersebut, posisi Mulla =E1=B9=A2adr=
+=C4=81 dipahami
+sebagai rekonstruksi atas struktur persoalan, bukan sekadar kompromi antara
+berbagai mazhab pemikiran.
+
+Selain ketiganya, penelitian ini mengajukan pembacaan diagnostik pada
+bagian 7, yaitu penjelasan tentang mekanisme yang membuat analisis
+metafisika terjebak dalam kecenderungan a=E1=B9=A3=C4=81lat al-m=C4=81hiyya=
+h tanpa keyakinan
+yang tegas terhadapnya. Pembacaan ini menempatkan alasan =E1=B9=A2adr=C4=81=
+ memulai
+ontologinya dari klarifikasi univokalitas dan ekuivokalitas sebagai langkah
+yang menjawab persoalan nyata dalam kerangka analisis, bukan sekadar urutan
+penyajian.
+
+*12. Metode Penelitian*
+
+Penelitian ini menggunakan metode kualitatif dengan pendekatan filosofis,
+historis, dan analitis-konseptual. Pendekatan filosofis digunakan untuk
+menguji konsistensi argumentasi mengenai wujud, m=C4=81hiyyah, kesatuan mak=
+na,
+dan realitas keberadaan. Pendekatan historis digunakan untuk menempatkan
+perdebatan tersebut dalam perkembangan filsafat Islam, khususnya tradisi
+Peripatetik, metafisika Ibn =E2=80=98Arab=C4=AB, Hikmah Isyr=C4=81qiyyah, d=
+an Hikmah
+Muta=E2=80=98=C4=81liyah.
+
+Sumber primer yang menjadi rujukan adalah karya-karya Ibn S=C4=ABn=C4=81, S=
+uhraward=C4=AB,
+Ibn =E2=80=98Arab=C4=AB, dan Mulla =E1=B9=A2adr=C4=81, yaitu al-Shif=C4=81=
+=E2=80=99: al-Il=C4=81hiyy=C4=81t, =E1=B8=A4ikmat
+al-Ishr=C4=81q, al-Fut=C5=AB=E1=B8=A5=C4=81t al-Makkiyyah dan Fu=E1=B9=A3=
+=C5=AB=E1=B9=A3 al-=E1=B8=A4ikam, serta al-=E1=B8=A4ikmah
+al-muta=E2=80=98=C4=81liyah f=C4=AB al-asf=C4=81r al-=E2=80=98aqliyyah al-a=
+rba=E2=80=98ah dan Kit=C4=81b al-Mash=C4=81=E2=80=98ir.
+Karena artikel ini bersifat rekonstruksi konseptual, pembacaan atas
+teks-teks tersebut bersandar pada kajian sekunder yang otoritatif, dan
+klaim tekstual yang spesifik dirujuk kepada kajian tersebut sebagaimana
+tercantum dalam catatan kaki.
+
+Analisis dilakukan melalui lima tahap. Pertama, identifikasi penggunaan
+istilah wujud dan hubungannya dengan konsep serta realitas. Kedua, analisis
+semantik atas isytir=C4=81k laf=E1=BA=93=C4=AB dan isytir=C4=81k ma=E2=80=
+=98naw=C4=AB. Ketiga, rekonstruksi
+argumen mengenai prioritas keberadaan dalam pengenalan dan predikasi.
+Keempat, diagnosis atas mekanisme kesalahan analisis yang melahirkan
+kecenderungan a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah. Kelima, analisis hubung=
+an antara
+univokalitas, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd, dan tasyk=C4=ABk al-wuj=C5=
+=ABd.
+
+Penelitian ini tidak bermaksud menyamakan seluruh tradisi metafisika yang
+dibahas. Setiap posisi ditempatkan sesuai dengan karakter argumentasi dan
+konteks historisnya. Dengan demikian, kritik terhadap suatu tradisi tidak
+dibangun melalui penyederhanaan doktrin, tetapi melalui pemeriksaan
+terhadap asumsi semantik dan ontologis yang mendasarinya.
+
+*13. Implikasi Filosofis*
+
+Rekonstruksi ini memiliki beberapa implikasi bagi kajian metafisika.
+
+Pertama, penelitian ini menegaskan pentingnya pembedaan antara persoalan
+semantik dan ontologis. Kesamaan makna tidak otomatis membuktikan kesatuan
+realitas, sebagaimana perbedaan realitas tidak otomatis menunjukkan
+perbedaan makna. Pembedaan ini dapat membantu menghindari kekeliruan
+kategoris dalam pembahasan metafisika.
+
+Kedua, penelitian ini menunjukkan bahwa konsep keberadaan memiliki
+kedudukan fundamental dalam struktur pengenalan. Ketika seseorang mengenali
+sesuatu sebagai objek aktual, ia telah mengandaikan keberadaan objek
+tersebut. Implikasi ini tidak menghapus peran kuiditas, tetapi
+menempatkannya dalam hubungan yang lebih tepat dengan aktualitas.
+
+Ketiga, penelitian ini memperjelas hubungan antara isytir=C4=81k ma=E2=80=
+=98naw=C4=AB dan
+a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Univokalitas menyediakan dasar konseptua=
+l untuk
+membicarakan keberadaan secara konsisten, sedangkan a=E1=B9=A3=C4=81lat al-=
+wuj=C5=ABd
+menjelaskan bahwa keberadaan merupakan realitas fundamental. Pembedaan ini
+penting agar tesis semantik tidak secara keliru dianggap sebagai bukti
+ontologis.
+
+Keempat, penelitian ini memperlihatkan bahwa tasyk=C4=ABk al-wuj=C5=ABd buk=
+an
+penolakan terhadap univokalitas. Gradasi justru mengandaikan satu makna
+keberadaan yang diterapkan kepada berbagai realitas yang memiliki tingkat
+dan intensitas berbeda. Kesatuan makna dan keragaman realitas dapat
+dipahami secara bersamaan tanpa harus mereduksi salah satunya.
+
+Kelima, penelitian ini memberikan dasar diagnostik untuk menilai perdebatan
+tentang wujud. Kecenderungan esensialis tidak harus dibaca sebagai
+keyakinan yang dianut secara tegas oleh suatu mazhab. Ia dapat muncul
+sebagai akibat kerangka analisis yang berpusat pada kuiditas dan tidak
+membedakan lafaz, konsep, dan realitas. Dengan demikian, kritik terhadap
+suatu posisi dapat diarahkan pada kerangka analisisnya tanpa menisbatkan
+kepada penganutnya keyakinan yang tidak mereka nyatakan.
+
+*14. Kesimpulan*
+
+Polemik mengenai kesatuan dan keragaman wujud dalam sejarah metafisika
+Islam tidak dapat dipahami secara memadai jika pembahasan langsung dimulai
+dari pertanyaan apakah wujud itu satu atau banyak. Sebelum pertanyaan
+tersebut diajukan, harus diperjelas terlebih dahulu apa yang dimaksud
+dengan wujud. Apakah wujud merupakan lafaz, konsep mental, atau realitas
+objektif? Apakah kesamaan penyebutan wujud menunjukkan kesamaan makna, atau
+hanya kesamaan istilah?
+
+Pembedaan antara isytir=C4=81k laf=E1=BA=93=C4=AB dan isytir=C4=81k ma=E2=
+=80=98naw=C4=AB menjadi penting karena
+menentukan bagaimana predikasi keberadaan dipahami. Jika wujud bersifat
+ekuivokal, kesamaan penyebutannya tidak menjamin kesatuan makna. Jika wujud
+bersifat univokal, satu makna keberadaan dapat dipredikasikan kepada
+berbagai entitas tanpa menghapus perbedaan kuiditas dan modus realitasnya.
+
+Namun, univokalitas tidak boleh disamakan dengan kesatuan numerik realitas.
+Kesatuan makna merupakan persoalan semantik, sedangkan kesatuan atau
+keragaman realitas merupakan persoalan ontologis. Demikian pula, isytir=C4=
+=81k
+ma=E2=80=98naw=C4=AB tidak otomatis membuktikan a=E1=B9=A3=C4=81lat al-wuj=
+=C5=ABd. Ia menyediakan dasar
+konseptual untuk pembahasan lebih lanjut mengenai status realitas
+keberadaan.
+
+Argumen mengenai prioritas wujud dalam pengenalan memperlihatkan bahwa
+pengenalan terhadap kuiditas sebagai hakikat suatu objek aktual dan
+predikasi satu atau banyak sama-sama mengandaikan afirmasi keberadaan.
+Keberadaan bukan sekadar label yang dilekatkan setelah pikiran mengenali
+berbagai kuiditas. Ia merupakan prasyarat struktural bagi pengenalan dan
+predikasi. Namun, prioritas epistemologis tersebut masih harus dibedakan
+dari pembuktian prioritas ontologis.
+
+Dalam konteks inilah Mulla =E1=B9=A2adr=C4=81 menghadirkan rekonstruksi yan=
+g mendasar.
+Ia memulai ontologinya dari klarifikasi univokalitas dan ekuivokalitas
+wujud, membedakan konsep wujud dari realitas wujud, menegaskan a=E1=B9=A3=
+=C4=81lat
+al-wuj=C5=ABd, dan menjelaskan keragaman melalui tasyk=C4=ABk al-wuj=C5=ABd=
+. Klarifikasi
+awal itu menjawab persoalan yang nyata. Analisis yang berpusat pada
+kuiditas, ditambah ketidaktegasan membedakan lafaz, konsep, dan realitas,
+membuat orang terjebak dalam kecenderungan a=E1=B9=A3=C4=81lat al-m=C4=81hi=
+yyah pada tingkat
+analisis, meskipun dalam praktik pengenalan setiap orang memperlakukan
+keberadaan sebagai yang nyata.
+
+Karena itu, univokalitas wujud dapat dipahami sebagai kunci untuk membaca
+anatomi metafisika Mulla =E1=B9=A2adr=C4=81. Ia bukan sekadar persoalan ter=
+minologi atau
+pilihan semantik. Ia merupakan pintu masuk untuk memahami bagaimana
+kesatuan konsep keberadaan dapat menjadi landasan bagi penjelasan mengenai
+realitas yang bertingkat dan beragam. Doktrin-doktrin yang lahir
+sesudahnya, termasuk al-=E1=B8=A5arakah al-jawhariyyah, merupakan konsekuen=
+si
+lanjutan dari fondasi ini dan menuntut pembahasan tersendiri.
+
+Polemik metafisika Islam tidak serta-merta berakhir hanya dengan penegasan
+univokalitas. Namun, dengan memperjelas terlebih dahulu apakah yang
+dipersoalkan adalah lafaz, konsep, atau realitas, akar konseptual dari
+sebagian pertentangan tersebut dapat diidentifikasi secara lebih tepat.
+Pertanyaan mengenai satu atau banyaknya wujud akhirnya memperoleh tempat
+yang semestinya: bukan sebagai pertanyaan pertama tentang keberadaan,
+melainkan sebagai pertanyaan lanjutan mengenai struktur realitas yang telah
+diakui keberadaannya.
+
+*Catatan Kaki*
+
+   1. Ibn S=C4=ABn=C4=81, al-Shif=C4=81=E2=80=99: al-Il=C4=81hiyy=C4=81t, e=
+d. G. C. Anawati dan Sa=E2=80=98id Zayed
+   (Cairo: al-Hay=E2=80=99ah al-Mi=E1=B9=A3riyyah al-=E2=80=98=C4=80mmah li=
+ al-Kit=C4=81b, 1960), I, pembahasan
+   tentang konsep-konsep primer dan al-mawj=C5=ABd. Untuk kajian modern men=
+genai
+   status konsep keberadaan dalam Ibn S=C4=ABn=C4=81, lihat Amos Bertolacci=
+, =E2=80=9CIbn S=C4=ABn=C4=81
+   (d. 428/1037): Metaphysics of the Shif=C4=81=CA=BE,=E2=80=9D dalam The O=
+xford Handbook of
+   Islamic Philosophy (Oxford: Oxford University Press, 2016), 143=E2=80=93=
+168.
+   2. William C. Chittick, =E2=80=9CIbn =E2=80=98Arabi,=E2=80=9D Stanford E=
+ncyclopedia of
+   Philosophy, yang menjelaskan persoalan historis istilah wa=E1=B8=A5dat a=
+l-wuj=C5=ABd dan
+   hubungannya dengan pemikiran Ibn =E2=80=98Arab=C4=AB. Lihat pula pembaha=
+san mengenai
+   tajall=C4=AB dan kesatuan wujud dalam William C. Chittick, The Sufi Path=
+ of
+   Knowledge: Ibn al-=E2=80=98Arabi=E2=80=99s Metaphysics of Imagination (A=
+lbany: State
+   University of New York Press, 1989).
+   3. Suhraward=C4=AB, =E1=B8=A4ikmat al-Ishr=C4=81q, dalam Majm=C5=AB=E2=
+=80=98ah Mu=E1=B9=A3annaf=C4=81t Shaykh
+   al-Ishr=C4=81q, ed. Henry Corbin (Tehran: Anjuman-i Shahanshahi-yi Falsa=
+fah-yi
+   Iran, 1976). Untuk kajian modern, lihat =E2=80=9CSuhrawardi,=E2=80=9D St=
+anford Encyclopedia
+   of Philosophy, khususnya bagian tentang metafisika cahaya dan hubungan
+   esensi=E2=80=93eksistensi. Untuk tanggapan Suhrawardian terhadap kritik =
+=E1=B9=A2adrian,
+   lihat Mohammad Syifa Amin Widigdo, =E2=80=9CSuhrawardi=E2=80=99s Ontolog=
+y: From
+   =E2=80=98Essence-Existence=E2=80=99 to =E2=80=98Light=E2=80=99: A Suhraw=
+ardian Reply to Sadrian Critiques,=E2=80=9D
+   Kanz Philosophia 4, no. 2 (2014): 117=E2=80=93126.
+   4. Ibrahim Kalin, Mull=C4=81 =E1=B9=A2adr=C4=81 (Oxford: Oxford Universi=
+ty Press, 2014),
+   khususnya pembahasan tentang hubungan konsep dan realitas wujud, a=E1=B9=
+=A3=C4=81lat
+   al-wuj=C5=ABd, dan tashk=C4=ABk al-wuj=C5=ABd.
+   5. Mulla =E1=B9=A2adr=C4=81, Kit=C4=81b al-Mash=C4=81=E2=80=98ir; terjem=
+ahan Prancis: Le Livre des
+   p=C3=A9n=C3=A9trations m=C3=A9taphysiques, trans. Henry Corbin (Tehran=
+=E2=80=93Paris: D=C3=A9partement
+   d=E2=80=99iranologie de l=E2=80=99Institut franco-iranien / Adrien-Maiso=
+nneuve, 1964).
+   Untuk analisis pembedaan konsep dan realitas wujud, lihat Toshihiko Izut=
+su,
+   The Concept and Reality of Existence (Tokyo: Keio Institute of Cultural =
+and
+   Linguistic Studies, 1971); dan Shigeru Kamada, =E2=80=9CKit=C4=81b al-Ma=
+sh=C4=81=E2=80=98ir in
+   Izutsu=E2=80=99s Philosophy,=E2=80=9D Intellectual Discourse.
+   6. Sajjad H. Rizvi, Mull=C4=81 =E1=B9=A2adr=C4=81 and Metaphysics: Modul=
+ation of Being
+   (London: Routledge, 2009). Karya ini secara khusus mengkaji tashk=C4=ABk
+   al-wuj=C5=ABd sebagai prinsip untuk memahami hubungan kesatuan dan kerag=
+aman
+   dalam metafisika =E1=B9=A2adrian.
+   7. Fazlur Rahman, The Philosophy of Mull=C4=81 =E1=B9=A2adr=C4=81 (Alban=
+y: State
+   University of New York Press, 1975); Seyyed Hossein Nasr, Sadr al-Din
+   Shirazi and His Transcendent Theosophy (Tehran: Imperial Iranian Academy=
+ of
+   Philosophy, 1978); Ibrahim Kalin, Mull=C4=81 =E1=B9=A2adr=C4=81; Sajjad =
+H. Rizvi, Mull=C4=81 =E1=B9=A2adr=C4=81
+   and Metaphysics.
+   8. Untuk kajian mengenai Ibn S=C4=ABn=C4=81, lihat Bertolacci, =E2=80=9C=
+Ibn S=C4=ABn=C4=81 (d.
+   428/1037): Metaphysics of the Shif=C4=81=CA=BE.=E2=80=9D Untuk Suhraward=
+=C4=AB, lihat
+   =E2=80=9CSuhrawardi,=E2=80=9D Stanford Encyclopedia of Philosophy. Untuk=
+ Ibn =E2=80=98Arab=C4=AB, lihat
+   Chittick, The Sufi Path of Knowledge.
+
+*Daftar Pustaka*
+
+Bertolacci, Amos. =E2=80=9CIbn S=C4=ABn=C4=81 (d. 428/1037): Metaphysics of=
+ the Shif=C4=81=CA=BE.=E2=80=9D
+Dalam The Oxford Handbook of Islamic Philosophy, 143=E2=80=93168. Oxford: O=
+xford
+University Press, 2016.
+
+Chittick, William C. =E2=80=9CIbn =E2=80=98Arabi.=E2=80=9D Stanford Encyclo=
+pedia of Philosophy.
+
+=E2=80=94=E2=80=94=E2=80=94. The Sufi Path of Knowledge: Ibn al-=E2=80=98Ar=
+abi=E2=80=99s Metaphysics of
+Imagination. Albany: State University of New York Press, 1989.
+
+Ibn =E2=80=98Arab=C4=AB, Mu=E1=B8=A5y=C4=AB al-D=C4=ABn. Al-Fut=C5=AB=E1=B8=
+=A5=C4=81t al-Makkiyyah. Beirut: D=C4=81r =E1=B9=A2=C4=81dir, t.t.
+
+=E2=80=94=E2=80=94=E2=80=94. Fu=E1=B9=A3=C5=AB=E1=B9=A3 al-=E1=B8=A4ikam. B=
+eirut: D=C4=81r al-Kit=C4=81b al-=E2=80=98Arab=C4=AB, t.t.
+
+Ibn S=C4=ABn=C4=81. Al-Shif=C4=81=E2=80=99: al-Il=C4=81hiyy=C4=81t. Diedit =
+oleh G. C. Anawati dan Sa=E2=80=98id
+Zayed. Cairo: al-Hay=E2=80=99ah al-Mi=E1=B9=A3riyyah al-=E2=80=98=C4=80mmah=
+ li al-Kit=C4=81b, 1960.
+
+Izutsu, Toshihiko. The Concept and Reality of Existence. Tokyo: Keio
+Institute of Cultural and Linguistic Studies, 1971.
+
+Kalin, Ibrahim. Mull=C4=81 =E1=B9=A2adr=C4=81. Oxford: Oxford University Pr=
+ess, 2014.
+
+Kamada, Shigeru. =E2=80=9CKit=C4=81b al-Mash=C4=81=E2=80=98ir in Izutsu=E2=
+=80=99s Philosophy.=E2=80=9D Intellectual
+Discourse.
+
+Nasr, Seyyed Hossein. Sadr al-Din Shirazi and His Transcendent Theosophy.
+Tehran: Imperial Iranian Academy of Philosophy, 1978.
+
+Rahman, Fazlur. The Philosophy of Mull=C4=81 =E1=B9=A2adr=C4=81. Albany: St=
+ate University of
+New York Press, 1975.
+
+Rizvi, Sajjad H. Mull=C4=81 =E1=B9=A2adr=C4=81 and Metaphysics: Modulation =
+of Being. London:
+Routledge, 2009.
+
+=E1=B9=A2adr=C4=81, Mulla. Al-=E1=B8=A4ikmah al-muta=E2=80=98=C4=81liyah f=
+=C4=AB al-asf=C4=81r al-=E2=80=98aqliyyah al-arba=E2=80=98ah.
+Beirut: D=C4=81r I=E1=B8=A5y=C4=81=E2=80=99 al-Tur=C4=81th al-=E2=80=98Arab=
+=C4=AB, 1981.
+
+=E2=80=94=E2=80=94=E2=80=94. Le Livre des p=C3=A9n=C3=A9trations m=C3=A9tap=
+hysiques (Kit=C4=81b al-Mash=C4=81=E2=80=98ir).
+Diterjemahkan oleh Henry Corbin. Tehran=E2=80=93Paris: D=C3=A9partement d=
+=E2=80=99iranologie de
+l=E2=80=99Institut franco-iranien / Adrien-Maisonneuve, 1964.
+
+Suhraward=C4=AB, Shih=C4=81b al-D=C4=ABn Ya=E1=B8=A5y=C4=81. =E1=B8=A4ikmat=
+ al-Ishr=C4=81q. Dalam Majm=C5=AB=E2=80=98ah
+Mu=E1=B9=A3annaf=C4=81t Shaykh al-Ishr=C4=81q. Diedit oleh Henry Corbin. Te=
+hran: Anjuman-i
+Shahanshahi-yi Falsafah-yi Iran, 1976.
+
+Widigdo, Mohammad Syifa Amin. =E2=80=9CSuhrawardi=E2=80=99s Ontology: From
+=E2=80=98Essence-Existence=E2=80=99 to =E2=80=98Light=E2=80=99: A Suhraward=
+ian Reply to Sadrian Critiques.=E2=80=9D
+Kanz Philosophia: A Journal for Islamic Philosophy and Mysticism 4, no. 2
+(2014): 117=E2=80=93126.
+
+--000000000000f7269a0662c85f4a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"></div><br><div class=3D"gmail_quote gmail_quote_container=
+"><div dir=3D"ltr" class=3D"gmail_attr">---------- Forwarded message ------=
+---<br>From: <strong class=3D"gmail_sendername" dir=3D"auto">Muhsin Labib</=
+strong> <span dir=3D"auto">&lt;<a href=3D"mailto:labibmuhsin@gmail.com">lab=
+ibmuhsin@gmail.com</a>&gt;</span><br>Date: Thu, Dec 17, 2026, 12:22=E2=80=
+=AFAM<br>Subject: MEMBACA ULANG POLEMIK WUJUD: UNIVOKALITAS SEBAGAI KUNCI M=
+EMAHAMI METAFISIKA MULLA =E1=B9=A2ADR=C4=80<br>To:  &lt;<a href=3D"mailto:m=
+uhsinlabib.tv@gmail.com">muhsinlabib.tv@gmail.com</a>&gt;<br></div><br><br>=
+<div style=3D"font-size:inherit"><p dir=3D"auto"><br></p>
+<p>MEMBACA ULANG POLEMIK WUJUD: UNIVOKALITAS SEBAGAI KUNCI MEMAHAMI METAFIS=
+IKA MULLA =E1=B9=A2ADR=C4=80</p>
+<p>Rekonstruksi Semantik, Epistemologis, dan Ontologis atas Akar Perdebatan=
+ Kesatuan dan Keragaman Eksistensi</p>
+<p><strong>Abstrak</strong></p>
+<p>Perdebatan mengenai kesatuan dan keragaman wujud merupakan salah satu pe=
+rsoalan paling mendasar dalam sejarah metafisika Islam. Peripatetik, tradis=
+i metafisika Ibn =E2=80=98Arab=C4=AB, dan Hikmah Isyr=C4=81qiyyah mengemban=
+gkan pendekatan berbeda dalam memahami hubungan antara wujud, m=C4=81hiyyah=
+, dan realitas. Perbedaan tersebut tidak hanya menyangkut apakah wujud itu =
+satu atau banyak, tetapi juga menyangkut pengertian wujud yang sedang dibic=
+arakan. Artikel ini berargumen bahwa salah satu akar polemik tersebut terle=
+tak pada belum tegasnya pembedaan antara wujud sebagai lafaz, konsep mental=
+, dan realitas objektif. Melalui rekonstruksi semantik atas isytir=C4=81k l=
+af=E1=BA=93=C4=AB dan isytir=C4=81k ma=E2=80=98naw=C4=AB, artikel ini menun=
+jukkan bahwa pertanyaan mengenai kesatuan dan keragaman wujud harus didahul=
+ui oleh klarifikasi tentang kesatuan atau keragaman makna wujud. Pembedaan =
+tersebut selanjutnya digunakan untuk menelaah hubungan antara prioritas epi=
+stemologis wujud dan prioritas ontologisnya. Dengan menempatkan pemikiran M=
+ulla =E1=B9=A2adr=C4=81 sebagai rekonstruksi atas persoalan tersebut, artik=
+el ini menjelaskan mengapa =E1=B9=A2adr=C4=81 memulai ontologinya dari klar=
+ifikasi univokalitas dan ekuivokalitas wujud, serta bagaimana klarifikasi i=
+tu mengungkap mekanisme yang membuat analisis metafisika terjebak dalam kec=
+enderungan a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah meskipun kecenderungan itu =
+tidak diyakini secara tegas. Artikel ini juga menjelaskan hubungan antara i=
+sytir=C4=81k ma=E2=80=98naw=C4=AB, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd, dan t=
+asyk=C4=ABk al-wuj=C5=ABd. Kebaruan artikel ini terletak pada penempatan kl=
+arifikasi semantik sebagai pintu masuk untuk membaca kembali akar polemik m=
+etafisika Islam, bukan sebagai persoalan terminologis yang berdiri sendiri.=
+ Artikel ini menyimpulkan bahwa univokalitas wujud memungkinkan kesatuan ma=
+kna dipahami tanpa menghapus keragaman realitas, sekaligus membuka jalan ba=
+gi penjelasan ontologis mengenai gradasi eksistensi.</p>
+<p>Kata kunci: Mulla =E1=B9=A2adr=C4=81, wuj=C5=ABd, isytir=C4=81k ma=E2=80=
+=98naw=C4=AB, isytir=C4=81k laf=E1=BA=93=C4=AB, a=E1=B9=A3=C4=81lat al-wuj=
+=C5=ABd, a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah, tasyk=C4=ABk al-wuj=C5=ABd, =
+metafisika Islam.</p>
+<p><strong>1. Pendahuluan</strong></p>
+<p>Dalam sejarah filsafat Islam, persoalan wujud tidak pernah berhenti seba=
+gai persoalan mengenai keberadaan sesuatu. Ia berkembang menjadi pertanyaan=
+ mendasar mengenai struktur realitas itu sendiri. Apakah realitas pada dasa=
+rnya beragam sebagaimana benda-benda yang kita jumpai? Apakah seluruh keber=
+adaan pada hakikatnya satu, sedangkan keragaman yang tampak merupakan manif=
+estasi dari realitas tunggal? Apakah wujud merupakan realitas objektif atau=
+ hanya konsep yang dibentuk oleh pikiran setelah mengenali berbagai kuidita=
+s?</p>
+<p>Pertanyaan-pertanyaan tersebut melahirkan perdebatan panjang di antara b=
+erbagai tradisi pemikiran Islam. Filsafat Peripatetik mengembangkan pembeda=
+an antara wujud dan m=C4=81hiyyah, sekaligus membahas status keberadaan dal=
+am hubungannya dengan esensi sesuatu. Tradisi metafisika Ibn =E2=80=98Arab=
+=C4=AB menempatkan wujud hakiki dalam kesatuan al-=E1=B8=A4aqq, sedangkan k=
+eragaman alam dipahami melalui konsep tajall=C4=AB. Suhraward=C4=AB mengemb=
+angkan metafisika cahaya yang menjadikan n=C5=ABr sebagai prinsip fundament=
+al untuk menjelaskan struktur realitas. Mulla =E1=B9=A2adr=C4=81 kemudian m=
+enyusun metafisika yang menempatkan wujud sebagai realitas fundamental seka=
+ligus menjelaskan keragaman melalui prinsip gradasi.</p>
+<p>Perbedaan tersebut lazim dipahami sebagai perdebatan ontologis mengenai =
+satu atau banyaknya wujud. Namun, sebelum menentukan apakah wujud itu satu =
+atau banyak, terdapat pertanyaan yang lebih mendasar dan secara metodologis=
+ harus dijawab terlebih dahulu: apa yang dimaksud dengan wujud?</p>
+<p>Apakah wujud yang sedang dibicarakan merupakan lafaz bahasa Arab wuj=C5=
+=ABd, konsep mental tentang keberadaan, atau realitas keberadaan itu sendir=
+i? Apakah ketika kata wuj=C5=ABd digunakan untuk Tuhan, manusia, dan alam, =
+kata tersebut menunjukkan satu makna yang sama atau beberapa makna berbeda?=
+ Apakah kesamaan penyebutan keberadaan hanya merupakan kesamaan lafaz, atau=
+ benar-benar menunjukkan kesatuan makna?</p>
+<p>Pertanyaan ini membawa pembahasan pada dua kategori semantik, yaitu isyt=
+ir=C4=81k laf=E1=BA=93=C4=AB dan isytir=C4=81k ma=E2=80=98naw=C4=AB. Keduan=
+ya bukan sekadar persoalan bahasa. Status semantik wujud menentukan bagaima=
+na predikasi keberadaan dipahami dan, pada tahap berikutnya, bagaimana hubu=
+ngan antara kesatuan dan keragaman realitas dirumuskan.</p>
+<p>Artikel ini mengajukan tesis bahwa klarifikasi semantik mengenai wujud m=
+erupakan syarat metodologis untuk membongkar akar polemik metafisika Islam =
+tentang kesatuan dan keragaman eksistensi. Kesalahan membedakan lafaz, kons=
+ep, dan realitas dapat menyebabkan persoalan semantik diperlakukan sebagai =
+persoalan ontologis, atau sebaliknya. Kesamaan kata dianggap sebagai kesatu=
+an realitas, sedangkan keragaman objek dianggap sebagai keragaman makna keb=
+eradaan.</p>
+<p>Dalam konteks tersebut, pembahasan Mulla =E1=B9=A2adr=C4=81 tidak cukup =
+dipahami sebagai pemilihan terhadap isytir=C4=81k ma=E2=80=98naw=C4=AB. Yan=
+g lebih penting adalah bagaimana klarifikasi semantik itu membuka jalan bag=
+i rekonstruksi ontologi. Kesatuan makna wujud tidak identik dengan kesatuan=
+ numerik realitas, sebagaimana keragaman realitas tidak mengharuskan keraga=
+man makna keberadaan. Melalui pembedaan tersebut, hubungan antara isytir=C4=
+=81k ma=E2=80=98naw=C4=AB, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd, dan tasyk=C4=
+=ABk al-wuj=C5=ABd dapat dibaca sebagai rangkaian yang bertumpu pada klarif=
+ikasi semantik tersebut.</p>
+<p>Klarifikasi itu juga memungkinkan pembacaan diagnostik atas satu persoal=
+an yang jarang dibahas secara tersendiri: mengapa analisis metafisika dapat=
+ bekerja seolah-olah kuiditas yang fundamental, padahal hampir tidak ada or=
+ang yang secara tegas meyakini bahwa sesuatu selain keberadaan merupakan re=
+alitas. Artikel ini mengajukan bahwa jebakan tersebut terletak pada tingkat=
+ analisis, bukan pada tingkat keyakinan, dan bahwa =E1=B9=A2adr=C4=81 memul=
+ai ontologinya dari klarifikasi univokalitas dan ekuivokalitas karena di sa=
+nalah jebakan itu dapat dikenali.</p>
+<p>Artikel ini membatasi diri pada klarifikasi semantik, mekanisme jebakan =
+tersebut, dan jembatannya menuju ontologi. Doktrin-doktrin yang berdiri di =
+atas fondasi itu, terutama al-=E1=B8=A5arakah al-jawhariyyah, tidak dibahas=
+ karena merupakan konsekuensi lanjutan dari isytir=C4=81k ma=E2=80=98naw=C4=
+=AB dan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd, bukan bagian dari pokok persoala=
+n yang diperiksa di sini.</p>
+<p><strong>2. Latar Historis Polemik Wujud dalam Metafisika Islam</strong><=
+/p>
+<p><strong>2.1. Tradisi Peripatetik dan persoalan wujud=E2=80=93m=C4=81hiyy=
+ah</strong></p>
+<p>Filsafat Peripatetik, terutama melalui pemikiran Ibn S=C4=ABn=C4=81, mem=
+berikan fondasi penting bagi perkembangan metafisika Islam. Salah satu kont=
+ribusi utamanya adalah pembedaan antara wujud dan m=C4=81hiyyah. Wujud menj=
+awab pertanyaan apakah sesuatu ada, sedangkan m=C4=81hiyyah menjawab pertan=
+yaan apakah sesuatu itu. Pertanyaan tentang keberadaan tidak identik dengan=
+ pertanyaan tentang hakikat sesuatu.</p>
+<p>Ibn S=C4=ABn=C4=81 menempatkan konsep mawj=C5=ABd sebagai salah satu kon=
+sep primer yang tidak dapat didefinisikan melalui konsep lain yang lebih me=
+ndasar. Segala sesuatu yang dapat dipikirkan telah mengandaikan konsep kebe=
+radaan dalam pengertian tertentu. Ketika seseorang bertanya apakah sesuatu =
+itu, pertanyaan tersebut telah mengandaikan bahwa sesuatu yang dibicarakan =
+dapat dipahami sebagai objek pemikiran.=C2=B9</p>
+<p>Pembedaan tersebut memungkinkan analisis mengenai entitas-entitas yang b=
+erbeda. Manusia, pohon, batu, dan benda lainnya memiliki kuiditas yang berl=
+ainan. Namun, semuanya dapat dibicarakan sebagai sesuatu yang ada. Dengan d=
+emikian, terdapat kesamaan tertentu dalam predikasi keberadaan tanpa mengha=
+pus perbedaan esensial di antara berbagai entitas.</p>
+<p>Meskipun demikian, perkembangan tradisi Peripatetik setelah Ibn S=C4=ABn=
+=C4=81 memperlihatkan perdebatan yang lebih kompleks mengenai hubungan anta=
+ra konsep wujud dan realitas eksternal. Perlu dibedakan antara posisi Ibn S=
+=C4=ABn=C4=81 sendiri, pengembangan para komentatornya, dan klasifikasi ont=
+ologis yang muncul dalam perdebatan filsafat Islam belakangan. Tidak tepat =
+jika seluruh tradisi Peripatetik diseragamkan sebagai satu posisi yang tida=
+k berubah.</p>
+<p>Dari sudut pandang rekonstruksi yang diajukan artikel ini, persoalan pen=
+tingnya adalah kemungkinan terjadinya pergeseran perhatian. Para filsuf dap=
+at mengakui wujud sebagai konsep umum yang dipredikasikan kepada berbagai e=
+ntitas, tetapi analisis mereka terhadap realitas tetap didominasi oleh perb=
+edaan kuiditas. Dalam keadaan demikian, wujud berisiko diperlakukan sebagai=
+ konsep umum yang mengikuti identifikasi berbagai esensi, sedangkan realita=
+s partikular seolah-olah lebih dahulu menjadi pusat penjelasan.</p>
+<p>Kritik tersebut tidak berarti bahwa Ibn S=C4=ABn=C4=81 secara sederhana =
+menganut a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah. Justru Ibn S=C4=ABn=C4=81 me=
+ngakui prioritas konseptual mawj=C5=ABd dan membedakan keberadaan eksternal=
+ dari hakikat sesuatu. Persoalan yang hendak diperiksa adalah apakah sebagi=
+an perkembangan Peripatetik kemudian telah mempertahankan konsekuensi ontol=
+ogis dari pembedaan tersebut secara konsisten.</p>
+<p>Dengan demikian, kritik terhadap kecenderungan esensialis dalam tradisi =
+Peripatetik harus ditempatkan sebagai persoalan interpretatif yang membutuh=
+kan pembuktian tekstual, bukan sebagai kesimpulan historis yang dapat diber=
+lakukan kepada seluruh filsuf Peripatetik.</p>
+<p><strong>2.2. Ibn =E2=80=98Arab=C4=AB dan kesatuan wujud</strong></p>
+<p>Tradisi metafisika Ibn =E2=80=98Arab=C4=AB mengembangkan pendekatan yang=
+ berbeda terhadap persoalan keberadaan. Dalam pemikiran ini, wujud hakiki s=
+ecara mutlak adalah al-=E1=B8=A4aqq. Tuhan bukan salah satu entitas yang be=
+rada sejajar dengan entitas-entitas lain. Dia merupakan realitas yang tidak=
+ dibatasi oleh kategori keberadaan sebagaimana makhluk.</p>
+<p>Keragaman alam dipahami melalui konsep tajall=C4=AB, yaitu penyingkapan =
+atau manifestasi diri al-=E1=B8=A4aqq melalui berbagai bentuk dan determina=
+si. Alam tidak berdiri sebagai realitas yang sepenuhnya mandiri dari Tuhan.=
+ Namun, hal itu juga tidak berarti bahwa Tuhan dan alam dapat disamakan beg=
+itu saja sebagai satu benda atau satu entitas numerik.</p>
+<p>Dalam tradisi ini, hubungan antara al-=E1=B8=A4aqq dan alam harus dipaha=
+mi melalui pembedaan antara realitas wujud yang mutlak dan berbagai bentuk =
+manifestasinya. Keragaman tidak meniadakan kesatuan, tetapi kesatuan juga t=
+idak menghapus perbedaan pada tingkat manifestasi.</p>
+<p>Istilah wa=E1=B8=A5dat al-wuj=C5=ABd kemudian menjadi sebutan yang sanga=
+t berpengaruh dalam pembahasan tradisi Ibn =E2=80=98Arab=C4=AB. Namun, seca=
+ra historis, istilah tersebut tidak dapat begitu saja diperlakukan sebagai =
+istilah teknis yang secara eksplisit dirumuskan oleh Ibn =E2=80=98Arab=C4=
+=AB sendiri. Literatur akademik menunjukkan bahwa istilah itu memperoleh be=
+ntuk dan penggunaan tertentu dalam perkembangan tradisi sesudahnya.=C2=B2</=
+p>
+<p>Perbedaan antara tradisi Peripatetik dan tradisi metafisika Ibn =E2=80=
+=98Arab=C4=AB dengan demikian tidak cukup dirumuskan sebagai pertentangan a=
+ntara wujud yang banyak dan wujud yang satu. Persoalan yang lebih mendasar =
+menyangkut bagaimana hubungan antara realitas mutlak dan berbagai bentuk ke=
+beradaan dipahami.</p>
+<p>Tradisi Peripatetik mengembangkan analisis mengenai berbagai entitas dan=
+ hubungan wujud dengan m=C4=81hiyyah. Sementara itu, tradisi Ibn =E2=80=98A=
+rab=C4=AB menekankan kesatuan realitas hakiki dan keragaman manifestasi. Ke=
+dua pendekatan tersebut memiliki titik tekan yang berbeda dalam menjelaskan=
+ hubungan antara kesatuan dan keragaman.</p>
+<p><strong>2.3. Suhraward=C4=AB dan metafisika cahaya</strong></p>
+<p>Suhraward=C4=AB menghadirkan pendekatan lain melalui Hikmah Isyr=C4=81qi=
+yyah. Ia mengembangkan metafisika yang menjadikan cahaya (n=C5=ABr) sebagai=
+ prinsip fundamental dalam memahami struktur realitas. Realitas dijelaskan =
+melalui hierarki cahaya, mulai dari Cahaya Segala Cahaya hingga berbagai ti=
+ngkatan cahaya dan kegelapan.</p>
+<p>Dalam kerangka tersebut, Suhraward=C4=AB mengkritik kedudukan wujud seba=
+gai realitas objektif yang dibedakan dari kuiditas. Konsep keberadaan dipan=
+dang sebagai sesuatu yang diperoleh melalui abstraksi mental, sedangkan rea=
+litas konkret dijelaskan melalui struktur cahaya. Dengan demikian, persoala=
+n yang sebelumnya dirumuskan melalui hubungan wujud dan m=C4=81hiyyah diali=
+hkan ke dalam kerangka ontologi cahaya. Perlu dicatat bahwa pembacaan atas =
+Suhraward=C4=AB sebagai penolak realitas wujud itu lazim bersumber dari kri=
+tik =E1=B9=A2adrian terhadapnya, dan telah mendapat tanggapan dari sudut pa=
+ndang Suhrawardian sendiri.=C2=B3</p>
+<p>Pendekatan Suhraward=C4=AB tidak tepat jika disederhanakan sebagai pengg=
+antian kata wujud dengan kata cahaya. Cahaya dalam metafisikanya bukan seka=
+dar istilah alternatif, melainkan prinsip ontologis yang memiliki struktur,=
+ hierarki, dan karakteristik tersendiri. Cahaya menjelaskan intensitas, man=
+ifestasi, dan hubungan antartingkatan realitas.</p>
+<p>Namun, dari perspektif kritik yang dikembangkan artikel ini, muncul pert=
+anyaan mendasar: apakah peralihan dari wujud menuju cahaya benar-benar meny=
+elesaikan persoalan mengenai realitas keberadaan, atau justru memindahkan p=
+usat persoalan ke prinsip lain yang juga membutuhkan penjelasan ontologis?<=
+/p>
+<p>Jika wujud dipandang hanya sebagai konsep mental, sedangkan cahaya dijad=
+ikan prinsip realitas, maka perlu dijelaskan mengapa cahaya memiliki status=
+ ontologis yang tidak diberikan kepada wujud. Pertanyaan berikutnya adalah =
+apakah penjelasan tentang cahaya telah menjawab persoalan hubungan antara k=
+onsep dan realitas, atau hanya menyusun ulang persoalan tersebut dalam term=
+inologi yang berbeda.</p>
+<p>Kritik ini tidak dimaksudkan untuk menyamakan a=E1=B9=A3=C4=81lat al-n=
+=C5=ABr dengan a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah. Keduanya merupakan pos=
+isi yang berbeda dan harus dianalisis berdasarkan teks serta struktur argum=
+entasinya masing-masing. Kritik yang lebih tepat adalah bahwa metafisika ca=
+haya tetap menghadapi persoalan tentang hubungan antara apa yang dipahami p=
+ikiran dan apa yang sungguh-sungguh menjadi realitas.</p>
+<p><strong>2.4. Mulla =E1=B9=A2adr=C4=81 dan perubahan titik berangkat</str=
+ong></p>
+<p>Mulla =E1=B9=A2adr=C4=81 mewarisi berbagai perdebatan tersebut, tetapi t=
+idak sekadar memilih salah satu posisi atau menggabungkan semuanya secara k=
+ompromistis. Ia mengubah titik berangkat persoalan dengan memberikan perhat=
+ian khusus pada perbedaan antara konsep wujud dan realitas wujud.</p>
+<p>Menurut =E1=B9=A2adr=C4=81, salah satu sumber kekeliruan metafisika adal=
+ah kegagalan membedakan mafh=C5=ABm al-wuj=C5=ABd, yaitu konsep keberadaan =
+yang dipahami pikiran, dari =E1=B8=A5aq=C4=ABqat al-wuj=C5=ABd, yaitu reali=
+tas keberadaan itu sendiri. Konsep wujud dapat dipahami dan dipredikasikan =
+secara umum, tetapi realitas wujud tidak dapat direduksi menjadi konsep umu=
+m tersebut.</p>
+<p>Pembedaan ini memungkinkan =E1=B9=A2adr=C4=81 mengakui kesatuan makna wu=
+jud sekaligus menegaskan bahwa realitas wujud memiliki struktur ontologis y=
+ang tidak identik dengan konsep mentalnya. Dari sini berkembang gagasan a=
+=E1=B9=A3=C4=81lat al-wuj=C5=ABd dan tasyk=C4=ABk al-wuj=C5=ABd sebagai dua=
+ prinsip utama metafisikanya.=E2=81=B4</p>
+<p>Dengan demikian, posisi =E1=B9=A2adr=C4=81 bukan sekadar kompromi antara=
+ pluralitas Peripatetik dan kesatuan metafisika sufi. Ia membangun kerangka=
+ yang memungkinkan kesatuan dan keragaman dipahami pada tingkat yang berbed=
+a. Kesatuan makna berada pada tingkat konseptual, sedangkan kesatuan dan ke=
+ragaman realitas dijelaskan melalui struktur ontologis wujud.</p>
+<p><strong>3. Klarifikasi Semantik: Lafaz, Konsep, dan Realitas Wujud</stro=
+ng></p>
+<p>Sebelum membahas kesatuan dan keragaman wujud, tiga tingkat pengertian h=
+arus dipisahkan. Ketiganya sering digunakan secara bergantian, padahal memi=
+liki status yang berbeda.</p>
+<p><strong>3.1. Wujud sebagai lafaz</strong></p>
+<p>Secara kebahasaan, wuj=C5=ABd merupakan bentuk masdar dari akar kata Ara=
+b w-j-d, yang memiliki medan makna antara lain menemukan, mendapati, dan me=
+mperoleh. Dalam perkembangan terminologi filsafat, wuj=C5=ABd digunakan unt=
+uk menunjuk keberadaan atau eksistensi.</p>
+<p>Dalam bahasa Indonesia, istilah yang lazim digunakan adalah ada dan kebe=
+radaan. Dalam bahasa Inggris, istilah yang digunakan antara lain being dan =
+existence. Perbedaan bentuk kata dalam berbagai bahasa tidak dengan sendiri=
+nya menunjukkan perbedaan makna. Kata-kata tersebut dapat menunjuk kepada k=
+onsep yang sama meskipun memiliki asal-usul dan struktur kebahasaan berbeda=
+.</p>
+<p>Sebaliknya, kesamaan bentuk kata juga tidak menjamin kesamaan makna. Sat=
+u lafaz dapat digunakan untuk menunjukkan beberapa pengertian yang berlaina=
+n. Karena itu, analisis etimologis harus dibedakan dari analisis terminolog=
+is. Etimologi menjelaskan asal-usul dan perkembangan pemakaian kata, sedang=
+kan terminologi menjelaskan pengertian yang disepakati atau digunakan dalam=
+ suatu disiplin ilmu.</p>
+<p>Kekeliruan terjadi jika perbedaan lafaz dianggap sebagai bukti perbedaan=
+ realitas, atau kesamaan lafaz dianggap sebagai bukti kesatuan makna.</p>
+<p><strong>3.2. Wujud sebagai konsep mental</strong></p>
+<p>Wujud juga dapat dipahami sebagai konsep yang dibentuk atau ditangkap ol=
+eh akal. Ketika seseorang mengatakan bahwa meja ada, manusia ada, dan pohon=
+ ada, pikiran menggunakan konsep keberadaan untuk mengafirmasi ketiganya.</=
+p>
+<p>Konsep tersebut bersifat umum karena dapat diterapkan kepada berbagai su=
+bjek yang berbeda. Meja tidak memiliki kuiditas yang sama dengan manusia, d=
+an manusia tidak memiliki kuiditas yang sama dengan pohon. Namun, semuanya =
+dapat dipahami melalui konsep bahwa masing-masing ada.</p>
+<p>Di sini harus dibedakan antara konsep mental tentang wujud dan realitas =
+wujud yang menjadi rujukannya. Fakta bahwa konsep keberadaan berada dalam p=
+ikiran tidak berarti keberadaan yang ditunjuk oleh konsep tersebut juga han=
+ya berada dalam pikiran.</p>
+<p>Pembedaan ini sangat penting. Jika konsep wujud dianggap identik dengan =
+realitas wujud, maka keberadaan berisiko direduksi menjadi konstruksi intel=
+ektual. Sebaliknya, jika realitas wujud dipahami tanpa memperhatikan bagaim=
+ana konsepnya dibentuk dan digunakan, analisis metafisika dapat kehilangan =
+ketelitian semantik.</p>
+<p><strong>3.3. Wujud sebagai realitas objektif</strong></p>
+<p>Pengertian ketiga adalah wujud sebagai realitas yang sungguh-sungguh ter=
+ealisasi, bukan sekadar konsep yang terdapat dalam pikiran. Ketika seseoran=
+g menunjuk gelas di atas meja, ia tidak hanya mengenali konsep gelas. Ia me=
+ngakui bahwa sesuatu yang disebut gelas itu benar-benar ada.</p>
+<p>Pengenalan terhadap kuiditas gelas mengandaikan pengakuan bahwa objek te=
+rsebut memiliki aktualitas tertentu. Pertanyaan mengenai apakah benda itu g=
+elas, kayu, logam, atau kaca merupakan pertanyaan mengenai hakikat dan kara=
+kteristiknya. Namun, sebelum berbagai karakteristik tersebut dapat dianalis=
+is sebagai karakteristik suatu objek aktual, keberadaan objek itu telah dia=
+ndaikan.</p>
+<p>Prioritas ini bukan urutan kronologis dalam aktivitas mental. Manusia ti=
+dak harus terlebih dahulu mengucapkan kata ada sebelum mengenali sebuah ben=
+da. Yang dimaksud adalah prioritas struktural: pengenalan terhadap sesuatu =
+sebagai objek aktual mengandaikan afirmasi keberadaannya.</p>
+<p>Di sinilah perbedaan antara konsep dan realitas menjadi menentukan. Kons=
+ep keberadaan memang merupakan instrumen intelektual, tetapi realitas yang =
+ditunjuknya tidak otomatis menjadi produk instrumen tersebut.</p>
+<p><strong>4. Isytir=C4=81k Laf=E1=BA=93=C4=AB dan Isytir=C4=81k Ma=E2=80=
+=98naw=C4=AB</strong></p>
+<p>Pembedaan antara lafaz, konsep, dan realitas membawa pembahasan kepada d=
+ua kategori semantik utama dalam persoalan wujud.</p>
+<p><strong>4.1. Isytir=C4=81k laf=E1=BA=93=C4=AB</strong></p>
+<p>Isytir=C4=81k laf=E1=BA=93=C4=AB adalah keadaan ketika satu lafaz diguna=
+kan untuk menunjukkan beberapa makna yang berbeda. Kesamaan yang terdapat d=
+i antara berbagai penggunaan tersebut hanya terletak pada bentuk lafaz, buk=
+an pada kesatuan maknanya.</p>
+<p>Jika wujud dipahami secara ekuivokal, maka penyebutan wujud pada Tuhan, =
+manusia, dan alam tidak mesti menunjuk kepada satu pengertian yang sama. Ka=
+ta yang digunakan sama, tetapi makna yang dimaksudkan berbeda.</p>
+<p>Konsekuensinya cukup mendasar. Ketika seseorang mengatakan Tuhan ada dan=
+ manusia ada, kedua pernyataan itu tidak dapat langsung dipahami sebagai pr=
+edikasi satu konsep keberadaan yang sama. Jika maknanya sepenuhnya berbeda,=
+ hubungan antara keberadaan Tuhan dan keberadaan manusia juga tidak dapat d=
+ijelaskan hanya melalui kesamaan istilah.</p>
+<p>Namun, perlu ditegaskan bahwa isytir=C4=81k laf=E1=BA=93=C4=AB tidak oto=
+matis membuktikan a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah. Ekuivokalitas merup=
+akan tesis semantik, sedangkan a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah merupak=
+an tesis ontologis. Hubungan keduanya memerlukan premis tambahan mengenai s=
+tatus realitas kuiditas dan keberadaan. Ekuivokalitas dapat membuka ruang b=
+agi pendekatan yang menempatkan kuiditas sebagai pusat analisis, tetapi tid=
+ak dengan sendirinya membuktikan bahwa kuiditas merupakan realitas fundamen=
+tal.</p>
+<p><strong>4.2. Isytir=C4=81k ma=E2=80=98naw=C4=AB</strong></p>
+<p>Isytir=C4=81k ma=E2=80=98naw=C4=AB berarti satu makna yang sama digunaka=
+n untuk menunjukkan berbagai subjek yang berbeda. Dalam konteks wujud, kebe=
+radaan dipahami sebagai satu konsep yang dapat dipredikasikan kepada berbag=
+ai entitas.</p>
+<p>Ketika dikatakan bahwa Tuhan ada, manusia ada, dan alam ada, konsep kebe=
+radaan yang digunakan tidak berubah menjadi makna yang sepenuhnya berbeda. =
+Ketiganya dapat dipahami melalui satu konsep wujud, meskipun realitas, modu=
+s, dan derajat keberadaannya tidak sama.</p>
+<p>Univokalitas ini tidak berarti bahwa Tuhan, manusia, dan alam memiliki h=
+akikat yang sama. Ia juga tidak berarti bahwa seluruh entitas merupakan sat=
+u benda atau satu realitas numerik. Kesatuan makna tidak boleh dicampuraduk=
+kan dengan kesatuan objek yang dirujuk oleh makna tersebut.</p>
+<p>Perbedaan itu dapat dirumuskan secara sederhana. Kata manusia dapat dipr=
+edikasikan kepada banyak individu tanpa membuat seluruh individu menjadi sa=
+tu manusia secara numerik. Demikian pula, konsep keberadaan dapat dipredika=
+sikan kepada berbagai entitas tanpa membuat seluruh entitas menjadi satu ob=
+jek yang identik.</p>
+<p>Namun, wujud memiliki kedudukan yang lebih mendasar daripada konsep-kons=
+ep umum lainnya. Ia bukan genus yang membagi realitas ke dalam spesies-spes=
+ies. Wujud tidak dapat diperlakukan sebagai kategori umum yang mempunyai an=
+ggota sebagaimana genus memiliki spesies. Karena itu, univokalitas wujud ha=
+rus dipahami sebagai kesatuan makna, bukan sebagai kesamaan esensial dalam =
+pengertian klasifikasi logis.</p>
+<p><strong>4.3. Kesatuan makna tidak identik dengan kesatuan realitas</stro=
+ng></p>
+<p>Pembedaan ini menjadi kunci untuk membaca polemik metafisika Islam. Terd=
+apat lima macam kesatuan yang tidak boleh dicampuradukkan.</p>
+<p>Pertama, kesatuan lafaz, yaitu penggunaan kata yang sama.</p>
+<p>Kedua, kesatuan makna, yaitu penggunaan satu konsep yang sama untuk berb=
+agai subjek.</p>
+<p>Ketiga, kesatuan realitas, yaitu klaim ontologis mengenai satu realitas =
+yang menjadi dasar keberadaan.</p>
+<p>Keempat, kesatuan numerik, yaitu satu entitas individual yang secara kua=
+ntitatif tidak terbilang banyak.</p>
+<p>Kelima, kesatuan hakikat atau prinsip, yaitu kesatuan pada tingkat funda=
+mental yang memungkinkan adanya berbagai tingkatan atau manifestasi.</p>
+<p>Kesatuan makna wujud tidak otomatis menghasilkan kesatuan numerik realit=
+as. Sebaliknya, keragaman entitas tidak otomatis membuktikan keragaman makn=
+a keberadaan.</p>
+<p>Kesalahan mencampuradukkan berbagai macam kesatuan tersebut dapat membua=
+t perdebatan metafisika berlangsung tanpa titik temu. Satu pihak mungkin be=
+rbicara tentang kesatuan makna, sedangkan pihak lain berbicara tentang kesa=
+tuan realitas. Keduanya tampak berlawanan, padahal sebenarnya sedang membic=
+arakan tingkat persoalan yang berbeda.</p>
+<p><strong>5. Prioritas Wujud dalam Pengenalan dan Predikasi</strong></p>
+<p>Klarifikasi semantik harus dilanjutkan dengan pemeriksaan terhadap struk=
+tur pengenalan manusia. Persoalan ini penting untuk menjelaskan mengapa wuj=
+ud tidak dapat diperlakukan semata-mata sebagai label yang dilekatkan setel=
+ah pikiran mengenali kuiditas.</p>
+<p><strong>5.1. Pengenalan kuiditas mengandaikan keberadaan</strong></p>
+<p>Ketika seseorang melihat gelas, ia dapat mengenali bentuk, warna, bahan,=
+ ukuran, dan fungsi benda tersebut. Seluruh karakteristik itu merupakan bag=
+ian dari proses pengenalan terhadap kuiditas atau hakikat benda.</p>
+<p>Namun, pengenalan tersebut mengandaikan bahwa terdapat sesuatu yang menj=
+adi objek pengenalan. Jika tidak ada sesuatu yang diakui sebagai objek aktu=
+al, tidak ada dasar untuk menyebutnya sebagai gelas yang berada di hadapan =
+pengamat.</p>
+<p>Dengan demikian, pengenalan terhadap kuiditas sebagai karakteristik suat=
+u objek aktual mengandaikan afirmasi keberadaan objek tersebut. Prioritas i=
+ni bersifat struktural dan ontologis, bukan urutan waktu dalam kesadaran.</=
+p>
+<p>Pikiran dapat membayangkan gelas yang tidak pernah ada secara eksternal.=
+ Dalam kasus demikian, konsep gelas tetap memiliki keberadaan mental. Hal i=
+ni menunjukkan bahwa keberadaan mental dan keberadaan eksternal harus dibed=
+akan, bukan bahwa keberadaan dapat direduksi menjadi konstruksi pikiran.</p=
+>
+<p><strong>5.2. Predikasi satu dan banyak mengandaikan keberadaan</strong><=
+/p>
+<p>Argumen yang sama dapat diterapkan pada persoalan kesatuan dan keragaman=
+. Sebelum mengatakan bahwa sesuatu itu satu atau banyak, kita telah mengand=
+aikan bahwa sesuatu yang dibicarakan memiliki keberadaan dalam pengertian t=
+ertentu.</p>
+<p>Pernyataan bahwa ada satu pohon dan ada banyak pohon sama-sama mengandai=
+kan keberadaan pohon. Predikasi satu atau banyak tidak menciptakan keberada=
+an objek yang dibicarakan. Ia menjelaskan kuantitas atau struktur objek yan=
+g sudah diandaikan ada.</p>
+<p>Secara argumentatif, hubungan tersebut dapat dirumuskan sebagai berikut.=
+</p>
+<ol><li>Setiap predikasi mengenai satu atau banyak sesuatu mengandaikan ada=
+nya sesuatu yang menjadi subjek predikasi.</li><li>Pengenalan terhadap kuid=
+itas sebagai kuiditas suatu objek aktual mengandaikan afirmasi keberadaan o=
+bjek tersebut.</li><li>Dengan demikian, keberadaan merupakan prasyarat stru=
+ktural bagi pengenalan dan predikasi mengenai kuiditas, kesatuan, maupun ke=
+ragaman.</li></ol>
+<p>Konklusi ini tidak berarti bahwa wujud sama sekali tidak dapat dibicarak=
+an sebagai satu atau banyak. Mulla =E1=B9=A2adr=C4=81 sendiri mengembangkan=
+ pembahasan mengenai kesatuan dan keragaman wujud. Maksudnya adalah bahwa k=
+esatuan dan keragaman tidak boleh diperlakukan sebagai prinsip yang lebih d=
+asar daripada afirmasi keberadaan.</p>
+<p>Dengan kata lain, kita tidak dapat menjelaskan keberadaan hanya melalui =
+kategori satu dan banyak, seolah-olah kategori tersebut lebih dahulu menent=
+ukan apakah sesuatu ada. Justru kategori satu dan banyak memperoleh penerap=
+an setelah keberadaan sesuatu diakui.</p>
+<p>Perlu ditegaskan apa yang ditetapkan argumen ini dan apa yang belum. Arg=
+umen ini menetapkan prioritas afirmasi keberadaan atas pengenalan dan predi=
+kasi. Ia belum menetapkan bahwa keberadaan itu sendiri merupakan prinsip re=
+alitas yang berdiri tersendiri dan bukan sekadar keadaan kuiditas yang tere=
+alisasi. Langkah kedua itu memerlukan argumen ontologis tersendiri, yang di=
+bahas pada bagian 8.</p>
+<p><strong>5.3. Batas argumen prioritas epistemologis</strong></p>
+<p>Argumen mengenai prioritas keberadaan dalam pengenalan tidak boleh langs=
+ung dianggap sebagai bukti final a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Priorit=
+as epistemologis dan prioritas ontologis merupakan dua persoalan yang berbe=
+da.</p>
+<p>Bahwa konsep keberadaan diperlukan dalam setiap pengenalan tidak dengan =
+sendirinya membuktikan bahwa realitas keberadaan merupakan prinsip fundamen=
+tal di luar pikiran. Untuk sampai pada kesimpulan tersebut, diperlukan argu=
+men tambahan yang menunjukkan bahwa keberadaan bukan hanya konsep primer, m=
+elainkan realitas yang menjadi dasar aktualitas segala sesuatu.</p>
+<p>Pembedaan ini justru memperkuat argumentasi. Artikel ini tidak menyamaka=
+n kebutuhan konseptual terhadap wujud dengan realitas objektif wujud. Ia me=
+nunjukkan bahwa prioritas konseptual merupakan pintu masuk untuk menguji st=
+atus ontologisnya, bukan pengganti bagi pembuktian ontologis.</p>
+<p><strong>6. Mulla =E1=B9=A2adr=C4=81 dan Rekonstruksi Semantik Wujud</str=
+ong></p>
+<p><strong>6.1. Pembedaan konsep dan realitas wujud</strong></p>
+<p>Salah satu kontribusi penting Mulla =E1=B9=A2adr=C4=81 adalah penegasan =
+bahwa konsep wujud harus dibedakan dari realitas wujud. Konsep keberadaan d=
+apat ditangkap oleh akal dan diterapkan kepada berbagai entitas. Namun, rea=
+litas keberadaan tidak identik dengan konsep umum yang digunakan pikiran un=
+tuk memahaminya.</p>
+<p>Dalam Kit=C4=81b al-Mash=C4=81=E2=80=98ir, =E1=B9=A2adr=C4=81 membahas w=
+ujud dari beberapa sudut pandang, termasuk realitas konkret, kuiditas, kons=
+ep, dan individualitas aktualnya. Pembedaan ini memperlihatkan bahwa wujud =
+tidak dapat dibicarakan secara tepat tanpa memperhatikan tingkat pengertian=
+ yang sedang digunakan.=E2=81=B5</p>
+<p>Dalam konteks tersebut, konsep wujud bersifat umum dan dapat dipredikasi=
+kan kepada berbagai subjek. Sebaliknya, realitas wujud tidak dapat dipahami=
+ sebagai konsep universal yang sekadar berada di dalam pikiran. Ia merupaka=
+n prinsip aktualitas yang menjadikan sesuatu benar-benar ada.</p>
+<p>Karena itu, pernyataan bahwa konsep wujud bersifat mental tidak dapat di=
+jadikan alasan untuk menyimpulkan bahwa realitas wujud juga bersifat mental=
+. Yang berada dalam pikiran adalah representasi atau pemahaman mengenai wuj=
+ud, bukan realitas eksternal yang direpresentasikan.</p>
+<p><strong>6.2. Univokalitas sebagai dasar predikasi</strong></p>
+<p>Dalam kerangka tersebut, isytir=C4=81k ma=E2=80=98naw=C4=AB menjadi sang=
+at penting. Wujud memiliki satu makna konseptual yang dapat diterapkan kepa=
+da berbagai entitas. Kesamaan makna ini memungkinkan pernyataan mengenai ke=
+beradaan Tuhan, manusia, dan alam dipahami dalam satu medan konseptual.</p>
+<p>Namun, kesamaan makna tersebut tidak mengharuskan kesamaan derajat atau =
+modus realitas. Tuhan tidak memiliki modus keberadaan yang sama dengan manu=
+sia. Manusia tidak memiliki modus keberadaan yang sama dengan benda mati. K=
+esatuan konsep tidak menghapus perbedaan ontologis.</p>
+<p>Di sinilah univokalitas harus dibedakan dari predikasi yang sama rata. S=
+atu konsep dapat diterapkan kepada berbagai subjek, tetapi penerapannya tid=
+ak harus menunjukkan kesetaraan dalam intensitas, prioritas, kesempurnaan, =
+atau ketergantungan.</p>
+<p>Dengan demikian, univokalitas wujud tidak berarti bahwa wujud Tuhan dan =
+wujud makhluk memiliki derajat yang sama. Ia hanya menegaskan bahwa konsep =
+keberadaan yang digunakan untuk membicarakan keduanya tidak sepenuhnya berb=
+eda makna.</p>
+<p><strong>6.3. Univokalitas bukan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd</stron=
+g></p>
+<p>Satu hal yang harus ditegaskan adalah bahwa isytir=C4=81k ma=E2=80=98naw=
+=C4=AB tidak identik dengan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Univokalitas=
+ merupakan tesis semantik tentang kesatuan makna, sedangkan a=E1=B9=A3=C4=
+=81lat al-wuj=C5=ABd merupakan tesis ontologis mengenai realitas fundamenta=
+l keberadaan.</p>
+<p>Seseorang dapat menerima bahwa wujud memiliki satu makna yang sama, teta=
+pi masih harus menjelaskan apakah realitas wujud atau kuiditas yang secara =
+fundamental menjadi dasar keberadaan sesuatu.</p>
+<p>Sebaliknya, pembahasan mengenai realitas fundamental wujud membutuhkan k=
+ejelasan mengenai apa yang dimaksud dengan wujud. Jika konsep wujud sendiri=
+ diperlakukan sebagai ekuivokal tanpa penjelasan lebih lanjut, maka hubunga=
+n antara berbagai bentuk keberadaan menjadi sulit dirumuskan.</p>
+<p>Dengan demikian, univokalitas menyediakan landasan semantik bagi pembaha=
+san ontologis, tetapi tidak menggantikan argumen ontologis itu sendiri. A=
+=E1=B9=A3=C4=81lat al-wuj=C5=ABd memerlukan pembuktian yang lebih jauh meng=
+enai hubungan antara wujud dan m=C4=81hiyyah.</p>
+<p><strong>7. Mekanisme Jebakan: Mengapa Analisis Terjatuh pada Kecenderung=
+an A=E1=B9=A3=C4=81lat al-M=C4=81hiyyah</strong></p>
+<p>Klarifikasi semantik di atas memunculkan pertanyaan diagnostik. Hampir t=
+idak ada orang yang secara tegas meyakini bahwa sesuatu selain keberadaan m=
+erupakan realitas. Namun, analisis metafisika sering berjalan seolah-olah k=
+uiditas yang fundamental dan wujud hanya menyusul sebagai label. Bagian ini=
+ tidak bermaksud membuktikan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Tujuannya m=
+enjelaskan di mana kesalahan analisis itu terjadi dan mengapa ia sulit dike=
+nali.</p>
+<p><strong>7.1. Keyakinan praktis dan kerangka analisis</strong></p>
+<p>Dalam praktik pengenalan, setiap orang memperlakukan keberadaan sebagai =
+sesuatu yang nyata. Tidak ada orang yang menganggap gelas fiktif sama nyata=
+nya dengan gelas di atas meja. Membedakan keduanya berarti sudah mengandaik=
+an bahwa keberadaan adalah perkara realitas, bukan sekadar perkara konsep.<=
+/p>
+<p>Pernyataan ini adalah klaim tentang praktik pengenalan, bukan bukti onto=
+logis. Ia tidak menggantikan argumen yang dibahas pada bagian 5 dan 8. Fung=
+sinya terbatas: menunjukkan bahwa yang perlu dijelaskan bukan keyakinan ora=
+ng, melainkan mengapa kerangka analisis mereka menyimpang dari pengandaian =
+praktis yang sebenarnya mereka pakai.</p>
+<p><strong>7.2. Kuiditas hadir lebih dahulu dalam analisis</strong></p>
+<p>Dalam analisis mental, yang pertama tampak adalah kuiditas, yaitu apa se=
+suatu itu. Hanya kuiditas yang dapat didefinisikan, dibedakan dari yang lai=
+n, dan diklasifikasikan. Manusia, pohon, dan batu dikenali melalui perbedaa=
+n kuiditasnya.</p>
+<p>Wujud tidak memiliki isi kuidditatif semacam itu. Ia tidak dapat didefin=
+isikan melalui genus dan diferensia, dan tidak membedakan satu hal dari hal=
+ lain. Karena itu, dalam analisis yang berpusat pada definisi dan klasifika=
+si, wujud tampak kosong dan sekunder. Kesan ini muncul dari cara analisis b=
+ekerja, bukan dari keadaan realitas.</p>
+<p><strong>7.3. Penyeberangan dari sifat konseptual ke status ontologis</st=
+rong></p>
+<p>Konsep wujud adalah konsep yang paling umum dan paling tipis isinya. Kar=
+ena sifat-sifat itu, ia mudah diperlakukan sebagai predikat tambahan yang d=
+ikenakan setelah kuiditas dikenali. Di sini terjadi penyeberangan: sifat ko=
+nseptual wujud (umum, abstrak, tanpa definisi) dibawa menjadi status ontolo=
+gisnya (tambahan, sekunder, tidak mandiri).</p>
+<p>Penyeberangan inilah yang oleh =E1=B9=A2adr=C4=81 dirumuskan sebagai keg=
+agalan membedakan mafh=C5=ABm al-wuj=C5=ABd dari =E1=B8=A5aq=C4=ABqat al-wu=
+j=C5=ABd (bagian 6.1). Bahwa sebuah konsep tipis dan umum tidak berarti rea=
+litas yang dirujuknya tipis dan sekunder. Kesimpulan semacam itu hanya munc=
+ul jika konsep dan realitas tidak dibedakan.</p>
+<p><strong>7.4. Peran ekuivokalitas</strong></p>
+<p>Penyeberangan tersebut menjadi lebih mulus jika wujud dibaca secara ekui=
+vokal. Jika kata wuj=C5=ABd pada berbagai subjek menunjuk makna yang berbed=
+a, tidak ada alasan semantik untuk mencari satu realitas di balik kata itu.=
+ Yang tersisa hanyalah kuiditas-kuiditas yang berlainan, dan wujud menjadi =
+sebutan yang menyertai masing-masing.</p>
+<p>Sesuai bagian 4.1, ekuivokalitas tidak membuktikan a=E1=B9=A3=C4=81lat a=
+l-m=C4=81hiyyah. Ia hanya menghilangkan hambatan yang seharusnya menghentik=
+an penyeberangan di atas. Sebaliknya, univokalitas menutup jalan itu. Jika =
+satu makna yang sama dipredikasikan kepada Tuhan, manusia, dan alam, maka p=
+ertanyaan tentang apa yang dirujuk oleh makna itu tidak dapat dihindari, da=
+n pertanyaan tersebut tidak dapat dijawab hanya dengan menunjuk kuiditas-ku=
+iditas yang berbeda.</p>
+<p>Di sinilah letak alasan mengapa =E1=B9=A2adr=C4=81 memulai ontologinya d=
+ari klarifikasi univokalitas dan ekuivokalitas. Klarifikasi itu bukan penda=
+huluan terminologis. Ia adalah langkah yang memaksa persoalan referensi wuj=
+ud muncul ke permukaan.</p>
+<p><strong>7.5. Jebakan pada tingkat analisis, bukan keyakinan</strong></p>
+<p>Dengan demikian, ada dua tingkat yang harus dibedakan. Pada tingkat keya=
+kinan praktis, wujud diperlakukan sebagai yang nyata. Pada tingkat kerangka=
+ analisis, kuiditas diperlakukan sebagai titik berangkat penjelasan. Jebaka=
+n terjadi karena tingkat kedua bekerja tanpa disadari menyimpang dari tingk=
+at pertama.</p>
+<p>Kritik =E1=B9=A2adrian, dibaca dengan cara ini, bukan tuduhan bahwa lawa=
+n-lawannya meyakini a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah. Kritik itu menunj=
+uk bahwa kerangka analisis yang berpusat pada kuiditas, ditambah ketidakteg=
+asan membedakan lafaz, konsep, dan realitas, menghasilkan kesimpulan yang b=
+ertentangan dengan pengandaian praktis para penganutnya sendiri. Ini menjel=
+askan salah satu sebab mengapa perdebatan tentang wujud sulit berakhir: kes=
+alahan terjadi pada tahap yang tidak lazim diperiksa.</p>
+<p><strong>8. A=E1=B9=A3=C4=81lat al-Wuj=C5=ABd: Jembatan dari Kesatuan Mak=
+na ke Realitas Fundamental</strong></p>
+<p>A=E1=B9=A3=C4=81lat al-wuj=C5=ABd menyatakan bahwa wujud, bukan m=C4=81h=
+iyyah, merupakan realitas fundamental. Segala sesuatu menjadi aktual karena=
+ keberadaannya, sedangkan kuiditas merupakan cara pikiran memahami dan memb=
+atasi sesuatu yang ada.</p>
+<p>Pembedaan ini menjadi penting karena sesuatu dapat dipahami dari segi ha=
+kikatnya tanpa harus dipastikan keberadaan eksternalnya. Manusia dapat mema=
+hami konsep burung phoenix atau lingkaran persegi, tetapi kemampuan memaham=
+i kuiditas tersebut tidak membuktikan bahwa objeknya memiliki realitas ekst=
+ernal. Definisi pohon tidak membuat pohon hadir dalam realitas. Pernyataan =
+ini tidak berarti kuiditas tidak berfungsi. Kuiditas tetap penting dalam pe=
+ngenalan, klasifikasi, dan penjelasan perbedaan antarbenda, tetapi fungsi k=
+onseptual itu tidak menjadikannya prinsip yang membuat sesuatu benar-benar =
+ada.</p>
+<p>Dengan demikian, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd mengubah orientasi an=
+alisis. Realitas tidak lagi dijelaskan seolah-olah pertama-tama terdiri ata=
+s berbagai kuiditas yang kemudian memperoleh label keberadaan. Keberadaan m=
+erupakan prinsip aktualitas, sedangkan kuiditas merupakan determinasi konse=
+ptual yang memungkinkan pikiran mengenali keragaman. Koreksi ini berkesesua=
+ian dengan diagnosis pada bagian 7: ia mengembalikan kerangka analisis kepa=
+da pengandaian praktis yang sebenarnya sudah dipakai.</p>
+<p>A=E1=B9=A3=C4=81lat al-wuj=C5=ABd menjawab persoalan yang tidak dapat di=
+selesaikan hanya melalui klarifikasi semantik. Univokalitas menjelaskan bag=
+aimana konsep wujud dapat digunakan secara konsisten, sedangkan a=E1=B9=A3=
+=C4=81lat al-wuj=C5=ABd menjelaskan status realitas yang dirujuk oleh konse=
+p tersebut.</p>
+<p><strong>9. Tasyk=C4=ABk al-Wuj=C5=ABd: Univokalitas dan Keragaman Realit=
+as</strong></p>
+<p>Jika wujud merupakan realitas fundamental dan maknanya satu, muncul pert=
+anyaan: bagaimana menjelaskan keragaman yang nyata? Apakah manusia, hewan, =
+tumbuhan, dan benda mati harus dipahami sebagai realitas yang identik?</p>
+<p>Mulla =E1=B9=A2adr=C4=81 menjawab melalui tasyk=C4=ABk al-wuj=C5=ABd, ya=
+itu gradasi atau modulasi keberadaan. Wujud merupakan satu realitas yang me=
+miliki tingkatan, intensitas, dan kesempurnaan yang berbeda. Kesatuan wujud=
+ tidak berarti keseragaman seluruh entitas, dan keragaman tidak harus dijel=
+askan melalui keberadaan yang sepenuhnya terpisah satu sama lain. Dalam met=
+afisika =E1=B9=A2adrian, wujud bukan genus yang memiliki anggota dengan sif=
+at-sifat tambahan. Perbedaan antartingkatnya memiliki dasar dalam realitas,=
+ bukan hanya dalam konsep.=E2=81=B6</p>
+<p>Di sini tampak hubungan antara isytir=C4=81k ma=E2=80=98naw=C4=AB dan ta=
+syk=C4=ABk al-wuj=C5=ABd. Univokalitas menjelaskan kesatuan makna wujud, se=
+dangkan tasyk=C4=ABk menjelaskan keragaman realitas wujud. Keduanya tidak b=
+oleh disamakan, tetapi juga tidak dapat dipisahkan.</p>
+<p>Pada titik ini muncul keberatan yang wajar: jika wujud bertingkat, apaka=
+h maknanya masih dapat dikatakan satu? Jawabannya terletak pada pembedaan t=
+ingkat persoalan yang telah dirumuskan di atas. Univokalitas berlaku pada t=
+ingkat makna, sedangkan tasyk=C4=ABk berlaku pada tingkat realitas yang dir=
+ujuk makna itu. Perbedaan antartingkat wujud tidak berupa perbedaan makna, =
+melainkan perbedaan intensitas, kesempurnaan, dan ketergantungan. Bahkan se=
+baliknya, tasyk=C4=ABk mengandaikan univokalitas. Tingkat-tingkat yang berb=
+eda hanya dapat dibandingkan sebagai lebih kuat atau lebih lemah, lebih man=
+diri atau lebih bergantung, jika yang dibandingkan adalah satu hal yang sam=
+a dalam kadar yang berbeda. Jika makna wujud pada setiap tingkat sepenuhnya=
+ berbeda, tidak ada dasar untuk menyebut satu tingkat sebagai tingkat yang =
+lebih sempurna dari wujud yang sama. Dalam hal ini perbedaan tingkat justru=
+ tidak dapat lagi dinyatakan sebagai perbedaan tingkat.</p>
+<p>Kesatuan makna tidak menghapus keragaman realitas. Sebaliknya, keragaman=
+ realitas tidak membatalkan kesatuan makna.</p>
+<p><strong>10. Rekonstruksi Akar Polemik: Dari Persoalan Makna Menuju Perso=
+alan Realitas</strong></p>
+<p>Berdasarkan pembahasan sebelumnya, polemik metafisika mengenai kesatuan =
+dan keragaman wujud dapat direkonstruksi melalui beberapa tingkat persoalan=
+.</p>
+<p>Pertama, terdapat persoalan kebahasaan. Lafaz wuj=C5=ABd digunakan untuk=
+ menunjuk berbagai bentuk keberadaan. Namun, kesamaan lafaz tidak otomatis =
+menjamin kesatuan makna. Karena itu, analisis harus menentukan apakah wujud=
+ bersifat ekuivokal atau univokal.</p>
+<p>Kedua, terdapat persoalan konseptual. Wujud sebagai konsep mental dapat =
+diterapkan kepada berbagai subjek. Namun, konsep tersebut harus dibedakan d=
+ari realitas objektif yang ditunjuknya. Kegagalan membedakan keduanya dapat=
+ menyebabkan realitas keberadaan direduksi menjadi konstruksi pikiran.</p>
+<p>Ketiga, terdapat persoalan epistemologis. Pengenalan terhadap kuiditas s=
+ebagai hakikat suatu objek aktual dan predikasi satu atau banyak mengandaik=
+an afirmasi keberadaan. Dengan demikian, wujud memiliki prioritas struktura=
+l dalam pengenalan dan predikasi.</p>
+<p>Keempat, terdapat persoalan ontologis. Setelah makna wujud diperjelas da=
+n konsepnya dibedakan dari realitasnya, pertanyaan berikutnya adalah apakah=
+ wujud atau m=C4=81hiyyah yang merupakan realitas fundamental.</p>
+<p>Kelima, terdapat persoalan mengenai struktur realitas. Jika wujud merupa=
+kan prinsip fundamental, bagaimana menjelaskan kesatuan dan keragaman? Mull=
+a =E1=B9=A2adr=C4=81 menjawabnya melalui tasyk=C4=ABk al-wuj=C5=ABd.</p>
+<p>Rekonstruksi ini menunjukkan bahwa perdebatan mengenai kesatuan dan kera=
+gaman tidak seharusnya langsung dimulai dari pertanyaan apakah wujud itu sa=
+tu atau banyak. Pertanyaan tersebut harus didahului oleh penentuan mengenai=
+ wujud dalam pengertian apa yang sedang dibicarakan.</p>
+<p>Jika yang dimaksud adalah lafaz, persoalannya adalah kesamaan atau perbe=
+daan penggunaan kata. Jika yang dimaksud adalah konsep, persoalannya adalah=
+ kesatuan atau keragaman makna. Jika yang dimaksud adalah realitas, persoal=
+annya adalah struktur ontologis keberadaan.</p>
+<p>Rekonstruksi ini juga membantu menjelaskan mengapa persoalan tersebut su=
+lit dikenali. Sebagaimana diuraikan pada bagian 7, kecenderungan analisis u=
+ntuk berangkat dari kuiditas dapat berlangsung tanpa disadari, sehingga per=
+soalan semantik dan konseptual tidak tampak sebagai persoalan tersendiri.</=
+p>
+<p>Pemisahan tersebut tidak menghilangkan seluruh perbedaan antara berbagai=
+ tradisi metafisika. Perbedaan mengenai hubungan Tuhan dan alam, status kui=
+ditas, realitas cahaya, dan struktur eksistensi tetap membutuhkan analisis =
+tersendiri. Namun, pemisahan tersebut dapat mencegah terjadinya perdebatan =
+yang sesungguhnya muncul karena para pemikir menggunakan istilah yang sama =
+untuk tingkat persoalan yang berbeda.</p>
+<p>Dengan demikian, kontribusi rekonstruksi ini bukan klaim bahwa seluruh p=
+olemik metafisika Islam telah selesai. Klaim yang lebih terukur adalah bahw=
+a salah satu akar konseptual polemik tersebut dapat diidentifikasi melalui =
+pembedaan antara lafaz, konsep, dan realitas wujud.</p>
+<p><strong>11. State of the Art, Research Gap, dan Kebaruan Penelitian</str=
+ong></p>
+<p>Kajian mengenai metafisika Mulla =E1=B9=A2adr=C4=81 telah berkembang dal=
+am berbagai arah. Fazlur Rahman membahas struktur filsafat =E1=B9=A2adrian,=
+ terutama hubungan antara wujud, pengetahuan, dan gerak. Seyyed Hossein Nas=
+r menempatkan pemikiran =E1=B9=A2adr=C4=81 dalam sejarah intelektual dan tr=
+adisi hikmah Islam. Ibrahim Kalin membahas hubungan antara konsep dan reali=
+tas wujud dalam kerangka a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Sajjad H. Rizvi=
+ secara khusus mengkaji tashk=C4=ABk al-wuj=C5=ABd sebagai prinsip yang men=
+jelaskan kesatuan dan keragaman dalam metafisika =E1=B9=A2adrian.=E2=81=B7<=
+/p>
+<p>Kajian mengenai Ibn S=C4=ABn=C4=81 juga telah menjelaskan status konsep =
+keberadaan sebagai konsep primer, hubungan wujud dengan m=C4=81hiyyah, sert=
+a perbedaan antara keberadaan mental dan eksternal. Kajian mengenai Suhrawa=
+rd=C4=AB telah menguraikan kritiknya terhadap metafisika Peripatetik dan pe=
+ngembangan ontologi cahaya. Sementara itu, kajian tentang Ibn =E2=80=98Arab=
+=C4=AB telah menunjukkan kompleksitas hubungan antara kesatuan wujud, tajal=
+l=C4=AB, dan perbedaan antara al-=E1=B8=A4aqq dan alam.=E2=81=B8</p>
+<p>Berdasarkan literatur tersebut, penelitian ini tidak mengklaim bahwa pem=
+bahasan mengenai univokalitas wujud belum pernah dilakukan. Univokalitas, p=
+embedaan konsep dan realitas, serta gradasi keberadaan telah menjadi bagian=
+ dari kajian filsafat Islam dan studi khusus tentang Mulla =E1=B9=A2adr=C4=
+=81.</p>
+<p>Kesenjangan penelitian yang hendak diisi terletak pada cara menempatkan =
+persoalan semantik tersebut dalam rekonstruksi historis dan argumentatif at=
+as polemik kesatuan dan keragaman wujud. Pembahasan mengenai isytir=C4=81k =
+ma=E2=80=98naw=C4=AB kerap ditempatkan sebagai salah satu doktrin dalam sis=
+tem =E1=B9=A2adrian, tetapi relevansinya sebagai pintu masuk untuk mengiden=
+tifikasi akar konseptual pertentangan antara tradisi Peripatetik, metafisik=
+a Ibn =E2=80=98Arab=C4=AB, dan Hikmah Isyr=C4=81qiyyah masih perlu disusun =
+secara lebih sistematis.</p>
+<p>Penelitian ini menawarkan tiga bentuk kebaruan.</p>
+<p>Pertama, kebaruan konseptual, yaitu menempatkan pembedaan antara lafaz, =
+konsep mental, dan realitas objektif sebagai kerangka untuk membaca persoal=
+an wujud. Dengan demikian, pertanyaan mengenai univokalitas dan ekuivokalit=
+as tidak diperlakukan sebagai persoalan bahasa yang terpisah dari metafisik=
+a.</p>
+<p>Kedua, kebaruan argumentatif, yaitu mengembangkan hubungan antara priori=
+tas wujud dalam pengenalan dan predikasi dengan persoalan status ontologisn=
+ya. Argumen bahwa pengenalan kuiditas dan predikasi satu atau banyak mengan=
+daikan afirmasi keberadaan digunakan untuk menunjukkan mengapa wujud tidak =
+dapat begitu saja diperlakukan sebagai label yang muncul setelah identifika=
+si kuiditas. Argumen tersebut tidak dianggap sebagai bukti final a=E1=B9=A3=
+=C4=81lat al-wuj=C5=ABd, tetapi sebagai dasar untuk menguji konsekuensi ont=
+ologisnya.</p>
+<p>Ketiga, kebaruan historis-hermeneutis, yaitu membaca kembali polemik Per=
+ipatetik, tradisi Ibn =E2=80=98Arab=C4=AB, dan Suhraward=C4=AB melalui pers=
+oalan yang lebih mendasar: apakah perbedaan mereka menyangkut lafaz, makna,=
+ konsep, atau realitas wujud? Melalui kerangka tersebut, posisi Mulla =E1=
+=B9=A2adr=C4=81 dipahami sebagai rekonstruksi atas struktur persoalan, buka=
+n sekadar kompromi antara berbagai mazhab pemikiran.</p>
+<p>Selain ketiganya, penelitian ini mengajukan pembacaan diagnostik pada ba=
+gian 7, yaitu penjelasan tentang mekanisme yang membuat analisis metafisika=
+ terjebak dalam kecenderungan a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah tanpa ke=
+yakinan yang tegas terhadapnya. Pembacaan ini menempatkan alasan =E1=B9=A2a=
+dr=C4=81 memulai ontologinya dari klarifikasi univokalitas dan ekuivokalita=
+s sebagai langkah yang menjawab persoalan nyata dalam kerangka analisis, bu=
+kan sekadar urutan penyajian.</p>
+<p><strong>12. Metode Penelitian</strong></p>
+<p>Penelitian ini menggunakan metode kualitatif dengan pendekatan filosofis=
+, historis, dan analitis-konseptual. Pendekatan filosofis digunakan untuk m=
+enguji konsistensi argumentasi mengenai wujud, m=C4=81hiyyah, kesatuan makn=
+a, dan realitas keberadaan. Pendekatan historis digunakan untuk menempatkan=
+ perdebatan tersebut dalam perkembangan filsafat Islam, khususnya tradisi P=
+eripatetik, metafisika Ibn =E2=80=98Arab=C4=AB, Hikmah Isyr=C4=81qiyyah, da=
+n Hikmah Muta=E2=80=98=C4=81liyah.</p>
+<p>Sumber primer yang menjadi rujukan adalah karya-karya Ibn S=C4=ABn=C4=81=
+, Suhraward=C4=AB, Ibn =E2=80=98Arab=C4=AB, dan Mulla =E1=B9=A2adr=C4=81, y=
+aitu al-Shif=C4=81=E2=80=99: al-Il=C4=81hiyy=C4=81t, =E1=B8=A4ikmat al-Ishr=
+=C4=81q, al-Fut=C5=AB=E1=B8=A5=C4=81t al-Makkiyyah dan Fu=E1=B9=A3=C5=AB=E1=
+=B9=A3 al-=E1=B8=A4ikam, serta al-=E1=B8=A4ikmah al-muta=E2=80=98=C4=81liya=
+h f=C4=AB al-asf=C4=81r al-=E2=80=98aqliyyah al-arba=E2=80=98ah dan Kit=C4=
+=81b al-Mash=C4=81=E2=80=98ir. Karena artikel ini bersifat rekonstruksi kon=
+septual, pembacaan atas teks-teks tersebut bersandar pada kajian sekunder y=
+ang otoritatif, dan klaim tekstual yang spesifik dirujuk kepada kajian ters=
+ebut sebagaimana tercantum dalam catatan kaki.</p>
+<p>Analisis dilakukan melalui lima tahap. Pertama, identifikasi penggunaan =
+istilah wujud dan hubungannya dengan konsep serta realitas. Kedua, analisis=
+ semantik atas isytir=C4=81k laf=E1=BA=93=C4=AB dan isytir=C4=81k ma=E2=80=
+=98naw=C4=AB. Ketiga, rekonstruksi argumen mengenai prioritas keberadaan da=
+lam pengenalan dan predikasi. Keempat, diagnosis atas mekanisme kesalahan a=
+nalisis yang melahirkan kecenderungan a=E1=B9=A3=C4=81lat al-m=C4=81hiyyah.=
+ Kelima, analisis hubungan antara univokalitas, a=E1=B9=A3=C4=81lat al-wuj=
+=C5=ABd, dan tasyk=C4=ABk al-wuj=C5=ABd.</p>
+<p>Penelitian ini tidak bermaksud menyamakan seluruh tradisi metafisika yan=
+g dibahas. Setiap posisi ditempatkan sesuai dengan karakter argumentasi dan=
+ konteks historisnya. Dengan demikian, kritik terhadap suatu tradisi tidak =
+dibangun melalui penyederhanaan doktrin, tetapi melalui pemeriksaan terhada=
+p asumsi semantik dan ontologis yang mendasarinya.</p>
+<p><strong>13. Implikasi Filosofis</strong></p>
+<p>Rekonstruksi ini memiliki beberapa implikasi bagi kajian metafisika.</p>
+<p>Pertama, penelitian ini menegaskan pentingnya pembedaan antara persoalan=
+ semantik dan ontologis. Kesamaan makna tidak otomatis membuktikan kesatuan=
+ realitas, sebagaimana perbedaan realitas tidak otomatis menunjukkan perbed=
+aan makna. Pembedaan ini dapat membantu menghindari kekeliruan kategoris da=
+lam pembahasan metafisika.</p>
+<p>Kedua, penelitian ini menunjukkan bahwa konsep keberadaan memiliki kedud=
+ukan fundamental dalam struktur pengenalan. Ketika seseorang mengenali sesu=
+atu sebagai objek aktual, ia telah mengandaikan keberadaan objek tersebut. =
+Implikasi ini tidak menghapus peran kuiditas, tetapi menempatkannya dalam h=
+ubungan yang lebih tepat dengan aktualitas.</p>
+<p>Ketiga, penelitian ini memperjelas hubungan antara isytir=C4=81k ma=E2=
+=80=98naw=C4=AB dan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Univokalitas menyedi=
+akan dasar konseptual untuk membicarakan keberadaan secara konsisten, sedan=
+gkan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd menjelaskan bahwa keberadaan merupak=
+an realitas fundamental. Pembedaan ini penting agar tesis semantik tidak se=
+cara keliru dianggap sebagai bukti ontologis.</p>
+<p>Keempat, penelitian ini memperlihatkan bahwa tasyk=C4=ABk al-wuj=C5=ABd =
+bukan penolakan terhadap univokalitas. Gradasi justru mengandaikan satu mak=
+na keberadaan yang diterapkan kepada berbagai realitas yang memiliki tingka=
+t dan intensitas berbeda. Kesatuan makna dan keragaman realitas dapat dipah=
+ami secara bersamaan tanpa harus mereduksi salah satunya.</p>
+<p>Kelima, penelitian ini memberikan dasar diagnostik untuk menilai perdeba=
+tan tentang wujud. Kecenderungan esensialis tidak harus dibaca sebagai keya=
+kinan yang dianut secara tegas oleh suatu mazhab. Ia dapat muncul sebagai a=
+kibat kerangka analisis yang berpusat pada kuiditas dan tidak membedakan la=
+faz, konsep, dan realitas. Dengan demikian, kritik terhadap suatu posisi da=
+pat diarahkan pada kerangka analisisnya tanpa menisbatkan kepada penganutny=
+a keyakinan yang tidak mereka nyatakan.</p>
+<p><strong>14. Kesimpulan</strong></p>
+<p>Polemik mengenai kesatuan dan keragaman wujud dalam sejarah metafisika I=
+slam tidak dapat dipahami secara memadai jika pembahasan langsung dimulai d=
+ari pertanyaan apakah wujud itu satu atau banyak. Sebelum pertanyaan terseb=
+ut diajukan, harus diperjelas terlebih dahulu apa yang dimaksud dengan wuju=
+d. Apakah wujud merupakan lafaz, konsep mental, atau realitas objektif? Apa=
+kah kesamaan penyebutan wujud menunjukkan kesamaan makna, atau hanya kesama=
+an istilah?</p>
+<p>Pembedaan antara isytir=C4=81k laf=E1=BA=93=C4=AB dan isytir=C4=81k ma=
+=E2=80=98naw=C4=AB menjadi penting karena menentukan bagaimana predikasi ke=
+beradaan dipahami. Jika wujud bersifat ekuivokal, kesamaan penyebutannya ti=
+dak menjamin kesatuan makna. Jika wujud bersifat univokal, satu makna keber=
+adaan dapat dipredikasikan kepada berbagai entitas tanpa menghapus perbedaa=
+n kuiditas dan modus realitasnya.</p>
+<p>Namun, univokalitas tidak boleh disamakan dengan kesatuan numerik realit=
+as. Kesatuan makna merupakan persoalan semantik, sedangkan kesatuan atau ke=
+ragaman realitas merupakan persoalan ontologis. Demikian pula, isytir=C4=81=
+k ma=E2=80=98naw=C4=AB tidak otomatis membuktikan a=E1=B9=A3=C4=81lat al-wu=
+j=C5=ABd. Ia menyediakan dasar konseptual untuk pembahasan lebih lanjut men=
+genai status realitas keberadaan.</p>
+<p>Argumen mengenai prioritas wujud dalam pengenalan memperlihatkan bahwa p=
+engenalan terhadap kuiditas sebagai hakikat suatu objek aktual dan predikas=
+i satu atau banyak sama-sama mengandaikan afirmasi keberadaan. Keberadaan b=
+ukan sekadar label yang dilekatkan setelah pikiran mengenali berbagai kuidi=
+tas. Ia merupakan prasyarat struktural bagi pengenalan dan predikasi. Namun=
+, prioritas epistemologis tersebut masih harus dibedakan dari pembuktian pr=
+ioritas ontologis.</p>
+<p>Dalam konteks inilah Mulla =E1=B9=A2adr=C4=81 menghadirkan rekonstruksi =
+yang mendasar. Ia memulai ontologinya dari klarifikasi univokalitas dan eku=
+ivokalitas wujud, membedakan konsep wujud dari realitas wujud, menegaskan a=
+=E1=B9=A3=C4=81lat al-wuj=C5=ABd, dan menjelaskan keragaman melalui tasyk=
+=C4=ABk al-wuj=C5=ABd. Klarifikasi awal itu menjawab persoalan yang nyata. =
+Analisis yang berpusat pada kuiditas, ditambah ketidaktegasan membedakan la=
+faz, konsep, dan realitas, membuat orang terjebak dalam kecenderungan a=E1=
+=B9=A3=C4=81lat al-m=C4=81hiyyah pada tingkat analisis, meskipun dalam prak=
+tik pengenalan setiap orang memperlakukan keberadaan sebagai yang nyata.</p=
+>
+<p>Karena itu, univokalitas wujud dapat dipahami sebagai kunci untuk membac=
+a anatomi metafisika Mulla =E1=B9=A2adr=C4=81. Ia bukan sekadar persoalan t=
+erminologi atau pilihan semantik. Ia merupakan pintu masuk untuk memahami b=
+agaimana kesatuan konsep keberadaan dapat menjadi landasan bagi penjelasan =
+mengenai realitas yang bertingkat dan beragam. Doktrin-doktrin yang lahir s=
+esudahnya, termasuk al-=E1=B8=A5arakah al-jawhariyyah, merupakan konsekuens=
+i lanjutan dari fondasi ini dan menuntut pembahasan tersendiri.</p>
+<p>Polemik metafisika Islam tidak serta-merta berakhir hanya dengan penegas=
+an univokalitas. Namun, dengan memperjelas terlebih dahulu apakah yang dipe=
+rsoalkan adalah lafaz, konsep, atau realitas, akar konseptual dari sebagian=
+ pertentangan tersebut dapat diidentifikasi secara lebih tepat. Pertanyaan =
+mengenai satu atau banyaknya wujud akhirnya memperoleh tempat yang semestin=
+ya: bukan sebagai pertanyaan pertama tentang keberadaan, melainkan sebagai =
+pertanyaan lanjutan mengenai struktur realitas yang telah diakui keberadaan=
+nya.</p>
+<p><strong>Catatan Kaki</strong></p>
+<ol><li>Ibn S=C4=ABn=C4=81, al-Shif=C4=81=E2=80=99: al-Il=C4=81hiyy=C4=81t,=
+ ed. G. C. Anawati dan Sa=E2=80=98id Zayed (Cairo: al-Hay=E2=80=99ah al-Mi=
+=E1=B9=A3riyyah al-=E2=80=98=C4=80mmah li al-Kit=C4=81b, 1960), I, pembahas=
+an tentang konsep-konsep primer dan al-mawj=C5=ABd. Untuk kajian modern men=
+genai status konsep keberadaan dalam Ibn S=C4=ABn=C4=81, lihat Amos Bertola=
+cci, =E2=80=9CIbn S=C4=ABn=C4=81 (d. 428/1037): Metaphysics of the Shif=C4=
+=81=CA=BE,=E2=80=9D dalam The Oxford Handbook of Islamic Philosophy (Oxford=
+: Oxford University Press, 2016), 143=E2=80=93168.</li><li>William C. Chitt=
+ick, =E2=80=9CIbn =E2=80=98Arabi,=E2=80=9D Stanford Encyclopedia of Philoso=
+phy, yang menjelaskan persoalan historis istilah wa=E1=B8=A5dat al-wuj=C5=
+=ABd dan hubungannya dengan pemikiran Ibn =E2=80=98Arab=C4=AB. Lihat pula p=
+embahasan mengenai tajall=C4=AB dan kesatuan wujud dalam William C. Chittic=
+k, The Sufi Path of Knowledge: Ibn al-=E2=80=98Arabi=E2=80=99s Metaphysics =
+of Imagination (Albany: State University of New York Press, 1989).</li><li>=
+Suhraward=C4=AB, =E1=B8=A4ikmat al-Ishr=C4=81q, dalam Majm=C5=AB=E2=80=98ah=
+ Mu=E1=B9=A3annaf=C4=81t Shaykh al-Ishr=C4=81q, ed. Henry Corbin (Tehran: A=
+njuman-i Shahanshahi-yi Falsafah-yi Iran, 1976). Untuk kajian modern, lihat=
+ =E2=80=9CSuhrawardi,=E2=80=9D Stanford Encyclopedia of Philosophy, khususn=
+ya bagian tentang metafisika cahaya dan hubungan esensi=E2=80=93eksistensi.=
+ Untuk tanggapan Suhrawardian terhadap kritik =E1=B9=A2adrian, lihat Mohamm=
+ad Syifa Amin Widigdo, =E2=80=9CSuhrawardi=E2=80=99s Ontology: From =E2=80=
+=98Essence-Existence=E2=80=99 to =E2=80=98Light=E2=80=99: A Suhrawardian Re=
+ply to Sadrian Critiques,=E2=80=9D Kanz Philosophia 4, no. 2 (2014): 117=E2=
+=80=93126.</li><li>Ibrahim Kalin, Mull=C4=81 =E1=B9=A2adr=C4=81 (Oxford: Ox=
+ford University Press, 2014), khususnya pembahasan tentang hubungan konsep =
+dan realitas wujud, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd, dan tashk=C4=ABk al-=
+wuj=C5=ABd.</li><li>Mulla =E1=B9=A2adr=C4=81, Kit=C4=81b al-Mash=C4=81=E2=
+=80=98ir; terjemahan Prancis: Le Livre des p=C3=A9n=C3=A9trations m=C3=A9ta=
+physiques, trans. Henry Corbin (Tehran=E2=80=93Paris: D=C3=A9partement d=E2=
+=80=99iranologie de l=E2=80=99Institut franco-iranien / Adrien-Maisonneuve,=
+ 1964). Untuk analisis pembedaan konsep dan realitas wujud, lihat Toshihiko=
+ Izutsu, The Concept and Reality of Existence (Tokyo: Keio Institute of Cul=
+tural and Linguistic Studies, 1971); dan Shigeru Kamada, =E2=80=9CKit=C4=81=
+b al-Mash=C4=81=E2=80=98ir in Izutsu=E2=80=99s Philosophy,=E2=80=9D Intelle=
+ctual Discourse.</li><li>Sajjad H. Rizvi, Mull=C4=81 =E1=B9=A2adr=C4=81 and=
+ Metaphysics: Modulation of Being (London: Routledge, 2009). Karya ini seca=
+ra khusus mengkaji tashk=C4=ABk al-wuj=C5=ABd sebagai prinsip untuk memaham=
+i hubungan kesatuan dan keragaman dalam metafisika =E1=B9=A2adrian.</li><li=
+>Fazlur Rahman, The Philosophy of Mull=C4=81 =E1=B9=A2adr=C4=81 (Albany: St=
+ate University of New York Press, 1975); Seyyed Hossein Nasr, Sadr al-Din S=
+hirazi and His Transcendent Theosophy (Tehran: Imperial Iranian Academy of =
+Philosophy, 1978); Ibrahim Kalin, Mull=C4=81 =E1=B9=A2adr=C4=81; Sajjad H. =
+Rizvi, Mull=C4=81 =E1=B9=A2adr=C4=81 and Metaphysics.</li><li>Untuk kajian =
+mengenai Ibn S=C4=ABn=C4=81, lihat Bertolacci, =E2=80=9CIbn S=C4=ABn=C4=81 =
+(d. 428/1037): Metaphysics of the Shif=C4=81=CA=BE.=E2=80=9D Untuk Suhrawar=
+d=C4=AB, lihat =E2=80=9CSuhrawardi,=E2=80=9D Stanford Encyclopedia of Philo=
+sophy. Untuk Ibn =E2=80=98Arab=C4=AB, lihat Chittick, The Sufi Path of Know=
+ledge.</li></ol>
+<p><strong>Daftar Pustaka</strong></p>
+<p>Bertolacci, Amos. =E2=80=9CIbn S=C4=ABn=C4=81 (d. 428/1037): Metaphysics=
+ of the Shif=C4=81=CA=BE.=E2=80=9D Dalam The Oxford Handbook of Islamic Phi=
+losophy, 143=E2=80=93168. Oxford: Oxford University Press, 2016.</p>
+<p>Chittick, William C. =E2=80=9CIbn =E2=80=98Arabi.=E2=80=9D Stanford Ency=
+clopedia of Philosophy.</p>
+<p>=E2=80=94=E2=80=94=E2=80=94. The Sufi Path of Knowledge: Ibn al-=E2=80=
+=98Arabi=E2=80=99s Metaphysics of Imagination. Albany: State University of =
+New York Press, 1989.</p>
+<p>Ibn =E2=80=98Arab=C4=AB, Mu=E1=B8=A5y=C4=AB al-D=C4=ABn. Al-Fut=C5=AB=E1=
+=B8=A5=C4=81t al-Makkiyyah. Beirut: D=C4=81r =E1=B9=A2=C4=81dir, t.t.</p>
+<p>=E2=80=94=E2=80=94=E2=80=94. Fu=E1=B9=A3=C5=AB=E1=B9=A3 al-=E1=B8=A4ikam=
+. Beirut: D=C4=81r al-Kit=C4=81b al-=E2=80=98Arab=C4=AB, t.t.</p>
+<p>Ibn S=C4=ABn=C4=81. Al-Shif=C4=81=E2=80=99: al-Il=C4=81hiyy=C4=81t. Died=
+it oleh G. C. Anawati dan Sa=E2=80=98id Zayed. Cairo: al-Hay=E2=80=99ah al-=
+Mi=E1=B9=A3riyyah al-=E2=80=98=C4=80mmah li al-Kit=C4=81b, 1960.</p>
+<p>Izutsu, Toshihiko. The Concept and Reality of Existence. Tokyo: Keio Ins=
+titute of Cultural and Linguistic Studies, 1971.</p>
+<p>Kalin, Ibrahim. Mull=C4=81 =E1=B9=A2adr=C4=81. Oxford: Oxford University=
+ Press, 2014.</p>
+<p>Kamada, Shigeru. =E2=80=9CKit=C4=81b al-Mash=C4=81=E2=80=98ir in Izutsu=
+=E2=80=99s Philosophy.=E2=80=9D Intellectual Discourse.</p>
+<p>Nasr, Seyyed Hossein. Sadr al-Din Shirazi and His Transcendent Theosophy=
+. Tehran: Imperial Iranian Academy of Philosophy, 1978.</p>
+<p>Rahman, Fazlur. The Philosophy of Mull=C4=81 =E1=B9=A2adr=C4=81. Albany:=
+ State University of New York Press, 1975.</p>
+<p>Rizvi, Sajjad H. Mull=C4=81 =E1=B9=A2adr=C4=81 and Metaphysics: Modulati=
+on of Being. London: Routledge, 2009.</p>
+<p>=E1=B9=A2adr=C4=81, Mulla. Al-=E1=B8=A4ikmah al-muta=E2=80=98=C4=81liyah=
+ f=C4=AB al-asf=C4=81r al-=E2=80=98aqliyyah al-arba=E2=80=98ah. Beirut: D=
+=C4=81r I=E1=B8=A5y=C4=81=E2=80=99 al-Tur=C4=81th al-=E2=80=98Arab=C4=AB, 1=
+981.</p>
+<p>=E2=80=94=E2=80=94=E2=80=94. Le Livre des p=C3=A9n=C3=A9trations m=C3=A9=
+taphysiques (Kit=C4=81b al-Mash=C4=81=E2=80=98ir). Diterjemahkan oleh Henry=
+ Corbin. Tehran=E2=80=93Paris: D=C3=A9partement d=E2=80=99iranologie de l=
+=E2=80=99Institut franco-iranien / Adrien-Maisonneuve, 1964.</p>
+<p>Suhraward=C4=AB, Shih=C4=81b al-D=C4=ABn Ya=E1=B8=A5y=C4=81. =E1=B8=A4ik=
+mat al-Ishr=C4=81q. Dalam Majm=C5=AB=E2=80=98ah Mu=E1=B9=A3annaf=C4=81t Sha=
+ykh al-Ishr=C4=81q. Diedit oleh Henry Corbin. Tehran: Anjuman-i Shahanshahi=
+-yi Falsafah-yi Iran, 1976.</p>
+<p>Widigdo, Mohammad Syifa Amin. =E2=80=9CSuhrawardi=E2=80=99s Ontology: Fr=
+om =E2=80=98Essence-Existence=E2=80=99 to =E2=80=98Light=E2=80=99: A Suhraw=
+ardian Reply to Sadrian Critiques.=E2=80=9D Kanz Philosophia: A Journal for=
+ Islamic Philosophy and Mysticism 4, no. 2 (2014): 117=E2=80=93126.</p>
+<p><br></p>
+</div>
+</div>
+
+--000000000000f7269a0662c85f4a--

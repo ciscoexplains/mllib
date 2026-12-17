@@ -1,0 +1,459 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp1409517wrx;
+        Sat, 12 Dec 2026 11:58:23 -0800 (PST)
+X-Received: by 2002:a2e:bea5:0:b0:3ab:690f:82a8 with SMTP id 38308e7fff4ca-3b45a83d2bfmr4973251fa.23.1797105503128;
+        Sat, 12 Dec 2026 11:58:23 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797105503; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=QVOeLEkMxk2niY8cvPrUmYvyUbR7LMmsyjp3Zt0Da5pOwoWM+MCeUzD+IG8n2Eh+/P
+         iN7b14NL6oeEVY4/kOUW5tysba7BZMkCLkRQOt9mEP+8i+5PTgAyAgMHdRO3DSM7xoEM
+         QRwyvFW2uqh99fVXVOJo3ANXpN+uY2FYrZ7TfLiIYpnM1NJeVJ+AlXYqYA5hahf+w5Rf
+         eTOHWwINtnAySxhe1eCL6cdPLAQwSjh2Kw55wtzTTW51/8rW1Psr3/t5S98HjFvZTSit
+         K4F/PdC3ZC5FLP/bvMHhLq/cp7IeJ6mL9jADyy138QP7l2txusci9dAa1Zljgkzq/fiq
+         Eiyg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=Xa5eiNJo5eco95sXKmeSwysXj4sbAevxEZRNgKcyCI0=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=rXDFv0PLfZ7LQBnkIrF2izOvwL8CfHI7r1BgXs60Xjcc9VvxULHxNObMSWBaFo9QxR
+         sebhquZ2ZkEwumiYvB8FWIJ7zlGp105oRSoFdwrGFMFg9caT/ZXmxd1SY3pgzx9NI2uf
+         Mr2ymBIjVsA32+BMKHJfNKmKkcf3Rfn4hqnLHZNn9DKx+cWxnlfJlM264RxR6VvQGFPp
+         hLMfkiHy/XhvgkFi/bhoZHEOFX6tLTD0VXmtCWLHLT6N6DUDbAfme5Q/H44nR1vu37yH
+         4mom/08c84ckqo4GBZ1m14dTNhOdrKXPI/q5d0cSjKhnxCMVKZjeo6HqdPPw3Q7aQd+l
+         nR0g==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=J61tzqpi;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 38308e7fff4ca-3b592307f11sor117281fa.11.2026.12.12.11.58.22
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Sat, 12 Dec 2026 11:58:23 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=J61tzqpi;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797105502; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GVM3KP/QimO8Oiap0Od5jy2RIFSYs8vvRXgvjOO3XBPbrxYtmaNNfD0kDU1PNTCLQi
+         ObrDEc1ZFgZMOsmlM8QrC/QVSz/muhjUpoLhzqtok46K8kfbU4jZuK6aXD2ur/YbhsSF
+         wh1Mpsmaf2uPP7KpzV5npXTNo59AjsgTzr9blAwWvUB9daR3Usrj79i50Iz1rfNhRBoO
+         +qnJYsTMVqGUV07dYaDaD0tIt5RMNnh3NI67gOvyRxv0xNkAP0orFqvUDCxLNlr9Qw1f
+         KOTtZ3FQSxW8qcrs23j0aNT69Y6lcbdCBN0eHD0fATLoV/JQGr9iOB0bp0toudAuxR8W
+         Uw9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=Xa5eiNJo5eco95sXKmeSwysXj4sbAevxEZRNgKcyCI0=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=MnpEgWarDgZbb6GfvaVXxP3TPZC5g7EI4hxdGZ2HpigXeU1OEPFU1+YhcPe4p8KlG/
+         6G2M6s+DPwssbxxZSBTGXeQh/936cD4LLr6ruBvaU0CokJalbydmQg91y1unNnAlF9fm
+         1FP8dSadoo8sH9JGeQ2ajChPecr6dIYDsdum/g8/lquy8evi5JhGhITo2xyDkngI877P
+         BsABvXqe3Ktd5LiAAJQHehkX5PgYu0YC5qgkZyDwK5G4lt3zWlailATgevW8W4t6IAHz
+         byUk5nexWnl8G+0N0wE7zB8jnTfixJTKSBirunczSQIK7rv944pqlo6i8GqQYX17eSV0
+         iyZg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797105502; x=1797710302; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Xa5eiNJo5eco95sXKmeSwysXj4sbAevxEZRNgKcyCI0=;
+        b=J61tzqpiMX7KhRK0GocXdXVtXPEbMifViKAtM3cvAUNqlw1c7P4T3peA08T3JCLplr
+         cP0Ixu0Xmv7dWO77pzjfqiF8Bi9i2s37Q3NOJPLuz5f7zegWG/KEI1SPHhiXhRHz44my
+         tDi//r7l/u/jxRWie90+Q7hKJjV6VcR/GMKmzvX07GbXx6AON+i5lCdWw/okyOs6Sp42
+         d/OLJFzLQiWMxu6ChHxoBgmJUMguLzoJUpJh9WJrH2Dh1gghtXmEeOpK+h0xVOreTZzW
+         /S+fpS6egMksN4FuFvFbT9CsV2lBeASKHnohsfjKQamFDfS/forceXy7xChw5H8axn8t
+         FGRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797105502; x=1797710302;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xa5eiNJo5eco95sXKmeSwysXj4sbAevxEZRNgKcyCI0=;
+        b=WIXzNcH/4kB+lMhK970lINzIyJrOKccE5GT4ILWvW6PY8OOJdTSIE+2KN3vv8OgJi+
+         ppi8sc/NjctnAbVBwAbm/6gSiC1jSpnrJbYJTi9jGGD8HicpMhtr40tn43Ms6Gz7ty6w
+         yVIl8dSwoxwQAHwwG5oge9ldfdRfjKzlQLezQYehyshOaL513EFKaQGc1YGrhfLpb7bQ
+         AVJFP5NDEPY4/0iE553HMqWHO4j8uF9Cq/PxGDPBYXYEFFGaNsHM0tBMaompkFKMbRm9
+         CMS7RTsuYR7l/Qu+LsFdCY4G7zYIrsEe2iYPpRb3NhvJg/NLz1ke6V84TXR5xOgZH8ED
+         ObXg==
+X-Gm-Message-State: AB4q+uHnuEZWpFIbp9a44UUG93YNAKnzU97NzZFJS0lGoG2Y/p8KbG71
+	azVMB2q5wBdsbhcRXkBGvD5/a+IFgG0W+KGGstyLOeJ2TraM5u5f5uI0J7hAJdm0V0xbC2bZ+ZW
+	M7QAjpVYFDcpK7Vmxv+01KwhB3pE4sbiH
+X-Gm-Gg: AZFdTZfZvWIICbO2O97c7y7BvI54g5dyrxv2FoKaS5AFYuu1LrgqGihWatfMLs9fuxu
+	6Y+nccrfV9UFEpDFZaE12avzFWV1sD+X1X35P9DPHBUsZC/U9GWxl9blEKcEOfzc8KUlHnc63ur
+	WEEwCQ/q9ddhkISllDUIalPjh1wu4/8kx6zchHV1C9jmp8L7h5KuGGy2XQHS8qfCmjY5HoxKPye
+	W2Y9q2ZkxQyULxWS1Sn5tygf3KRtvrgEeqDsnzNC1d3WWZ27+MQImqXZmw4o5B3q1XB2APzXux3
+	J36LuCDXIHylt4QzD+PMKe+4qM08U6rV6q/970jxY8NWx+XAKpV04KxdGWDZpcPIXkdQ2HMwg9i
+	3AqK+H5wCJ/THcbm1mtWHQv6fSzBFIw==
+X-Received: by 2002:a05:6512:744:b0:5c3:a802:4057 with SMTP id
+ 2adb3069b0e04-5c516549474mr429754e87.58.1797105502395; Sat, 12 Dec 2026
+ 11:58:22 -0800 (PST)
+MIME-Version: 1.0
+References: <CAEXpEyMCJvtbtpFjiYPkOOP-Tjff9m2c2MdhWzZKn+uYEA0X0g@mail.gmail.com>
+In-Reply-To: <CAEXpEyMCJvtbtpFjiYPkOOP-Tjff9m2c2MdhWzZKn+uYEA0X0g@mail.gmail.com>
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sun, 13 Dec 2026 02:58:10 +0700
+X-Gm-Features: Aa3M54ro63Mp-mZRRm2b0naMtK_ztlwB3EHsKm_rhUUY75-wDm7DzX59mlmflGo
+Message-ID: <CAEXpEyN0ETukh5vAgSN95hNFf_kp8R4oV_d0JvdX5rf8Zht1PQ@mail.gmail.com>
+Subject: Fwd: Menempatkan Kebaruan pada Tempatnya: Distorsi Tuntutan
+ Kontribusi Baru dalam Filsafat
+To: ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="0000000000001820d70662753b43"
+
+--0000000000001820d70662753b43
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sat, 12 Dec 2026 at 20.45
+Subject: Menempatkan Kebaruan pada Tempatnya: Distorsi Tuntutan Kontribusi
+Baru dalam Filsafat
+To: <muhsinlabib.tv@gmail.com>
+
+
+*Menempatkan Kebaruan pada Tempatnya: Distorsi Tuntutan Kontribusi Baru
+dalam Filsafat*
+
+*Abstrak*
+Artikel ini mengidentifikasi kesenjangan dalam cara sistem publikasi
+akademik menilai kontribusi dalam filsafat, ontologi, dan metafisika.
+Tuntutan =E2=80=9Ckebaruan=E2=80=9D dan =E2=80=9Cgap penelitian=E2=80=9D ya=
+ng berlaku umum tidak membedakan
+secara tegas antara kebaruan doktrin dan kebaruan garapan. Akibatnya,
+penulis dipaksa mengklaim sesuatu yang secara prinsipil tidak
+diciptakan=E2=80=94doktrin baru=E2=80=94sementara nilai aktual yang dapat d=
+ihasilkan
+(sintesis, perspektif, dan interpretasi yang lebih jernih) justru
+terpinggirkan atau harus disamarkan. Artikel ini menawarkan kerangka
+pembedaan tersebut sebagai kontribusi analitis, menunjukkan bagaimana gap
+formal yang artifisial tercipta, dan merumuskan kriteria penilaian yang
+lebih sesuai dengan sifat objek filsafat.
+
+*Kata kunci:* kebaruan, gap penelitian, filsafat, metafisika, sintesis,
+perspektif, insentif akademik.
+
+*Pendahuluan*
+Sistem publikasi akademik menuntut setiap artikel menampilkan kebaruan dan
+mengisi gap penelitian. Tuntutan ini, pada prinsipnya, sah sebagai upaya
+memastikan karya memiliki nilai tambah. Namun, dalam filsafat, ontologi,
+dan metafisika, penerapan tuntutan tersebut seringkali salah sasaran.
+Doktrin tidak diciptakan; yang dapat baru hanyalah cara
+menggarapnya=E2=80=94sintesis yang lebih sistematis, perspektif yang lebih =
+tajam,
+atau interpretasi yang lebih jernih terhadap objek yang sudah ada. Ketika
+sistem tidak membedakan kedua tingkat ini, gap yang diklaim menjadi
+artifisial, dan nilai kebaruan yang sebenarnya justru tidak terakomodasi
+dengan jujur.
+
+Artikel ini berangkat dari kesenjangan tersebut: belum ada kerangka yang
+secara eksplisit memisahkan kebaruan doktrin dari kebaruan garapan dalam
+penilaian kontribusi filsafat, sehingga tuntutan formal =E2=80=9Cgap=E2=80=
+=9D dan =E2=80=9Cnovelty=E2=80=9D
+cenderung mendorong klaim yang tidak sesuai dengan sifat objek. Kontribusi
+artikel ini terletak pada penegasan pembedaan itu, analisis distorsi yang
+ditimbulkannya, serta usulan agar nilai kebaruan diletakkan pada
+tempatnya=E2=80=94yaitu pada sintesis, perspektif, dan analisis=E2=80=94buk=
+an pada
+penciptaan doktrin.
+
+*1. Gap yang Teridentifikasi*
+Literatur dan praktik penilaian akademik umumnya memperlakukan =E2=80=9Ckon=
+tribusi
+baru=E2=80=9D sebagai syarat yang relatif seragam di berbagai bidang (Arian=
+ 2025;
+Davis 2024). Dalam sains empiris, gap penelitian seringkali berupa data,
+metode, atau temuan yang belum ada. Ketika pola yang sama diterapkan pada
+filsafat dan metafisika, muncul kesenjangan: tidak ada pembahasan yang
+memadai tentang bagaimana =E2=80=9Ckebaruan=E2=80=9D dan =E2=80=9Cgap=E2=80=
+=9D seharusnya dipahami ketika
+objeknya tidak bersifat akumulatif dan doktrin tidak dapat diciptakan.
+Akibatnya, penulis di bidang ini terpaksa mengonstruksi gap formal=E2=80=94=
+seolah
+ada doktrin atau prinsip yang belum pernah ada=E2=80=94agar memenuhi syarat
+publikasi, meskipun yang sebenarnya mereka lakukan adalah penggarapan ulang
+terhadap objek yang sudah dikenal.
+
+Kesenjangan inilah yang menjadi titik berangkat artikel ini. Tanpa
+pembedaan yang jelas, tuntutan gap dan kebaruan justru menghasilkan dua
+akibat yang saling terkait: klaim artifisial di satu sisi, dan pengabaian
+terhadap nilai sintesis serta perspektif yang sah di sisi lain.
+
+*2. Dua Tingkat Kebaruan*
+Kebaruan doktrin mengandaikan munculnya prinsip atau klaim yang belum
+pernah ada. Dalam ontologi dan metafisika, tingkat ini hampir tidak
+mungkin, dan dalam konteks agama secara prinsipil tidak boleh diklaim.
+Objeknya tetap. Yang dapat baru adalah kebaruan garapan: cara menata
+argumen, cara menjawab keberatan dalam konteks tertentu, cara memperjelas
+implikasi yang sebelumnya kabur, atau cara menghubungkan rumusan yang
+sebelumnya terpisah. Ini merupakan sintesis, perspektif, dan
+interpretasi=E2=80=94bukan penciptaan objek baru.
+
+Sistem yang menanyakan =E2=80=9Capakah ada doktrin baru?=E2=80=9D atau =E2=
+=80=9Cgap apa yang
+diisi?=E2=80=9D tanpa membedakan tingkat ini justru menekan penulis untuk
+menampilkan perbedaan pada tingkat isi, meskipun nilai aktualnya berada
+pada tingkat analisis. Di sinilah nilai kebaruan yang sah seharusnya
+dimunculkan: bukan sebagai klaim doktrin baru, melainkan sebagai kejelasan
+atau kekuatan cara menggarap yang belum pernah diartikulasikan dengan cara
+tersebut.
+
+*3. Distorsi Akibat Ketidakmampuan Membedakan*
+Ketika kebaruan dan gap diperlakukan secara seragam, beberapa distorsi
+muncul. Pertama, penulis terdorong menyisipkan klaim gap artifisial atau
+terminologi baru agar karya tampak mengisi kekosongan yang sebenarnya tidak
+ada pada tingkat doktrin. Kedua, sintesis dan perspektif yang lebih tajam
+harus disamarkan atau dikemas ulang agar lolos syarat =E2=80=9Ckontribusi b=
+aru=E2=80=9D.
+Ketiga, kerja yang memperjelas, memperkuat argumen, atau menjawab keberatan
+menjadi kurang kompetitif jika tidak diklaim sebagai sesuatu yang belum
+pernah ada. Tekanan ini juga dapat mendorong bentuk ketidakjujuran tingkat
+rendah dalam penyajian rujukan dan klaim orisinalitas (Duck of Minerva
+2022).
+
+Insentif akademik=E2=80=94publish or perish, hierarki jurnal, dan metrik
+performa=E2=80=94memperkuat distorsi tersebut karena lebih mudah mengukur
+penampilan perbedaan daripada menilai ketajaman perspektif (Aronson 2025;
+van Dalen 2021). Beberapa jurnal bahkan telah mengurangi tekanan klaim
+prioritas demi menjaga kredibilitas (Editorial 2021), namun praktik umum
+masih menuntut formulasi gap yang seringkali tidak sesuai dengan sifat
+objek filsafat.
+
+*4. Menempatkan Nilai Kebaruan pada Tempatnya*
+Nilai kebaruan tetap perlu dimunculkan, tetapi pada tempat yang sesuai.
+Dalam filsafat dan metafisika, kebaruan yang sah adalah kebaruan garapan:
+sintesis yang lebih sistematis, perspektif yang lebih tajam, atau analisis
+yang lebih jernih. Gap penelitian yang jujur bukan klaim bahwa doktrin
+belum pernah ada, melainkan bahwa cara menggarap, menjawab keberatan, atau
+menata implikasi tertentu belum dilakukan dengan ketepatan yang memadai.
+Dengan menempatkan kebaruan di sini, artikel tetap memenuhi tuntutan
+formal=E2=80=94menunjukkan nilai tambah dan mengisi kesenjangan=E2=80=94tan=
+pa memaksa klaim
+yang tidak sesuai dengan objek.
+
+Kriteria yang lebih sesuai adalah apakah rumusan menjadi lebih tepat,
+apakah argumen menjadi lebih kuat, apakah keberatan dapat dijawab dengan
+lebih memadai, dan apakah rujukan teliti. Kebaruan perspektif dan analisis
+dapat diakui sebagai kontribusi tanpa harus dikemas sebagai doktrin baru.
+
+*Kesimpulan*
+Tuntutan kebaruan dan gap penelitian dalam artikel ilmiah tetap diperlukan,
+tetapi dalam filsafat, ontologi, dan metafisika ia harus diletakkan pada
+tempatnya. Doktrin tidak diciptakan; yang dapat baru adalah sintesis,
+perspektif, dan interpretasi. Gap yang jujur adalah kesenjangan dalam cara
+menggarap, bukan kekosongan pada tingkat isi. Dengan membedakan kedua
+tingkat ini, nilai kebaruan dapat dimunculkan secara sah, klaim artifisial
+dapat dihindari, dan penilaian akademik kembali sesuai dengan sifat objek
+yang dikaji. Artikel ini mengisi kesenjangan tersebut dengan menawarkan
+kerangka pembedaan yang memungkinkan tuntutan formal tetap dipenuhi tanpa
+mengorbankan ketepatan terhadap objek.
+
+*Daftar Pustaka*
+
+Arian, Adam. 2025. =E2=80=9CDo =E2=80=98Novel Contributions=E2=80=99 to Res=
+earch Mean Anything
+Anymore?=E2=80=9D *LSE Impact of Social Sciences Blog*, 28 November.
+https://blogs.lse.ac.uk/impactofsocialsciences/2025/11/28/do-novel-contribu=
+tions-to-research-mean-anything-anymore/
+.
+
+Aronson, Jeffrey K. 2025. =E2=80=9CWhen I Use a Word . . . =E2=80=98Publish=
+ or Perish=E2=80=99:
+Adverse Effects.=E2=80=9D *BMJ* 390: r1577.
+
+Davis, Emmalon. 2024. =E2=80=9CNovelty.=E2=80=9D *The Philosopher*.
+https://www.thephilosopher1923.org/post/the-new-basics-novelty.
+
+Duck of Minerva. 2022. =E2=80=9CGet Off My Lawn! Are Journal Demands for =
+=E2=80=98Novelty=E2=80=99
+Creating a Culture of Low-Level Academic Dishonesty?=E2=80=9D 21 Desember.
+https://www.duckofminerva.com/2022/12/get-off-my-lawn-are-journal-demands-f=
+or-novelty-creating-a-culture-of-low-level-academic-dishonesty.html
+.
+
+Editorial. 2021. =E2=80=9CNot the First, Not the Best.=E2=80=9D *Nature Hum=
+an Behaviour* 5:
+175. https://doi.org/10.1038/s41562-021-01068-x.
+
+van Dalen, Harry P. 2021. =E2=80=9CPublication or Innovation? Goal Displace=
+ment and
+Lessons from the Publish-or-Perish Culture.=E2=80=9D *LSE Impact of Social =
+Sciences
+Blog*, 19 Juli.
+https://blogs.lse.ac.uk/impactofsocialsciences/2021/07/19/publication-or-in=
+novation-goal-displacement-and-lessons-from-the-publish-or-perish-culture/
+.
+
+--0000000000001820d70662753b43
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><div><br><div class=3D"gmail_quote gmail_quote_container"><d=
+iv dir=3D"ltr" class=3D"gmail_attr">---------- Forwarded message ---------<=
+br>From: <strong class=3D"gmail_sendername" dir=3D"auto">Muhsin Labib</stro=
+ng> <span dir=3D"auto">&lt;<a href=3D"mailto:labibmuhsin@gmail.com">labibmu=
+hsin@gmail.com</a>&gt;</span><br>Date: Sat, 12 Dec 2026 at 20.45<br>Subject=
+: Menempatkan Kebaruan pada Tempatnya: Distorsi Tuntutan Kontribusi Baru da=
+lam Filsafat<br>To:  &lt;<a href=3D"mailto:muhsinlabib.tv@gmail.com">muhsin=
+labib.tv@gmail.com</a>&gt;<br></div><br><br><div style=3D"font-size:inherit=
+"><div style=3D"font-size:inherit"><p><strong></strong></p><div style=3D"fo=
+nt-size:inherit"><div style=3D"font-size:inherit"><p dir=3D"auto"><strong>M=
+enempatkan Kebaruan pada Tempatnya: Distorsi Tuntutan Kontribusi Baru dalam=
+ Filsafat</strong></p>
+<p><strong>Abstrak</strong><br>
+Artikel ini mengidentifikasi kesenjangan dalam cara sistem publikasi akadem=
+ik menilai kontribusi dalam filsafat, ontologi, dan metafisika. Tuntutan =
+=E2=80=9Ckebaruan=E2=80=9D dan =E2=80=9Cgap penelitian=E2=80=9D yang berlak=
+u umum tidak membedakan secara tegas antara kebaruan doktrin dan kebaruan g=
+arapan. Akibatnya, penulis dipaksa mengklaim sesuatu yang secara prinsipil =
+tidak diciptakan=E2=80=94doktrin baru=E2=80=94sementara nilai aktual yang d=
+apat dihasilkan (sintesis, perspektif, dan interpretasi yang lebih jernih) =
+justru terpinggirkan atau harus disamarkan. Artikel ini menawarkan kerangka=
+ pembedaan tersebut sebagai kontribusi analitis, menunjukkan bagaimana gap =
+formal yang artifisial tercipta, dan merumuskan kriteria penilaian yang leb=
+ih sesuai dengan sifat objek filsafat.</p>
+<p><strong>Kata kunci:</strong> kebaruan, gap penelitian, filsafat, metafis=
+ika, sintesis, perspektif, insentif akademik.</p>
+<p><strong>Pendahuluan</strong><br>
+Sistem publikasi akademik menuntut setiap artikel menampilkan kebaruan dan =
+mengisi gap penelitian. Tuntutan ini, pada prinsipnya, sah sebagai upaya me=
+mastikan karya memiliki nilai tambah. Namun, dalam filsafat, ontologi, dan =
+metafisika, penerapan tuntutan tersebut seringkali salah sasaran. Doktrin t=
+idak diciptakan; yang dapat baru hanyalah cara menggarapnya=E2=80=94sintesi=
+s yang lebih sistematis, perspektif yang lebih tajam, atau interpretasi yan=
+g lebih jernih terhadap objek yang sudah ada. Ketika sistem tidak membedaka=
+n kedua tingkat ini, gap yang diklaim menjadi artifisial, dan nilai kebarua=
+n yang sebenarnya justru tidak terakomodasi dengan jujur.</p>
+<p>Artikel ini berangkat dari kesenjangan tersebut: belum ada kerangka yang=
+ secara eksplisit memisahkan kebaruan doktrin dari kebaruan garapan dalam p=
+enilaian kontribusi filsafat, sehingga tuntutan formal =E2=80=9Cgap=E2=80=
+=9D dan =E2=80=9Cnovelty=E2=80=9D cenderung mendorong klaim yang tidak sesu=
+ai dengan sifat objek. Kontribusi artikel ini terletak pada penegasan pembe=
+daan itu, analisis distorsi yang ditimbulkannya, serta usulan agar nilai ke=
+baruan diletakkan pada tempatnya=E2=80=94yaitu pada sintesis, perspektif, d=
+an analisis=E2=80=94bukan pada penciptaan doktrin.</p>
+<p><strong>1. Gap yang Teridentifikasi</strong><br>
+Literatur dan praktik penilaian akademik umumnya memperlakukan =E2=80=9Ckon=
+tribusi baru=E2=80=9D sebagai syarat yang relatif seragam di berbagai bidan=
+g (Arian 2025; Davis 2024). Dalam sains empiris, gap penelitian seringkali =
+berupa data, metode, atau temuan yang belum ada. Ketika pola yang sama dite=
+rapkan pada filsafat dan metafisika, muncul kesenjangan: tidak ada pembahas=
+an yang memadai tentang bagaimana =E2=80=9Ckebaruan=E2=80=9D dan =E2=80=9Cg=
+ap=E2=80=9D seharusnya dipahami ketika objeknya tidak bersifat akumulatif d=
+an doktrin tidak dapat diciptakan. Akibatnya, penulis di bidang ini terpaks=
+a mengonstruksi gap formal=E2=80=94seolah ada doktrin atau prinsip yang bel=
+um pernah ada=E2=80=94agar memenuhi syarat publikasi, meskipun yang sebenar=
+nya mereka lakukan adalah penggarapan ulang terhadap objek yang sudah diken=
+al.</p>
+<p>Kesenjangan inilah yang menjadi titik berangkat artikel ini. Tanpa pembe=
+daan yang jelas, tuntutan gap dan kebaruan justru menghasilkan dua akibat y=
+ang saling terkait: klaim artifisial di satu sisi, dan pengabaian terhadap =
+nilai sintesis serta perspektif yang sah di sisi lain.</p>
+<p><strong>2. Dua Tingkat Kebaruan</strong><br>
+Kebaruan doktrin mengandaikan munculnya prinsip atau klaim yang belum perna=
+h ada. Dalam ontologi dan metafisika, tingkat ini hampir tidak mungkin, dan=
+ dalam konteks agama secara prinsipil tidak boleh diklaim. Objeknya tetap. =
+Yang dapat baru adalah kebaruan garapan: cara menata argumen, cara menjawab=
+ keberatan dalam konteks tertentu, cara memperjelas implikasi yang sebelumn=
+ya kabur, atau cara menghubungkan rumusan yang sebelumnya terpisah. Ini mer=
+upakan sintesis, perspektif, dan interpretasi=E2=80=94bukan penciptaan obje=
+k baru.</p>
+<p>Sistem yang menanyakan =E2=80=9Capakah ada doktrin baru?=E2=80=9D atau =
+=E2=80=9Cgap apa yang diisi?=E2=80=9D tanpa membedakan tingkat ini justru m=
+enekan penulis untuk menampilkan perbedaan pada tingkat isi, meskipun nilai=
+ aktualnya berada pada tingkat analisis. Di sinilah nilai kebaruan yang sah=
+ seharusnya dimunculkan: bukan sebagai klaim doktrin baru, melainkan sebaga=
+i kejelasan atau kekuatan cara menggarap yang belum pernah diartikulasikan =
+dengan cara tersebut.</p>
+<p><strong>3. Distorsi Akibat Ketidakmampuan Membedakan</strong><br>
+Ketika kebaruan dan gap diperlakukan secara seragam, beberapa distorsi munc=
+ul. Pertama, penulis terdorong menyisipkan klaim gap artifisial atau termin=
+ologi baru agar karya tampak mengisi kekosongan yang sebenarnya tidak ada p=
+ada tingkat doktrin. Kedua, sintesis dan perspektif yang lebih tajam harus =
+disamarkan atau dikemas ulang agar lolos syarat =E2=80=9Ckontribusi baru=E2=
+=80=9D. Ketiga, kerja yang memperjelas, memperkuat argumen, atau menjawab k=
+eberatan menjadi kurang kompetitif jika tidak diklaim sebagai sesuatu yang =
+belum pernah ada. Tekanan ini juga dapat mendorong bentuk ketidakjujuran ti=
+ngkat rendah dalam penyajian rujukan dan klaim orisinalitas (Duck of Minerv=
+a 2022).</p>
+<p>Insentif akademik=E2=80=94publish or perish, hierarki jurnal, dan metrik=
+ performa=E2=80=94memperkuat distorsi tersebut karena lebih mudah mengukur =
+penampilan perbedaan daripada menilai ketajaman perspektif (Aronson 2025; v=
+an Dalen 2021). Beberapa jurnal bahkan telah mengurangi tekanan klaim prior=
+itas demi menjaga kredibilitas (Editorial 2021), namun praktik umum masih m=
+enuntut formulasi gap yang seringkali tidak sesuai dengan sifat objek filsa=
+fat.</p>
+<p><strong>4. Menempatkan Nilai Kebaruan pada Tempatnya</strong><br>
+Nilai kebaruan tetap perlu dimunculkan, tetapi pada tempat yang sesuai. Dal=
+am filsafat dan metafisika, kebaruan yang sah adalah kebaruan garapan: sint=
+esis yang lebih sistematis, perspektif yang lebih tajam, atau analisis yang=
+ lebih jernih. Gap penelitian yang jujur bukan klaim bahwa doktrin belum pe=
+rnah ada, melainkan bahwa cara menggarap, menjawab keberatan, atau menata i=
+mplikasi tertentu belum dilakukan dengan ketepatan yang memadai. Dengan men=
+empatkan kebaruan di sini, artikel tetap memenuhi tuntutan formal=E2=80=94m=
+enunjukkan nilai tambah dan mengisi kesenjangan=E2=80=94tanpa memaksa klaim=
+ yang tidak sesuai dengan objek.</p>
+<p>Kriteria yang lebih sesuai adalah apakah rumusan menjadi lebih tepat, ap=
+akah argumen menjadi lebih kuat, apakah keberatan dapat dijawab dengan lebi=
+h memadai, dan apakah rujukan teliti. Kebaruan perspektif dan analisis dapa=
+t diakui sebagai kontribusi tanpa harus dikemas sebagai doktrin baru.</p>
+<p><strong>Kesimpulan</strong><br>
+Tuntutan kebaruan dan gap penelitian dalam artikel ilmiah tetap diperlukan,=
+ tetapi dalam filsafat, ontologi, dan metafisika ia harus diletakkan pada t=
+empatnya. Doktrin tidak diciptakan; yang dapat baru adalah sintesis, perspe=
+ktif, dan interpretasi. Gap yang jujur adalah kesenjangan dalam cara mengga=
+rap, bukan kekosongan pada tingkat isi. Dengan membedakan kedua tingkat ini=
+, nilai kebaruan dapat dimunculkan secara sah, klaim artifisial dapat dihin=
+dari, dan penilaian akademik kembali sesuai dengan sifat objek yang dikaji.=
+ Artikel ini mengisi kesenjangan tersebut dengan menawarkan kerangka pembed=
+aan yang memungkinkan tuntutan formal tetap dipenuhi tanpa mengorbankan ket=
+epatan terhadap objek.</p>
+<p><strong>Daftar Pustaka</strong></p>
+<p>Arian, Adam. 2025. =E2=80=9CDo =E2=80=98Novel Contributions=E2=80=99 to =
+Research Mean Anything Anymore?=E2=80=9D <em>LSE Impact of Social Sciences =
+Blog</em>, 28 November. <a href=3D"https://blogs.lse.ac.uk/impactofsocialsc=
+iences/2025/11/28/do-novel-contributions-to-research-mean-anything-anymore/=
+" target=3D"_blank">https://blogs.lse.ac.uk/impactofsocialsciences/2025/11/=
+28/do-novel-contributions-to-research-mean-anything-anymore/</a>.</p>
+<p>Aronson, Jeffrey K. 2025. =E2=80=9CWhen I Use a Word . . . =E2=80=98Publ=
+ish or Perish=E2=80=99: Adverse Effects.=E2=80=9D <em>BMJ</em> 390: r1577.<=
+/p>
+<p>Davis, Emmalon. 2024. =E2=80=9CNovelty.=E2=80=9D <em>The Philosopher</em=
+>. <a href=3D"https://www.thephilosopher1923.org/post/the-new-basics-novelt=
+y" target=3D"_blank">https://www.thephilosopher1923.org/post/the-new-basics=
+-novelty</a>.</p>
+<p>Duck of Minerva. 2022. =E2=80=9CGet Off My Lawn! Are Journal Demands for=
+ =E2=80=98Novelty=E2=80=99 Creating a Culture of Low-Level Academic Dishone=
+sty?=E2=80=9D 21 Desember. <a href=3D"https://www.duckofminerva.com/2022/12=
+/get-off-my-lawn-are-journal-demands-for-novelty-creating-a-culture-of-low-=
+level-academic-dishonesty.html" target=3D"_blank">https://www.duckofminerva=
+.com/2022/12/get-off-my-lawn-are-journal-demands-for-novelty-creating-a-cul=
+ture-of-low-level-academic-dishonesty.html</a>.</p>
+<p>Editorial. 2021. =E2=80=9CNot the First, Not the Best.=E2=80=9D <em>Natu=
+re Human Behaviour</em> 5: 175. <a href=3D"https://doi.org/10.1038/s41562-0=
+21-01068-x" target=3D"_blank">https://doi.org/10.1038/s41562-021-01068-x</a=
+>.</p>
+<p>van Dalen, Harry P. 2021. =E2=80=9CPublication or Innovation? Goal Displ=
+acement and Lessons from the Publish-or-Perish Culture.=E2=80=9D <em>LSE Im=
+pact of Social Sciences Blog</em>, 19 Juli. <a href=3D"https://blogs.lse.ac=
+.uk/impactofsocialsciences/2021/07/19/publication-or-innovation-goal-displa=
+cement-and-lessons-from-the-publish-or-perish-culture/" target=3D"_blank">h=
+ttps://blogs.lse.ac.uk/impactofsocialsciences/2021/07/19/publication-or-inn=
+ovation-goal-displacement-and-lessons-from-the-publish-or-perish-culture/</=
+a>.</p>
+</div></div><p></p>
+</div></div>
+</div></div>
+
+--0000000000001820d70662753b43--

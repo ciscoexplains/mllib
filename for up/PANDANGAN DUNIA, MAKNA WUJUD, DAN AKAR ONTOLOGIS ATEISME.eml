@@ -1,0 +1,2496 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp5397995wrx;
+        Wed, 16 Dec 2026 14:40:45 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AL+hErH7m49eADo7vc7OMAPysFzaG47iDnCgRTEEFZkyHCTgKH0H3NO1/zwESZd0CUigOLtLkIf/F0PnnuL/AE6U@gmail.com
+X-Received: by 2002:a05:6512:32c7:b0:5c3:9ef7:7531 with SMTP id 2adb3069b0e04-5c55557b9e4mr356220e87.13.1797460845256;
+        Wed, 16 Dec 2026 14:40:45 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797460845; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=Hfh0myT+M0QFacUX6nEknBx5wCwglFzRoXHLZNjetTdmnqQykx5I9890u1/XxIDKH8
+         Rz4+IUhqdNYle4sKrflVVwy58SUDdWKMWZK8UKNQSLe2TFU2fp5889vz1Nqg1lPJvAyz
+         H9HfTq/2NNX9TwqvcRJE1MqOK5ZECTTGdLLBpJahrGziOA8fJO75KwPOZpg7h4TgH0mq
+         EjRurGa/ikDrMSUDZ4Qfa0JrgR8y4WasqhJiJ4dU4em7KrCwyJHQtmug8AKKLsHs+bw1
+         oBSS8b94FwUqtTgr3MQaaAl3b9OwpNEwMDV4oIis99T3B7nTbBbhuHAuyjNxGUmARhKu
+         mcSQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ZKLGjUWBfZgXt+Icx62vydyF0BljHnr9x6ZN+VURmoU=;
+        fh=SBimUOprwQ9ZfCORO33eVc29Zvc+XTv5AP9JYv7Pmzw=;
+        b=oRP1Bj+dV1Dlm9XOAgN8YQ1B0yCPRzuWDwFU5HUQ5bNXKuqNb6sIbE5y4JCCcTBXAC
+         PxbW/6Qn5DZuIoArzhpbCWnyTOGrSSHZp6ysJjjQVtBVf0AIIYeUYrqfWFtZxkN5z6aS
+         Fhh+MqluNKxeR3WZ7j4jHgu6QW5YigMPPFvQMMt7PZDEPFwowS7kQYBrEHu4EWDqhOei
+         9hkfzITu9q4gKl7W+/TlFnKYU2qdi/M46ZyJixgRLv2hN3z+Zz9/SfqeTm0GHR/PZUGe
+         so54JLKmxlgb2mZGDnA1HC3C3QGTo4l0LJuoyZNJ1gKuzAAr17aOctJbGWQEYtXxYA8F
+         mrvg==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=sBVL0mTH;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 38308e7fff4ca-3b8ad1faf53sor13494371fa.4.2026.12.16.14.40.45
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Wed, 16 Dec 2026 14:40:45 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=sBVL0mTH;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797460845; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kPb6ng82n/tOQPT+6gN31rNceBoVyi6jKWRk29sXPkOIE3U2f9WQrHsjSlIJZUQPmJ
+         FgCJ3WDQNLHOVF4c0D0ROqe3DD3E2KlRDWpNQc0wXPLyu5vRYF//fX04te+R6OrCjJDH
+         zLeuHUEXn4jCPd2d+9pvWuUuW8+Pa0dkbAPu7znJKi98B2fWmU7eud/NlimLmBuxmsaa
+         z3AF8xkPAgm9KHOrbI1TUt0jcv1sLGlDu9aN/1ijumMm0xZ3Z2IyWNqoIoMfKpDVnqee
+         hsnNgs6IEGckXLGB2w/LavMbcuNk6XPzfvRRXP1RAG3qDhUrqcu/KrUE4s+Tr+wOhT9y
+         lRIg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ZKLGjUWBfZgXt+Icx62vydyF0BljHnr9x6ZN+VURmoU=;
+        fh=SBimUOprwQ9ZfCORO33eVc29Zvc+XTv5AP9JYv7Pmzw=;
+        b=RPeF5humnwYTacOY12u9SfCeKVJwL0V0me3hwW2ln1fjjGjsib4Kck1g9z41bjoZFC
+         eP3SuCe2nzIti6ODKrM869L2tq1hL+22GD7qzilYGWHPaBqh1rtXJyNdxvc2v8bAp5c0
+         Sv+g3GMO/LaSZ6bYhcfBr7GMcRsLMODGh0E0QZb//exDK+OpeIBWLbA+9pCrmlvxmOWL
+         ReWO4uHJ8wg4+5BwZbdL6XcTM6dR+fFfERz4FzAzn3vQBJdfUw70Xg/PMXr+LrBCm/8j
+         sMZ5A9TyE+4CzYT0L3sAu4ZY6I3bEjCX8Gx/d4KqRiBAaMqKj4vvipwTJo4MIHgE5zjL
+         /eeQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797460845; x=1798065645; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ZKLGjUWBfZgXt+Icx62vydyF0BljHnr9x6ZN+VURmoU=;
+        b=sBVL0mTHFB+ljY5gm+McVqZoGI8MdDWndMmpKP3O2bBhvxQ949XrZCzPIHnChvN+5G
+         1SjyY4Y3iCdGaI2j54/NeOBspgKOJiuEC9dhGGNWcYjik9cqxe8hHjidA10VpPnGDLjp
+         /TKgEmT6a4McPTum3HJgFcDGSpB7qYNS7zaxs03bU8mCZ7egOaAA8yz+I1/+vBOAYOne
+         5UxG07iesrpGO6pHhMyfpyFyHeytGcWmVfBNElNyH++igd9PC2peb/V9oOsmplHJszql
+         lD64xKNd8+WSWCk8vXR5kzhPHRX1D5Zkqn6Zq1TWP1PccRYG2E8uDmjYvos/3wjKERku
+         IZwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797460845; x=1798065645;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZKLGjUWBfZgXt+Icx62vydyF0BljHnr9x6ZN+VURmoU=;
+        b=I2wLvTr/MwywhliCiUqNrljd03tCzTcDC4ghhMCpweVlv7MYIFoDilO7h/La/CaoNP
+         JKM3imuwIUIH3V6Fj3bo/t2mERjoElLivKeeYRhVzPsMSo9bL9IzIVXaougrGV2Hni+v
+         LNKg73ryh14IivDnIe+UNV085vgkzJsj/T1c9gcuEo2delt6cL5Jkf2ff0ekmpDzhK7z
+         RIklXRoE2x5pWuMN6QR5FPeyL+fSegkQIEz1k8AxFA33dp84vt7wbmYxiypC8UEUzEgz
+         jwagsxsJnmvgdUJcRXVj5NgTj3fCCKRvD6KSUhOttw64j9NDEZssjKB3SxcBz9sluWG9
+         WxLg==
+X-Forwarded-Encrypted: i=1; AL+hErH5kXnnqYZ3VYecPowQXkhw7HsM1onY4Q2TP53BrQeanEhRSg7QTc0cd1/dEW7Iipp+RqHR/X98G1WEErYI@gmail.com
+X-Gm-Message-State: AB4q+uGfxJXfN8nAl4e8uFALEVbADhj2mEXeyO9lXsQ5ZiACf6dD3zR6
+	kpl1kGwXt8QbzGIpy0pyPkI3imdZZb0SiJ8BdsAKfaHq2Xr4HiiQ9Kk5IoEWHIgeit0IQCLz6KL
+	nWmhVzZqL9V0Wl4+8AF/hdsARqLr7yy5we04=
+X-Gm-Gg: AZFdTZerC/6Iem5DI1AwpAssBA/MNy9zCKqtVHwCEdJaXiJJpvi3tmZo75QoHiASoEA
+	KVUJDuJRGZzpGin79NWayGCX1TIU41U7WiI3AXoRpOM5MNIJhNbEG8WeYH5aUa+3r1PF/PrnZ/P
+	Nd0CnmeHzmMQ3xQ5aQXg4ZaP+4wbMRjPf6vsBunnz5wsar5/kd2FI9cTzKQ07RblyNFnmo0fu4K
+	1YzVrP+d9jzBE0eyjjBVePsGrFi4cYvKiq7Eb7pE36f6NYpl0MCGa/DLIpCyFR26Y17OXj+ivI2
+	WM5WJvk6cCkXqymfVtZxCWt62YOgLfTm86XcI/uniq0SXDKVhgOHbvgJ40TU7UrU/3UdhOlTTrC
+	FpijusakrTXZFC5mr8Vars7Pqvd+bx8koC/muG4myT7FZK5qju40=
+X-Received: by 2002:a05:651c:a105:10b0:3b0:240e:b6f8 with SMTP id
+ 38308e7fff4ca-3bb04239057mr1994831fa.25.1797460843316; Wed, 16 Dec 2026
+ 14:40:43 -0800 (PST)
+MIME-Version: 1.0
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Thu, 17 Dec 2026 05:40:30 +0700
+X-Gm-Features: Aa3M54r2_RALAMx0VCi9uQlyxkLiCYD1LVOsvSt4qlTLvksiSbH1xfNq4LbEtGw
+Message-ID: <CAEXpEyOutiMFTVdBg3cf9VeqhmJk1jpj0dNowJ3zkcLXGB1iFQ@mail.gmail.com>
+Subject: PANDANGAN DUNIA, MAKNA WUJUD, DAN AKAR ONTOLOGIS ATEISME
+To: muhsinlabib.tv@gmail.com, ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000104a660662c7f713"
+
+--000000000000104a660662c7f713
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+PANDANGAN DUNIA, MAKNA WUJUD, DAN AKAR ONTOLOGIS ATEISME Rekonstruksi
+Onto-Epistemologis melalui Isytir=C4=81k Ma=E2=80=98naw=C4=AB, A=E1=B9=A3=
+=C4=81lat al-Wuj=C5=ABd, dan Tasyk=C4=ABk
+al-Wuj=C5=ABd dalam Filsafat Mulla =E1=B9=A2adr=C4=81
+Abstrak
+
+Perdebatan mengenai keberadaan Eksistensi Niscaya selama ini banyak
+ditempatkan dalam wilayah pembuktian teologis, epistemologis, dan
+saintifik. Artikel ini mengajukan bahwa persoalan tersebut harus ditelusuri
+lebih jauh, yakni kepada persoalan semantik dan ontologis mengenai wujud
+yang mendahului seluruh aktivitas pengetahuan, persepsi, penamaan,
+identifikasi, afirmasi, dan negasi manusia. Sebelum manusia dapat menamai
+sesuatu sebagai =E2=80=9Cpiring=E2=80=9D, =E2=80=9Cmeja=E2=80=9D, atau =E2=
+=80=9Clantai=E2=80=9D, bahkan sebelum ia dapat
+membedakan dan mengakui identitas yang beragam, telah terdapat pengandaian
+bahwa sesuatu itu ada sebagai fakta eksistensial yang mendahului konstruksi
+konsep. Persoalan fundamentalnya bukan sekadar apakah wujud merupakan
+realitas primer atau bukan, melainkan apakah kata wujud memiliki satu makna
+yang sama ketika dipredikasikan kepada berbagai realitas, ataukah ia
+merupakan satu lafaz yang digunakan untuk menunjuk makna-makna yang berbeda
+sebagaimana kata =E2=80=9Cbisa=E2=80=9D yang berarti =E2=80=9Cmampu=E2=80=
+=9D dan =E2=80=9Cracun ular=E2=80=9D. Pertanyaan
+ini menjadi aksioma pertama dalam konstruksi argumentasi ontologis. Setelah
+kesatuan makna wujud ditegaskan melalui prinsip isytir=C4=81k ma=E2=80=98na=
+w=C4=AB, barulah
+persoalan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd memperoleh kedudukannya sebagai=
+ aksioma kedua,
+yakni apakah wujud merupakan abstraksi konseptual yang dibentuk akal dari
+keberagaman objek atau menunjuk kepada fakta eksistensial yang primer dan
+mendahului keberagaman tersebut. Selanjutnya, tasyk=C4=ABk al-wuj=C5=ABd me=
+njelaskan
+hubungan antara kesatuan realitas dan keragaman tingkat eksistensinya.
+Dengan menggunakan pendekatan filosofis-kritis dan rekonstruksi konseptual
+terhadap metafisika Mulla =E1=B9=A2adr=C4=81, artikel ini mengembangkan tes=
+is bahwa
+salah satu akar filosofis ateisme yang bertumpu pada empirisme reduktif
+terletak pada kekeliruan mengidentifikasi batas pengetahuan dengan batas
+realitas. Ketidakmampuan sains membuktikan Eksistensi Niscaya secara
+empiris tidak dapat dijadikan dasar untuk menegasikan realitas-Nya.
+Kebaruan artikel terletak pada penempatan problem kesatuan makna wujud
+sebagai titik berangkat yang mendahului pembahasan keprimaan eksistensi,
+sekaligus menggunakannya untuk merekonstruksi hubungan antara pandangan
+dunia, ontologi, epistemologi, dan penerimaan atau penolakan terhadap
+realitas metafisis, serta mengoreksi materialisme, empirisme, pragmatisme
+beserta turunan ideologisnya seperti kapitalisme, dan eksistensialisme
+Sartre.
+
+*Kata kunci:* pandangan dunia, wujud, isytir=C4=81k ma=E2=80=98naw=C4=AB, a=
+=E1=B9=A3=C4=81lat al-wuj=C5=ABd,
+tasyk=C4=ABk al-wuj=C5=ABd, onto-epistemologi, ateisme, materialisme, empir=
+isme,
+pragmatisme, kapitalisme, eksistensialisme Sartre, Mulla =E1=B9=A2adr=C4=81=
+.
+1. Pendahuluan
+
+Perdebatan mengenai keberadaan Eksistensi Niscaya dimulai dengan pertanyaan
+apakah eksistensi-Nya dapat dibuktikan. Dalam perkembangan pemikiran
+modern, pertanyaan tersebut diarahkan kepada kemungkinan pembuktian
+saintifik. Sesuatu dianggap memiliki dasar keberadaan apabila dapat
+diamati, diukur, diuji, dan diverifikasi melalui prosedur empiris.
+Sebaliknya, sesuatu yang tidak dijangkau oleh perangkat pengamatan empiris
+ditempatkan di luar wilayah pengetahuan yang dapat dipertanggungjawabkan.
+
+Dalam konteks tersebut, pernyataan bahwa Eksistensi Niscaya tidak dapat
+dibuktikan secara saintifik dapat diterima. Eksistensi Niscaya, dalam
+pengertian metafisis, bukan objek empiris yang diperlakukan sebagaimana
+objek penelitian ilmu alam. Persoalan muncul ketika ketidakmungkinan
+pembuktian saintifik tersebut dijadikan alasan untuk menyatakan bahwa
+realitas tersebut tidak ada.
+
+Dua pernyataan tersebut memiliki status logis yang berbeda. Pernyataan
+pertama menyangkut keterbatasan metodologi pengetahuan, sedangkan
+pernyataan kedua menyangkut status ontologis realitas. Ketidakmampuan suatu
+metode untuk membuktikan keberadaan sesuatu tidak membuktikan ketiadaan
+sesuatu tersebut. Pernyataan =E2=80=9Chanya yang dapat diverifikasi secara =
+empiris
+yang ada=E2=80=9D bukan hasil eksperimen; ia adalah proposisi filosofis men=
+genai
+hakikat realitas yang mengandaikan keputusan ontologis sebelum metode
+empiris dijalankan.
+
+Kekeliruan ini menunjukkan bahwa perdebatan mengenai realitas metafisis
+tidak cukup diselesaikan melalui persoalan pembuktian. Ada persoalan yang
+mendahuluinya, yaitu bagaimana manusia memahami makna keberadaan itu
+sendiri.
+
+Sebelum seseorang menyatakan Eksistensi Niscaya ada atau tidak ada, sebelum
+menerima atau menolak sesuatu yang metafisis, bahkan sebelum melakukan
+afirmasi atau negasi terhadap proposisi apa pun, terdapat suatu pengandaian
+yang lebih fundamental, yakni pengertian mengenai ada atau wujud. Lebih
+dari itu, sebelum manusia dapat menamai, membedakan, dan mengakui identitas
+sesuatu yang beragam, telah terdapat pengandaian bahwa sesuatu itu ada
+sebagai fakta yang mendahului aktivitas penamaan.
+
+Apakah wujud merupakan satu makna yang sama ketika digunakan untuk menyebut
+Eksistensi Niscaya, manusia, alam, dan berbagai objek lainnya? Ataukah kata
+wujud hanya merupakan satu lafaz yang digunakan untuk menunjuk makna-makna
+yang berbeda? Apakah konsep wujud terbentuk melalui abstraksi akal setelah
+berhadapan dengan berbagai fenomena dan benda yang terinderakan? Ataukah
+konsep tersebut menunjuk kepada suatu fakta eksistensial yang tidak
+diciptakan oleh aktivitas abstraksi manusia?
+
+Pertanyaan-pertanyaan tersebut bukan persoalan linguistik yang berdiri
+sendiri. Jawabannya menentukan bagaimana manusia memahami hubungan antara
+pikiran dan realitas, antara konsep dan fakta eksistensial, serta antara
+keberagaman fenomena dan prinsip keberadaan yang mendasarinya.
+
+Dalam filsafat ontologi dan metafisika, persoalan kesatuan makna wujud
+dibicarakan melalui konsep isytir=C4=81k ma=E2=80=98naw=C4=AB, sedangkan pe=
+rsoalan keprimaan
+wujud dibicarakan melalui a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Keduanya berhu=
+bungan, tetapi
+tidak menempati kedudukan argumentatif yang sama. Kejelasan mengenai
+kesatuan makna wujud harus mendahului pembicaraan mengenai status
+ontologisnya.
+
+Mulla =E1=B9=A2adr=C4=81 mengembangkan metafisika yang menempatkan kesatuan=
+, keprimaan,
+dan gradasi wujud sebagai prinsip-prinsip fundamental. Dalam pembacaan
+Ibrahim Kalin, ketiga prinsip tersebut membentuk kerangka yang
+menghubungkan ontologi, epistemologi, dan inteligibilitas realitas. Artikel
+ini mengembangkan rekonstruksi atas hubungan tersebut dengan menempatkan
+isytir=C4=81k ma=E2=80=98naw=C4=AB sebagai aksioma pertama, a=E1=B9=A3=C4=
+=81lat al-wuj=C5=ABd sebagai aksioma
+kedua, dan tasyk=C4=ABk al-wuj=C5=ABd sebagai konsekuensi ontologis berikut=
+nya.
+
+Atas dasar itu, tesis utama artikel ini adalah bahwa perbedaan pandangan
+dunia mengenai penerimaan atau penolakan terhadap Eksistensi Niscaya tidak
+dapat dilepaskan dari persoalan paling awal mengenai makna dan status
+wujud. Secara khusus, bentuk ateisme yang menjadikan keterjangkauan empiris
+sebagai ukuran seluruh realitas mengandung persoalan onto-epistemologis,
+yaitu ketika konstruksi pengetahuan dan batas persepsi manusia dijadikan
+batas bagi keberadaan itu sendiri.
+2. Kesenjangan Penelitian dan Posisi Argumentasi 2.1. Peta pemikiran
+terdahulu
+
+Pembahasan mengenai wujud dalam tradisi metafisika berkembang melalui
+sejumlah persoalan yang saling berkaitan. Dalam filsafat Ibn S=C4=ABn=C4=81=
+, konsep
+wujud menempati kedudukan fundamental dalam pembentukan pengetahuan. Wujud
+merupakan salah satu konsep primer yang tidak dapat didefinisikan melalui
+konsep yang lebih awal karena pemahamannya mengandaikan konsep tersebut.
+Ibn S=C4=ABn=C4=81 juga membedakan antara wujud dan mahiyah dalam pembahasa=
+n mengenai
+realitas mumkin dan Eksistensi Niscaya.
+
+Dalam tradisi Suhraward=C4=AB, status konseptual dan ontologis wujud memper=
+oleh
+kritik tersendiri. Suhraward=C4=AB menempatkan cahaya sebagai prinsip utama
+dalam penjelasan realitas dan memperlakukan sejumlah konsep universal,
+termasuk wujud, sebagai i=E2=80=98tib=C4=81r=C4=81t =E2=80=98aqliyyah. Posi=
+si ini memperlihatkan
+bahwa persoalan wujud tidak dapat disederhanakan menjadi satu kesepakatan
+terminologis di antara para filosof.
+
+Mulla =E1=B9=A2adr=C4=81 kemudian mengembangkan konstruksi metafisika yang =
+menegaskan
+kesatuan realitas wujud, keprimaan eksistensi, dan gradasi tingkat-tingkat
+keberadaan. Dalam konstruksi tersebut, mahiyah tidak memiliki status
+realitas yang mandiri sebagaimana wujud. Wujud merupakan fakta eksistensial
+yang mengaktualkan sesuatu, sedangkan mahiyah merupakan batas konseptual
+yang dipahami akal.
+
+Sementara itu, dalam filsafat modern, hubungan antara pengalaman,
+pengetahuan, dan realitas berkembang melalui berbagai pendekatan.
+Empirisme, positivisme, fenomenologi, idealisme, pragmatisme, materialisme,
+dan eksistensialisme memiliki asumsi yang berbeda mengenai hubungan subjek,
+tindakan, materi, dan realitas. Karena itu, menyamaratakan seluruh filsafat
+modern ke dalam satu pandangan tunggal mengenai eksistensi adalah
+kekeliruan.
+
+Salah satu kecenderungan yang relevan dengan penelitian ini adalah
+positivisme logis, khususnya penggunaan prinsip verifikasi empiris sebagai
+kriteria kebermaknaan proposisi. Dalam formulasi tertentu, pernyataan yang
+tidak dapat diverifikasi secara empiris dianggap tidak memiliki kandungan
+faktual yang bermakna. Prinsip tersebut menghadapi persoalan internal,
+terutama ketika diterapkan kepada proposisi universal dan prinsip-prinsip
+yang menjadi dasar pengetahuan ilmiah. Bahkan dalam tradisi analitik
+sendiri, prinsip tersebut telah menerima kritik internal yang serius dari
+kalangan yang tetap naturalis, yang menunjukkan bahwa masalah ini bukan
+sekadar benturan tradisi, melainkan persoalan yang muncul ketika batas
+metode dijadikan batas realitas.
+2.2. Kesenjangan pemikiran
+
+Meskipun persoalan wujud telah dibahas secara luas dalam sejarah
+metafisika, terdapat ruang argumentatif yang masih perlu dikembangkan.
+
+Pertama, pembahasan mengenai isytir=C4=81k ma=E2=80=98naw=C4=AB dan a=E1=B9=
+=A3=C4=81lat al-wuj=C5=ABd sering
+ditempatkan sebagai dua doktrin metafisis yang berkaitan tanpa menjadikan
+urutan argumentatif keduanya sebagai pusat analisis pandangan dunia.
+
+Kedua, perdebatan mengenai ateisme dan keberadaan Eksistensi Niscaya
+diarahkan kepada validitas argumen pembuktian, persoalan kejahatan,
+pengalaman, atau keterbatasan verifikasi empiris. Persoalan semantik yang
+mendasari penggunaan predikat wujud belum dijadikan titik berangkat
+analisis.
+
+Ketiga, pembedaan antara konsep wujud sebagai hasil abstraksi akal dan
+fakta wujud sebagai realitas yang menjadi rujukan konsep tersebut belum
+ditegaskan secara memadai. Keduanya berhubungan, tetapi tidak identik.
+Ketidakjelasan pembedaan ini menimbulkan reduksi ontologis ketika realitas
+dipahami hanya sejauh dapat direpresentasikan dalam pikiran atau ditangkap
+melalui indra.
+
+Keempat, hubungan antara persoalan kesatuan makna wujud dan penolakan
+terhadap realitas metafisis belum dirumuskan secara memadai sebagai suatu
+struktur onto-epistemologis. Demikian pula, belum ditunjukkan secara tegas
+bahwa aktivitas penamaan, pembedaan, dan pengakuan identitas yang beragam
+justru mengandaikan fakta eksistensial yang mendahului konstruksi konsep.
+
+Dengan demikian, kesenjangan penelitian ini bukan terletak pada belum
+adanya pembahasan mengenai a=E1=B9=A3=C4=81lat al-wuj=C5=ABd atau tasyk=C4=
+=ABk al-wuj=C5=ABd. Ketiganya
+telah menjadi bagian penting dalam sejarah filsafat. Kesenjangan yang
+hendak diisi adalah belum ditempatkannya problem kesatuan makna wujud
+sebagai titik berangkat argumentatif untuk memahami hubungan antara
+pandangan dunia, konstruksi pengetahuan, realitas eksternal, dan penerimaan
+atau penolakan terhadap Eksistensi Niscaya.
+2.3. Pernyataan kebaruan
+
+Kebaruan artikel ini terletak pada rekonstruksi urutan argumentasi
+onto-epistemologis dengan menempatkan isytir=C4=81k ma=E2=80=98naw=C4=AB se=
+bagai aksioma
+pertama dan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd sebagai aksioma kedua. Artike=
+l ini mengajukan
+bahwa sebelum mempersoalkan apakah wujud merupakan realitas primer atau
+konstruksi konseptual, terlebih dahulu harus diperjelas apakah kata wujud
+memiliki satu makna yang sama atau beberapa makna yang berbeda ketika
+dipredikasikan kepada berbagai realitas.
+
+Dari titik tersebut, artikel membedakan antara konsep wujud yang diperoleh
+melalui aktivitas abstraksi akal dan fakta eksistensial yang menjadi
+rujukan konsep tersebut. Pembedaan ini digunakan untuk mengkritik reduksi
+realitas menjadi sesuatu yang semata-mata terjangkau oleh persepsi dan
+verifikasi empiris.
+
+Kontribusi artikel bukan penemuan doktrin metafisika baru, melainkan
+rekonstruksi hubungan argumentatif antara kesatuan makna, keprimaan
+realitas, gradasi eksistensi, dan pandangan dunia. Melalui rekonstruksi
+ini, artikel menawarkan pembacaan bahwa bentuk ateisme yang bertumpu pada
+empirisme reduktif harus diperiksa kembali pada asumsi ontologis dan
+semantik yang mendahului penolakan terhadap Eksistensi Niscaya.
+2.4. Pertanyaan penelitian
+
+Penelitian ini diarahkan oleh empat pertanyaan.
+
+   - Mengapa kesatuan makna wujud harus menjadi titik berangkat sebelum
+   pembahasan mengenai keprimaan wujud?
+   - Bagaimana membedakan konsep wujud sebagai hasil abstraksi akal dari
+   fakta eksistensial yang menjadi rujukannya?
+   - Bagaimana hubungan isytir=C4=81k ma=E2=80=98naw=C4=AB, a=E1=B9=A3=C4=
+=81lat al-wuj=C5=ABd, dan tasyk=C4=ABk
+   al-wuj=C5=ABd membentuk struktur onto-epistemologis suatu pandangan duni=
+a?
+   - Bagaimana struktur tersebut dapat digunakan untuk mengkritik penolakan
+   terhadap Eksistensi Niscaya yang didasarkan pada ketidakmampuan pembukti=
+an
+   saintifik?
+
+3. Metodologi Penelitian
+
+Penelitian ini menggunakan metode penelitian kepustakaan dengan pendekatan
+filosofis, analisis konseptual, dan rekonstruksi argumentatif.
+
+Pendekatan filosofis digunakan untuk mengkaji konsep wujud dalam tradisi
+metafisika, khususnya pemikiran Ibn S=C4=ABn=C4=81, Suhraward=C4=AB, dan Mu=
+lla =E1=B9=A2adr=C4=81.
+Analisis konseptual digunakan untuk membedakan makna wujud, status konsep
+wujud, dan fakta eksistensial yang menjadi rujukannya.
+
+Selanjutnya, rekonstruksi argumentatif digunakan untuk menyusun hubungan
+antara isytir=C4=81k ma=E2=80=98naw=C4=AB, a=E1=B9=A3=C4=81lat al-wuj=C5=AB=
+d, dan tasyk=C4=ABk al-wuj=C5=ABd dalam satu
+urutan yang konsisten.
+
+Sumber primer penelitian diarahkan kepada naskah-naskah asli karya
+metafisika Mulla =E1=B9=A2adr=C4=81, terutama *Al-=E1=B8=A4ikmah al-Muta=E2=
+=80=98=C4=81liyah f=C4=AB al-Asf=C4=81r
+al-=E2=80=98Aqliyyah al-Arba=E2=80=98ah*, serta naskah-naskah asli Ibn S=C4=
+=ABn=C4=81 seperti *Al-Isy=C4=81r=C4=81t
+wa al-Tanb=C4=ABh=C4=81t* dan *Al-Shif=C4=81=E2=80=99* dan Suhraward=C4=AB =
+seperti *=E1=B8=A4ikmat al-Isyr=C4=81q*.
+Sumber sekunder mencakup kajian Ibrahim Kalin, Seyyed Hossein Nasr, dan
+kajian kontemporer mengenai ontologi dan metafisika.
+
+Analisis terhadap ateisme dan saintisme dilakukan secara terbatas pada
+bentuk argumentasi yang menjadikan verifikasi empiris sebagai ukuran
+eksklusif keberadaan. Penelitian ini tidak menggeneralisasi seluruh ateisme
+sebagai satu posisi filosofis yang seragam.
+
+Metode tersebut diarahkan untuk menghasilkan suatu konstruksi argumentasi,
+bukan sekadar deskripsi historis mengenai pandangan para filosof.
+4. Analisis dan Pembahasan 4.1. Pandangan dunia bermula dari persoalan wuju=
+d
+
+Pandangan dunia (worldview) merupakan kerangka fundamental yang menentukan
+bagaimana manusia memahami realitas, pengetahuan, manusia, alam, dan
+Eksistensi Niscaya. Ia bukan sekadar kumpulan keyakinan yang diperoleh
+melalui pendidikan, tradisi, atau pengalaman sosial. Pandangan dunia juga
+mengandung asumsi ontologis yang mendasari seluruh aktivitas pemikiran.
+
+Seseorang yang menyatakan bahwa Eksistensi Niscaya ada maupun seseorang
+yang menyatakan bahwa realitas tersebut tidak ada telah menggunakan suatu
+pengertian tertentu mengenai keberadaan. Sebelum kedua pernyataan tersebut
+dibuat, sudah terdapat pengertian mengenai apa yang dimaksud dengan ada.
+Bahkan sebelum itu, aktivitas penamaan dan pembedaan objek telah
+mengandaikan keberadaan sebagai syarat kemungkinannya.
+
+Pertanyaan pertama yang harus diajukan bukan apakah Eksistensi Niscaya ada,
+melainkan apa yang dimaksud dengan ada.
+
+Jika seseorang menyatakan bahwa sesuatu ada, apakah kata ada yang digunakan
+tersebut memiliki makna yang sama ketika diterapkan kepada manusia, alam,
+dan Eksistensi Niscaya? Apakah kata tersebut hanya merupakan hasil
+generalisasi pikiran terhadap berbagai objek yang ditemukan dalam
+pengalaman? Ataukah ia menunjuk kepada fakta eksistensial yang tidak
+bergantung kepada aktivitas pikiran?
+
+Pertanyaan ini menentukan arah seluruh argumentasi berikutnya.
+
+Realitas tidak identik dengan pengetahuan manusia mengenai realitas.
+Pengetahuan merupakan aktivitas subjek yang berhadapan dengan sesuatu,
+sedangkan keberadaan merupakan persoalan mengenai fakta yang menjadi objek
+pengetahuan tersebut.
+
+Pembedaan ini tidak berarti bahwa manusia dapat mengetahui realitas tanpa
+perantaraan persepsi, konsep, dan penalaran. Maksudnya adalah bahwa
+keterlibatan perangkat kognitif dalam pengetahuan tidak menjadikan realitas
+sebagai hasil ciptaan perangkat kognitif tersebut.
+
+Pohon tidak menjadi ada karena manusia membentuk konsep pohon. Manusia
+membentuk konsep pohon karena berhadapan dengan sesuatu yang memiliki
+karakteristik tertentu. Demikian pula, keberadaan alam semesta tidak
+bergantung kepada kemampuan manusia untuk mengamatinya. Bahkan ketika
+manusia menunjuk dan berkata =E2=80=9Cini piring=E2=80=9D, =E2=80=9Citu mej=
+a=E2=80=9D, =E2=80=9Cini lantai=E2=80=9D, ia
+sudah membedakan dan mengidentifikasi sesuatu sebagai =E2=80=9Cyang ini=E2=
+=80=9D dan =E2=80=9Cyang
+itu=E2=80=9D. Aktivitas tersebut hanya mungkin dilakukan jika telah diandai=
+kan
+bahwa yang ditunjuk itu ada sebagai fakta yang mendahului penamaan. Nama
+dan konsep (piring, meja, lantai) memang konstruksi pikiran, tetapi
+konstruksi itu hanya mungkin terjadi karena ada sesuatu yang sudah hadir
+untuk dikonsepkan. Yang hadir itu bukanlah =E2=80=9Cpiring-an=E2=80=9D atau=
+ =E2=80=9Cmeja-an=E2=80=9D
+sebagai hakikat mandiri, melainkan fakta eksistensial yang kemudian
+dibatasi oleh akal menjadi =E2=80=9Cini piring=E2=80=9D dan =E2=80=9Citu me=
+ja=E2=80=9D.
+
+Persoalan ini belum menyelesaikan masalah. Kita masih harus menjelaskan
+hubungan antara konsep keberadaan yang dibentuk akal dan fakta keberadaan
+yang menjadi rujukannya.
+
+Di sinilah persoalan isytir=C4=81k ma=E2=80=98naw=C4=AB menjadi fundamental=
+.
+4.2. Aksioma pertama: Isytir=C4=81k ma=E2=80=98naw=C4=AB al-wuj=C5=ABd
+
+Persoalan paling awal dalam pembahasan wujud adalah apakah wujud memiliki
+satu makna atau lebih dari satu makna.
+
+Dalam tradisi filsafat, persoalan ini dibicarakan melalui pembedaan antara
+isytir=C4=81k laf=E1=BA=93=C4=AB dan isytir=C4=81k ma=E2=80=98naw=C4=AB.
+
+Isytir=C4=81k laf=E1=BA=93=C4=AB merupakan penggunaan satu lafaz untuk bebe=
+rapa makna yang
+berbeda. Kesamaan hanya terdapat pada bentuk kata, sedangkan maknanya tidak
+memiliki kesatuan. Sementara itu, isytir=C4=81k ma=E2=80=98naw=C4=AB menunj=
+ukkan bahwa satu
+lafaz memiliki satu makna yang sama ketika digunakan untuk menunjuk
+berbagai subjek.
+
+Perbedaan ini diilustrasikan melalui penggunaan kata wujud untuk menyebut
+manusia, pohon, alam semesta, dan Eksistensi Niscaya.
+
+Apabila penggunaan kata wujud tersebut merupakan isytir=C4=81k laf=E1=BA=93=
+=C4=AB, maka kata
+yang sama menunjuk kepada makna-makna yang berbeda. Wujud manusia memiliki
+satu makna, wujud alam memiliki makna lain, dan wujud Eksistensi Niscaya
+memiliki makna yang berbeda pula. Kesamaan istilah tidak menunjukkan adanya
+kesamaan pengertian.
+
+Sebaliknya, apabila wujud merupakan isytir=C4=81k ma=E2=80=98naw=C4=AB, ter=
+dapat satu makna
+yang sama ketika kata tersebut dipredikasikan kepada berbagai realitas.
+Perbedaan antara manusia, alam, dan Eksistensi Niscaya tidak menghapus
+kesatuan makna wujud yang digunakan untuk membicarakan keberadaan mereka.
+
+Di sini harus dibedakan antara kesatuan makna dan kesamaan realitas.
+Isytir=C4=81k ma=E2=80=98naw=C4=AB tidak berarti bahwa semua yang ada memil=
+iki hakikat,
+tingkat, atau cara berada yang sama. Prinsip tersebut hanya menegaskan
+bahwa predikasi wujud memiliki satu makna bersama.
+
+Mengapa persoalan ini harus ditempatkan sebagai aksioma pertama?
+
+Sebab, sebelum mempertanyakan apakah wujud merupakan realitas primer atau
+sekadar konstruksi mental, harus terlebih dahulu dipastikan apa yang
+dimaksud dengan wujud. Tanpa kejelasan makna, pertanyaan mengenai status
+ontologis wujud kehilangan objek pembahasan yang pasti. Lebih jauh, jika
+seseorang menerima isytir=C4=81k laf=E1=BA=93=C4=AB secara implisit, maka p=
+enerimaan a=E1=B9=A3=C4=81lat
+al-wuj=C5=ABd pada objek empiris sama sekali tidak memaksa penerimaan predi=
+kasi
+wujud yang sama pada objek non-empiris. Isytir=C4=81k laf=E1=BA=93=C4=AB me=
+mungkinkan
+seseorang untuk =E2=80=9Cmengisolasi=E2=80=9D wujud Eksistensi Niscaya dari=
+ wujud
+benda-benda tanpa harus menolak a=E1=B9=A3=C4=81lat secara umum. Dengan dem=
+ikian, tanpa
+penegasan kesatuan makna terlebih dahulu, pembicaraan mengenai keprimaan
+wujud tidak dapat dilakukan secara konsisten.
+
+Jika kata wujud memiliki beberapa makna yang tidak berhubungan, pembicaraan
+mengenai keprimaan wujud juga tidak dapat dilakukan secara seragam.
+Seseorang menerima keberadaan objek empiris, tetapi menggunakan pengertian
+yang berbeda ketika berbicara tentang keberadaan Eksistensi Niscaya. Dalam
+keadaan demikian, hubungan antara kedua predikasi tersebut harus dijelaskan
+terlebih dahulu.
+
+Sebaliknya, apabila wujud memiliki satu makna, pembicaraan mengenai
+keberadaan berbagai realitas memperoleh landasan konseptual yang sama.
+Persoalan selanjutnya bukan lagi apakah kata tersebut memiliki makna yang
+sama, melainkan bagaimana makna yang satu itu berhubungan dengan realitas
+yang beragam.
+
+Analogi yang memperjelas perbedaan ini adalah kata =E2=80=9Cbisa=E2=80=9D. =
+Kata =E2=80=9Cbisa=E2=80=9D yang
+berarti =E2=80=9Cmampu=E2=80=9D dan =E2=80=9Cbisa=E2=80=9D yang berarti =E2=
+=80=9Cracun ular=E2=80=9D merupakan isytir=C4=81k
+laf=E1=BA=93=C4=AB. Tidak ada fakta =E2=80=9Cbisa=E2=80=9D yang berdiri sen=
+diri di luar kedua makna
+tersebut. Seseorang tidak dapat berkata =E2=80=9Cada bisa=E2=80=9D secara m=
+utlak tanpa
+segera menentukan apakah yang dimaksud adalah kemampuan atau racun ular.
+Tidak ada rujukan eksistensial tunggal yang mendasari kedua penggunaan kata
+itu. Jika wujud diperlakukan seperti =E2=80=9Cbisa=E2=80=9D, maka predikasi=
+ =E2=80=9Cada=E2=80=9D pada
+piring dan predikasi =E2=80=9Cada=E2=80=9D pada Eksistensi Niscaya tidak me=
+miliki kesatuan
+makna. Keduanya hanya kebetulan memakai lafaz yang sama, tanpa landasan
+konseptual yang sama. Akibatnya, tidak mungkin ada pembicaraan yang
+konsisten mengenai keprimaan wujud, karena yang dibicarakan sejak awal
+sudah berbeda-beda.
+
+Dengan demikian, isytir=C4=81k ma=E2=80=98naw=C4=AB merupakan aksioma perta=
+ma dalam
+konstruksi argumentasi yang diajukan artikel ini. Persoalan ini juga
+memperlihatkan bahwa pembahasan tentang wujud tidak boleh dimulai dengan
+mengasumsikan bahwa kesamaan istilah otomatis menunjukkan kesamaan makna.
+Kesatuan makna harus diperjelas secara filosofis.
+4.3. Konsep wujud dan fakta wujud: antara abstraksi akal dan realitas
+
+Setelah kesatuan makna wujud ditetapkan, muncul persoalan kedua yang lebih
+mendalam.
+
+Apakah makna wujud tersebut merupakan hasil abstraksi akal dari berbagai
+realitas partikular, ataukah ia menunjuk kepada suatu fakta eksistensial
+yang mendahului aktivitas abstraksi tersebut?
+
+Untuk menjawab pertanyaan ini, harus dibedakan antara dua pengertian wujud.
+
+Pertama, wujud sebagai mafh=C5=ABm atau konsep yang hadir dalam pikiran. Ko=
+nsep
+tersebut merupakan sesuatu yang dipahami akal dan dapat dipredikasikan
+kepada berbagai objek.
+
+Kedua, wujud sebagai =E1=B8=A5aq=C4=ABqah atau fakta eksistensial yang menj=
+adi rujukan
+konsep tersebut. Fakta ini tidak identik dengan konsep mental yang
+digunakan untuk memahaminya.
+
+Pembedaan tersebut sangat penting karena suatu konsep dapat berada dalam
+pikiran tanpa menjadikan objek yang dirujuknya sebagai hasil konstruksi
+pikiran.
+
+Ketika manusia melihat berbagai benda, akal dapat mengabstraksikan
+konsep-konsep mengenai karakteristik benda tersebut. Dari berbagai objek
+yang berbeda, akal dapat membentuk konsep manusia, tumbuhan, hewan, dan
+benda. Akal juga dapat membentuk konsep umum mengenai keberadaan. Namun,
+muncul pertanyaan apakah konsep umum mengenai keberadaan itu hanya
+merupakan hasil generalisasi mental, ataukah ia memiliki rujukan kepada
+fakta yang terdapat dalam realitas.
+
+Apabila wujud hanya merupakan konsep yang diperoleh melalui abstraksi dari
+keberagaman objek, maka konsep tersebut tidak membuktikan adanya satu fakta
+eksistensial yang mendahului objek-objek tersebut.
+
+Sebaliknya, apabila konsep wujud menunjuk kepada fakta eksistensial yang
+aktual, maka aktivitas abstraksi akal tidak dapat dipandang sebagai
+asal-usul keberadaan itu sendiri.
+
+Di sinilah persoalan semantik berubah menjadi persoalan ontologis.
+
+Akal memang mengabstraksikan konsep wujud, tetapi fakta wujud bukan hasil
+abstraksi akal. Jawaban terhadap kedua pertanyaan ini tidak boleh
+dicampuradukkan.
+
+Konsep wujud berada dalam pikiran. Akan tetapi, keberadaan sesuatu tidak
+berada dalam pikiran hanya karena konsep tentangnya berada dalam pikiran.
+Aktivitas penamaan dan identifikasi justru mengandaikan bahwa sesuatu sudah
+ada sebelum ia dinamai. Jika fakta eksistensial itu tidak ada, atau jika ia
+hanya merupakan hasil abstraksi belakangan, maka aktivitas penamaan dan
+identifikasi kehilangan landasan. Orang tidak bisa menamai apa yang belum
+diandaikan sebagai realitas.
+
+Dalam pembahasan Ibn S=C4=ABn=C4=81, wujud merupakan konsep primer yang tid=
+ak dapat
+didefinisikan melalui konsep yang lebih awal. Konsep ini menjadi salah satu
+landasan bagi pembentukan konsep-konsep lainnya.
+
+Status konseptual wujud belum menyelesaikan pertanyaan mengenai status
+realitas yang dirujuknya. Di sinilah pembahasan harus dilanjutkan menuju
+a=E1=B9=A3=C4=81lat al-wuj=C5=ABd.
+4.4. Aksioma kedua: A=E1=B9=A3=C4=81lat al-wuj=C5=ABd
+
+A=E1=B9=A3=C4=81lat al-wuj=C5=ABd merupakan prinsip yang menjawab persoalan=
+ mengenai apa yang
+memiliki keprimaan dalam realitas, wujud atau mahiyah.
+
+Dalam metafisika Mulla =E1=B9=A2adr=C4=81, wujud merupakan realitas yang pr=
+imer,
+sedangkan mahiyah merupakan aspek konseptual yang diperoleh akal untuk
+memahami batas dan karakteristik sesuatu.
+
+Dengan demikian, keprimaan wujud bukan sekadar pernyataan bahwa kata ada
+lebih penting daripada kata apa. Ia merupakan pernyataan mengenai status
+realitas itu sendiri.
+
+Untuk memahami prinsip ini, perlu dibedakan antara keberadaan aktual
+sesuatu dan konsep mengenai sesuatu tersebut.
+
+Ketika manusia melihat sebuah pohon, akal memahami bahwa objek tersebut
+adalah pohon, memiliki batang, daun, akar, dan karakteristik tertentu.
+Semua karakteristik tersebut membentuk pemahaman mengenai mahiyah pohon.
+
+Seluruh karakteristik konseptual tersebut tidak menjelaskan fakta bahwa
+pohon itu ada.
+
+Mahiyah menjawab pertanyaan tentang apakah sesuatu itu, sedangkan wujud
+menunjuk kepada fakta bahwa sesuatu itu ada.
+
+Dalam kerangka =E1=B9=A2adrian, mahiyah tidak memiliki aktualitas mandiri d=
+i luar
+wujud. Sesuatu menjadi real bukan karena konsep mengenai hakikatnya telah
+terbentuk, melainkan karena memiliki fakta eksistensial.
+
+Karena itu, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd menegaskan bahwa wujud merupa=
+kan prinsip
+realitas, sementara mahiyah merupakan aspek yang diperoleh melalui
+aktivitas konseptual akal.
+
+Kalin menjelaskan bahwa bagi Mulla =E1=B9=A2adr=C4=81, eksistensi bukan sek=
+adar konsep
+yang digunakan untuk menjelaskan benda-benda. Eksistensi merupakan realitas
+yang mengaktualkan segala sesuatu, sementara keberagaman tingkatnya
+dijelaskan melalui prinsip tasyk=C4=ABk.
+
+Dalam konteks argumentasi artikel ini, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd ha=
+rus dipahami
+sebagai aksioma kedua yang mengikuti penegasan isytir=C4=81k ma=E2=80=98naw=
+=C4=AB.
+
+Urutannya jelas.
+
+Pertama, harus ditentukan bahwa wujud memiliki satu makna.
+
+Kedua, setelah makna tersebut jelas, harus ditentukan apakah wujud
+merupakan konsep abstraktif yang tidak memiliki dasar realitas tersendiri
+ataukah menunjuk kepada fakta eksistensial yang primer.
+
+Kedua pertanyaan ini berhubungan, tetapi tidak identik.
+
+Isytir=C4=81k ma=E2=80=98naw=C4=AB membicarakan kesatuan makna. A=E1=B9=A3=
+=C4=81lat al-wuj=C5=ABd membicarakan
+status realitas yang menjadi rujukan makna tersebut.
+
+Tanpa pembedaan ini, pembicaraan mengenai keprimaan wujud dicampuradukkan
+dengan persoalan penggunaan istilah wujud.
+4.5. Tasyk=C4=ABk al-wuj=C5=ABd: Kesatuan makna dan keragaman tingkat reali=
+tas
+
+Setelah kesatuan makna wujud dan keprimaan eksistensi ditetapkan, muncul
+persoalan berikutnya.
+
+Jika wujud memiliki satu makna dan merupakan fakta real yang primer,
+bagaimana menjelaskan keberagaman realitas?
+
+Manusia berbeda dari tumbuhan. Tumbuhan berbeda dari batu. Alam berbeda
+dari manusia. Eksistensi Niscaya, dalam metafisika ontologis, berbeda
+secara fundamental dari seluruh entitas kontingen.
+
+Apakah perbedaan tersebut menunjukkan bahwa masing-masing memiliki prinsip
+eksistensi yang sama sekali terpisah?
+
+Dalam metafisika Mulla =E1=B9=A2adr=C4=81, persoalan tersebut dijelaskan me=
+lalui tasyk=C4=ABk
+al-wuj=C5=ABd.
+
+Tasyk=C4=ABk al-wuj=C5=ABd menunjukkan bahwa wujud memiliki kesatuan realit=
+as
+sekaligus keragaman tingkat intensitas. Perbedaan antarwujud tidak
+mengharuskan adanya keterputusan total dalam prinsip keberadaan.
+
+Dengan demikian, kesatuan wujud tidak berarti keseragaman semua yang ada.
+Sebaliknya, keberagaman realitas tidak berarti bahwa setiap sesuatu
+memiliki prinsip keberadaan yang sama sekali terpisah.
+
+Satu fakta eksistensial hadir dalam berbagai tingkat intensitas,
+kesempurnaan, dan keterbatasan.
+
+Dalam kerangka ini, Eksistensi Niscaya tidak dipahami sebagai satu objek
+yang berada pada deretan objek empiris. Eksistensi Niscaya merupakan
+prinsip yang tidak bergantung kepada sesuatu selain dirinya sendiri,
+sedangkan keberadaan entitas lain bersifat mungkin dan bergantung.
+
+Perbedaan tersebut bukan sekadar perbedaan ukuran atau kuantitas. Ia
+merupakan perbedaan tingkat dan modus keberadaan.
+
+Pembahasan mengenai tasyk=C4=ABk dalam filsafat =E1=B9=A2adrian menunjukkan=
+ bahwa
+kesatuan realitas dan pluralitas eksistensi bukan dua hal yang harus saling
+meniadakan. Keberagaman dipahami sebagai tingkat-tingkat dari satu realitas
+eksistensial.
+
+Dengan demikian, tasyk=C4=ABk al-wuj=C5=ABd melengkapi struktur argumentasi=
+ yang
+telah dibangun sebelumnya.
+
+Isytir=C4=81k ma=E2=80=98naw=C4=AB menjelaskan kesatuan makna.
+
+A=E1=B9=A3=C4=81lat al-wuj=C5=ABd menjelaskan keprimaan fakta eksistensial.
+
+Tasyk=C4=ABk al-wuj=C5=ABd menjelaskan keragaman tingkat realitas.
+
+Ketiganya membentuk satu konstruksi ontologis yang memungkinkan hubungan
+antara realitas empiris dan realitas metafisis dipahami tanpa mereduksi
+salah satunya.
+4.6. Dari ontologi menuju pandangan dunia teistik dan keniscayaan urutan
+wujud
+
+Setelah tiga prinsip tersebut dijelaskan, persoalan Eksistensi Niscaya
+ditempatkan pada kedudukan argumentatif yang tepat.
+
+Pertanyaan tentang Eksistensi Niscaya tidak dimulai dengan asumsi bahwa
+realitas hanya terdiri atas benda-benda yang dapat diinderakan. Sebaliknya,
+keberadaan benda-benda empiris ditempatkan dalam struktur realitas yang
+lebih mendasar.
+
+Dalam kerangka ini, hubungan antara sikap terhadap asalatul wujud, urutan
+prinsip wujud, dan kemungkinan meyakini Eksistensi Niscaya secara filosofis
+maupun logis tampil jelas. Orang yang tidak meyakini asalatul wujud, atau
+pandangannya mengindikasikan asalatul wujud tetapi pada saat yang sama
+menolak asalatul wujud, secara filosofis dan logis tidak dapat meyakini
+adanya Eksistensi Niscaya sebagai sebuah realitas atau eksistensi. Hal ini
+menuntut penegasan ulang atas urutan yang membangun pandangan dunia
+tersebut: mengapa kita perlu membangun isytirak lafzi dan isytirak maknawi
+guna memperjelas posisi wujud sebagai sesuatu yang memiliki satu makna;
+mengapa setelah diperjelas bahwa wujud dengan apa pun namanya memiliki satu
+fakta yang satu dan yang sama, kita meyakini bahwa realitas itu adalah
+eksistensi atau wujud atau apa pun namanya melalui asalatul wujud; serta
+mengapa setelah itu muncul tasykikul wujud atau gradasi wujud. Apabila
+seseorang tidak meyakini hal ini dan tidak meyakini urutan ini, maka secara
+filosofis dan logis tidak mungkin ia meyakini Eksistensi Niscaya sebagai
+sebuah realitas atau eksistensi.
+
+Dalam kerangka Mulla =E1=B9=A2adr=C4=81, analisis mengenai wujud yang mungk=
+in dan
+ketergantungannya membuka jalan menuju pembahasan tentang Eksistensi
+Niscaya.
+
+Sesuatu yang mungkin tidak memiliki keniscayaan keberadaan dalam dirinya
+sendiri. Keberadaannya dipahami sebagai sesuatu yang bergantung kepada
+sebab. Hubungan ketergantungan tersebut menimbulkan pertanyaan lebih lanjut
+mengenai dasar terakhir aktualitas eksistensial.
+
+Jika seluruh wujud yang mungkin bergantung kepada wujud lain yang juga
+mungkin, persoalan mengenai dasar keberadaan belum terselesaikan.
+Diperlukan suatu dasar eksistensial yang tidak bergantung kepada yang lain.
+
+Dalam argumentasi =E1=B9=A2adrian, pembahasan ini berhubungan dengan burh=
+=C4=81n
+al-=E1=B9=A3idd=C4=ABq=C4=ABn, yakni pembuktian yang bertolak dari realitas=
+ wujud itu sendiri
+untuk mencapai Eksistensi Niscaya.
+
+Dengan demikian, Eksistensi Niscaya tidak dipahami sebagai hipotesis
+tambahan yang disisipkan ke dalam penjelasan mengenai alam. Ia dipahami
+sebagai dasar eksistensial yang menjelaskan realitas wujud secara
+menyeluruh.
+
+Perlu ditegaskan bahwa menerima isytir=C4=81k ma=E2=80=98naw=C4=AB dan a=E1=
+=B9=A3=C4=81lat al-wuj=C5=ABd belum
+dengan sendirinya membuktikan seluruh kesimpulan metafisis mengenai
+Eksistensi Niscaya. Keduanya menyediakan landasan konseptual dan ontologis.
+Pembuktian Eksistensi Niscaya tetap memerlukan argumentasi metafisis
+tersendiri. Landasan yang dibangun artikel ini berhenti pada penyiapan
+struktur onto-epistemologis yang memungkinkan argumentasi tersebut
+dikembangkan secara konsisten; ia tidak menggantikan demonstrasi metafisis
+yang lengkap.
+
+Pembedaan ini menjaga ketepatan logika penelitian.
+
+Artikel ini tidak mengklaim bahwa setiap orang yang menerima kesatuan makna
+wujud pasti menerima seluruh kesimpulan mengenai Eksistensi Niscaya.
+Klaimnya adalah bahwa tanpa kejelasan makna dan status wujud, perdebatan
+mengenai keberadaan Eksistensi Niscaya tidak memiliki landasan konseptual
+yang memadai.
+4.7. Akar ontologis ateisme: Ketika persepsi dijadikan batas realitas
+
+Ateisme bukan satu aliran pemikiran yang homogen. Terdapat berbagai bentuk
+ateisme dengan argumentasi yang berbeda. Ada yang bertolak dari persoalan
+kejahatan, kritik terhadap konsep ketuhanan, naturalisme metafisis,
+empirisme, maupun argumentasi mengenai ketidakcukupan bukti.
+
+Karena itu, artikel ini tidak menyatakan bahwa seluruh ateisme berasal dari
+satu kesalahan filosofis.
+
+Objek kritiknya spesifik, yaitu bentuk penolakan terhadap Eksistensi
+Niscaya yang menjadikan keterbatasan persepsi atau ketidakmampuan
+verifikasi empiris sebagai dasar untuk menegasikan seluruh realitas
+metafisis.
+
+Dalam bentuk tersebut, persoalan ateisme bukan pertama-tama persoalan tidak
+ditemukannya bukti empiris. Persoalannya adalah asumsi yang mendahului
+penilaian terhadap bukti tersebut.
+
+Asumsi itu berbunyi bahwa sesuatu hanya dapat disebut ada apabila dapat
+dijangkau oleh pengalaman indrawi atau dibuktikan melalui metode empiris.
+
+Pernyataan tersebut bukan hasil eksperimen. Ia merupakan proposisi
+filosofis mengenai hakikat realitas. Pernyataan =E2=80=9Cmetode empiris tid=
+ak dapat
+membuktikan X=E2=80=9D adalah proposisi metodologis. Pernyataan =E2=80=9Cha=
+nya yang dapat
+dibuktikan secara empiris yang ada=E2=80=9D adalah proposisi ontologis. Yan=
+g kedua
+tidak mengikuti dari yang pertama, dan justru yang kedua yang sedang
+dikritik.
+
+Ketika proposisi tersebut diterima sebagai ukuran tunggal keberadaan, maka
+realitas dibatasi oleh kemampuan manusia untuk mempersepsinya.
+
+Akibatnya, sesuatu yang tidak terinderakan tidak hanya dianggap belum
+diketahui, tetapi langsung dianggap tidak ada.
+
+Di sinilah terjadi kekeliruan kategoris antara epistemologi dan ontologi.
+
+Ketidakmampuan mengetahui sesuatu tidak identik dengan ketiadaan sesuatu
+tersebut. Keterbatasan persepsi tidak dapat dijadikan bukti bahwa realitas
+tidak melampaui persepsi.
+
+Seseorang mungkin tidak mengetahui suatu objek karena keterbatasan
+instrumen, jarak, kondisi pengamatan, atau kapasitas kognitif. Namun,
+ketidaktahuan tersebut tidak mengubah status keberadaan objek yang
+bersangkutan.
+
+Dengan demikian, penolakan terhadap realitas metafisis atas dasar
+keterbatasan metode empiris mengandung asumsi ontologis yang harus
+dipertanggungjawabkan terlebih dahulu.
+4.8. Kritik terhadap reduksi ontologi menjadi epistemologi
+
+Hubungan ontologi dan epistemologi tidak dapat dipisahkan, tetapi keduanya
+tidak boleh dipertukarkan.
+
+Ontologi membicarakan apa yang ada. Epistemologi membicarakan bagaimana
+manusia mengetahui sesuatu yang ada.
+
+Pengetahuan manusia memang selalu melibatkan persepsi, konsep, bahasa, dan
+penalaran. Namun, kenyataan bahwa pengetahuan berlangsung melalui perangkat
+tersebut tidak berarti bahwa realitas merupakan produk perangkat tersebut.
+
+Di sinilah letak perbedaan antara konstruksi konseptual dan konstruksi
+eksistensial.
+
+Manusia dapat membangun teori mengenai alam semesta, tetapi teori tersebut
+tidak identik dengan alam semesta. Manusia dapat menyusun konsep mengenai
+Eksistensi Niscaya, tetapi keberadaan konsep dalam pikiran tidak menentukan
+keberadaan atau ketiadaan realitas tersebut.
+
+Kekeliruan muncul ketika konstruksi konseptual diperlakukan sebagai
+satu-satunya ukuran bagi fakta eksistensial.
+
+Dalam konteks filsafat modern, kecenderungan ini ditemukan dalam
+bentuk-bentuk pemikiran yang menjadikan pengalaman subjek sebagai titik
+pusat pembahasan mengenai realitas. Tidak semua pemikiran modern melakukan
+reduksi tersebut. Fenomenologi, realisme, dan berbagai aliran metafisika
+modern memperlihatkan keragaman pendekatan.
+
+Karena itu, kritik dalam artikel ini diarahkan kepada reduksi epistemologis
+tertentu, bukan kepada seluruh filsafat modern.
+
+Positivisme logis memberikan contoh yang relevan. Prinsip verifikasi
+empiris digunakan untuk membedakan pernyataan yang memiliki makna faktual
+dari pernyataan yang dianggap tidak dapat diverifikasi. Namun, prinsip
+tersebut menghadapi persoalan ketika harus menjelaskan status pernyataan
+universal dan prinsip yang menjadi dasar pengetahuan ilmiah itu sendiri.
+
+Persoalan ini memperlihatkan bahwa menjadikan verifikasi empiris sebagai
+satu-satunya ukuran kebermaknaan atau realitas bukanlah keputusan yang
+dapat dibuktikan hanya melalui prosedur empiris.
+
+Ia sendiri merupakan asumsi filosofis.
+
+Dengan demikian, saintisme yang mengklaim bahwa hanya realitas empiris yang
+nyata membawa komitmen metafisis yang harus dijelaskan.
+4.9. Mengapa Eksistensi Niscaya tidak dapat dibuktikan secara saintifik?
+
+Hubungan antara sains dan metafisika harus ditempatkan secara proporsional.
+
+Sains memiliki prosedur metodologis yang mengandalkan observasi,
+pengukuran, eksperimen, dan pengujian hipotesis. Prosedur tersebut efektif
+untuk menjelaskan fenomena empiris.
+
+Eksistensi Niscaya bukan objek empiris yang ditempatkan dalam satu kategori
+dengan objek-objek fisik.
+
+Karena itu, pertanyaan mengenai Eksistensi Niscaya tidak diselesaikan hanya
+dengan prosedur eksperimen.
+
+Hal tersebut tidak berarti sains tidak memiliki relevansi dalam pembicaraan
+mengenai realitas atau filsafat ketuhanan. Temuan saintifik memberikan
+informasi mengenai alam semesta, kehidupan, dan fenomena yang menjadi bahan
+refleksi metafisis. Penjelasan empiris mengenai suatu fenomena tidak
+otomatis menyelesaikan persoalan mengenai dasar eksistensial fenomena
+tersebut.
+
+Perlu dibedakan antara penjelasan tentang bagaimana suatu fenomena
+berlangsung dan penjelasan mengenai mengapa terdapat realitas yang
+memungkinkan fenomena tersebut berlangsung.
+
+Keduanya tidak berada dalam satu tingkat pertanyaan.
+
+Dengan demikian, pernyataan bahwa Eksistensi Niscaya tidak dapat dibuktikan
+secara saintifik dapat diterima. Namun, pernyataan bahwa realitas tersebut
+tidak ada karena tidak dapat dibuktikan secara saintifik tidak mengikuti
+kesimpulan pertama.
+
+Keduanya tidak memiliki hubungan implikasi logis yang diperlukan.
+4.10. Pertanyaan keberatan dan jawaban filosofis
+
+Untuk menguji konsistensi konstruksi argumentasi ini, beberapa keberatan
+diajukan dan dijawab.
+
+Keberatan pertama: Bukankah konsep wujud memang merupakan hasil abstraksi
+akal dari berbagai objek yang terinderakan?
+
+Keberatan ini memiliki dasar karena manusia memperoleh banyak konsep
+melalui pengalaman dan abstraksi. Ketika melihat berbagai benda, manusia
+mengabstraksikan kesamaan tertentu dan membentuk konsep umum.
+
+Namun, harus dibedakan antara asal-usul konseptual dan asal-usul ontologis.
+
+Bahwa konsep wujud dipahami oleh akal tidak membuktikan bahwa fakta wujud
+diciptakan oleh akal. Aktivitas abstraksi menjelaskan bagaimana konsep
+diperoleh, bukan bagaimana objek yang menjadi rujukannya memperoleh
+keberadaan. Aktivitas penamaan dan identifikasi justru mengandaikan bahwa
+sesuatu sudah ada sebelum ia dinamai. Jika fakta eksistensial itu tidak
+ada, atau jika ia hanya merupakan hasil abstraksi belakangan, maka
+aktivitas penamaan dan identifikasi kehilangan landasan. Orang tidak bisa
+menamai apa yang belum diandaikan sebagai realitas.
+
+Dengan demikian, penjelasan epistemologis mengenai pembentukan konsep tidak
+menggantikan penjelasan ontologis mengenai fakta yang dikonsepkan.
+
+Keberatan kedua: Jika wujud memiliki satu makna, apakah Eksistensi Niscaya
+dan entitas lain menjadi sama?
+
+Tidak. Kesatuan makna tidak berarti kesamaan tingkat atau hakikat.
+
+Isytir=C4=81k ma=E2=80=98naw=C4=AB hanya menegaskan kesatuan pengertian pre=
+dikasi wujud.
+Perbedaan antara Eksistensi Niscaya dan entitas yang bergantung dijelaskan
+melalui struktur ontologis yang lebih lanjut, khususnya tasyk=C4=ABk al-wuj=
+=C5=ABd,
+keniscayaan, dan kemungkinan eksistensi.
+
+Dengan demikian, kesatuan makna tidak menghapus perbedaan ontologis.
+
+Keberatan ketiga: Apakah penerimaan terhadap isytir=C4=81k ma=E2=80=98naw=
+=C4=AB secara
+otomatis mengharuskan penerimaan terhadap a=E1=B9=A3=C4=81lat al-wuj=C5=ABd=
+?
+
+Tidak secara otomatis. Keduanya merupakan dua persoalan yang berbeda.
+
+Isytir=C4=81k ma=E2=80=98naw=C4=AB membicarakan apakah wujud memiliki satu =
+makna atau
+beberapa makna. A=E1=B9=A3=C4=81lat al-wuj=C5=ABd membicarakan apakah wujud=
+ merupakan
+realitas primer ataukah mahiyah yang memiliki keprimaan.
+
+Keduanya memiliki hubungan argumentatif dalam konstruksi penelitian ini,
+tetapi tidak disamakan sebagai satu proposisi.
+
+Penetapan kesatuan makna merupakan langkah konseptual yang memungkinkan
+pertanyaan mengenai status realitas diajukan secara konsisten. Penetapan
+keprimaan wujud selanjutnya memerlukan argumentasi ontologis tersendiri.
+
+Keberatan keempat: Jika Eksistensi Niscaya tidak dapat dibuktikan secara
+saintifik, mengapa seseorang harus menerima keberadaannya?
+
+Pertanyaan tersebut mencampurkan dua jenis pembuktian.
+
+Tidak semua pembuktian harus menggunakan prosedur empiris. Dalam
+matematika, logika, dan metafisika, terdapat bentuk argumentasi yang tidak
+bergantung kepada eksperimen laboratorium.
+
+Pembuktian metafisis mengenai Eksistensi Niscaya dinilai berdasarkan
+validitas premis, konsistensi inferensi, dan ketepatan kesimpulan
+ontologisnya.
+
+Karena itu, ketidakmungkinan pembuktian saintifik tidak menutup kemungkinan
+pembuktian filosofis.
+
+Keberatan kelima: Bukankah realitas yang tidak dapat dipersepsi secara
+langsung tidak memiliki dasar untuk dinyatakan ada?
+
+Tidak selalu. Tidak semua realitas harus hadir sebagai objek pengamatan
+langsung agar dapat dibicarakan secara rasional.
+
+Banyak pengetahuan ilmiah melibatkan entitas atau proses yang tidak diamati
+secara langsung, tetapi keberadaannya disimpulkan melalui indikator, model,
+dan hubungan kausal.
+
+Analogi ini tidak digunakan untuk menyamakan pembuktian saintifik dengan
+pembuktian metafisis. Tujuannya hanya menunjukkan bahwa keterinderaan
+langsung bukan syarat universal bagi seluruh bentuk pengetahuan.
+
+Persoalan Eksistensi Niscaya tetap memerlukan argumentasi metafisis yang
+sesuai dengan objek pembahasannya.
+
+Keberatan keenam: Apakah semua ateisme merupakan akibat dari reduksi
+ontologi menjadi epistemologi?
+
+Tidak. Kesimpulan tersebut terlalu luas.
+
+Ateisme memiliki beragam landasan argumentatif. Ada yang menolak konsep
+ketuhanan karena persoalan koherensi internal, ada yang berangkat dari
+problem kejahatan, dan ada pula yang menggunakan naturalisme metafisis.
+
+Karena itu, tesis artikel ini dibatasi pada bentuk ateisme yang
+mengidentikkan realitas dengan apa yang dapat diverifikasi secara empiris
+atau dijangkau oleh persepsi.
+
+Pembatasan tersebut tidak melemahkan argumentasi. Justru ia membuat objek
+kritik menjadi lebih jelas dan dapat diuji secara filosofis.
+4.11. Rekonstruksi struktur argumentasi onto-epistemologis
+
+Berdasarkan pembahasan sebelumnya, hubungan antara pandangan dunia, wujud,
+dan keberadaan Eksistensi Niscaya direkonstruksi dalam satu urutan
+argumentatif.
+
+   - *Aksioma pertama =E2=80=94 Isytir=C4=81k ma=E2=80=98naw=C4=AB al-wuj=
+=C5=ABd:* Apakah wujud memiliki
+   satu makna yang sama atau hanya satu lafaz dengan makna berbeda?
+   - *Aksioma kedua =E2=80=94 A=E1=B9=A3=C4=81lat al-wuj=C5=ABd:* Apakah wu=
+jud merupakan hasil
+   abstraksi akal semata atau fakta realitas yang primer?
+   - *Tasyk=C4=ABk al-wuj=C5=ABd:* Bagaimana satu fakta eksistensial hadir =
+dalam
+   berbagai tingkatan dan intensitas?
+   - *Analisis ketergantungan eksistensial:* Bagaimana hubungan wujud
+   mungkin dengan Eksistensi Niscaya?
+   - *Implikasi metafisis =E2=80=94 Pandangan dunia onto-teistik:* Argument=
+asi
+   rasional mengenai Eksistensi Niscaya sebagai dasar realitas.
+
+Struktur tersebut juga menunjukkan letak persoalan pandangan dunia ateistik
+yang menjadi objek kritik penelitian ini.
+
+Apabila seseorang sejak awal memperlakukan konsep wujud sebagai abstraksi
+mental yang hanya merujuk kepada keberagaman objek empiris, kemudian
+menjadikan keberagaman tersebut sebagai keseluruhan realitas yang mungkin,
+maka kemungkinan pembicaraan mengenai fakta eksistensial yang melampaui
+persepsi telah dibatasi sejak awal.
+
+Dengan kata lain, kesimpulan mengenai Eksistensi Niscaya dipengaruhi oleh
+asumsi yang telah diterima sebelum argumentasi dimulai.
+
+Inilah alasan mengapa persoalan wujud harus diperiksa sebelum perdebatan
+mengenai keberadaan Eksistensi Niscaya dilakukan.
+5. Hasil dan Kontribusi Teoretis 5.1. Penemuan konseptual penelitian
+
+Hasil rekonstruksi menunjukkan bahwa persoalan pandangan dunia dan
+keberadaan Eksistensi Niscaya harus dimulai dari pembedaan tiga tingkat
+persoalan yang selama ini mudah dicampuradukkan.
+
+Pertama, persoalan semantik mengenai makna wujud. Apakah wujud memiliki
+satu makna atau beberapa makna? Persoalan ini menentukan apakah predikasi
+keberadaan kepada berbagai realitas memiliki satu landasan konseptual.
+
+Kedua, persoalan ontologis mengenai status wujud. Apakah wujud merupakan
+abstraksi konseptual yang diperoleh akal dari keberagaman objek ataukah
+merupakan fakta realitas yang memiliki keprimaan terhadap mahiyah?
+
+Ketiga, persoalan struktur realitas. Jika wujud merupakan satu fakta
+eksistensial, bagaimana menjelaskan keragaman dan perbedaan tingkatan
+keberadaan?
+
+Ketiga persoalan tersebut menghasilkan urutan argumentatif yang tidak boleh
+dibalik. Isytir=C4=81k ma=E2=80=98naw=C4=AB menjadi landasan konseptual bag=
+i pembicaraan
+mengenai a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Selanjutnya, tasyk=C4=ABk al-wu=
+j=C5=ABd menjelaskan
+hubungan antara kesatuan fakta eksistensial dan keragaman tingkat
+keberadaan.
+
+Temuan konseptual ini menunjukkan bahwa pembahasan mengenai Eksistensi
+Niscaya tidak dapat dimulai dengan mengabaikan persoalan semantik dan
+ontologis tersebut. Aktivitas penamaan dan identifikasi yang beragam justru
+mengandaikan fakta eksistensial yang mendahului konstruksi konsep.
+5.2. Pijakan prinsip Merleau-Ponty dan rekonstruksi filsafat Mulla =E1=B9=
+=A2adr=C4=81
+
+Kontribusi penelitian ini terhadap kajian filsafat Mulla =E1=B9=A2adr=C4=81=
+ terletak
+pada penempatan kembali tiga prinsip metafisis dalam suatu urutan
+argumentasi yang digunakan untuk menganalisis pandangan dunia.
+
+A=E1=B9=A3=C4=81lat al-wuj=C5=ABd tidak diperlakukan sebagai titik berangka=
+t yang berdiri
+sendiri. Prinsip tersebut ditempatkan setelah persoalan kesatuan makna
+wujud diselesaikan.
+
+Pembedaan ini memungkinkan analisis yang lebih terstruktur antara persoalan
+makna, persoalan realitas, dan persoalan gradasi eksistensi.
+
+Penelitian ini juga memperlihatkan bahwa konsep wujud yang hadir dalam
+pikiran tidak boleh disamakan dengan fakta wujud yang menjadi rujukannya.
+Dengan demikian, kajian metafisika =E1=B9=A2adrian digunakan untuk menjelas=
+kan
+hubungan antara aktivitas konseptual manusia dan realitas yang tidak
+bergantung kepada aktivitas tersebut.
+
+Pada titik yang sama, artikel ini tidak mengeklaim memberikan kontribusi
+bagi filsafat Maurice Merleau-Ponty, melainkan berdiri di atas dan bertumpu
+pada prinsip-prinsip yang menjadi pandangan filosofisnya mengenai
+keterarahan persepsi pada realitas yang mendahului serta melampaui
+konstruksi subjek semata.
+5.3. Koreksi terhadap materialisme, empirisme, pragmatisme, kapitalisme,
+dan eksistensialisme Sartre
+
+Kontribusi kritis artikel ini mengarah pada koreksi terhadap pandangan
+dunia yang mereduksi realitas pada batas materi, persepsi empiris, kegunaan
+praktis, maupun proyek subjektif:
+
+   - *Koreksi terhadap materialisme dan empirisme:* Menegaskan bahwa
+   realitas eksistensial tidak identik dengan materi yang terinderakan atau
+   keterjangkauan prosedur empiris; keterbatasan metode atau persepsi tidak
+   menegasikan realitas yang melampauinya.
+   - *Koreksi terhadap pragmatisme dan turunannya seperti kapitalisme:*
+   Mengoreksi pandangan dunia yang mengukur keabsahan atau nilai realitas
+   berdasarkan kegunaan praktis, efisiensi instrumental, atau kalkulasi
+   komodifikasi, karena eksistensi sebagai fakta real mendahului kepentinga=
+n
+   praktis dan konstruksi nilai manusia.
+   - *Koreksi terhadap eksistensialisme Sartre:* Mengoreksi kecenderungan
+   eksistensialisme Sartrean yang menempatkan kebebasan atau proyek kesadar=
+an
+   subjek sebagai titik penentu makna dan keterarahan eksistensial; dalam
+   kerangka ini, fakta eksistensial mendahului dan menopang batas konseptua=
+l
+   serta konstruksi subjek, bukan diciptakan oleh proyek subjektif manusia.
+
+5.4. Implikasi bagi hubungan sains dan metafisika
+
+Penelitian ini juga memberikan implikasi bagi hubungan antara sains dan
+metafisika.
+
+Sains tidak harus membuktikan Eksistensi Niscaya untuk mempertahankan
+validitas metodologisnya. Demikian pula metafisika tidak perlu mengklaim
+bahwa setiap persoalan empiris diselesaikan melalui argumentasi metafisis.
+
+Keduanya memiliki tingkat pertanyaan dan perangkat argumentasi yang berbeda=
+.
+
+Sains menjelaskan fenomena empiris melalui pengamatan dan pengujian.
+Metafisika memeriksa prinsip-prinsip eksistensial yang menjadi dasar
+pembicaraan mengenai realitas.
+
+Karena itu, ketidakmampuan sains membuktikan Eksistensi Niscaya bukan
+kegagalan sains. Sebaliknya, tuntutan agar sains menjadi satu-satunya
+pengadilan bagi seluruh persoalan keberadaan merupakan persoalan filosofis
+yang berada di luar prosedur sains itu sendiri.
+6. Keterbatasan dan Arah Penelitian Lanjutan
+
+Penelitian ini memiliki batas cakupan yang dinyatakan secara jelas.
+
+Pertama, pembahasan ateisme dibatasi pada bentuk penolakan terhadap
+Eksistensi Niscaya yang menjadikan verifikasi empiris sebagai ukuran
+eksklusif realitas. Artikel ini tidak mengklaim telah membantah seluruh
+argumentasi ateisme, terutama argumentasi yang bertolak dari persoalan
+kejahatan, koherensi konsep, atau kritik terhadap argumentasi metafisis
+tertentu.
+
+Kedua, rekonstruksi terhadap isytir=C4=81k ma=E2=80=98naw=C4=AB, a=E1=B9=A3=
+=C4=81lat al-wuj=C5=ABd, dan tasyk=C4=ABk
+al-wuj=C5=ABd difokuskan pada hubungan argumentatif ketiganya. Perbedaan
+historis dan sistematis di antara berbagai mazhab filsafat masih memerlukan
+penelitian komparatif tersendiri.
+
+Ketiga, pembuktian Eksistensi Niscaya belum menjadi fokus demonstrasi utama
+artikel ini. Artikel ini menyiapkan landasan semantik dan ontologis yang
+memungkinkan argumentasi tersebut dikembangkan, tetapi tidak menggantikan
+kebutuhan akan pembuktian metafisis secara lengkap.
+
+Penelitian lanjutan dapat diarahkan kepada perbandingan antara konsepsi
+wujud dalam Ibn S=C4=ABn=C4=81, Suhraward=C4=AB, Mulla =E1=B9=A2adr=C4=81, =
+serta implikasi korektifnya
+terhadap materialisme, empirisme, pragmatisme, kapitalisme, dan
+eksistensialisme Sartre.
+
+Penelitian lanjutan juga dapat menguji secara lebih spesifik apakah reduksi
+ontologi menjadi epistemologi merupakan asumsi yang mendasari bentuk-bentuk
+naturalisme, pragmatisme, dan empirisme tertentu dalam filsafat kontemporer=
+.
+7. Kesimpulan
+
+Persoalan keberadaan Eksistensi Niscaya tidak bermula dari pertanyaan
+apakah eksistensi-Nya dapat dibuktikan secara saintifik. Pertanyaan
+tersebut muncul setelah sejumlah pengandaian mengenai realitas dan
+eksistensi diterima terlebih dahulu. Sebelum manusia menyatakan Eksistensi
+Niscaya ada atau tidak ada, sebelum melakukan afirmasi atau negasi,
+terdapat persoalan fundamental mengenai makna wujud dan status
+ontologisnya. Bahkan sebelum manusia dapat menamai, membedakan, dan
+mengakui identitas sesuatu yang beragam, telah terdapat pengandaian bahwa
+sesuatu itu ada sebagai fakta eksistensial yang mendahului konstruksi
+konsep.
+
+Artikel ini menunjukkan bahwa persoalan pertama adalah apakah wujud
+memiliki satu makna atau beberapa makna. Melalui isytir=C4=81k ma=E2=80=98n=
+aw=C4=AB,
+ditegaskan bahwa wujud memiliki satu makna yang sama ketika dipredikasikan
+kepada berbagai realitas, meskipun realitas-realitas tersebut berbeda.
+Prinsip ini menjadi aksioma pertama dalam konstruksi argumentasi. Jika
+wujud diperlakukan seperti kata =E2=80=9Cbisa=E2=80=9D yang memiliki makna =
+berbeda-beda
+tanpa kesatuan rujukan, maka pembicaraan mengenai keprimaan wujud
+kehilangan landasan yang konsisten.
+
+Setelah itu, muncul persoalan mengenai status realitas yang dirujuk oleh
+makna wujud. Apakah wujud hanya merupakan konsep yang diabstraksikan akal
+dari keberagaman objek ataukah merupakan fakta eksistensial yang primer?
+Persoalan ini dijawab melalui a=E1=B9=A3=C4=81lat al-wuj=C5=ABd sebagai aks=
+ioma kedua. Wujud
+bukan sekadar konstruksi mental, melainkan prinsip realitas yang tidak
+bergantung kepada aktivitas konseptual manusia. Aktivitas penamaan dan
+identifikasi justru mengandaikan bahwa sesuatu sudah ada sebelum ia dinamai=
+.
+
+Selanjutnya, tasyk=C4=ABk al-wuj=C5=ABd menjelaskan bagaimana satu fakta ek=
+sistensial
+hadir dalam berbagai tingkat dan intensitas. Melalui prinsip ini, kesatuan
+wujud tidak menghapus keberagaman realitas, sedangkan keberagaman tidak
+mengharuskan keterputusan total dalam prinsip keberadaan.
+
+Ketiga prinsip tersebut membentuk struktur argumentasi yang memungkinkan
+pembicaraan mengenai Eksistensi Niscaya ditempatkan dalam landasan
+metafisis yang konsisten. Orang yang tidak meyakini asalatul wujud, atau
+pandangannya mengindikasikan asalatul wujud namun menolaknya, secara
+filosofis dan logis tidak dapat meyakini Eksistensi Niscaya sebagai sebuah
+realitas atau eksistensi; demikian pula apabila urutan antara kesatuan
+makna wujud, asalatul wujud, dan tasykikul wujud diabaikan.
+
+Dari konstruksi tersebut dipahami bahwa salah satu persoalan mendasar dalam
+bentuk ateisme yang bertumpu pada empirisme reduktif bukanlah sekadar tidak
+ditemukannya bukti Eksistensi Niscaya secara saintifik. Persoalannya adalah
+asumsi ontologis yang membatasi seluruh realitas kepada sesuatu yang dapat
+dijangkau oleh persepsi dan metode empiris. Demikian pula, pandangan dunia
+materialisme, pragmatisme beserta turunannya seperti kapitalisme, dan
+eksistensialisme Sartre dikoreksi melalui penegasan bahwa fakta
+eksistensial mendahului batas materi, kegunaan praktis, maupun proyek
+subjektif manusia.
+
+Pernyataan bahwa Eksistensi Niscaya tidak dapat dibuktikan secara saintifik
+dapat diterima secara metodologis. Namun, menyimpulkan bahwa realitas
+tersebut tidak ada karena tidak dapat dibuktikan secara saintifik merupakan
+lompatan dari keterbatasan epistemologis menuju negasi ontologis.
+
+Pada akhirnya, manusia tidak menciptakan keberadaan melalui persepsi,
+pengetahuan, afirmasi, atau keyakinannya. Aktivitas tersebut justru
+mengandaikan realitas yang menjadi objeknya. Konsep wujud memang dipahami
+oleh akal, tetapi fakta eksistensial yang dirujuknya bukan produk akal.
+Nama-nama (piring, meja, lantai) adalah hasil pembatasan konseptual
+terhadap fakta yang mendahuluinya.
+
+Karena itu, pertanyaan paling fundamental bukan sekadar apakah Eksistensi
+Niscaya ada, melainkan apa yang dimaksud dengan ada sebelum manusia
+memutuskan sesuatu ada atau tidak ada.
+
+Wujud mendahului persepsi. Persepsi tidak menciptakan wujud. Pengetahuan
+tidak menjadi sumber eksistensi. Afirmasi dan negasi pun mengandaikan
+sesuatu yang telah menjadi objek keduanya. Penamaan dan identifikasi yang
+beragam justru mengandaikan fakta eksistensial yang mendahului konstruksi
+konsep.
+
+Di sinilah pandangan dunia memperoleh fondasi ontologisnya. Dan di sinilah
+pula perdebatan mengenai realitas dan eksistensi harus dimulai.
+Catatan Kaki
+
+   1. Ibrahim Kalin, *Knowledge in Later Islamic Philosophy: Mulla =E1=B9=
+=A2adr=C4=81 on
+   Existence, Intellect, and Intuition* (Oxford: Oxford University Press,
+   2010), [hlm. disesuaikan dengan salinan rujukan], khususnya pembahasan
+   mengenai kesatuan, keprimaan, dan gradasi wujud.
+   2. Ibn S=C4=ABn=C4=81, *Al-Isy=C4=81r=C4=81t wa al-Tanb=C4=ABh=C4=81t* d=
+an *Al-Shif=C4=81=E2=80=99: Al-Il=C4=81hiyy=C4=81t*,
+   ed. Georges C. Anawati dan Sa=E2=80=98id Zayed (Kairo: al-Hay=E2=80=99ah=
+ al-Mi=E1=B9=A3riyyah
+   al-=E2=80=98=C4=80mmah li al-Kit=C4=81b, 1960), [jil./hlm. disesuaikan d=
+engan salinan
+   primer], khususnya pembahasan mengenai konsep wujud sebagai konsep prime=
+r
+   serta hubungan antara wujud dan *mahiyah*.
+   3. Suhraward=C4=AB, *=E1=B8=A4ikmat al-Isyr=C4=81q*, [jil./hlm. disesuai=
+kan dengan salinan
+   primer], serta kajian mengenai filsafat iluminasi sebagaimana dibahas ol=
+eh
+   Hossein Ziai, =E2=80=9CSuhrawardi,=E2=80=9D dalam *Stanford Encyclopedia=
+ of Philosophy*.
+   4. Mulla =E1=B9=A2adr=C4=81, *Al-=E1=B8=A4ikmah al-Muta=E2=80=98=C4=81li=
+yah f=C4=AB al-Asf=C4=81r al-=E2=80=98Aqliyyah
+   al-Arba=E2=80=98ah* (Beirut: D=C4=81r I=E1=B8=A5y=C4=81=E2=80=99 al-Tur=
+=C4=81th al-=E2=80=98Arab=C4=AB), [jil./hlm.
+   disesuaikan dengan salinan primer], pembahasan mengenai *a=E1=B9=A3=C4=
+=81lat al-wuj=C5=ABd*
+   dan *tasyk=C4=ABk al-wuj=C5=ABd* sebagai bagian fundamental dari sistem
+   metafisikanya.
+   5. Rudolf Carnap, =E2=80=9CThe Elimination of Metaphysics Through Logica=
+l
+   Analysis of Language,=E2=80=9D dalam *Logical Positivism*, ed. A. J. Aye=
+r (New
+   York: Free Press, 1959), [hlm. disesuaikan dengan salinan rujukan].
+   6. Ibn S=C4=ABn=C4=81, *Al-Shif=C4=81=E2=80=99: Al-Il=C4=81hiyy=C4=81t*,=
+ I.5; *Al-Isy=C4=81r=C4=81t wa al-Tanb=C4=ABh=C4=81t*,
+   [jil./hlm. disesuaikan dengan salinan primer].
+   7. Kalin, *Knowledge in Later Islamic Philosophy*, [hlm. disesuaikan
+   dengan salinan rujukan], pembahasan mengenai hubungan eksistensi,
+   inteligibilitas, dan realitas dalam pemikiran Mulla =E1=B9=A2adr=C4=81.
+   8. Mulla =E1=B9=A2adr=C4=81, *Al-=E1=B8=A4ikmah al-Muta=E2=80=98=C4=81li=
+yah f=C4=AB al-Asf=C4=81r al-=E2=80=98Aqliyyah
+   al-Arba=E2=80=98ah*, [jil./hlm. disesuaikan dengan salinan primer], pemb=
+ahasan
+   mengenai gradasi eksistensi.
+   9. A. J. Ayer, *Language, Truth and Logic* (London: Victor Gollancz,
+   1936), [hlm. disesuaikan dengan salinan rujukan]; Carnap, =E2=80=9CThe E=
+limination
+   of Metaphysics Through Logical Analysis of Language,=E2=80=9D [hlm. dise=
+suaikan
+   dengan salinan rujukan].
+
+Daftar Pustaka
+
+Ayer, A. J. *Language, Truth and Logic*. London: Victor Gollancz, 1936.
+
+Carnap, Rudolf. =E2=80=9CThe Elimination of Metaphysics Through Logical Ana=
+lysis of
+Language.=E2=80=9D Dalam *Logical Positivism*, ed. A. J. Ayer, [hlm. disesu=
+aikan
+dengan salinan rujukan]. New York: Free Press, 1959.
+
+Ibn S=C4=ABn=C4=81. *Al-Isy=C4=81r=C4=81t wa al-Tanb=C4=ABh=C4=81t*. Naskah=
+ primer Arab, [edisi,
+kota/penerbit, dan tahun disesuaikan dengan salinan primer].
+
+Ibn S=C4=ABn=C4=81. *Al-Shif=C4=81=E2=80=99: Al-Il=C4=81hiyy=C4=81t*. Ed. G=
+eorges C. Anawati dan Sa=E2=80=98id
+Zayed. Kairo: al-Hay=E2=80=99ah al-Mi=E1=B9=A3riyyah al-=E2=80=98=C4=80mmah=
+ li al-Kit=C4=81b, 1960.
+
+Kalin, Ibrahim. *Knowledge in Later Islamic Philosophy: Mulla =E1=B9=A2adr=
+=C4=81 on
+Existence, Intellect, and Intuition*. Oxford: Oxford University Press, 2010=
+.
+
+Kalin, Ibrahim. =E2=80=9CCrisis and Maturity: Introducing =E1=B9=A2adr=C4=
+=81=E2=80=99s Ontology.=E2=80=9D
+Dalam *Mulla
+Sadra=E2=80=99s Transcendent Philosophy*, [hlm. disesuaikan dengan salinan
+rujukan]. Oxford: Oxford University Press, 2014.
+
+Mulla =E1=B9=A2adr=C4=81. *Al-=E1=B8=A4ikmah al-Muta=E2=80=98=C4=81liyah f=
+=C4=AB al-Asf=C4=81r al-=E2=80=98Aqliyyah al-Arba=E2=80=98ah*.
+Beirut: D=C4=81r I=E1=B8=A5y=C4=81=E2=80=99 al-Tur=C4=81th al-=E2=80=98Arab=
+=C4=AB, [tahun dan jilid disesuaikan dengan
+salinan primer].
+
+Nasr, Seyyed Hossein. *Sadr al-Din Shirazi and His Transcendent Theosophy:
+Background, Life and Works*. Tehran: Institute for Humanities and Cultural
+Studies, 1997.
+
+Rizvi, Sajjad H. =E2=80=9CRoots of an Aporia in Later Islamic Philosophy: T=
+he
+Existence-Essence Distinction in the Metaphysics of Avicenna and
+Suhraward=C3=AE.=E2=80=9D *Studia Iranica* 29, no. 1 (2000): 61=E2=80=93108=
+.
+
+Suhraward=C4=AB. *=E1=B8=A4ikmat al-Isyr=C4=81q*. Naskah primer Arab, [edis=
+i, kota/penerbit,
+dan tahun disesuaikan dengan salinan primer].
+
+Zamboni, Francesco Omar. =E2=80=9CExistence and the Problem of A=E1=B8=A5w=
+=C4=81l: The Quiddity
+and Ontological Status of Existence in Avicenna and His Islamic Reception.=
+=E2=80=9D
+Tesis doktoral, University of Jyv=C3=A4skyl=C3=A4, 2023.
+
+Ziai, Hossein. =E2=80=9CSuhrawardi.=E2=80=9D *Stanford Encyclopedia of Phil=
+osophy*.
+Glosarium
+
+   - *A=E1=B9=A3=C4=81lat al-wuj=C5=ABd (Keprimaan eksistensi / keprimaan w=
+ujud):* Prinsip
+   ontologis yang menyatakan bahwa eksistensi merupakan fakta realitas yang
+   primer, sedangkan batas atau struktur konseptual (*m=C4=81hiyyah* atau
+   esensi) tidak memiliki aktualitas mandiri di luar eksistensi.
+   - *Burh=C4=81n al-=E1=B9=A3idd=C4=ABq=C4=ABn:* Argumen metafisis mengena=
+i Eksistensi Niscaya
+   yang bertolak dari hakikat dan realitas eksistensi itu sendiri, bukan da=
+ri
+   perantaraan objek-objek indrawi atau fenomena partikular.
+   - *=E1=B8=A4aq=C4=ABqah:* Fakta eksistensial atau realitas aktual yang m=
+enjadi
+   rujukan konsep di dalam pikiran, dan tidak identik dengan konstruksi men=
+tal
+   maupun label bahasa.
+   - *I=E2=80=98tib=C4=81r=C4=81t =E2=80=98aqliyyah:* Konsep-konsep sekunde=
+r atau konstruksi
+   konseptual yang dibentuk oleh akal melalui aktivitas mental, dibedakan d=
+ari
+   fakta eksistensial yang aktual.
+   - *Isytir=C4=81k laf=E1=BA=93=C4=AB (Ekuivokisitas / homonimi istilah):*=
+ Penggunaan satu
+   lafaz atau kata yang sama untuk menunjuk makna-makna yang berbeda tanpa
+   kesatuan makna hakiki maupun rujukan tunggal, sebagaimana kata "bisa" ya=
+ng
+   berarti "mampu" dan "racun ular".
+   - *Isytir=C4=81k ma=E2=80=98naw=C4=AB (Univokisitas makna):* Penggunaan =
+satu istilah
+   dengan satu makna tunggal yang sama ketika dipredikasikan kepada berbaga=
+i
+   subjek atau realitas, tanpa menyamakan tingkat intensitas atau modus
+   keberadaan masing-masing.
+   - *Mafh=C5=ABm:* Konsep atau pengertian yang hadir dan dipahami di dalam
+   akal, yang dapat dipredikasikan pada berbagai objek.
+   - *M=C4=81hiyyah (Esensi / kuiditas):* Batas konseptual atau struktur ha=
+kikat
+   yang dipahami akal untuk menjawab pertanyaan tentang "apa sesuatu itu",
+   berbeda dari aktualitas eksistensinya.
+   - *Tasyk=C4=ABk al-wuj=C5=ABd (Gradasi eksistensi):* Prinsip ontologis y=
+ang
+   menjelaskan bahwa satu fakta eksistensial hadir dalam tingkatan intensit=
+as,
+   kesempurnaan, dan modus keberadaan yang berjenjang tanpa menghapus kesat=
+uan
+   prinsip eksistensi.
+   - *Wuj=C5=ABd (Eksistensi):* Fakta keberadaaan atau aktualitas realitas =
+yang
+   mendahului persepsi, penamaan, pembedaan, afirmasi, dan negasi manusia.
+
+--000000000000104a660662c7f713
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"font-size:inherit"><p>PANDANGAN DUNIA, MAKNA WUJUD, DAN AKAR =
+ONTOLOGIS ATEISME
+Rekonstruksi Onto-Epistemologis melalui Isytir=C4=81k Ma=E2=80=98naw=C4=AB,=
+ A=E1=B9=A3=C4=81lat al-Wuj=C5=ABd, dan Tasyk=C4=ABk al-Wuj=C5=ABd dalam Fi=
+lsafat Mulla =E1=B9=A2adr=C4=81</p>
+<h2>Abstrak</h2>
+<p>Perdebatan mengenai keberadaan Eksistensi Niscaya selama ini banyak dite=
+mpatkan dalam wilayah pembuktian teologis, epistemologis, dan saintifik. Ar=
+tikel ini mengajukan bahwa persoalan tersebut harus ditelusuri lebih jauh, =
+yakni kepada persoalan semantik dan ontologis mengenai wujud yang mendahulu=
+i seluruh aktivitas pengetahuan, persepsi, penamaan, identifikasi, afirmasi=
+, dan negasi manusia. Sebelum manusia dapat menamai sesuatu sebagai =E2=80=
+=9Cpiring=E2=80=9D, =E2=80=9Cmeja=E2=80=9D, atau =E2=80=9Clantai=E2=80=9D, =
+bahkan sebelum ia dapat membedakan dan mengakui identitas yang beragam, tel=
+ah terdapat pengandaian bahwa sesuatu itu ada sebagai fakta eksistensial ya=
+ng mendahului konstruksi konsep. Persoalan fundamentalnya bukan sekadar apa=
+kah wujud merupakan realitas primer atau bukan, melainkan apakah kata wujud=
+ memiliki satu makna yang sama ketika dipredikasikan kepada berbagai realit=
+as, ataukah ia merupakan satu lafaz yang digunakan untuk menunjuk makna-mak=
+na yang berbeda sebagaimana kata =E2=80=9Cbisa=E2=80=9D yang berarti =E2=80=
+=9Cmampu=E2=80=9D dan =E2=80=9Cracun ular=E2=80=9D. Pertanyaan ini menjadi =
+aksioma pertama dalam konstruksi argumentasi ontologis. Setelah kesatuan ma=
+kna wujud ditegaskan melalui prinsip isytir=C4=81k ma=E2=80=98naw=C4=AB, ba=
+rulah persoalan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd memperoleh kedudukannya s=
+ebagai aksioma kedua, yakni apakah wujud merupakan abstraksi konseptual yan=
+g dibentuk akal dari keberagaman objek atau menunjuk kepada fakta eksistens=
+ial yang primer dan mendahului keberagaman tersebut. Selanjutnya, tasyk=C4=
+=ABk al-wuj=C5=ABd menjelaskan hubungan antara kesatuan realitas dan keraga=
+man tingkat eksistensinya. Dengan menggunakan pendekatan filosofis-kritis d=
+an rekonstruksi konseptual terhadap metafisika Mulla =E1=B9=A2adr=C4=81, ar=
+tikel ini mengembangkan tesis bahwa salah satu akar filosofis ateisme yang =
+bertumpu pada empirisme reduktif terletak pada kekeliruan mengidentifikasi =
+batas pengetahuan dengan batas realitas. Ketidakmampuan sains membuktikan E=
+ksistensi Niscaya secara empiris tidak dapat dijadikan dasar untuk menegasi=
+kan realitas-Nya. Kebaruan artikel terletak pada penempatan problem kesatua=
+n makna wujud sebagai titik berangkat yang mendahului pembahasan keprimaan =
+eksistensi, sekaligus menggunakannya untuk merekonstruksi hubungan antara p=
+andangan dunia, ontologi, epistemologi, dan penerimaan atau penolakan terha=
+dap realitas metafisis, serta mengoreksi materialisme, empirisme, pragmatis=
+me beserta turunan ideologisnya seperti kapitalisme, dan eksistensialisme S=
+artre.</p>
+<p><strong>Kata kunci:</strong> pandangan dunia, wujud, isytir=C4=81k ma=E2=
+=80=98naw=C4=AB, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd, tasyk=C4=ABk al-wuj=C5=
+=ABd, onto-epistemologi, ateisme, materialisme, empirisme, pragmatisme, kap=
+italisme, eksistensialisme Sartre, Mulla =E1=B9=A2adr=C4=81.</p>
+<h2>1. Pendahuluan</h2>
+<p>Perdebatan mengenai keberadaan Eksistensi Niscaya dimulai dengan pertany=
+aan apakah eksistensi-Nya dapat dibuktikan. Dalam perkembangan pemikiran mo=
+dern, pertanyaan tersebut diarahkan kepada kemungkinan pembuktian saintifik=
+. Sesuatu dianggap memiliki dasar keberadaan apabila dapat diamati, diukur,=
+ diuji, dan diverifikasi melalui prosedur empiris. Sebaliknya, sesuatu yang=
+ tidak dijangkau oleh perangkat pengamatan empiris ditempatkan di luar wila=
+yah pengetahuan yang dapat dipertanggungjawabkan.</p>
+<p>Dalam konteks tersebut, pernyataan bahwa Eksistensi Niscaya tidak dapat =
+dibuktikan secara saintifik dapat diterima. Eksistensi Niscaya, dalam penge=
+rtian metafisis, bukan objek empiris yang diperlakukan sebagaimana objek pe=
+nelitian ilmu alam. Persoalan muncul ketika ketidakmungkinan pembuktian sai=
+ntifik tersebut dijadikan alasan untuk menyatakan bahwa realitas tersebut t=
+idak ada.</p>
+<p>Dua pernyataan tersebut memiliki status logis yang berbeda. Pernyataan p=
+ertama menyangkut keterbatasan metodologi pengetahuan, sedangkan pernyataan=
+ kedua menyangkut status ontologis realitas. Ketidakmampuan suatu metode un=
+tuk membuktikan keberadaan sesuatu tidak membuktikan ketiadaan sesuatu ters=
+ebut. Pernyataan =E2=80=9Chanya yang dapat diverifikasi secara empiris yang=
+ ada=E2=80=9D bukan hasil eksperimen; ia adalah proposisi filosofis mengena=
+i hakikat realitas yang mengandaikan keputusan ontologis sebelum metode emp=
+iris dijalankan.</p>
+<p>Kekeliruan ini menunjukkan bahwa perdebatan mengenai realitas metafisis =
+tidak cukup diselesaikan melalui persoalan pembuktian. Ada persoalan yang m=
+endahuluinya, yaitu bagaimana manusia memahami makna keberadaan itu sendiri=
+.</p>
+<p>Sebelum seseorang menyatakan Eksistensi Niscaya ada atau tidak ada, sebe=
+lum menerima atau menolak sesuatu yang metafisis, bahkan sebelum melakukan =
+afirmasi atau negasi terhadap proposisi apa pun, terdapat suatu pengandaian=
+ yang lebih fundamental, yakni pengertian mengenai ada atau wujud. Lebih da=
+ri itu, sebelum manusia dapat menamai, membedakan, dan mengakui identitas s=
+esuatu yang beragam, telah terdapat pengandaian bahwa sesuatu itu ada sebag=
+ai fakta yang mendahului aktivitas penamaan.</p>
+<p>Apakah wujud merupakan satu makna yang sama ketika digunakan untuk menye=
+but Eksistensi Niscaya, manusia, alam, dan berbagai objek lainnya? Ataukah =
+kata wujud hanya merupakan satu lafaz yang digunakan untuk menunjuk makna-m=
+akna yang berbeda? Apakah konsep wujud terbentuk melalui abstraksi akal set=
+elah berhadapan dengan berbagai fenomena dan benda yang terinderakan? Atauk=
+ah konsep tersebut menunjuk kepada suatu fakta eksistensial yang tidak dici=
+ptakan oleh aktivitas abstraksi manusia?</p>
+<p>Pertanyaan-pertanyaan tersebut bukan persoalan linguistik yang berdiri s=
+endiri. Jawabannya menentukan bagaimana manusia memahami hubungan antara pi=
+kiran dan realitas, antara konsep dan fakta eksistensial, serta antara kebe=
+ragaman fenomena dan prinsip keberadaan yang mendasarinya.</p>
+<p>Dalam filsafat ontologi dan metafisika, persoalan kesatuan makna wujud d=
+ibicarakan melalui konsep isytir=C4=81k ma=E2=80=98naw=C4=AB, sedangkan per=
+soalan keprimaan wujud dibicarakan melalui a=E1=B9=A3=C4=81lat al-wuj=C5=AB=
+d. Keduanya berhubungan, tetapi tidak menempati kedudukan argumentatif yang=
+ sama. Kejelasan mengenai kesatuan makna wujud harus mendahului pembicaraan=
+ mengenai status ontologisnya.</p>
+<p>Mulla =E1=B9=A2adr=C4=81 mengembangkan metafisika yang menempatkan kesat=
+uan, keprimaan, dan gradasi wujud sebagai prinsip-prinsip fundamental. Dala=
+m pembacaan Ibrahim Kalin, ketiga prinsip tersebut membentuk kerangka yang =
+menghubungkan ontologi, epistemologi, dan inteligibilitas realitas. Artikel=
+ ini mengembangkan rekonstruksi atas hubungan tersebut dengan menempatkan i=
+sytir=C4=81k ma=E2=80=98naw=C4=AB sebagai aksioma pertama, a=E1=B9=A3=C4=81=
+lat al-wuj=C5=ABd sebagai aksioma kedua, dan tasyk=C4=ABk al-wuj=C5=ABd seb=
+agai konsekuensi ontologis berikutnya.</p>
+<p>Atas dasar itu, tesis utama artikel ini adalah bahwa perbedaan pandangan=
+ dunia mengenai penerimaan atau penolakan terhadap Eksistensi Niscaya tidak=
+ dapat dilepaskan dari persoalan paling awal mengenai makna dan status wuju=
+d. Secara khusus, bentuk ateisme yang menjadikan keterjangkauan empiris seb=
+agai ukuran seluruh realitas mengandung persoalan onto-epistemologis, yaitu=
+ ketika konstruksi pengetahuan dan batas persepsi manusia dijadikan batas b=
+agi keberadaan itu sendiri.</p>
+<h2>2. Kesenjangan Penelitian dan Posisi Argumentasi</h2>
+<h3>2.1. Peta pemikiran terdahulu</h3>
+<p>Pembahasan mengenai wujud dalam tradisi metafisika berkembang melalui se=
+jumlah persoalan yang saling berkaitan. Dalam filsafat Ibn S=C4=ABn=C4=81, =
+konsep wujud menempati kedudukan fundamental dalam pembentukan pengetahuan.=
+ Wujud merupakan salah satu konsep primer yang tidak dapat didefinisikan me=
+lalui konsep yang lebih awal karena pemahamannya mengandaikan konsep terseb=
+ut. Ibn S=C4=ABn=C4=81 juga membedakan antara wujud dan mahiyah dalam pemba=
+hasan mengenai realitas mumkin dan Eksistensi Niscaya.</p>
+<p>Dalam tradisi Suhraward=C4=AB, status konseptual dan ontologis wujud mem=
+peroleh kritik tersendiri. Suhraward=C4=AB menempatkan cahaya sebagai prins=
+ip utama dalam penjelasan realitas dan memperlakukan sejumlah konsep univer=
+sal, termasuk wujud, sebagai i=E2=80=98tib=C4=81r=C4=81t =E2=80=98aqliyyah.=
+ Posisi ini memperlihatkan bahwa persoalan wujud tidak dapat disederhanakan=
+ menjadi satu kesepakatan terminologis di antara para filosof.</p>
+<p>Mulla =E1=B9=A2adr=C4=81 kemudian mengembangkan konstruksi metafisika ya=
+ng menegaskan kesatuan realitas wujud, keprimaan eksistensi, dan gradasi ti=
+ngkat-tingkat keberadaan. Dalam konstruksi tersebut, mahiyah tidak memiliki=
+ status realitas yang mandiri sebagaimana wujud. Wujud merupakan fakta eksi=
+stensial yang mengaktualkan sesuatu, sedangkan mahiyah merupakan batas kons=
+eptual yang dipahami akal.</p>
+<p>Sementara itu, dalam filsafat modern, hubungan antara pengalaman, penget=
+ahuan, dan realitas berkembang melalui berbagai pendekatan. Empirisme, posi=
+tivisme, fenomenologi, idealisme, pragmatisme, materialisme, dan eksistensi=
+alisme memiliki asumsi yang berbeda mengenai hubungan subjek, tindakan, mat=
+eri, dan realitas. Karena itu, menyamaratakan seluruh filsafat modern ke da=
+lam satu pandangan tunggal mengenai eksistensi adalah kekeliruan.</p>
+<p>Salah satu kecenderungan yang relevan dengan penelitian ini adalah posit=
+ivisme logis, khususnya penggunaan prinsip verifikasi empiris sebagai krite=
+ria kebermaknaan proposisi. Dalam formulasi tertentu, pernyataan yang tidak=
+ dapat diverifikasi secara empiris dianggap tidak memiliki kandungan faktua=
+l yang bermakna. Prinsip tersebut menghadapi persoalan internal, terutama k=
+etika diterapkan kepada proposisi universal dan prinsip-prinsip yang menjad=
+i dasar pengetahuan ilmiah. Bahkan dalam tradisi analitik sendiri, prinsip =
+tersebut telah menerima kritik internal yang serius dari kalangan yang teta=
+p naturalis, yang menunjukkan bahwa masalah ini bukan sekadar benturan trad=
+isi, melainkan persoalan yang muncul ketika batas metode dijadikan batas re=
+alitas.</p>
+<h3>2.2. Kesenjangan pemikiran</h3>
+<p>Meskipun persoalan wujud telah dibahas secara luas dalam sejarah metafis=
+ika, terdapat ruang argumentatif yang masih perlu dikembangkan.</p>
+<p>Pertama, pembahasan mengenai isytir=C4=81k ma=E2=80=98naw=C4=AB dan a=E1=
+=B9=A3=C4=81lat al-wuj=C5=ABd sering ditempatkan sebagai dua doktrin metafi=
+sis yang berkaitan tanpa menjadikan urutan argumentatif keduanya sebagai pu=
+sat analisis pandangan dunia.</p>
+<p>Kedua, perdebatan mengenai ateisme dan keberadaan Eksistensi Niscaya dia=
+rahkan kepada validitas argumen pembuktian, persoalan kejahatan, pengalaman=
+, atau keterbatasan verifikasi empiris. Persoalan semantik yang mendasari p=
+enggunaan predikat wujud belum dijadikan titik berangkat analisis.</p>
+<p>Ketiga, pembedaan antara konsep wujud sebagai hasil abstraksi akal dan f=
+akta wujud sebagai realitas yang menjadi rujukan konsep tersebut belum dite=
+gaskan secara memadai. Keduanya berhubungan, tetapi tidak identik. Ketidakj=
+elasan pembedaan ini menimbulkan reduksi ontologis ketika realitas dipahami=
+ hanya sejauh dapat direpresentasikan dalam pikiran atau ditangkap melalui =
+indra.</p>
+<p>Keempat, hubungan antara persoalan kesatuan makna wujud dan penolakan te=
+rhadap realitas metafisis belum dirumuskan secara memadai sebagai suatu str=
+uktur onto-epistemologis. Demikian pula, belum ditunjukkan secara tegas bah=
+wa aktivitas penamaan, pembedaan, dan pengakuan identitas yang beragam just=
+ru mengandaikan fakta eksistensial yang mendahului konstruksi konsep.</p>
+<p>Dengan demikian, kesenjangan penelitian ini bukan terletak pada belum ad=
+anya pembahasan mengenai a=E1=B9=A3=C4=81lat al-wuj=C5=ABd atau tasyk=C4=AB=
+k al-wuj=C5=ABd. Ketiganya telah menjadi bagian penting dalam sejarah filsa=
+fat. Kesenjangan yang hendak diisi adalah belum ditempatkannya problem kesa=
+tuan makna wujud sebagai titik berangkat argumentatif untuk memahami hubung=
+an antara pandangan dunia, konstruksi pengetahuan, realitas eksternal, dan =
+penerimaan atau penolakan terhadap Eksistensi Niscaya.</p>
+<h3>2.3. Pernyataan kebaruan</h3>
+<p>Kebaruan artikel ini terletak pada rekonstruksi urutan argumentasi onto-=
+epistemologis dengan menempatkan isytir=C4=81k ma=E2=80=98naw=C4=AB sebagai=
+ aksioma pertama dan a=E1=B9=A3=C4=81lat al-wuj=C5=ABd sebagai aksioma kedu=
+a. Artikel ini mengajukan bahwa sebelum mempersoalkan apakah wujud merupaka=
+n realitas primer atau konstruksi konseptual, terlebih dahulu harus diperje=
+las apakah kata wujud memiliki satu makna yang sama atau beberapa makna yan=
+g berbeda ketika dipredikasikan kepada berbagai realitas.</p>
+<p>Dari titik tersebut, artikel membedakan antara konsep wujud yang diperol=
+eh melalui aktivitas abstraksi akal dan fakta eksistensial yang menjadi ruj=
+ukan konsep tersebut. Pembedaan ini digunakan untuk mengkritik reduksi real=
+itas menjadi sesuatu yang semata-mata terjangkau oleh persepsi dan verifika=
+si empiris.</p>
+<p>Kontribusi artikel bukan penemuan doktrin metafisika baru, melainkan rek=
+onstruksi hubungan argumentatif antara kesatuan makna, keprimaan realitas, =
+gradasi eksistensi, dan pandangan dunia. Melalui rekonstruksi ini, artikel =
+menawarkan pembacaan bahwa bentuk ateisme yang bertumpu pada empirisme redu=
+ktif harus diperiksa kembali pada asumsi ontologis dan semantik yang mendah=
+ului penolakan terhadap Eksistensi Niscaya.</p>
+<h3>2.4. Pertanyaan penelitian</h3>
+<p>Penelitian ini diarahkan oleh empat pertanyaan.</p>
+<ul><li>Mengapa kesatuan makna wujud harus menjadi titik berangkat sebelum =
+pembahasan mengenai keprimaan wujud?</li><li>Bagaimana membedakan konsep wu=
+jud sebagai hasil abstraksi akal dari fakta eksistensial yang menjadi rujuk=
+annya?</li><li>Bagaimana hubungan isytir=C4=81k ma=E2=80=98naw=C4=AB, a=E1=
+=B9=A3=C4=81lat al-wuj=C5=ABd, dan tasyk=C4=ABk al-wuj=C5=ABd membentuk str=
+uktur onto-epistemologis suatu pandangan dunia?</li><li>Bagaimana struktur =
+tersebut dapat digunakan untuk mengkritik penolakan terhadap Eksistensi Nis=
+caya yang didasarkan pada ketidakmampuan pembuktian saintifik?</li></ul>
+<h2>3. Metodologi Penelitian</h2>
+<p>Penelitian ini menggunakan metode penelitian kepustakaan dengan pendekat=
+an filosofis, analisis konseptual, dan rekonstruksi argumentatif.</p>
+<p>Pendekatan filosofis digunakan untuk mengkaji konsep wujud dalam tradisi=
+ metafisika, khususnya pemikiran Ibn S=C4=ABn=C4=81, Suhraward=C4=AB, dan M=
+ulla =E1=B9=A2adr=C4=81. Analisis konseptual digunakan untuk membedakan mak=
+na wujud, status konsep wujud, dan fakta eksistensial yang menjadi rujukann=
+ya.</p>
+<p>Selanjutnya, rekonstruksi argumentatif digunakan untuk menyusun hubungan=
+ antara isytir=C4=81k ma=E2=80=98naw=C4=AB, a=E1=B9=A3=C4=81lat al-wuj=C5=
+=ABd, dan tasyk=C4=ABk al-wuj=C5=ABd dalam satu urutan yang konsisten.</p>
+<p>Sumber primer penelitian diarahkan kepada naskah-naskah asli karya metaf=
+isika Mulla =E1=B9=A2adr=C4=81, terutama <em>Al-=E1=B8=A4ikmah al-Muta=E2=
+=80=98=C4=81liyah f=C4=AB al-Asf=C4=81r al-=E2=80=98Aqliyyah al-Arba=E2=80=
+=98ah</em>, serta naskah-naskah asli Ibn S=C4=ABn=C4=81 seperti <em>Al-Isy=
+=C4=81r=C4=81t wa al-Tanb=C4=ABh=C4=81t</em> dan <em>Al-Shif=C4=81=E2=80=99=
+</em> dan Suhraward=C4=AB seperti <em>=E1=B8=A4ikmat al-Isyr=C4=81q</em>. S=
+umber sekunder mencakup kajian Ibrahim Kalin, Seyyed Hossein Nasr, dan kaji=
+an kontemporer mengenai ontologi dan metafisika.</p>
+<p>Analisis terhadap ateisme dan saintisme dilakukan secara terbatas pada b=
+entuk argumentasi yang menjadikan verifikasi empiris sebagai ukuran eksklus=
+if keberadaan. Penelitian ini tidak menggeneralisasi seluruh ateisme sebaga=
+i satu posisi filosofis yang seragam.</p>
+<p>Metode tersebut diarahkan untuk menghasilkan suatu konstruksi argumentas=
+i, bukan sekadar deskripsi historis mengenai pandangan para filosof.</p>
+<h2>4. Analisis dan Pembahasan</h2>
+<h3>4.1. Pandangan dunia bermula dari persoalan wujud</h3>
+<p>Pandangan dunia (worldview) merupakan kerangka fundamental yang menentuk=
+an bagaimana manusia memahami realitas, pengetahuan, manusia, alam, dan Eks=
+istensi Niscaya. Ia bukan sekadar kumpulan keyakinan yang diperoleh melalui=
+ pendidikan, tradisi, atau pengalaman sosial. Pandangan dunia juga mengandu=
+ng asumsi ontologis yang mendasari seluruh aktivitas pemikiran.</p>
+<p>Seseorang yang menyatakan bahwa Eksistensi Niscaya ada maupun seseorang =
+yang menyatakan bahwa realitas tersebut tidak ada telah menggunakan suatu p=
+engertian tertentu mengenai keberadaan. Sebelum kedua pernyataan tersebut d=
+ibuat, sudah terdapat pengertian mengenai apa yang dimaksud dengan ada. Bah=
+kan sebelum itu, aktivitas penamaan dan pembedaan objek telah mengandaikan =
+keberadaan sebagai syarat kemungkinannya.</p>
+<p>Pertanyaan pertama yang harus diajukan bukan apakah Eksistensi Niscaya a=
+da, melainkan apa yang dimaksud dengan ada.</p>
+<p>Jika seseorang menyatakan bahwa sesuatu ada, apakah kata ada yang diguna=
+kan tersebut memiliki makna yang sama ketika diterapkan kepada manusia, ala=
+m, dan Eksistensi Niscaya? Apakah kata tersebut hanya merupakan hasil gener=
+alisasi pikiran terhadap berbagai objek yang ditemukan dalam pengalaman? At=
+aukah ia menunjuk kepada fakta eksistensial yang tidak bergantung kepada ak=
+tivitas pikiran?</p>
+<p>Pertanyaan ini menentukan arah seluruh argumentasi berikutnya.</p>
+<p>Realitas tidak identik dengan pengetahuan manusia mengenai realitas. Pen=
+getahuan merupakan aktivitas subjek yang berhadapan dengan sesuatu, sedangk=
+an keberadaan merupakan persoalan mengenai fakta yang menjadi objek pengeta=
+huan tersebut.</p>
+<p>Pembedaan ini tidak berarti bahwa manusia dapat mengetahui realitas tanp=
+a perantaraan persepsi, konsep, dan penalaran. Maksudnya adalah bahwa keter=
+libatan perangkat kognitif dalam pengetahuan tidak menjadikan realitas seba=
+gai hasil ciptaan perangkat kognitif tersebut.</p>
+<p>Pohon tidak menjadi ada karena manusia membentuk konsep pohon. Manusia m=
+embentuk konsep pohon karena berhadapan dengan sesuatu yang memiliki karakt=
+eristik tertentu. Demikian pula, keberadaan alam semesta tidak bergantung k=
+epada kemampuan manusia untuk mengamatinya. Bahkan ketika manusia menunjuk =
+dan berkata =E2=80=9Cini piring=E2=80=9D, =E2=80=9Citu meja=E2=80=9D, =E2=
+=80=9Cini lantai=E2=80=9D, ia sudah membedakan dan mengidentifikasi sesuatu=
+ sebagai =E2=80=9Cyang ini=E2=80=9D dan =E2=80=9Cyang itu=E2=80=9D. Aktivit=
+as tersebut hanya mungkin dilakukan jika telah diandaikan bahwa yang ditunj=
+uk itu ada sebagai fakta yang mendahului penamaan. Nama dan konsep (piring,=
+ meja, lantai) memang konstruksi pikiran, tetapi konstruksi itu hanya mungk=
+in terjadi karena ada sesuatu yang sudah hadir untuk dikonsepkan. Yang hadi=
+r itu bukanlah =E2=80=9Cpiring-an=E2=80=9D atau =E2=80=9Cmeja-an=E2=80=9D s=
+ebagai hakikat mandiri, melainkan fakta eksistensial yang kemudian dibatasi=
+ oleh akal menjadi =E2=80=9Cini piring=E2=80=9D dan =E2=80=9Citu meja=E2=80=
+=9D.</p>
+<p>Persoalan ini belum menyelesaikan masalah. Kita masih harus menjelaskan =
+hubungan antara konsep keberadaan yang dibentuk akal dan fakta keberadaan y=
+ang menjadi rujukannya.</p>
+<p>Di sinilah persoalan isytir=C4=81k ma=E2=80=98naw=C4=AB menjadi fundamen=
+tal.</p>
+<h3>4.2. Aksioma pertama: Isytir=C4=81k ma=E2=80=98naw=C4=AB al-wuj=C5=ABd<=
+/h3>
+<p>Persoalan paling awal dalam pembahasan wujud adalah apakah wujud memilik=
+i satu makna atau lebih dari satu makna.</p>
+<p>Dalam tradisi filsafat, persoalan ini dibicarakan melalui pembedaan anta=
+ra isytir=C4=81k laf=E1=BA=93=C4=AB dan isytir=C4=81k ma=E2=80=98naw=C4=AB.=
+</p>
+<p>Isytir=C4=81k laf=E1=BA=93=C4=AB merupakan penggunaan satu lafaz untuk b=
+eberapa makna yang berbeda. Kesamaan hanya terdapat pada bentuk kata, sedan=
+gkan maknanya tidak memiliki kesatuan. Sementara itu, isytir=C4=81k ma=E2=
+=80=98naw=C4=AB menunjukkan bahwa satu lafaz memiliki satu makna yang sama =
+ketika digunakan untuk menunjuk berbagai subjek.</p>
+<p>Perbedaan ini diilustrasikan melalui penggunaan kata wujud untuk menyebu=
+t manusia, pohon, alam semesta, dan Eksistensi Niscaya.</p>
+<p>Apabila penggunaan kata wujud tersebut merupakan isytir=C4=81k laf=E1=BA=
+=93=C4=AB, maka kata yang sama menunjuk kepada makna-makna yang berbeda. Wu=
+jud manusia memiliki satu makna, wujud alam memiliki makna lain, dan wujud =
+Eksistensi Niscaya memiliki makna yang berbeda pula. Kesamaan istilah tidak=
+ menunjukkan adanya kesamaan pengertian.</p>
+<p>Sebaliknya, apabila wujud merupakan isytir=C4=81k ma=E2=80=98naw=C4=AB, =
+terdapat satu makna yang sama ketika kata tersebut dipredikasikan kepada be=
+rbagai realitas. Perbedaan antara manusia, alam, dan Eksistensi Niscaya tid=
+ak menghapus kesatuan makna wujud yang digunakan untuk membicarakan keberad=
+aan mereka.</p>
+<p>Di sini harus dibedakan antara kesatuan makna dan kesamaan realitas. Isy=
+tir=C4=81k ma=E2=80=98naw=C4=AB tidak berarti bahwa semua yang ada memiliki=
+ hakikat, tingkat, atau cara berada yang sama. Prinsip tersebut hanya meneg=
+askan bahwa predikasi wujud memiliki satu makna bersama.</p>
+<p>Mengapa persoalan ini harus ditempatkan sebagai aksioma pertama?</p>
+<p>Sebab, sebelum mempertanyakan apakah wujud merupakan realitas primer ata=
+u sekadar konstruksi mental, harus terlebih dahulu dipastikan apa yang dima=
+ksud dengan wujud. Tanpa kejelasan makna, pertanyaan mengenai status ontolo=
+gis wujud kehilangan objek pembahasan yang pasti. Lebih jauh, jika seseoran=
+g menerima isytir=C4=81k laf=E1=BA=93=C4=AB secara implisit, maka penerimaa=
+n a=E1=B9=A3=C4=81lat al-wuj=C5=ABd pada objek empiris sama sekali tidak me=
+maksa penerimaan predikasi wujud yang sama pada objek non-empiris. Isytir=
+=C4=81k laf=E1=BA=93=C4=AB memungkinkan seseorang untuk =E2=80=9Cmengisolas=
+i=E2=80=9D wujud Eksistensi Niscaya dari wujud benda-benda tanpa harus meno=
+lak a=E1=B9=A3=C4=81lat secara umum. Dengan demikian, tanpa penegasan kesat=
+uan makna terlebih dahulu, pembicaraan mengenai keprimaan wujud tidak dapat=
+ dilakukan secara konsisten.</p>
+<p>Jika kata wujud memiliki beberapa makna yang tidak berhubungan, pembicar=
+aan mengenai keprimaan wujud juga tidak dapat dilakukan secara seragam. Ses=
+eorang menerima keberadaan objek empiris, tetapi menggunakan pengertian yan=
+g berbeda ketika berbicara tentang keberadaan Eksistensi Niscaya. Dalam kea=
+daan demikian, hubungan antara kedua predikasi tersebut harus dijelaskan te=
+rlebih dahulu.</p>
+<p>Sebaliknya, apabila wujud memiliki satu makna, pembicaraan mengenai kebe=
+radaan berbagai realitas memperoleh landasan konseptual yang sama. Persoala=
+n selanjutnya bukan lagi apakah kata tersebut memiliki makna yang sama, mel=
+ainkan bagaimana makna yang satu itu berhubungan dengan realitas yang berag=
+am.</p>
+<p>Analogi yang memperjelas perbedaan ini adalah kata =E2=80=9Cbisa=E2=80=
+=9D. Kata =E2=80=9Cbisa=E2=80=9D yang berarti =E2=80=9Cmampu=E2=80=9D dan =
+=E2=80=9Cbisa=E2=80=9D yang berarti =E2=80=9Cracun ular=E2=80=9D merupakan =
+isytir=C4=81k laf=E1=BA=93=C4=AB. Tidak ada fakta =E2=80=9Cbisa=E2=80=9D ya=
+ng berdiri sendiri di luar kedua makna tersebut. Seseorang tidak dapat berk=
+ata =E2=80=9Cada bisa=E2=80=9D secara mutlak tanpa segera menentukan apakah=
+ yang dimaksud adalah kemampuan atau racun ular. Tidak ada rujukan eksisten=
+sial tunggal yang mendasari kedua penggunaan kata itu. Jika wujud diperlaku=
+kan seperti =E2=80=9Cbisa=E2=80=9D, maka predikasi =E2=80=9Cada=E2=80=9D pa=
+da piring dan predikasi =E2=80=9Cada=E2=80=9D pada Eksistensi Niscaya tidak=
+ memiliki kesatuan makna. Keduanya hanya kebetulan memakai lafaz yang sama,=
+ tanpa landasan konseptual yang sama. Akibatnya, tidak mungkin ada pembicar=
+aan yang konsisten mengenai keprimaan wujud, karena yang dibicarakan sejak =
+awal sudah berbeda-beda.</p>
+<p>Dengan demikian, isytir=C4=81k ma=E2=80=98naw=C4=AB merupakan aksioma pe=
+rtama dalam konstruksi argumentasi yang diajukan artikel ini. Persoalan ini=
+ juga memperlihatkan bahwa pembahasan tentang wujud tidak boleh dimulai den=
+gan mengasumsikan bahwa kesamaan istilah otomatis menunjukkan kesamaan makn=
+a. Kesatuan makna harus diperjelas secara filosofis.</p>
+<h3>4.3. Konsep wujud dan fakta wujud: antara abstraksi akal dan realitas</=
+h3>
+<p>Setelah kesatuan makna wujud ditetapkan, muncul persoalan kedua yang leb=
+ih mendalam.</p>
+<p>Apakah makna wujud tersebut merupakan hasil abstraksi akal dari berbagai=
+ realitas partikular, ataukah ia menunjuk kepada suatu fakta eksistensial y=
+ang mendahului aktivitas abstraksi tersebut?</p>
+<p>Untuk menjawab pertanyaan ini, harus dibedakan antara dua pengertian wuj=
+ud.</p>
+<p>Pertama, wujud sebagai mafh=C5=ABm atau konsep yang hadir dalam pikiran.=
+ Konsep tersebut merupakan sesuatu yang dipahami akal dan dapat dipredikasi=
+kan kepada berbagai objek.</p>
+<p>Kedua, wujud sebagai =E1=B8=A5aq=C4=ABqah atau fakta eksistensial yang m=
+enjadi rujukan konsep tersebut. Fakta ini tidak identik dengan konsep menta=
+l yang digunakan untuk memahaminya.</p>
+<p>Pembedaan tersebut sangat penting karena suatu konsep dapat berada dalam=
+ pikiran tanpa menjadikan objek yang dirujuknya sebagai hasil konstruksi pi=
+kiran.</p>
+<p>Ketika manusia melihat berbagai benda, akal dapat mengabstraksikan konse=
+p-konsep mengenai karakteristik benda tersebut. Dari berbagai objek yang be=
+rbeda, akal dapat membentuk konsep manusia, tumbuhan, hewan, dan benda. Aka=
+l juga dapat membentuk konsep umum mengenai keberadaan. Namun, muncul perta=
+nyaan apakah konsep umum mengenai keberadaan itu hanya merupakan hasil gene=
+ralisasi mental, ataukah ia memiliki rujukan kepada fakta yang terdapat dal=
+am realitas.</p>
+<p>Apabila wujud hanya merupakan konsep yang diperoleh melalui abstraksi da=
+ri keberagaman objek, maka konsep tersebut tidak membuktikan adanya satu fa=
+kta eksistensial yang mendahului objek-objek tersebut.</p>
+<p>Sebaliknya, apabila konsep wujud menunjuk kepada fakta eksistensial yang=
+ aktual, maka aktivitas abstraksi akal tidak dapat dipandang sebagai asal-u=
+sul keberadaan itu sendiri.</p>
+<p>Di sinilah persoalan semantik berubah menjadi persoalan ontologis.</p>
+<p>Akal memang mengabstraksikan konsep wujud, tetapi fakta wujud bukan hasi=
+l abstraksi akal. Jawaban terhadap kedua pertanyaan ini tidak boleh dicampu=
+radukkan.</p>
+<p>Konsep wujud berada dalam pikiran. Akan tetapi, keberadaan sesuatu tidak=
+ berada dalam pikiran hanya karena konsep tentangnya berada dalam pikiran. =
+Aktivitas penamaan dan identifikasi justru mengandaikan bahwa sesuatu sudah=
+ ada sebelum ia dinamai. Jika fakta eksistensial itu tidak ada, atau jika i=
+a hanya merupakan hasil abstraksi belakangan, maka aktivitas penamaan dan i=
+dentifikasi kehilangan landasan. Orang tidak bisa menamai apa yang belum di=
+andaikan sebagai realitas.</p>
+<p>Dalam pembahasan Ibn S=C4=ABn=C4=81, wujud merupakan konsep primer yang =
+tidak dapat didefinisikan melalui konsep yang lebih awal. Konsep ini menjad=
+i salah satu landasan bagi pembentukan konsep-konsep lainnya.</p>
+<p>Status konseptual wujud belum menyelesaikan pertanyaan mengenai status r=
+ealitas yang dirujuknya. Di sinilah pembahasan harus dilanjutkan menuju a=
+=E1=B9=A3=C4=81lat al-wuj=C5=ABd.</p>
+<h3>4.4. Aksioma kedua: A=E1=B9=A3=C4=81lat al-wuj=C5=ABd</h3>
+<p>A=E1=B9=A3=C4=81lat al-wuj=C5=ABd merupakan prinsip yang menjawab persoa=
+lan mengenai apa yang memiliki keprimaan dalam realitas, wujud atau mahiyah=
+.</p>
+<p>Dalam metafisika Mulla =E1=B9=A2adr=C4=81, wujud merupakan realitas yang=
+ primer, sedangkan mahiyah merupakan aspek konseptual yang diperoleh akal u=
+ntuk memahami batas dan karakteristik sesuatu.</p>
+<p>Dengan demikian, keprimaan wujud bukan sekadar pernyataan bahwa kata ada=
+ lebih penting daripada kata apa. Ia merupakan pernyataan mengenai status r=
+ealitas itu sendiri.</p>
+<p>Untuk memahami prinsip ini, perlu dibedakan antara keberadaan aktual ses=
+uatu dan konsep mengenai sesuatu tersebut.</p>
+<p>Ketika manusia melihat sebuah pohon, akal memahami bahwa objek tersebut =
+adalah pohon, memiliki batang, daun, akar, dan karakteristik tertentu. Semu=
+a karakteristik tersebut membentuk pemahaman mengenai mahiyah pohon.</p>
+<p>Seluruh karakteristik konseptual tersebut tidak menjelaskan fakta bahwa =
+pohon itu ada.</p>
+<p>Mahiyah menjawab pertanyaan tentang apakah sesuatu itu, sedangkan wujud =
+menunjuk kepada fakta bahwa sesuatu itu ada.</p>
+<p>Dalam kerangka =E1=B9=A2adrian, mahiyah tidak memiliki aktualitas mandir=
+i di luar wujud. Sesuatu menjadi real bukan karena konsep mengenai hakikatn=
+ya telah terbentuk, melainkan karena memiliki fakta eksistensial.</p>
+<p>Karena itu, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd menegaskan bahwa wujud mer=
+upakan prinsip realitas, sementara mahiyah merupakan aspek yang diperoleh m=
+elalui aktivitas konseptual akal.</p>
+<p>Kalin menjelaskan bahwa bagi Mulla =E1=B9=A2adr=C4=81, eksistensi bukan =
+sekadar konsep yang digunakan untuk menjelaskan benda-benda. Eksistensi mer=
+upakan realitas yang mengaktualkan segala sesuatu, sementara keberagaman ti=
+ngkatnya dijelaskan melalui prinsip tasyk=C4=ABk.</p>
+<p>Dalam konteks argumentasi artikel ini, a=E1=B9=A3=C4=81lat al-wuj=C5=ABd=
+ harus dipahami sebagai aksioma kedua yang mengikuti penegasan isytir=C4=81=
+k ma=E2=80=98naw=C4=AB.</p>
+<p>Urutannya jelas.</p>
+<p>Pertama, harus ditentukan bahwa wujud memiliki satu makna.</p>
+<p>Kedua, setelah makna tersebut jelas, harus ditentukan apakah wujud merup=
+akan konsep abstraktif yang tidak memiliki dasar realitas tersendiri atauka=
+h menunjuk kepada fakta eksistensial yang primer.</p>
+<p>Kedua pertanyaan ini berhubungan, tetapi tidak identik.</p>
+<p>Isytir=C4=81k ma=E2=80=98naw=C4=AB membicarakan kesatuan makna. A=E1=B9=
+=A3=C4=81lat al-wuj=C5=ABd membicarakan status realitas yang menjadi rujuka=
+n makna tersebut.</p>
+<p>Tanpa pembedaan ini, pembicaraan mengenai keprimaan wujud dicampuradukka=
+n dengan persoalan penggunaan istilah wujud.</p>
+<h3>4.5. Tasyk=C4=ABk al-wuj=C5=ABd: Kesatuan makna dan keragaman tingkat r=
+ealitas</h3>
+<p>Setelah kesatuan makna wujud dan keprimaan eksistensi ditetapkan, muncul=
+ persoalan berikutnya.</p>
+<p>Jika wujud memiliki satu makna dan merupakan fakta real yang primer, bag=
+aimana menjelaskan keberagaman realitas?</p>
+<p>Manusia berbeda dari tumbuhan. Tumbuhan berbeda dari batu. Alam berbeda =
+dari manusia. Eksistensi Niscaya, dalam metafisika ontologis, berbeda secar=
+a fundamental dari seluruh entitas kontingen.</p>
+<p>Apakah perbedaan tersebut menunjukkan bahwa masing-masing memiliki prins=
+ip eksistensi yang sama sekali terpisah?</p>
+<p>Dalam metafisika Mulla =E1=B9=A2adr=C4=81, persoalan tersebut dijelaskan=
+ melalui tasyk=C4=ABk al-wuj=C5=ABd.</p>
+<p>Tasyk=C4=ABk al-wuj=C5=ABd menunjukkan bahwa wujud memiliki kesatuan rea=
+litas sekaligus keragaman tingkat intensitas. Perbedaan antarwujud tidak me=
+ngharuskan adanya keterputusan total dalam prinsip keberadaan.</p>
+<p>Dengan demikian, kesatuan wujud tidak berarti keseragaman semua yang ada=
+. Sebaliknya, keberagaman realitas tidak berarti bahwa setiap sesuatu memil=
+iki prinsip keberadaan yang sama sekali terpisah.</p>
+<p>Satu fakta eksistensial hadir dalam berbagai tingkat intensitas, kesempu=
+rnaan, dan keterbatasan.</p>
+<p>Dalam kerangka ini, Eksistensi Niscaya tidak dipahami sebagai satu objek=
+ yang berada pada deretan objek empiris. Eksistensi Niscaya merupakan prins=
+ip yang tidak bergantung kepada sesuatu selain dirinya sendiri, sedangkan k=
+eberadaan entitas lain bersifat mungkin dan bergantung.</p>
+<p>Perbedaan tersebut bukan sekadar perbedaan ukuran atau kuantitas. Ia mer=
+upakan perbedaan tingkat dan modus keberadaan.</p>
+<p>Pembahasan mengenai tasyk=C4=ABk dalam filsafat =E1=B9=A2adrian menunjuk=
+kan bahwa kesatuan realitas dan pluralitas eksistensi bukan dua hal yang ha=
+rus saling meniadakan. Keberagaman dipahami sebagai tingkat-tingkat dari sa=
+tu realitas eksistensial.</p>
+<p>Dengan demikian, tasyk=C4=ABk al-wuj=C5=ABd melengkapi struktur argument=
+asi yang telah dibangun sebelumnya.</p>
+<p>Isytir=C4=81k ma=E2=80=98naw=C4=AB menjelaskan kesatuan makna.</p>
+<p>A=E1=B9=A3=C4=81lat al-wuj=C5=ABd menjelaskan keprimaan fakta eksistensi=
+al.</p>
+<p>Tasyk=C4=ABk al-wuj=C5=ABd menjelaskan keragaman tingkat realitas.</p>
+<p>Ketiganya membentuk satu konstruksi ontologis yang memungkinkan hubungan=
+ antara realitas empiris dan realitas metafisis dipahami tanpa mereduksi sa=
+lah satunya.</p>
+<h3>4.6. Dari ontologi menuju pandangan dunia teistik dan keniscayaan uruta=
+n wujud</h3>
+<p>Setelah tiga prinsip tersebut dijelaskan, persoalan Eksistensi Niscaya d=
+itempatkan pada kedudukan argumentatif yang tepat.</p>
+<p>Pertanyaan tentang Eksistensi Niscaya tidak dimulai dengan asumsi bahwa =
+realitas hanya terdiri atas benda-benda yang dapat diinderakan. Sebaliknya,=
+ keberadaan benda-benda empiris ditempatkan dalam struktur realitas yang le=
+bih mendasar.</p>
+<p>Dalam kerangka ini, hubungan antara sikap terhadap asalatul wujud, uruta=
+n prinsip wujud, dan kemungkinan meyakini Eksistensi Niscaya secara filosof=
+is maupun logis tampil jelas. Orang yang tidak meyakini asalatul wujud, ata=
+u pandangannya mengindikasikan asalatul wujud tetapi pada saat yang sama me=
+nolak asalatul wujud, secara filosofis dan logis tidak dapat meyakini adany=
+a Eksistensi Niscaya sebagai sebuah realitas atau eksistensi. Hal ini menun=
+tut penegasan ulang atas urutan yang membangun pandangan dunia tersebut: me=
+ngapa kita perlu membangun isytirak lafzi dan isytirak maknawi guna memperj=
+elas posisi wujud sebagai sesuatu yang memiliki satu makna; mengapa setelah=
+ diperjelas bahwa wujud dengan apa pun namanya memiliki satu fakta yang sat=
+u dan yang sama, kita meyakini bahwa realitas itu adalah eksistensi atau wu=
+jud atau apa pun namanya melalui asalatul wujud; serta mengapa setelah itu =
+muncul tasykikul wujud atau gradasi wujud. Apabila seseorang tidak meyakini=
+ hal ini dan tidak meyakini urutan ini, maka secara filosofis dan logis tid=
+ak mungkin ia meyakini Eksistensi Niscaya sebagai sebuah realitas atau eksi=
+stensi.</p>
+<p>Dalam kerangka Mulla =E1=B9=A2adr=C4=81, analisis mengenai wujud yang mu=
+ngkin dan ketergantungannya membuka jalan menuju pembahasan tentang Eksiste=
+nsi Niscaya.</p>
+<p>Sesuatu yang mungkin tidak memiliki keniscayaan keberadaan dalam dirinya=
+ sendiri. Keberadaannya dipahami sebagai sesuatu yang bergantung kepada seb=
+ab. Hubungan ketergantungan tersebut menimbulkan pertanyaan lebih lanjut me=
+ngenai dasar terakhir aktualitas eksistensial.</p>
+<p>Jika seluruh wujud yang mungkin bergantung kepada wujud lain yang juga m=
+ungkin, persoalan mengenai dasar keberadaan belum terselesaikan. Diperlukan=
+ suatu dasar eksistensial yang tidak bergantung kepada yang lain.</p>
+<p>Dalam argumentasi =E1=B9=A2adrian, pembahasan ini berhubungan dengan bur=
+h=C4=81n al-=E1=B9=A3idd=C4=ABq=C4=ABn, yakni pembuktian yang bertolak dari=
+ realitas wujud itu sendiri untuk mencapai Eksistensi Niscaya.</p>
+<p>Dengan demikian, Eksistensi Niscaya tidak dipahami sebagai hipotesis tam=
+bahan yang disisipkan ke dalam penjelasan mengenai alam. Ia dipahami sebaga=
+i dasar eksistensial yang menjelaskan realitas wujud secara menyeluruh.</p>
+<p>Perlu ditegaskan bahwa menerima isytir=C4=81k ma=E2=80=98naw=C4=AB dan a=
+=E1=B9=A3=C4=81lat al-wuj=C5=ABd belum dengan sendirinya membuktikan seluru=
+h kesimpulan metafisis mengenai Eksistensi Niscaya. Keduanya menyediakan la=
+ndasan konseptual dan ontologis. Pembuktian Eksistensi Niscaya tetap memerl=
+ukan argumentasi metafisis tersendiri. Landasan yang dibangun artikel ini b=
+erhenti pada penyiapan struktur onto-epistemologis yang memungkinkan argume=
+ntasi tersebut dikembangkan secara konsisten; ia tidak menggantikan demonst=
+rasi metafisis yang lengkap.</p>
+<p>Pembedaan ini menjaga ketepatan logika penelitian.</p>
+<p>Artikel ini tidak mengklaim bahwa setiap orang yang menerima kesatuan ma=
+kna wujud pasti menerima seluruh kesimpulan mengenai Eksistensi Niscaya. Kl=
+aimnya adalah bahwa tanpa kejelasan makna dan status wujud, perdebatan meng=
+enai keberadaan Eksistensi Niscaya tidak memiliki landasan konseptual yang =
+memadai.</p>
+<h3>4.7. Akar ontologis ateisme: Ketika persepsi dijadikan batas realitas</=
+h3>
+<p>Ateisme bukan satu aliran pemikiran yang homogen. Terdapat berbagai bent=
+uk ateisme dengan argumentasi yang berbeda. Ada yang bertolak dari persoala=
+n kejahatan, kritik terhadap konsep ketuhanan, naturalisme metafisis, empir=
+isme, maupun argumentasi mengenai ketidakcukupan bukti.</p>
+<p>Karena itu, artikel ini tidak menyatakan bahwa seluruh ateisme berasal d=
+ari satu kesalahan filosofis.</p>
+<p>Objek kritiknya spesifik, yaitu bentuk penolakan terhadap Eksistensi Nis=
+caya yang menjadikan keterbatasan persepsi atau ketidakmampuan verifikasi e=
+mpiris sebagai dasar untuk menegasikan seluruh realitas metafisis.</p>
+<p>Dalam bentuk tersebut, persoalan ateisme bukan pertama-tama persoalan ti=
+dak ditemukannya bukti empiris. Persoalannya adalah asumsi yang mendahului =
+penilaian terhadap bukti tersebut.</p>
+<p>Asumsi itu berbunyi bahwa sesuatu hanya dapat disebut ada apabila dapat =
+dijangkau oleh pengalaman indrawi atau dibuktikan melalui metode empiris.</=
+p>
+<p>Pernyataan tersebut bukan hasil eksperimen. Ia merupakan proposisi filos=
+ofis mengenai hakikat realitas. Pernyataan =E2=80=9Cmetode empiris tidak da=
+pat membuktikan X=E2=80=9D adalah proposisi metodologis. Pernyataan =E2=80=
+=9Chanya yang dapat dibuktikan secara empiris yang ada=E2=80=9D adalah prop=
+osisi ontologis. Yang kedua tidak mengikuti dari yang pertama, dan justru y=
+ang kedua yang sedang dikritik.</p>
+<p>Ketika proposisi tersebut diterima sebagai ukuran tunggal keberadaan, ma=
+ka realitas dibatasi oleh kemampuan manusia untuk mempersepsinya.</p>
+<p>Akibatnya, sesuatu yang tidak terinderakan tidak hanya dianggap belum di=
+ketahui, tetapi langsung dianggap tidak ada.</p>
+<p>Di sinilah terjadi kekeliruan kategoris antara epistemologi dan ontologi=
+.</p>
+<p>Ketidakmampuan mengetahui sesuatu tidak identik dengan ketiadaan sesuatu=
+ tersebut. Keterbatasan persepsi tidak dapat dijadikan bukti bahwa realitas=
+ tidak melampaui persepsi.</p>
+<p>Seseorang mungkin tidak mengetahui suatu objek karena keterbatasan instr=
+umen, jarak, kondisi pengamatan, atau kapasitas kognitif. Namun, ketidaktah=
+uan tersebut tidak mengubah status keberadaan objek yang bersangkutan.</p>
+<p>Dengan demikian, penolakan terhadap realitas metafisis atas dasar keterb=
+atasan metode empiris mengandung asumsi ontologis yang harus dipertanggungj=
+awabkan terlebih dahulu.</p>
+<h3>4.8. Kritik terhadap reduksi ontologi menjadi epistemologi</h3>
+<p>Hubungan ontologi dan epistemologi tidak dapat dipisahkan, tetapi keduan=
+ya tidak boleh dipertukarkan.</p>
+<p>Ontologi membicarakan apa yang ada. Epistemologi membicarakan bagaimana =
+manusia mengetahui sesuatu yang ada.</p>
+<p>Pengetahuan manusia memang selalu melibatkan persepsi, konsep, bahasa, d=
+an penalaran. Namun, kenyataan bahwa pengetahuan berlangsung melalui perang=
+kat tersebut tidak berarti bahwa realitas merupakan produk perangkat terseb=
+ut.</p>
+<p>Di sinilah letak perbedaan antara konstruksi konseptual dan konstruksi e=
+ksistensial.</p>
+<p>Manusia dapat membangun teori mengenai alam semesta, tetapi teori terseb=
+ut tidak identik dengan alam semesta. Manusia dapat menyusun konsep mengena=
+i Eksistensi Niscaya, tetapi keberadaan konsep dalam pikiran tidak menentuk=
+an keberadaan atau ketiadaan realitas tersebut.</p>
+<p>Kekeliruan muncul ketika konstruksi konseptual diperlakukan sebagai satu=
+-satunya ukuran bagi fakta eksistensial.</p>
+<p>Dalam konteks filsafat modern, kecenderungan ini ditemukan dalam bentuk-=
+bentuk pemikiran yang menjadikan pengalaman subjek sebagai titik pusat pemb=
+ahasan mengenai realitas. Tidak semua pemikiran modern melakukan reduksi te=
+rsebut. Fenomenologi, realisme, dan berbagai aliran metafisika modern mempe=
+rlihatkan keragaman pendekatan.</p>
+<p>Karena itu, kritik dalam artikel ini diarahkan kepada reduksi epistemolo=
+gis tertentu, bukan kepada seluruh filsafat modern.</p>
+<p>Positivisme logis memberikan contoh yang relevan. Prinsip verifikasi emp=
+iris digunakan untuk membedakan pernyataan yang memiliki makna faktual dari=
+ pernyataan yang dianggap tidak dapat diverifikasi. Namun, prinsip tersebut=
+ menghadapi persoalan ketika harus menjelaskan status pernyataan universal =
+dan prinsip yang menjadi dasar pengetahuan ilmiah itu sendiri.</p>
+<p>Persoalan ini memperlihatkan bahwa menjadikan verifikasi empiris sebagai=
+ satu-satunya ukuran kebermaknaan atau realitas bukanlah keputusan yang dap=
+at dibuktikan hanya melalui prosedur empiris.</p>
+<p>Ia sendiri merupakan asumsi filosofis.</p>
+<p>Dengan demikian, saintisme yang mengklaim bahwa hanya realitas empiris y=
+ang nyata membawa komitmen metafisis yang harus dijelaskan.</p>
+<h3>4.9. Mengapa Eksistensi Niscaya tidak dapat dibuktikan secara saintifik=
+?</h3>
+<p>Hubungan antara sains dan metafisika harus ditempatkan secara proporsion=
+al.</p>
+<p>Sains memiliki prosedur metodologis yang mengandalkan observasi, penguku=
+ran, eksperimen, dan pengujian hipotesis. Prosedur tersebut efektif untuk m=
+enjelaskan fenomena empiris.</p>
+<p>Eksistensi Niscaya bukan objek empiris yang ditempatkan dalam satu kateg=
+ori dengan objek-objek fisik.</p>
+<p>Karena itu, pertanyaan mengenai Eksistensi Niscaya tidak diselesaikan ha=
+nya dengan prosedur eksperimen.</p>
+<p>Hal tersebut tidak berarti sains tidak memiliki relevansi dalam pembicar=
+aan mengenai realitas atau filsafat ketuhanan. Temuan saintifik memberikan =
+informasi mengenai alam semesta, kehidupan, dan fenomena yang menjadi bahan=
+ refleksi metafisis. Penjelasan empiris mengenai suatu fenomena tidak otoma=
+tis menyelesaikan persoalan mengenai dasar eksistensial fenomena tersebut.<=
+/p>
+<p>Perlu dibedakan antara penjelasan tentang bagaimana suatu fenomena berla=
+ngsung dan penjelasan mengenai mengapa terdapat realitas yang memungkinkan =
+fenomena tersebut berlangsung.</p>
+<p>Keduanya tidak berada dalam satu tingkat pertanyaan.</p>
+<p>Dengan demikian, pernyataan bahwa Eksistensi Niscaya tidak dapat dibukti=
+kan secara saintifik dapat diterima. Namun, pernyataan bahwa realitas terse=
+but tidak ada karena tidak dapat dibuktikan secara saintifik tidak mengikut=
+i kesimpulan pertama.</p>
+<p>Keduanya tidak memiliki hubungan implikasi logis yang diperlukan.</p>
+<h3>4.10. Pertanyaan keberatan dan jawaban filosofis</h3>
+<p>Untuk menguji konsistensi konstruksi argumentasi ini, beberapa keberatan=
+ diajukan dan dijawab.</p>
+<p>Keberatan pertama: Bukankah konsep wujud memang merupakan hasil abstraks=
+i akal dari berbagai objek yang terinderakan?</p>
+<p>Keberatan ini memiliki dasar karena manusia memperoleh banyak konsep mel=
+alui pengalaman dan abstraksi. Ketika melihat berbagai benda, manusia menga=
+bstraksikan kesamaan tertentu dan membentuk konsep umum.</p>
+<p>Namun, harus dibedakan antara asal-usul konseptual dan asal-usul ontolog=
+is.</p>
+<p>Bahwa konsep wujud dipahami oleh akal tidak membuktikan bahwa fakta wuju=
+d diciptakan oleh akal. Aktivitas abstraksi menjelaskan bagaimana konsep di=
+peroleh, bukan bagaimana objek yang menjadi rujukannya memperoleh keberadaa=
+n. Aktivitas penamaan dan identifikasi justru mengandaikan bahwa sesuatu su=
+dah ada sebelum ia dinamai. Jika fakta eksistensial itu tidak ada, atau jik=
+a ia hanya merupakan hasil abstraksi belakangan, maka aktivitas penamaan da=
+n identifikasi kehilangan landasan. Orang tidak bisa menamai apa yang belum=
+ diandaikan sebagai realitas.</p>
+<p>Dengan demikian, penjelasan epistemologis mengenai pembentukan konsep ti=
+dak menggantikan penjelasan ontologis mengenai fakta yang dikonsepkan.</p>
+<p>Keberatan kedua: Jika wujud memiliki satu makna, apakah Eksistensi Nisca=
+ya dan entitas lain menjadi sama?</p>
+<p>Tidak. Kesatuan makna tidak berarti kesamaan tingkat atau hakikat.</p>
+<p>Isytir=C4=81k ma=E2=80=98naw=C4=AB hanya menegaskan kesatuan pengertian =
+predikasi wujud. Perbedaan antara Eksistensi Niscaya dan entitas yang berga=
+ntung dijelaskan melalui struktur ontologis yang lebih lanjut, khususnya ta=
+syk=C4=ABk al-wuj=C5=ABd, keniscayaan, dan kemungkinan eksistensi.</p>
+<p>Dengan demikian, kesatuan makna tidak menghapus perbedaan ontologis.</p>
+<p>Keberatan ketiga: Apakah penerimaan terhadap isytir=C4=81k ma=E2=80=98na=
+w=C4=AB secara otomatis mengharuskan penerimaan terhadap a=E1=B9=A3=C4=81la=
+t al-wuj=C5=ABd?</p>
+<p>Tidak secara otomatis. Keduanya merupakan dua persoalan yang berbeda.</p=
+>
+<p>Isytir=C4=81k ma=E2=80=98naw=C4=AB membicarakan apakah wujud memiliki sa=
+tu makna atau beberapa makna. A=E1=B9=A3=C4=81lat al-wuj=C5=ABd membicaraka=
+n apakah wujud merupakan realitas primer ataukah mahiyah yang memiliki kepr=
+imaan.</p>
+<p>Keduanya memiliki hubungan argumentatif dalam konstruksi penelitian ini,=
+ tetapi tidak disamakan sebagai satu proposisi.</p>
+<p>Penetapan kesatuan makna merupakan langkah konseptual yang memungkinkan =
+pertanyaan mengenai status realitas diajukan secara konsisten. Penetapan ke=
+primaan wujud selanjutnya memerlukan argumentasi ontologis tersendiri.</p>
+<p>Keberatan keempat: Jika Eksistensi Niscaya tidak dapat dibuktikan secara=
+ saintifik, mengapa seseorang harus menerima keberadaannya?</p>
+<p>Pertanyaan tersebut mencampurkan dua jenis pembuktian.</p>
+<p>Tidak semua pembuktian harus menggunakan prosedur empiris. Dalam matemat=
+ika, logika, dan metafisika, terdapat bentuk argumentasi yang tidak bergant=
+ung kepada eksperimen laboratorium.</p>
+<p>Pembuktian metafisis mengenai Eksistensi Niscaya dinilai berdasarkan val=
+iditas premis, konsistensi inferensi, dan ketepatan kesimpulan ontologisnya=
+.</p>
+<p>Karena itu, ketidakmungkinan pembuktian saintifik tidak menutup kemungki=
+nan pembuktian filosofis.</p>
+<p>Keberatan kelima: Bukankah realitas yang tidak dapat dipersepsi secara l=
+angsung tidak memiliki dasar untuk dinyatakan ada?</p>
+<p>Tidak selalu. Tidak semua realitas harus hadir sebagai objek pengamatan =
+langsung agar dapat dibicarakan secara rasional.</p>
+<p>Banyak pengetahuan ilmiah melibatkan entitas atau proses yang tidak diam=
+ati secara langsung, tetapi keberadaannya disimpulkan melalui indikator, mo=
+del, dan hubungan kausal.</p>
+<p>Analogi ini tidak digunakan untuk menyamakan pembuktian saintifik dengan=
+ pembuktian metafisis. Tujuannya hanya menunjukkan bahwa keterinderaan lang=
+sung bukan syarat universal bagi seluruh bentuk pengetahuan.</p>
+<p>Persoalan Eksistensi Niscaya tetap memerlukan argumentasi metafisis yang=
+ sesuai dengan objek pembahasannya.</p>
+<p>Keberatan keenam: Apakah semua ateisme merupakan akibat dari reduksi ont=
+ologi menjadi epistemologi?</p>
+<p>Tidak. Kesimpulan tersebut terlalu luas.</p>
+<p>Ateisme memiliki beragam landasan argumentatif. Ada yang menolak konsep =
+ketuhanan karena persoalan koherensi internal, ada yang berangkat dari prob=
+lem kejahatan, dan ada pula yang menggunakan naturalisme metafisis.</p>
+<p>Karena itu, tesis artikel ini dibatasi pada bentuk ateisme yang mengiden=
+tikkan realitas dengan apa yang dapat diverifikasi secara empiris atau dija=
+ngkau oleh persepsi.</p>
+<p>Pembatasan tersebut tidak melemahkan argumentasi. Justru ia membuat obje=
+k kritik menjadi lebih jelas dan dapat diuji secara filosofis.</p>
+<h3>4.11. Rekonstruksi struktur argumentasi onto-epistemologis</h3>
+<p>Berdasarkan pembahasan sebelumnya, hubungan antara pandangan dunia, wuju=
+d, dan keberadaan Eksistensi Niscaya direkonstruksi dalam satu urutan argum=
+entatif.</p>
+<ul><li><strong>Aksioma pertama =E2=80=94 Isytir=C4=81k ma=E2=80=98naw=C4=
+=AB al-wuj=C5=ABd:</strong> Apakah wujud memiliki satu makna yang sama atau=
+ hanya satu lafaz dengan makna berbeda?</li><li><strong>Aksioma kedua =E2=
+=80=94 A=E1=B9=A3=C4=81lat al-wuj=C5=ABd:</strong> Apakah wujud merupakan h=
+asil abstraksi akal semata atau fakta realitas yang primer?</li><li><strong=
+>Tasyk=C4=ABk al-wuj=C5=ABd:</strong> Bagaimana satu fakta eksistensial had=
+ir dalam berbagai tingkatan dan intensitas?</li><li><strong>Analisis keterg=
+antungan eksistensial:</strong> Bagaimana hubungan wujud mungkin dengan Eks=
+istensi Niscaya?</li><li><strong>Implikasi metafisis =E2=80=94 Pandangan du=
+nia onto-teistik:</strong> Argumentasi rasional mengenai Eksistensi Niscaya=
+ sebagai dasar realitas.</li></ul>
+<p>Struktur tersebut juga menunjukkan letak persoalan pandangan dunia ateis=
+tik yang menjadi objek kritik penelitian ini.</p>
+<p>Apabila seseorang sejak awal memperlakukan konsep wujud sebagai abstraks=
+i mental yang hanya merujuk kepada keberagaman objek empiris, kemudian menj=
+adikan keberagaman tersebut sebagai keseluruhan realitas yang mungkin, maka=
+ kemungkinan pembicaraan mengenai fakta eksistensial yang melampaui perseps=
+i telah dibatasi sejak awal.</p>
+<p>Dengan kata lain, kesimpulan mengenai Eksistensi Niscaya dipengaruhi ole=
+h asumsi yang telah diterima sebelum argumentasi dimulai.</p>
+<p>Inilah alasan mengapa persoalan wujud harus diperiksa sebelum perdebatan=
+ mengenai keberadaan Eksistensi Niscaya dilakukan.</p>
+<h2>5. Hasil dan Kontribusi Teoretis</h2>
+<h3>5.1. Penemuan konseptual penelitian</h3>
+<p>Hasil rekonstruksi menunjukkan bahwa persoalan pandangan dunia dan keber=
+adaan Eksistensi Niscaya harus dimulai dari pembedaan tiga tingkat persoala=
+n yang selama ini mudah dicampuradukkan.</p>
+<p>Pertama, persoalan semantik mengenai makna wujud. Apakah wujud memiliki =
+satu makna atau beberapa makna? Persoalan ini menentukan apakah predikasi k=
+eberadaan kepada berbagai realitas memiliki satu landasan konseptual.</p>
+<p>Kedua, persoalan ontologis mengenai status wujud. Apakah wujud merupakan=
+ abstraksi konseptual yang diperoleh akal dari keberagaman objek ataukah me=
+rupakan fakta realitas yang memiliki keprimaan terhadap mahiyah?</p>
+<p>Ketiga, persoalan struktur realitas. Jika wujud merupakan satu fakta eks=
+istensial, bagaimana menjelaskan keragaman dan perbedaan tingkatan keberada=
+an?</p>
+<p>Ketiga persoalan tersebut menghasilkan urutan argumentatif yang tidak bo=
+leh dibalik. Isytir=C4=81k ma=E2=80=98naw=C4=AB menjadi landasan konseptual=
+ bagi pembicaraan mengenai a=E1=B9=A3=C4=81lat al-wuj=C5=ABd. Selanjutnya, =
+tasyk=C4=ABk al-wuj=C5=ABd menjelaskan hubungan antara kesatuan fakta eksis=
+tensial dan keragaman tingkat keberadaan.</p>
+<p>Temuan konseptual ini menunjukkan bahwa pembahasan mengenai Eksistensi N=
+iscaya tidak dapat dimulai dengan mengabaikan persoalan semantik dan ontolo=
+gis tersebut. Aktivitas penamaan dan identifikasi yang beragam justru menga=
+ndaikan fakta eksistensial yang mendahului konstruksi konsep.</p>
+<h3>5.2. Pijakan prinsip Merleau-Ponty dan rekonstruksi filsafat Mulla =E1=
+=B9=A2adr=C4=81</h3>
+<p>Kontribusi penelitian ini terhadap kajian filsafat Mulla =E1=B9=A2adr=C4=
+=81 terletak pada penempatan kembali tiga prinsip metafisis dalam suatu uru=
+tan argumentasi yang digunakan untuk menganalisis pandangan dunia.</p>
+<p>A=E1=B9=A3=C4=81lat al-wuj=C5=ABd tidak diperlakukan sebagai titik beran=
+gkat yang berdiri sendiri. Prinsip tersebut ditempatkan setelah persoalan k=
+esatuan makna wujud diselesaikan.</p>
+<p>Pembedaan ini memungkinkan analisis yang lebih terstruktur antara persoa=
+lan makna, persoalan realitas, dan persoalan gradasi eksistensi.</p>
+<p>Penelitian ini juga memperlihatkan bahwa konsep wujud yang hadir dalam p=
+ikiran tidak boleh disamakan dengan fakta wujud yang menjadi rujukannya. De=
+ngan demikian, kajian metafisika =E1=B9=A2adrian digunakan untuk menjelaska=
+n hubungan antara aktivitas konseptual manusia dan realitas yang tidak berg=
+antung kepada aktivitas tersebut.</p>
+<p>Pada titik yang sama, artikel ini tidak mengeklaim memberikan kontribusi=
+ bagi filsafat Maurice Merleau-Ponty, melainkan berdiri di atas dan bertump=
+u pada prinsip-prinsip yang menjadi pandangan filosofisnya mengenai keterar=
+ahan persepsi pada realitas yang mendahului serta melampaui konstruksi subj=
+ek semata.</p>
+<h3>5.3. Koreksi terhadap materialisme, empirisme, pragmatisme, kapitalisme=
+, dan eksistensialisme Sartre</h3>
+<p>Kontribusi kritis artikel ini mengarah pada koreksi terhadap pandangan d=
+unia yang mereduksi realitas pada batas materi, persepsi empiris, kegunaan =
+praktis, maupun proyek subjektif:</p>
+<ul><li><strong>Koreksi terhadap materialisme dan empirisme:</strong> Meneg=
+askan bahwa realitas eksistensial tidak identik dengan materi yang terinder=
+akan atau keterjangkauan prosedur empiris; keterbatasan metode atau perseps=
+i tidak menegasikan realitas yang melampauinya.</li><li><strong>Koreksi ter=
+hadap pragmatisme dan turunannya seperti kapitalisme:</strong> Mengoreksi p=
+andangan dunia yang mengukur keabsahan atau nilai realitas berdasarkan kegu=
+naan praktis, efisiensi instrumental, atau kalkulasi komodifikasi, karena e=
+ksistensi sebagai fakta real mendahului kepentingan praktis dan konstruksi =
+nilai manusia.</li><li><strong>Koreksi terhadap eksistensialisme Sartre:</s=
+trong> Mengoreksi kecenderungan eksistensialisme Sartrean yang menempatkan =
+kebebasan atau proyek kesadaran subjek sebagai titik penentu makna dan kete=
+rarahan eksistensial; dalam kerangka ini, fakta eksistensial mendahului dan=
+ menopang batas konseptual serta konstruksi subjek, bukan diciptakan oleh p=
+royek subjektif manusia.</li></ul>
+<h3>5.4. Implikasi bagi hubungan sains dan metafisika</h3>
+<p>Penelitian ini juga memberikan implikasi bagi hubungan antara sains dan =
+metafisika.</p>
+<p>Sains tidak harus membuktikan Eksistensi Niscaya untuk mempertahankan va=
+liditas metodologisnya. Demikian pula metafisika tidak perlu mengklaim bahw=
+a setiap persoalan empiris diselesaikan melalui argumentasi metafisis.</p>
+<p>Keduanya memiliki tingkat pertanyaan dan perangkat argumentasi yang berb=
+eda.</p>
+<p>Sains menjelaskan fenomena empiris melalui pengamatan dan pengujian. Met=
+afisika memeriksa prinsip-prinsip eksistensial yang menjadi dasar pembicara=
+an mengenai realitas.</p>
+<p>Karena itu, ketidakmampuan sains membuktikan Eksistensi Niscaya bukan ke=
+gagalan sains. Sebaliknya, tuntutan agar sains menjadi satu-satunya pengadi=
+lan bagi seluruh persoalan keberadaan merupakan persoalan filosofis yang be=
+rada di luar prosedur sains itu sendiri.</p>
+<h2>6. Keterbatasan dan Arah Penelitian Lanjutan</h2>
+<p>Penelitian ini memiliki batas cakupan yang dinyatakan secara jelas.</p>
+<p>Pertama, pembahasan ateisme dibatasi pada bentuk penolakan terhadap Eksi=
+stensi Niscaya yang menjadikan verifikasi empiris sebagai ukuran eksklusif =
+realitas. Artikel ini tidak mengklaim telah membantah seluruh argumentasi a=
+teisme, terutama argumentasi yang bertolak dari persoalan kejahatan, kohere=
+nsi konsep, atau kritik terhadap argumentasi metafisis tertentu.</p>
+<p>Kedua, rekonstruksi terhadap isytir=C4=81k ma=E2=80=98naw=C4=AB, a=E1=B9=
+=A3=C4=81lat al-wuj=C5=ABd, dan tasyk=C4=ABk al-wuj=C5=ABd difokuskan pada =
+hubungan argumentatif ketiganya. Perbedaan historis dan sistematis di antar=
+a berbagai mazhab filsafat masih memerlukan penelitian komparatif tersendir=
+i.</p>
+<p>Ketiga, pembuktian Eksistensi Niscaya belum menjadi fokus demonstrasi ut=
+ama artikel ini. Artikel ini menyiapkan landasan semantik dan ontologis yan=
+g memungkinkan argumentasi tersebut dikembangkan, tetapi tidak menggantikan=
+ kebutuhan akan pembuktian metafisis secara lengkap.</p>
+<p>Penelitian lanjutan dapat diarahkan kepada perbandingan antara konsepsi =
+wujud dalam Ibn S=C4=ABn=C4=81, Suhraward=C4=AB, Mulla =E1=B9=A2adr=C4=81, =
+serta implikasi korektifnya terhadap materialisme, empirisme, pragmatisme, =
+kapitalisme, dan eksistensialisme Sartre.</p>
+<p>Penelitian lanjutan juga dapat menguji secara lebih spesifik apakah redu=
+ksi ontologi menjadi epistemologi merupakan asumsi yang mendasari bentuk-be=
+ntuk naturalisme, pragmatisme, dan empirisme tertentu dalam filsafat kontem=
+porer.</p>
+<h2>7. Kesimpulan</h2>
+<p>Persoalan keberadaan Eksistensi Niscaya tidak bermula dari pertanyaan ap=
+akah eksistensi-Nya dapat dibuktikan secara saintifik. Pertanyaan tersebut =
+muncul setelah sejumlah pengandaian mengenai realitas dan eksistensi diteri=
+ma terlebih dahulu. Sebelum manusia menyatakan Eksistensi Niscaya ada atau =
+tidak ada, sebelum melakukan afirmasi atau negasi, terdapat persoalan funda=
+mental mengenai makna wujud dan status ontologisnya. Bahkan sebelum manusia=
+ dapat menamai, membedakan, dan mengakui identitas sesuatu yang beragam, te=
+lah terdapat pengandaian bahwa sesuatu itu ada sebagai fakta eksistensial y=
+ang mendahului konstruksi konsep.</p>
+<p>Artikel ini menunjukkan bahwa persoalan pertama adalah apakah wujud memi=
+liki satu makna atau beberapa makna. Melalui isytir=C4=81k ma=E2=80=98naw=
+=C4=AB, ditegaskan bahwa wujud memiliki satu makna yang sama ketika dipredi=
+kasikan kepada berbagai realitas, meskipun realitas-realitas tersebut berbe=
+da. Prinsip ini menjadi aksioma pertama dalam konstruksi argumentasi. Jika =
+wujud diperlakukan seperti kata =E2=80=9Cbisa=E2=80=9D yang memiliki makna =
+berbeda-beda tanpa kesatuan rujukan, maka pembicaraan mengenai keprimaan wu=
+jud kehilangan landasan yang konsisten.</p>
+<p>Setelah itu, muncul persoalan mengenai status realitas yang dirujuk oleh=
+ makna wujud. Apakah wujud hanya merupakan konsep yang diabstraksikan akal =
+dari keberagaman objek ataukah merupakan fakta eksistensial yang primer? Pe=
+rsoalan ini dijawab melalui a=E1=B9=A3=C4=81lat al-wuj=C5=ABd sebagai aksio=
+ma kedua. Wujud bukan sekadar konstruksi mental, melainkan prinsip realitas=
+ yang tidak bergantung kepada aktivitas konseptual manusia. Aktivitas penam=
+aan dan identifikasi justru mengandaikan bahwa sesuatu sudah ada sebelum ia=
+ dinamai.</p>
+<p>Selanjutnya, tasyk=C4=ABk al-wuj=C5=ABd menjelaskan bagaimana satu fakta=
+ eksistensial hadir dalam berbagai tingkat dan intensitas. Melalui prinsip =
+ini, kesatuan wujud tidak menghapus keberagaman realitas, sedangkan keberag=
+aman tidak mengharuskan keterputusan total dalam prinsip keberadaan.</p>
+<p>Ketiga prinsip tersebut membentuk struktur argumentasi yang memungkinkan=
+ pembicaraan mengenai Eksistensi Niscaya ditempatkan dalam landasan metafis=
+is yang konsisten. Orang yang tidak meyakini asalatul wujud, atau pandangan=
+nya mengindikasikan asalatul wujud namun menolaknya, secara filosofis dan l=
+ogis tidak dapat meyakini Eksistensi Niscaya sebagai sebuah realitas atau e=
+ksistensi; demikian pula apabila urutan antara kesatuan makna wujud, asalat=
+ul wujud, dan tasykikul wujud diabaikan.</p>
+<p>Dari konstruksi tersebut dipahami bahwa salah satu persoalan mendasar da=
+lam bentuk ateisme yang bertumpu pada empirisme reduktif bukanlah sekadar t=
+idak ditemukannya bukti Eksistensi Niscaya secara saintifik. Persoalannya a=
+dalah asumsi ontologis yang membatasi seluruh realitas kepada sesuatu yang =
+dapat dijangkau oleh persepsi dan metode empiris. Demikian pula, pandangan =
+dunia materialisme, pragmatisme beserta turunannya seperti kapitalisme, dan=
+ eksistensialisme Sartre dikoreksi melalui penegasan bahwa fakta eksistensi=
+al mendahului batas materi, kegunaan praktis, maupun proyek subjektif manus=
+ia.</p>
+<p>Pernyataan bahwa Eksistensi Niscaya tidak dapat dibuktikan secara sainti=
+fik dapat diterima secara metodologis. Namun, menyimpulkan bahwa realitas t=
+ersebut tidak ada karena tidak dapat dibuktikan secara saintifik merupakan =
+lompatan dari keterbatasan epistemologis menuju negasi ontologis.</p>
+<p>Pada akhirnya, manusia tidak menciptakan keberadaan melalui persepsi, pe=
+ngetahuan, afirmasi, atau keyakinannya. Aktivitas tersebut justru mengandai=
+kan realitas yang menjadi objeknya. Konsep wujud memang dipahami oleh akal,=
+ tetapi fakta eksistensial yang dirujuknya bukan produk akal. Nama-nama (pi=
+ring, meja, lantai) adalah hasil pembatasan konseptual terhadap fakta yang =
+mendahuluinya.</p>
+<p>Karena itu, pertanyaan paling fundamental bukan sekadar apakah Eksistens=
+i Niscaya ada, melainkan apa yang dimaksud dengan ada sebelum manusia memut=
+uskan sesuatu ada atau tidak ada.</p>
+<p>Wujud mendahului persepsi. Persepsi tidak menciptakan wujud. Pengetahuan=
+ tidak menjadi sumber eksistensi. Afirmasi dan negasi pun mengandaikan sesu=
+atu yang telah menjadi objek keduanya. Penamaan dan identifikasi yang berag=
+am justru mengandaikan fakta eksistensial yang mendahului konstruksi konsep=
+.</p>
+<p>Di sinilah pandangan dunia memperoleh fondasi ontologisnya. Dan di sinil=
+ah pula perdebatan mengenai realitas dan eksistensi harus dimulai.</p>
+<h2>Catatan Kaki</h2>
+<ol><li>Ibrahim Kalin, <em>Knowledge in Later Islamic Philosophy: Mulla =E1=
+=B9=A2adr=C4=81 on Existence, Intellect, and Intuition</em> (Oxford: Oxford=
+ University Press, 2010), [hlm. disesuaikan dengan salinan rujukan], khusus=
+nya pembahasan mengenai kesatuan, keprimaan, dan gradasi wujud.</li><li>Ibn=
+ S=C4=ABn=C4=81, <em>Al-Isy=C4=81r=C4=81t wa al-Tanb=C4=ABh=C4=81t</em> dan=
+ <em>Al-Shif=C4=81=E2=80=99: Al-Il=C4=81hiyy=C4=81t</em>, ed. Georges C. An=
+awati dan Sa=E2=80=98id Zayed (Kairo: al-Hay=E2=80=99ah al-Mi=E1=B9=A3riyya=
+h al-=E2=80=98=C4=80mmah li al-Kit=C4=81b, 1960), [jil./hlm. disesuaikan de=
+ngan salinan primer], khususnya pembahasan mengenai konsep wujud sebagai ko=
+nsep primer serta hubungan antara wujud dan <em>mahiyah</em>.</li><li>Suhra=
+ward=C4=AB, <em>=E1=B8=A4ikmat al-Isyr=C4=81q</em>, [jil./hlm. disesuaikan =
+dengan salinan primer], serta kajian mengenai filsafat iluminasi sebagaiman=
+a dibahas oleh Hossein Ziai, =E2=80=9CSuhrawardi,=E2=80=9D dalam <em>Stanfo=
+rd Encyclopedia of Philosophy</em>.</li><li>Mulla =E1=B9=A2adr=C4=81, <em>A=
+l-=E1=B8=A4ikmah al-Muta=E2=80=98=C4=81liyah f=C4=AB al-Asf=C4=81r al-=E2=
+=80=98Aqliyyah al-Arba=E2=80=98ah</em> (Beirut: D=C4=81r I=E1=B8=A5y=C4=81=
+=E2=80=99 al-Tur=C4=81th al-=E2=80=98Arab=C4=AB), [jil./hlm. disesuaikan de=
+ngan salinan primer], pembahasan mengenai <em>a=E1=B9=A3=C4=81lat al-wuj=C5=
+=ABd</em> dan <em>tasyk=C4=ABk al-wuj=C5=ABd</em> sebagai bagian fundamenta=
+l dari sistem metafisikanya.</li><li>Rudolf Carnap, =E2=80=9CThe Eliminatio=
+n of Metaphysics Through Logical Analysis of Language,=E2=80=9D dalam <em>L=
+ogical Positivism</em>, ed. A. J. Ayer (New York: Free Press, 1959), [hlm. =
+disesuaikan dengan salinan rujukan].</li><li>Ibn S=C4=ABn=C4=81, <em>Al-Shi=
+f=C4=81=E2=80=99: Al-Il=C4=81hiyy=C4=81t</em>, I.5; <em>Al-Isy=C4=81r=C4=81=
+t wa al-Tanb=C4=ABh=C4=81t</em>, [jil./hlm. disesuaikan dengan salinan prim=
+er].</li><li>Kalin, <em>Knowledge in Later Islamic Philosophy</em>, [hlm. d=
+isesuaikan dengan salinan rujukan], pembahasan mengenai hubungan eksistensi=
+, inteligibilitas, dan realitas dalam pemikiran Mulla =E1=B9=A2adr=C4=81.</=
+li><li>Mulla =E1=B9=A2adr=C4=81, <em>Al-=E1=B8=A4ikmah al-Muta=E2=80=98=C4=
+=81liyah f=C4=AB al-Asf=C4=81r al-=E2=80=98Aqliyyah al-Arba=E2=80=98ah</em>=
+, [jil./hlm. disesuaikan dengan salinan primer], pembahasan mengenai gradas=
+i eksistensi.</li><li>A. J. Ayer, <em>Language, Truth and Logic</em> (Londo=
+n: Victor Gollancz, 1936), [hlm. disesuaikan dengan salinan rujukan]; Carna=
+p, =E2=80=9CThe Elimination of Metaphysics Through Logical Analysis of Lang=
+uage,=E2=80=9D [hlm. disesuaikan dengan salinan rujukan].</li></ol>
+<h2>Daftar Pustaka</h2>
+<p>Ayer, A. J. <em>Language, Truth and Logic</em>. London: Victor Gollancz,=
+ 1936.</p>
+<p>Carnap, Rudolf. =E2=80=9CThe Elimination of Metaphysics Through Logical =
+Analysis of Language.=E2=80=9D Dalam <em>Logical Positivism</em>, ed. A. J.=
+ Ayer, [hlm. disesuaikan dengan salinan rujukan]. New York: Free Press, 195=
+9.</p>
+<p>Ibn S=C4=ABn=C4=81. <em>Al-Isy=C4=81r=C4=81t wa al-Tanb=C4=ABh=C4=81t</e=
+m>. Naskah primer Arab, [edisi, kota/penerbit, dan tahun disesuaikan dengan=
+ salinan primer].</p>
+<p>Ibn S=C4=ABn=C4=81. <em>Al-Shif=C4=81=E2=80=99: Al-Il=C4=81hiyy=C4=81t</=
+em>. Ed. Georges C. Anawati dan Sa=E2=80=98id Zayed. Kairo: al-Hay=E2=80=99=
+ah al-Mi=E1=B9=A3riyyah al-=E2=80=98=C4=80mmah li al-Kit=C4=81b, 1960.</p>
+<p>Kalin, Ibrahim. <em>Knowledge in Later Islamic Philosophy: Mulla =E1=B9=
+=A2adr=C4=81 on Existence, Intellect, and Intuition</em>. Oxford: Oxford Un=
+iversity Press, 2010.</p>
+<p>Kalin, Ibrahim. =E2=80=9CCrisis and Maturity: Introducing =E1=B9=A2adr=
+=C4=81=E2=80=99s Ontology.=E2=80=9D Dalam <em>Mulla Sadra=E2=80=99s Transce=
+ndent Philosophy</em>, [hlm. disesuaikan dengan salinan rujukan]. Oxford: O=
+xford University Press, 2014.</p>
+<p>Mulla =E1=B9=A2adr=C4=81. <em>Al-=E1=B8=A4ikmah al-Muta=E2=80=98=C4=81li=
+yah f=C4=AB al-Asf=C4=81r al-=E2=80=98Aqliyyah al-Arba=E2=80=98ah</em>. Bei=
+rut: D=C4=81r I=E1=B8=A5y=C4=81=E2=80=99 al-Tur=C4=81th al-=E2=80=98Arab=C4=
+=AB, [tahun dan jilid disesuaikan dengan salinan primer].</p>
+<p>Nasr, Seyyed Hossein. <em>Sadr al-Din Shirazi and His Transcendent Theos=
+ophy: Background, Life and Works</em>. Tehran: Institute for Humanities and=
+ Cultural Studies, 1997.</p>
+<p>Rizvi, Sajjad H. =E2=80=9CRoots of an Aporia in Later Islamic Philosophy=
+: The Existence-Essence Distinction in the Metaphysics of Avicenna and Suhr=
+award=C3=AE.=E2=80=9D <em>Studia Iranica</em> 29, no. 1 (2000): 61=E2=80=93=
+108.</p>
+<p>Suhraward=C4=AB. <em>=E1=B8=A4ikmat al-Isyr=C4=81q</em>. Naskah primer A=
+rab, [edisi, kota/penerbit, dan tahun disesuaikan dengan salinan primer].</=
+p>
+<p>Zamboni, Francesco Omar. =E2=80=9CExistence and the Problem of A=E1=B8=
+=A5w=C4=81l: The Quiddity and Ontological Status of Existence in Avicenna a=
+nd His Islamic Reception.=E2=80=9D Tesis doktoral, University of Jyv=C3=A4s=
+kyl=C3=A4, 2023.</p>
+<p>Ziai, Hossein. =E2=80=9CSuhrawardi.=E2=80=9D <em>Stanford Encyclopedia o=
+f Philosophy</em>.</p>
+<h2>Glosarium</h2>
+<ul><li><strong>A=E1=B9=A3=C4=81lat al-wuj=C5=ABd (Keprimaan eksistensi / k=
+eprimaan wujud):</strong> Prinsip ontologis yang menyatakan bahwa eksistens=
+i merupakan fakta realitas yang primer, sedangkan batas atau struktur konse=
+ptual (<em>m=C4=81hiyyah</em> atau esensi) tidak memiliki aktualitas mandir=
+i di luar eksistensi.</li><li><strong>Burh=C4=81n al-=E1=B9=A3idd=C4=ABq=C4=
+=ABn:</strong> Argumen metafisis mengenai Eksistensi Niscaya yang bertolak =
+dari hakikat dan realitas eksistensi itu sendiri, bukan dari perantaraan ob=
+jek-objek indrawi atau fenomena partikular.</li><li><strong>=E1=B8=A4aq=C4=
+=ABqah:</strong> Fakta eksistensial atau realitas aktual yang menjadi rujuk=
+an konsep di dalam pikiran, dan tidak identik dengan konstruksi mental maup=
+un label bahasa.</li><li><strong>I=E2=80=98tib=C4=81r=C4=81t =E2=80=98aqliy=
+yah:</strong> Konsep-konsep sekunder atau konstruksi konseptual yang dibent=
+uk oleh akal melalui aktivitas mental, dibedakan dari fakta eksistensial ya=
+ng aktual.</li><li><strong>Isytir=C4=81k laf=E1=BA=93=C4=AB (Ekuivokisitas =
+/ homonimi istilah):</strong> Penggunaan satu lafaz atau kata yang sama unt=
+uk menunjuk makna-makna yang berbeda tanpa kesatuan makna hakiki maupun ruj=
+ukan tunggal, sebagaimana kata &quot;bisa&quot; yang berarti &quot;mampu&qu=
+ot; dan &quot;racun ular&quot;.</li><li><strong>Isytir=C4=81k ma=E2=80=98na=
+w=C4=AB (Univokisitas makna):</strong> Penggunaan satu istilah dengan satu =
+makna tunggal yang sama ketika dipredikasikan kepada berbagai subjek atau r=
+ealitas, tanpa menyamakan tingkat intensitas atau modus keberadaan masing-m=
+asing.</li><li><strong>Mafh=C5=ABm:</strong> Konsep atau pengertian yang ha=
+dir dan dipahami di dalam akal, yang dapat dipredikasikan pada berbagai obj=
+ek.</li><li><strong>M=C4=81hiyyah (Esensi / kuiditas):</strong> Batas konse=
+ptual atau struktur hakikat yang dipahami akal untuk menjawab pertanyaan te=
+ntang &quot;apa sesuatu itu&quot;, berbeda dari aktualitas eksistensinya.</=
+li><li><strong>Tasyk=C4=ABk al-wuj=C5=ABd (Gradasi eksistensi):</strong> Pr=
+insip ontologis yang menjelaskan bahwa satu fakta eksistensial hadir dalam =
+tingkatan intensitas, kesempurnaan, dan modus keberadaan yang berjenjang ta=
+npa menghapus kesatuan prinsip eksistensi.</li><li><strong>Wuj=C5=ABd (Eksi=
+stensi):</strong> Fakta keberadaaan atau aktualitas realitas yang mendahulu=
+i persepsi, penamaan, pembedaan, afirmasi, dan negasi manusia.</li></ul>
+</div>
+
+--000000000000104a660662c7f713--

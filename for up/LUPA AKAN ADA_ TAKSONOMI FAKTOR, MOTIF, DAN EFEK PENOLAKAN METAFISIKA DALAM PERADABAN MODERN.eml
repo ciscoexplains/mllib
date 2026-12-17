@@ -1,0 +1,1115 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp3248709wrx;
+        Mon, 14 Dec 2026 13:32:29 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AL+hErHZGG046NCLqXYFohk7mdAoqnoX+bsDKbuh75kLuKZYQjdMY1vw3qIJteNvJNKFk92NHoCFX5EGQWHL8Gsk@gmail.com
+X-Received: by 2002:a05:6122:d92:b0:5f1:9ff7:f424 with SMTP id 71dfb90a1353d-5f1a17e97e6mr72119e0c.15.1797283948874;
+        Mon, 14 Dec 2026 13:32:28 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797283948; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=Z0n5ebK8V+QWnMhyPfmIektwC5pOXIaMeufV4JRFmD/4KzuUTtJVXgMMnBRdB5zZ/D
+         m4SPWuNZNxkrCQnX9pEI5QZq0OBDGeFetN8gzbsAeh9+2a6adesfRkXtkTQQl7VcA8Qh
+         o3LSphQtMuJUZv7IUxdnQLOJupMY0rcKOG6GleK3hU0QUDCZCgISfaEmPv8K5SX3rPq0
+         fq1O1dLEd+5SuHL/rBWxlIjiOtJQg94KAFpq9jjd6WjaVtdL8dPy/56KHJnHspB33pMv
+         jAJT98Nibwy+P8jmdXOjr9kKJ9pYHGWhLVMLzTlYGa7+0k1IeSbZgWhmmHnhC2nvclJb
+         kOVg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Q6T/WSSSeh4dbfRDwydHaLO5MhWa1is84Uj8U/VF+g4=;
+        fh=dhzSCkUA1PwYxyIUAoJq8yvbsakP+27kljEz5j5iWoM=;
+        b=Pbg0Nqizv0rBF+FnfzFlYevDdip7gotAKAhrDgB0DwHgQ3QQNsnJnxTUuNHAPjFdrh
+         Sk3QNy/mQkg90d6fd+h4ZnJo4+M5wER7mO8OZlDepAnH0Iy2T8icOXwrgOo/rxy64+er
+         VZ/kmzNIWlsaMbEeYPbSilqkEYePP08aegnHwdieC6qPZ2L34sjG/mhhqCS8MMejCVbf
+         9llsdqmCsfYd1j3PxLYCBpPGdAPr7Arqj4i74iPvtRwctNvPS5Oi9lVWYQA+EunuR7Qp
+         lWVV8qZ9Z7Pn1F81VBanu9XxANOtibCTxgG61gFfdyJcKPwnh4GpM/PYRoKUrdMVOZOM
+         BTHg==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=KQRTpNuM;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=muhsinlabib.tv@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <muhsinlabib.tv@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 71dfb90a1353d-5f1a176fe54sor45850e0c.2.2026.12.14.13.32.28
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Mon, 14 Dec 2026 13:32:28 -0800 (PST)
+Received-SPF: pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=KQRTpNuM;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=muhsinlabib.tv@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797283948; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dCeP3czzwqo+MGzfMi8cJkkbYiymNdHpUu4tNHyxzyPAeH0DpXa9JCJAxNdb8dCGaj
+         oOyne1CZR52tZBLEanUMoDJsZfB/aATNP4jQkGxO3WgGhwi4xnio7TrSpAdM+4WXVZdO
+         vTUvY8+uIQt8sO74WYc9i4E3ZkjvesR4rojej/4mwenNC/5A+SS48gBwgqwdAuBJ4bnK
+         5qnzrzNCcKzensdSC4YTNjO1gSXErNLHa8lyPqe9d7qfmg+Jlqdy36cko0wuPfHPDrfZ
+         uVqqTjLZFkHANPdUuoYLCPxK5xfr95Q49YZVyGXZx8JN07MuTFN1MtW+BUhzuzrOAfkV
+         xmpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Q6T/WSSSeh4dbfRDwydHaLO5MhWa1is84Uj8U/VF+g4=;
+        fh=dhzSCkUA1PwYxyIUAoJq8yvbsakP+27kljEz5j5iWoM=;
+        b=MpKEOMi3DLnaromIEayZt6rTtWBTmP0jCR6JXxATn8OH7N2xEY0lXz9NgHBu6xPbiL
+         1wTvZa+OB5UmwFQe5KwfTVpTo2Qwn713fmzAMJRuEoeQx1DxcVw2UzLGICMn4CTnyIZ7
+         pfRme5W/huXgSJlKBFTD+lAs1lcE2Id5a3/Rn0LH9aM2HtkJelrrmx1/SQPeh8sJJCRT
+         GXXRo7r/GdHq9EhApnny4N3vBZ3tr2q3RgbBSydnGWC7cDHgF9UVLBX5wg+QCJlWCdJg
+         yynr8bcFzkfUD1Ofa3POIjVJz7MsbzKNCU4eG50Gx8K5CnO63JDU5VcZPAtskOQsxAbL
+         aaQA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797283948; x=1797888748; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Q6T/WSSSeh4dbfRDwydHaLO5MhWa1is84Uj8U/VF+g4=;
+        b=KQRTpNuMIWVVvM04khRWX5EWakXbO+bbZc15hvsbncZZdEOaWvgFmUbNBp/6d91l/i
+         aVIAPtpQxPPCmaHCvh1I77TFJtXRCX9Q+lp1XiXIVbxddiRAsdrCcuArhGCRVgiKFiGZ
+         O/S540n1f/T6LionMd9Nt5Gg/yaC15JNB8ApVckFBTZiNKdnXHeyS6fB7cm6k1Xulk2h
+         gh7NXvNb/zzGThrPqugpgKqASx8pscFkRKSPglLifSEpYgRsPhEGh50+J4xa8k0TGt8W
+         lyk0PLhAAfIBWHF3UTC2bZkbdrkh8xNeOlOKM0vHlkoElOEbrqunDkvkMLQzdMyUo0M9
+         EW2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797283948; x=1797888748;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q6T/WSSSeh4dbfRDwydHaLO5MhWa1is84Uj8U/VF+g4=;
+        b=ioq0h7GT41Id5RvTT5uH5vMvahdBX7olKdiANbsy0pxN3pBup5eeymXJC7uPWypZX/
+         bVTnp+A8G85dkTuOtxrnynH1/NPdTipmvITVPOituAjifsS4XqupByCT3SoSa01sY9P+
+         J1onSVkyjeF000UuHiZMwm6MTfHuw5YbMzd/STeOjs4DCVxWEV69v1Q5ZR6TsrUe70+t
+         44X3qtOJHB6CJrQNuS5jYB9R9zSp3Djsy0OHEnNbhTk6t6M5wN+shcf6Rwx+RG8JZb7E
+         aPS1U504caAUCWbkGECrSuiFKTHPJ1PInxoz9Iwv0q9BHaNVQ6MUgbz8g8zR4rdQ6E7g
+         hfAQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9sHv6MQtEw8IMOnkWVObuTGpl5VpnbCpiA1ed2s+HE9nNS+SvOgivbLkk3l+q+/JdFIIwxM3raXnTVqqj@gmail.com
+X-Gm-Message-State: AB4q+uGbj5UxqetCPlPToO9RSOqYf7FTnee8HmbMibu0VJZkWmA8bure
+	uT4ERYzrdNW4zDfxHPypQT2gFKJa0jfTwTKKoKfqtBefgM7CMvQeZ5wsvSdXgOW9SdvAet7ujBZ
+	YyjVXI5CdUWoayakLPbnjInm6nVGqG9qd5w==
+X-Gm-Gg: AZFdTZfYEv+H3iEv7WIHoNNuYabbb90bZysRukqo2FwkzI99skSbmTow5rCIdEaog0o
+	KR1y+CA8NdwqCz7G0CgefAm6hZ0+hfc9gq6qgE+I4YVZQ9OqHBBtLwHiwoT54dui9UPeDaEcvck
+	jyrBbAUPXV0q6l9FYUOpq/nOo1cCkrc5EET8eUSG7asWDSRj0JI9hcCUnyPJozRDLazy7qvQjfn
+	8+CYwgHPa149YlO46KdCTaH0AOmlaL17kdJPanjlGxF2AoOpExG501l7czcXrmxXE3yfTHckmTj
+	uBQnYNq5F3W8RF8LWoM40ZWQjt272+lERby4ylcVR8ehQvlcgD09j/H101TuzyZs34k6dV8EKGF
+	vmxGTUB0ktgUWtvMqdTQVqAEPBdERjtXyjo7vlzFnAxp7LC7clpPg
+X-Received: by 2002:a05:6122:4fa2:b0:5f0:5058:ec76 with SMTP id
+ 71dfb90a1353d-5f1a17d00a5mr55571e0c.13.1797283947664; Mon, 14 Dec 2026
+ 13:32:27 -0800 (PST)
+MIME-Version: 1.0
+From: MULA TV <muhsinlabib.tv@gmail.com>
+Date: Tue, 15 Dec 2026 04:32:16 +0700
+X-Gm-Features: Aa3M54rZEe39RNPbqeKC0OgB1uvkhhfy3ND22CECI5T7k4sbCeqaxnGWDmYa-YA
+Message-ID: <CA+mPFPbqkYy_o+Wc8F1Dg5Nvd-c0Y8rVdbpVGrreeQUFGYFmfA@mail.gmail.com>
+Subject: LUPA AKAN ADA: TAKSONOMI FAKTOR, MOTIF, DAN EFEK PENOLAKAN METAFISIKA
+ DALAM PERADABAN MODERN
+To: labibmuhsin@gmail.com, ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="00000000000042daaf06629ec718"
+
+--00000000000042daaf06629ec718
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+LUPA AKAN ADA: TAKSONOMI FAKTOR, MOTIF, DAN EFEK PENOLAKAN METAFISIKA DALAM
+PERADABAN MODERN
+[Nama Penulis]
+[Afiliasi] =C2=B7 [Surel]
+Abstrak
+Artikel ini mengajukan diagnosis sistematis atas kesulitan dan penolakan
+terhadap metafisika=E2=80=94yakni penyelidikan tentang realitas sebagai rea=
+litas
+(eksistensi itu sendiri)=E2=80=94dalam peradaban modern. Dengan analisis ko=
+nseptual
+dan hermeneutik komparatif atas tradisi Thomistik, Sadrian, dan
+fenomenologi-eksistensial Heidegger, artikel ini membedakan tiga kategori
+penjelas: (1) tiga faktor kognitif-struktural yang membuat eksistensi sulit
+ditangkap (pesona keragaman, anggapan bahwa pengetahuan menyebabkan
+eksistensi, serta karakter diferensial bahasa dan logika); (2) satu motif
+kehendak yang kontingen (keengganan menerima konsekuensi otoritatif dari
+pengakuan atas Wujud yang Niscaya); dan (3) efek historis-kultural yang
+mengendap (reduksi ontologi menjadi kosmologi, pergeseran filsafat dari
+objek menjadi instrumen, pengajaran metafisika sebagai sejarah semata
+dengan terlewatnya mata rantai Mulla Sadra, serta reduksi makna eksistensi
+menjadi kuiditas). Artikel ini juga menyoroti simetri antara penolak dan
+pembela agama yang sama-sama berpijak pada premis bahwa yang tak
+terpikirkan berada di luar jangkauan akal. State of novelty artikel
+terletak pada pemisahan analitis faktor=E2=80=93motif=E2=80=93efek, perumus=
+an kekeliruan
+inferensi "tak terpikirkan, maka tak ada", dan pembacaan modernitas melalui
+pergeseran dari prinsipalitas wujud ke prinsipalitas kuiditas sebagai
+kerangka tafsir filosofis, bukan penjelasan kausal tunggal.
+Kata kunci: metafisika, ontologi, wujud, kuiditas, prinsipalitas wujud,
+saintisme, sekularisasi, lupa akan Ada, gap penelitian, kebaruan
+Abstract
+This article offers a systematic diagnosis of the difficulty and rejection
+of metaphysics=E2=80=94understood as inquiry into reality as reality (exist=
+ence
+itself)=E2=80=94in modern civilization. Through conceptual analysis and com=
+parative
+hermeneutics across the Thomistic, Sadrian, and Heideggerian traditions, it
+distinguishes three explanatory categories: (1) three cognitive-structural
+factors that make existence difficult to grasp (the fascination with
+multiplicity, the assumption that knowledge causes existence, and the
+differentiating character of language and logic); (2) one contingent
+volitional motive (reluctance to accept the authoritative consequences of
+acknowledging a Necessary Being); and (3) historical-cultural effects (the
+reduction of ontology to cosmology, the shift of philosophy from object to
+instrument, the teaching of metaphysics as mere history with the Sadrian
+link overlooked, and the reduction of existence to quiddity). It also
+examines the symmetry between critics and defenders of religion who share
+the premise that the unthinkable lies beyond reason. Its novelty lies in
+the factor=E2=80=93motive=E2=80=93effect taxonomy, the formulation of the i=
+nferential
+fallacy "unthinkable, therefore non-existent", and the application of the
+shift from the primacy of existence to the primacy of quiddity as an
+interpretive lens on modernity rather than a single causal claim.
+Keywords: metaphysics, ontology, existence, quiddity, primacy of existence,
+scientism, secularization, forgetting of Being, research gap, novelty
+1. Pendahuluan
+Metafisika, atau filsafat ontologi, secara klasik didefinisikan sebagai
+penyelidikan tentang "ada sebagai ada" (to on hei on), sebagaimana
+dirumuskan Aristoteles. Objeknya bukan realitas material sebagaimana
+dibatasi oleh ilmu-ilmu empiris, melainkan eksistensi itu sendiri, yang
+mendahului dan mendasari segala keragaman. Meskipun objek ini tidak
+tersusun secara komposit dan bersifat mendasar, ia sering dianggap paling
+sulit dipahami secara konseptual, bahkan dianggap tidak bermakna atau tidak
+ada.
+1.1 State of the Art dan Research Gap
+Kajian mengenai krisis, pergeseran, atau penolakan metafisika dalam tradisi
+filsafat dan studi modernitas telah berkembang melalui beberapa jalur
+utama. Heidegger (1962; 2000) mendiagnosis modernitas dan sejarah filsafat
+Barat sebagai Seinsvergessenheit ("lupa akan Ada") yang memperlakukan Ada
+seolah-olah entitas atau hal yang ada. Gilson (1952) menyingkap
+kecenderungan dominan dalam sejarah filsafat Barat yang lebih mengutamakan
+esensi daripada akt keberadaan (esse). Dalam kajian sekularisasi dan kritik
+terhadap modernitas, al-Attas (1978) dan Nasr (1989) mengaitkan krisis
+pengetahuan modern dengan terputusnya kerangka metafisis tradisional,
+sementara Taylor (2007) dan Gillespie (2008) menelusuri dinamika teologis,
+kultural, dan historis yang membentuk era sekuler dan modernitas. Di sisi
+lain, positivisme logis (Carnap, 1959) secara eksplisit menolak
+kebermaknaan kognitif proposisi metafisis, sementara ontologi analitik
+kontemporer (Quine, 1948; Lewis, 1986; Armstrong, 1997; Chalmers, Manley, &
+Wasserman, 2009) menghidupkan kembali diskursus ontologi namun umumnya
+berpusat pada pertanyaan "apa saja yang ada", komitmen teoretis, kategori,
+atau truthmakers.
+Meskipun literatur tersebut kaya dan signifikan, terdapat celah penelitian
+(research gap) yang belum tergarap secara terpadu:
+ * Pencampuran jenis penjelasan: Kajian tentang penolakan atau peminggiran
+metafisika sering mencampuradukkan hambatan kognitif-struktural yang
+dialami manusia secara umum, dorongan kehendak yang kontingen (seperti
+penghindaran konsekuensi otoritatif dari Wujud yang Niscaya), serta endapan
+historis, institusional, dan kurikuler dalam satu narasi yang tidak
+terpilah.
+ * Kurangnya artikulasi atas kekeliruan inferensial dan simetri premis:
+Belum banyak kajian yang merumuskan secara eksplisit lompatan inferensial
+dari "tidak dapat dikonsepkan atau dibatasi secara penuh" menjadi "tidak
+ada" ("tak terpikirkan, maka tak ada") sekaligus mengaitkannya dengan
+simetri sikap antara penolak realitas metafisis dan sebagian pembela agama
+yang sama-sama memisahkan Yang Mutlak dari jangkauan akal.
+ * Keterputusan pembacaan ontologis lintas-tradisi dan praktik pengajaran:
+Kajian perbandingan antara prinsipalitas wujud (ashalat al-wujud) dalam
+tradisi Sadrian (Rahman, 1975), pembedaan esensi dan esse dalam Thomisme,
+serta kritik lupa akan Ada dalam fenomenologi Heidegger jarang dihubungkan
+secara langsung dengan gejala pengajaran metafisika sebagai sejarah
+semata=E2=80=94termasuk terlewatnya mata rantai perkembangan ontologi pasca=
+-Ibnu
+Rusyd hingga Mulla Sadra.
+1.2 Pernyataan Kebaruan (Novelty Statement) dan Tujuan Artikel
+Artikel ini mengisi research gap tersebut dengan pernyataan kebaruan yang
+tegas: kebaruan artikel ini tidak terletak pada penciptaan konsep ontologis
+baru=E2=80=94karena pembedaan wujud dan mahiyah, esse dan esensi, ashalat a=
+l-wujud,
+serta Seinsvergessenheit sudah berakar kuat dalam literatur yang
+dirujuk=E2=80=94melainkan pada arsitektur taksonomi penjelas, perumusan kek=
+eliruan
+inferensial, dan penerapan kerangka prinsipalitas wujud vs. kuiditas
+sebagai lensa tafsir atas modernitas dan praktik keilmuan.
+Secara spesifik, artikel ini bergerak melalui tiga langkah: (1) menjelaskan
+makna "realitas sebagai realitas", ketepatan istilah teknis, serta alasan
+mengapa keberatan klasik Kant dan Hume tidak mengenai tesis tentang
+eksistensi sebagai akt; (2) menyusun taksonomi faktor, motif, dan efek
+untuk membedakan secara tertib penyebab struktural, dorongan kehendak, dan
+endapan peradaban; dan (3) menafsirkan arah peradaban modern melalui
+pergeseran dari prinsipalitas wujud ke prinsipalitas kuiditas sebagai
+kerangka tafsir filosofis, bukan penjelasan kausal tunggal.
+2. Metode
+Kajian ini bersifat filosofis-konseptual dengan dua pendekatan. Pertama,
+analisis konseptual untuk memperjelas pembedaan antara eksistensi dan
+kuiditas, ketepatan istilah teknis, serta kedudukan bahasa dan logika.
+Kedua, hermeneutik komparatif atas tiga tradisi=E2=80=94Thomisme (Aquinas),
+filsafat Islam pasca-Sadra (Rahman, 1975), dan fenomenologi-eksistensial
+Heidegger (1962; 2000)=E2=80=94dengan Kant (1998), Hume, positivisme logis =
+(Carnap,
+1959), serta ontologi analitik kontemporer (Quine, 1948; Lewis, 1986;
+Armstrong, 1997; Chalmers dkk., 2009) sebagai lawan bicara kritis dan
+pembanding. Sumber utama berupa teks-teks klasik dan karya sekunder
+kanonik. Klaim historis dalam artikel ini dirumuskan sebagai tafsir atas
+arah umum peradaban, bukan sebagai pembuktian kausal tunggal. Keterbatasan
+metodologis ini dibahas pada bagian diskusi.
+3. Realitas sebagai Realitas: Eksistensi dan Kuiditas
+3.1 Pembedaan dasar dan ketepatan istilah
+Tradisi filsafat Islam membedakan mahiyah (kuiditas, "apa-nya" sesuatu)
+dari wujud (adanya). Kuiditas menjawab pertanyaan "apa itu?"; ia memuat
+batas, definisi, dan identitas. Aquinas dalam De Ente et Essentia
+membedakan esensi dari esse (akt keberadaan) dan menegaskan bahwa ens bukan
+genus, sehingga tidak dapat didefinisikan lewat jenis dan pembeda. Mulla
+Sadra (lihat Rahman, 1975) melangkah lebih jauh dengan tesis prinsipalitas
+wujud: yang secara hakiki ada adalah wujud, sedangkan kuiditas merupakan
+abstraksi mental yang dibentuk ketika akal membaca batas-batas atau
+determinasi (ta'ayyun) dari perwujudan.
+Dalam artikel ini, istilah kuiditas dan esensi digunakan secara fungsional
+sepadan untuk merujuk pada aspek "apa" atau struktur definisional suatu
+hal, sedangkan istilah batas merujuk pada garis demarkasi konseptual atau
+ontologis yang membedakan satu hal dari yang lain. Pembedaan ini penting
+agar "kuiditas" tidak dicampuradukkan dengan "batas" itu sendiri: kuiditas
+adalah isi konseptual yang terbatasi, sementara eksistensi adalah akt yang
+mewujudkannya.
+Contoh sederhana: sebuah meja berwarna cokelat, persegi, berbahan kayu,
+berat, dan keras. Semua sifat itu menjawab "apa". Namun sebelum semua
+jawaban itu, meja itu ada. Keberadaan bukan salah satu sifatnya, melainkan
+akt yang memungkinkan sifat-sifat itu hadir dan dibicarakan. Keragaman
+sifat hadir dalam realitas, tetapi bukan realitas sebagai realitas.
+3.2 Keberatan Kant dan Hume
+Kant (1998) menyatakan bahwa "ada" bukan predikat riil, yaitu bukan sesuatu
+yang menambah isi pada konsep suatu hal. Keberatan ini sering dipakai untuk
+menolak bahwa eksistensi dapat menjadi objek penyelidikan tersendiri. Namun
+posisi yang dibela di sini tidak mengklaim bahwa eksistensi adalah tambahan
+"apa" pada sesuatu. Sebaliknya, eksistensi berada di luar kategori "apa"
+sama sekali; ia adalah akt yang mendasari setiap "apa". Dengan demikian,
+keberatan Kant, yang tepat bila ditujukan pada eksistensi sebagai predikat
+konseptual, tidak mengenai tesis tentang eksistensi sebagai akt.
+3.3 Makna "sederhana"
+Pernyataan bahwa realitas sebagai realitas "sederhana" dan "tak bercabang"
+tidak berarti eksistensi mudah ditangkap oleh konsep atau memiliki isi yang
+dapat diuraikan. Maknanya adalah bahwa eksistensi tidak tersusun dari
+bagian-bagian atau komposisi (non-komposit / basith) dan tidak terkurung
+dalam batas kuiditas. Kesederhanaan di sini adalah ketiadaan komposisi dan
+ketiadaan batas, bukan kekayaan atribut. Pernyataan ini sendiri adalah
+bahasa yang bekerja secara negatif dan menunjuk, sebagaimana dibahas pada
+bagian 4.3.
+4. Tiga Faktor Kesulitan
+Istilah faktor dipakai untuk hambatan kognitif-struktural yang berlaku
+secara umum pada manusia, termasuk mereka yang tulus mencari kebenaran.
+4.1 Pesona keragaman
+Manusia terpikat oleh yang tampak, terdengar, tercium, berdimensi,
+berbatas, dan berwarna-warni. Keragaman fenomenal ini menyita perhatian
+sehingga kesadaran awal tentang eksistensi terabaikan, dan yang beragam
+diambil sebagai realitas itu sendiri. Ibarat gelombang yang begitu memukau
+hingga orang lupa bahwa semuanya adalah samudra. Kecenderungan ini sejajar
+dengan apa yang Heidegger (1962) sebut sebagai kecenderungan memperlakukan
+Ada sebagai salah satu hal yang ada.
+4.2 Pengetahuan dianggap sebagai penyebab eksistensi
+Faktor kedua adalah pencampuran epistemologi (bagaimana kita tahu) dengan
+ontologi (apa yang ada). Persepsi dijadikan titik tolak: yang dipersepsi
+ditingkatkan menjadi yang terindra, lalu harus teruji, terukur, dan
+terbuktikan. Realitas seolah baru sah setelah melewati proses pengetahuan
+manusia. Padahal pengetahuan adalah jalan menuju realitas, bukan sebabnya.
+Sesuatu tidak mulai ada karena diketahui; ia diketahui karena sudah ada.
+Kritik ini tidak ditujukan kepada sains. Sains adalah metode yang berharga
+untuk mempelajari aspek tertentu dari yang ada. Yang dikritik ialah
+saintisme, yakni klaim filosofis=E2=80=94bukan klaim saintifik=E2=80=94bahw=
+a hanya yang
+terukur dan teruji yang nyata. Klaim itu sendiri tidak dapat diuji oleh
+metode sains; ia adalah posisi metafisis yang menyamar sebagai netralitas.
+4.3 Bahasa dan logika
+Bahasa dan logika bekerja melalui pembedaan, pengategorian, dan pembentukan
+keragaman konseptual. Logika mengolah realitas menjadi citra mental, dan
+bahasa menandai tiap citra dengan kata; setiap kata menunjuk sesuatu yang
+telah dibedakan, dibatasi, dan diberi identitas. Dengan demikian, keduanya
+membawa pemikiran ke dunia keragaman konseptual.
+Di sini muncul ketegangan: metafisika hendak membahas yang mendahului
+seluruh keragaman, tetapi hanya memiliki sarana yang bekerja lewat
+keragaman. Hal ini bukan kontradiksi diri asalkan status bahasa dan logika
+dalam wacana metafisis dipahami dengan tepat. Keduanya tidak dipakai untuk
+mendefinisikan eksistensi, yang mustahil karena definisi memberi batas.
+Keduanya dipakai secara negatif dan sebagai penunjuk: menyingkirkan
+anggapan bahwa eksistensi adalah salah satu dari yang beragam, lalu
+mengarahkan perhatian kepada yang selalu sudah hadir. Seperti jari yang
+menunjuk bulan, ia berguna sejauh orang melihat ke arah yang ditunjuk,
+bukan pada jarinya. Cara kerja ini sejalan dengan tradisi teologi negatif
+dan penggunaan tanbih (peringatan) dalam tradisi hikmah.
+5. Dari Kesulitan ke Keputusasaan
+Kesulitan di atas tidak berhenti pada ketidakpahaman. Banyak orang memaksa
+diri memahami sesuatu yang bukan objek pemahaman konseptual, yaitu yang tak
+dapat dibatasi, dikonsepkan, atau dijawab dengan "apa". Ketika pemahaman
+konseptual yang dikejar terus gagal, muncul keputusasaan epistemik. Dari
+sini diambil salah satu dari tiga jalan: menganggapnya tidak ada, menolak
+keberadaannya, atau mengaku tidak tahu dan tidak peduli (agnostisisme).
+Padahal kegagalan itu bukan bukti ketiadaan objek, melainkan
+ketidaksesuaian alat konseptual dengan yang dituju. Dimensi psikologis ini,
+menurut penelusuran penulis, jarang dieksplisitkan dalam literatur,
+meskipun tradisi apofatik banyak membahas ketakterpahaman.
+6. Motif di Balik Penolakan
+Istilah motif dibedakan dari faktor. Faktor menjelaskan mengapa orang sulit
+menangkap eksistensi secara konseptual dan berlaku umum. Motif menjelaskan
+mengapa sebagian orang secara sadar maupun setengah sadar enggan
+menerimanya; ia adalah dorongan kehendak yang kontingen=E2=80=94dapat hadir=
+ atau
+tidak pada seseorang.
+Penulis mengajukan dugaan bahwa terdapat motif eksistensial-otoritatif yang
+cukup sering muncul dalam penolakan terhadap metafisika ontologis:
+keengganan tunduk pada tatanan atau otoritas yang melampaui otonomi
+kehendak subjek. Alur konseptualnya dapat dirangkai secara bertahap.
+Penyelidikan tentang eksistensi, bila ditempuh sampai ke akarnya, menuntun
+pada Wujud yang Niscaya. Bagi sebagian orang, implikasi eksistensial dari
+pengakuan atas Wujud yang Niscaya terasa mengikat atau bersinggungan dengan
+otoritas keagamaan dan moral yang menuntut kepatuhan. Menolak metafisika
+menjadi cara paling hulu untuk menjauh dari implikasi otoritatif tersebut,
+baik dalam bentuk otoritas institusional maupun keengganan terikat pada apa
+pun di luar kehendak diri.
+Namun pembedaan analitis tetap perlu dijaga: tidak setiap penolak
+metafisika didorong oleh keengganan terhadap otoritas, dan tidak setiap
+penolakan terhadap Wujud yang Niscaya lahir dari motif kehendak. Sebagian
+penolakan justru berakar pada komitmen epistemologis atau metodologis
+tertentu=E2=80=94misalnya pembatasan ketat pada kriteria empiris, logis-lin=
+guistik,
+atau koherensi tertentu=E2=80=94yang harus dibedakan dari motif
+eksistensial-otoritatif. Klaim bahwa motif penghindaran otoritas "cukup
+sering muncul" merupakan dugaan berbasis pengamatan, bukan hasil survei.
+Lebih jauh, penjelasan motivasional tidak membuktikan benar atau salahnya
+metafisika. Menunjuk motif seseorang tidak menggugurkan argumennya (genetic
+fallacy); uraian ini hanya membantu menjelaskan mengapa penolakan bertahan,
+sedangkan pembuktian metafisika terletak pada argumen, bukan pada
+penelusuran motif.
+7. Fondasi Peradaban Modern
+7.1 Arus sejarah dan ketegangan otoritas
+Pandangan yang menyingkirkan metafisika ontologis bukan sekadar
+kecenderungan individual yang terpisah. Dalam peradaban modern,
+kecenderungan ini berkelindan dengan pergeseran historis sejak Renaisans,
+mengeras pada Pencerahan dan positivisme, serta beririsan dengan revolusi
+ilmiah, konflik keagamaan, dan pergeseran otoritas epistemik maupun
+politik. Proses ini tentu tidak seragam: metafisika skolastik tetap hidup
+lama sesudah Renaisans, dan banyak tokoh awal modern tetap religius. Kajian
+historis menunjukkan hubungan yang kompleks antara teologi, otoritas, dan
+lahirnya modernitas (Gillespie, 2008; Taylor, 2007), sehingga tafsir di
+sini tidak dimaksudkan sebagai penjelasan kausal tunggal.
+Salah satu jalur historis-kultural yang memperparah situasi ini ialah
+ketegangan dan trauma akibat dominasi institusi keagamaan yang kerap
+membawa-bawa nama Tuhan untuk melegitimasi kekuasaan, yang akarnya sudah
+terasa sejak dinamika skolastik dan konflik keagamaan. Sasaran penolakan
+pada mulanya sering kali bukan metafisika sebagai disiplin murni, melainkan
+klaim otoritas dan doktrin keagamaan. Namun ketika konsep tentang Yang
+Mutlak atau Wujud yang Niscaya ditarik ke dalam pusaran penolakan terhadap
+otoritas tersebut, penolakan terhadap otoritas melebar menjadi penolakan
+atau pengabaian terhadap objek metafisis itu sendiri.
+7.2 Kekeliruan inferensi: "tak terpikirkan, maka tak ada"
+Pada titik ini kerap terjadi kekeliruan inferensi: yang semula berarti
+"tidak dapat dikonsepkan atau dibatasi secara penuh oleh pikiran"
+diperlakukan seolah berarti "tidak ada". Karena tidak dapat dikonsepkan,
+apalagi dibuktikan secara empiris, maka dianggap tidak ada. Padahal
+ketakterkonsepan justru merupakan konsekuensi dari ketakterbatasan atau
+sifat non-komposit suatu realitas, bukan bukti ketiadaan. Konsep selalu
+membatasi; maka yang melampaui batas konsep tidak otomatis menjadi nihil.
+Kekeliruan ini dapat dirumuskan: dari premis "X tidak dapat dikonsepkan"
+ditarik kesimpulan "X tidak ada", padahal premis itu hanya menunjukkan
+bahwa X bukan objek konsep yang utuh, bukan bahwa X bukan realitas.
+7.3 Simetri premis: iman tanpa rasionalitas
+Premis bahwa "yang tak terpikirkan tidak dapat dijangkau akal" tidak hanya
+dipegang para penolaknya. Sebagian kalangan agamawan sendiri menerima
+premis yang sama. Akibatnya, keyakinan yang semula bertumpu pada pemahaman
+rasional digeser menjadi apa yang kerap dipahami sebagai faith semata=E2=80=
+=94yakni
+sikap kehendak atau emosi yang dipisahkan dari pertimbangan rasional. Hal
+ini kontras dengan tradisi yang memandang iman selaras dengan pencarian dan
+penyingkapan rasional, seperti fides quaerens intellectum pada Anselmus,
+atau tashdiq dan ma'rifah dalam tradisi kalam dan hikmah. Pergeseran ke
+iman yang terpisah dari rasionalitas tampak, dengan nuansa yang
+berbeda-beda, pada kecenderungan tertentu dalam sola fide Luther yang
+kritis terhadap filsafat, pada Kierkegaard, dan pada Kant yang membatasi
+pengetahuan "untuk memberi ruang bagi iman" (Kant, 1998). Di sisi lain,
+tradisi Thomistik dan Sadrian tetap mempertahankan jalur rasional menuju
+Wujud Niscaya.
+Simetri inilah yang mencolok: pihak yang bersengketa bertemu pada premis
+yang sama, bahwa akal tidak memiliki pijakan yang memadai atas Yang Mutlak.
+Yang satu menyimpulkan bahwa karena itu Ia tidak ada; yang lain
+menyimpulkan bahwa karena itu Ia hanya dapat diimani tanpa akal. Keduanya
+menutup pintu dialog rasional mengenai eksistensi.
+7.4 Dari prinsipalitas wujud ke prinsipalitas kuiditas
+Dalam pergeseran ini, bukan hanya posisi metafisika yang berubah; makna
+eksistensi pun ikut menyempit. Kata "eksistensi" tetap dipakai, tetapi
+sering disamakan dengan kuiditas atau esensi: sesuatu dianggap ada sejauh
+memiliki isi konseptual, sifat yang teridentifikasi, atau kriteria yang
+dapat diukur dan diverifikasi. Dalam terminologi tradisi Sadrian, inilah
+pergeseran dari ashalat al-wujud ke ashalat al-mahiyah. Heidegger (1962;
+2000) mengidentifikasi gejala serupa sebagai "lupa akan Ada"; Gilson (1952)
+menunjukkan kecenderungan serupa dalam sejarah filsafat Barat. Keselarasan
+sorotan dari berbagai tradisi ini menunjukkan bahwa persoalan tersebut
+bukan sekadar isu satu aliran, melainkan pergeseran mendalam menuju budaya
+"apa"=E2=80=94yang kaya akan klasifikasi dan fungsi, tetapi kehilangan kepe=
+kaan
+terhadap pertanyaan "ada".
+8. Efek: Filsafat tanpa Metafisika
+Istilah efek dipakai untuk akibat-akibat yang mengendap dalam praktik
+intelektual dan institusional sebagai kelanjutan dari faktor dan motif di
+atas.
+8.1 Ontologi direduksi menjadi kosmologi
+Kata "ontologi" masih dipakai, tetapi isinya berubah. Kosmologi di sini
+bukan sekadar astronomi atau kosmologi fisik, melainkan telaah tentang
+tatanan dan isi dunia yang beragam: apa saja yang ada, jenis-jenisnya,
+kategorinya, dan susunannya. Yang dibahas adalah komposisi dan kategori isi
+dunia, bukan akt atau dasar yang membuatnya ada. Rumusan Quine (1948) bahwa
+pertanyaan ontologis adalah pertanyaan "apa yang ada" yang dijawab lewat
+komitmen teori menjadi ilustrasi jelas dari pergeseran ke arah
+inventarisasi entitas dan kategori.
+8.2 Filsafat dari objek menjadi instrumen
+Semula filsafat dikenali dari apa yang ditelaahnya, yaitu realitas. Kini ia
+sering dikenali dari cara berpikir atau prosedur analisisnya: logis,
+sistematis, dan runtut. Asalkan sebuah pemikiran memenuhi syarat prosedural
+itu, apa pun objeknya, ia disebut filsafat. Filsafat pun bergeser menjadi
+sistem, metode, atau analisis bahasa, bukan lagi penyelidikan langsung atas
+kenyataan. Pergeseran ini sejajar dengan faktor kedua: keduanya memindahkan
+pusat perhatian dari yang ada ke cara kita mengakses atau memprosesnya.
+8.3 Metafisika diposisikan di luar rasionalitas
+Metafisika kemudian disejajarkan dengan pandangan yang dianggap irasional
+atau tidak ilmiah, seperti folklor, dongeng, dan mitos. Secara historis,
+positivisme logis secara terbuka menyatakan proposisi metafisika tidak
+bermakna kognitif (Carnap, 1959). Dalam penggunaan populer, "metafisika"
+juga sering diasosiasikan dengan hal gaib atau paranormal, sehingga
+maknanya sebagai penyelidikan tentang ada makin kabur.
+8.4 Pengucilan bukan netral
+Pengucilan ini sendiri bukan temuan netral. Menyatakan bahwa realitas
+hanyalah yang terukur, teruji, atau terurai dalam kategori tertentu adalah
+klaim tentang hakikat realitas=E2=80=94sehingga ia sendiri merupakan posisi
+metafisis. Metafisika tidak benar-benar lenyap, melainkan terselip ke dalam
+asumsi dasar yang tidak lagi diperiksa secara kritis.
+8.5 Metafisika sebagai sejarah: kurikulum dan kasus Mulla Sadra
+Salah satu dampak yang terasa dalam praktik akademik ada pada pengajaran
+filsafat. Di banyak program studi filsafat, termasuk di perguruan tinggi
+Islam, metafisika kerap diajarkan sebagai sejarah pemikiran, bukan sebagai
+penyelidikan yang masih hidup. Mahasiswa mempelajari biografi, karya, dan
+periodisasi tokoh: Socrates, Plato, Aristoteles, dan Plotinus; dalam
+tradisi Islam, penerjemahan pada masa al-Kindi, lalu al-Farabi, Ibnu Sina,
+dan sering dihentikan pada Ibnu Rusyd. Yang jarang digali secara mendalam
+ialah persoalan eksistensi itu sendiri: apa itu wujud, bagaimana
+hubungannya dengan kuiditas, dan bagaimana argumen-argumen tersebut dapat
+diuji dan dikembangkan hari ini. Pengamatan ini bersifat indikatif
+berdasarkan pengalaman pengajaran dan pembacaan kurikulum, bukan hasil
+survei statistik menyeluruh.
+Sejarah filsafat tentu memiliki nilai penting. Persoalannya muncul ketika
+sejarah menggantikan penyelidikan: filsafat dipelajari sebagai galeri
+pemikiran masa lalu, sehingga metafisika tampak sebagai sesuatu yang telah
+selesai. Hal ini mempertegas pergeseran dari objek ke instrumen pada bagian
+8.2: filsafat dinilai dari kemampuan mendeskripsikan atau menganalisis
+wacana, bukan dari pergulatan dengan persoalan realitas.
+Kasus Mulla Sadra memperlihatkan bagaimana pola ini bekerja. Narasi yang
+lazim diajarkan sering menempatkan puncak atau akhir filsafat Islam pada
+Ibnu Rusyd, seolah tradisi itu berhenti setelahnya. Padahal tradisi hikmah
+terus berkembang melalui Suhrawardi, Ibnu Arabi, Mir Damad, dan memuncak
+pada Mulla Sadra, yang merumuskan prinsipalitas wujud (Rahman, 1975).
+Ketika pemikiran Sadra semakin banyak dikaji dalam literatur filsafat Islam
+modern=E2=80=94antara lain melalui karya Allamah Thabathaba'i seperti Biday=
+at
+al-Hikmah dan Nihayat al-Hikmah serta meningkatnya perhatian akademik
+terhadap tradisi intelektual Iran pasca-1979=E2=80=94banyak pengamat terkej=
+ut
+mendapati kematangan perdebatan ontologi pada fase yang selama ini kurang
+mendapat porsi dalam kurikulum standar. Gejala keterkejutan itu sendiri
+mengindikasikan bahwa pendekatan yang terlalu terpaku pada periodisasi
+sejarah tanpa menggarap tema wujud dapat membuat mata rantai penting dalam
+perkembangan ontologi luput dari perhatian.
+9. Diskusi
+9.1 Posisi terhadap literatur dan state of novelty
+Literatur yang ada telah memberikan sumbangan besar dalam memetakan krisis
+ontologi dan modernitas: Gilson (1952) menyingkap kecenderungan filsafat
+Barat mengutamakan esensi; Heidegger (1962; 2000) mendiagnosis lupa akan
+Ada secara historis; al-Attas (1978) dan Nasr (1989) mengkritik
+sekularisasi ilmu melalui kerangka metafisika tradisional; Taylor (2007)
+dan Gillespie (2008) menelaah kompleksitas teologis-historis modernitas;
+Carnap (1959) merumuskan penolakan positivisme logis; sementara Quine
+(1948), Lewis (1986), Armstrong (1997), dan Chalmers dkk. (2009) mewakili
+kebangkitan ontologi analitik.
+State of novelty artikel ini terletak pada sintesis kritis dan empat
+kontribusi konseptual berikut:
+ * Taksonomi faktor=E2=80=93motif=E2=80=93efek yang memisahkan hambatan kog=
+nitif-struktural
+(faktor), dorongan kehendak yang kontingen (motif), dan endapan
+institusional-kurikuler (efek), sehingga penjelasan motivasional tidak
+jatuh menjadi genetic fallacy.
+ * Penambahan lapisan kognitif-struktural (tiga faktor) di samping
+diagnosis historis Heidegger dan kritik sekularisasi.
+ * Perumusan kekeliruan inferensi "tak terpikirkan, maka tak ada" serta
+simetri premis antara penolak dan pembela agama beserta lintasan
+keputusasaan epistemik.
+ * Penerapan pergeseran dari prinsipalitas wujud ke prinsipalitas kuiditas
+sebagai lensa membaca arah peradaban modern dan praktik pengajaran filsafat
+yang memperlakukan metafisika sekadar sebagai sejarah.
+9.2 Keberatan dan jawaban
+Keberatan 1: Tesis ini bergantung pada pengandaian metafisika yang
+dipersoalkan. Benar bahwa pembelaan tuntas atas prinsipalitas wujud
+memerlukan argumen tersendiri yang berada di luar cakupan artikel ini.
+Artikel ini membatasi diri pada diagnosis atas kesulitan dan penolakan,
+bukan pada pembuktian metafisika. Validitas tesis ontologisnya bertumpu
+pada argumen metafisika tersendiri, bukan pada penelusuran faktor, motif,
+atau efek.
+Keberatan 2: Klaim tentang ontologi kontemporer terlalu menggeneralisasi.
+Karya Armstrong (1997), Lewis (1986), dan kumpulan studi dalam Chalmers,
+Manley, dan Wasserman (2009) menunjukkan bahwa diskusi metafisika dan
+ontologi memang hidup kembali dalam tradisi analitik. Namun terdapat
+perbedaan fokus yang mendasar: metafisika analitik kontemporer umumnya
+memusatkan perhatian pada ontologi kategori, modalitas, atau truthmakers
+(menjawab "apa saja yang ada" dan syarat kebenarannya), sedangkan kritik
+artikel ini menyasar dimensi eksistensial-ontologis dari akt keberadaan itu
+sendiri ("ada sebagai ada"). Perbedaan titik tumpu ini membuat argumen
+artikel tetap relevan sebagai kritik perspektif, meskipun tentu perlu diuji
+lebih lanjut dalam dialog yang lebih rinci dengan metafisika analitik.
+Keberatan 3: Klaim tentang motif dan komitmen epistemologis belum teruji
+secara empiris. Klaim bahwa motif penghindaran otoritas cukup sering muncul
+merupakan dugaan berbasis pengamatan, dan harus dibedakan dari komitmen
+epistemologis murni. Penelitian lanjutan di bidang psikologi agama,
+sosiologi pengetahuan, atau studi sejarah intelektual dapat menguji atau
+mengoreksi proporsi motif-motif ini. Kerangka faktor-motif tetap berguna
+secara analitis meskipun klaim frekuensinya bersifat tentatif.
+Keberatan 4: Tafsir sejarah terlalu sederhana. Hubungan antara agama,
+sains, otoritas, dan modernitas bersifat kompleks dan berlapis. Artikel ini
+merumuskan trauma atau ketegangan akibat otoritas keagamaan sebagai salah
+satu jalur historis-kultural yang beririsan dengan faktor lain, bukan
+sebagai penjelasan tunggal yang meniadakan kompleksitas sejarah.
+9.3 Implikasi
+Implikasinya tidak hanya bersifat teoretis. Ketika eksistensi disempitkan
+menjadi yang terukur, terklasifikasi, atau berguna secara fungsional,
+manusia cenderung menilai segala sesuatu=E2=80=94termasuk dirinya
+sendiri=E2=80=94berdasarkan fungsi, atribut, dan kegunaannya. Kesadaran ont=
+ologis
+mengembalikan perhatian pada kenyataan yang lebih mendasar: bahwa sesuatu
+ada mendahului dan melampaui seluruh penjelasan tentang "apa" ia. Bagi
+pendidikan filsafat dan studi agama, implikasi ini mendorong peninjauan
+ulang kurikulum agar pembedaan eksistensi dan kuiditas tidak sekadar
+menjadi catatan sejarah, serta mengkaji kembali premis yang memisahkan akal
+dan iman secara kaku.
+10. Kesimpulan
+Kesulitan memahami metafisika tidak terletak pada kerumitan objeknya.
+Realitas sebagai realitas justru bersifat mendasar dan non-komposit,
+sehingga tidak dapat ditangkap oleh batas-batas konsep. Kesulitannya
+berakar pada tiga faktor kognitif-struktural: pesona keragaman, pencampuran
+pengetahuan dengan penyebab eksistensi, dan karakter diferensial bahasa
+serta logika. Pada sebagian orang, hambatan ini beririsan dengan motif
+kehendak yang kontingen=E2=80=94seperti keengganan menerima konsekuensi oto=
+ritatif
+dari pengakuan atas Wujud yang Niscaya=E2=80=94di samping komitmen epistemo=
+logis
+yang berbeda. Dalam konteks peradaban modern, dinamika ini berkelindan
+dengan ketegangan akibat otoritas keagamaan, kekeliruan inferensi "tak
+terpikirkan, maka tak ada", serta simetri premis antara pihak yang menolak
+dan pihak yang membela agama. Akibatnya, mengendaplah berbagai efek:
+ontologi menyempit menjadi kosmologi, filsafat bergeser menjadi instrumen
+atau prosedur, metafisika kerap dipandang di luar rasionalitas atau sekadar
+menjadi arsip sejarah, dan makna eksistensi tereduksi menjadi kuiditas.
+Kajian lanjutan dapat memperdalam pengujian historiografis atas transisi
+modernitas, menelaah motif dan komitmen epistemologis secara lebih terukur,
+meninjau kurikulum filsafat secara sistematis, serta memperluas dialog
+kritis antara ontologi eksistensial dan metafisika analitik kontemporer.
+Daftar Pustaka
+Al-Attas, S. M. N. (1978). Islam and secularism. ABIM.
+Aquinas, T. De ente et essentia [On being and essence].
+Armstrong, D. M. (1997). A world of states of affairs. Cambridge University
+Press.
+Carnap, R. (1959). The elimination of metaphysics through logical analysis
+of language. Dalam A. J. Ayer (Ed.), Logical positivism (hlm. 60=E2=80=9381=
+). Free
+Press. (Karya asli diterbitkan 1932)
+Chalmers, D. J., Manley, D., & Wasserman, R. (Eds.). (2009). Metaphysics:
+New essays on the foundations of ontology. Oxford University Press.
+Gillespie, M. A. (2008). The theological origins of modernity. University
+of Chicago Press.
+Gilson, E. (1952). Being and some philosophers (2nd ed.). Pontifical
+Institute of Mediaeval Studies.
+Heidegger, M. (1962). Being and time (J. Macquarrie & E. Robinson, Trans.).
+Harper & Row. (Karya asli diterbitkan 1927)
+Heidegger, M. (2000). Introduction to metaphysics (G. Fried & R. Polt,
+Trans.). Yale University Press.
+Kant, I. (1998). Critique of pure reason (P. Guyer & A. W. Wood, Trans.).
+Cambridge University Press. (Karya asli diterbitkan 1781/1787)
+Lewis, D. (1986). On the plurality of worlds. Blackwell.
+Nasr, S. H. (1989). Knowledge and the sacred. State University of New York
+Press.
+Quine, W. V. O. (1948). On what there is. The Review of Metaphysics, 2(5),
+21=E2=80=9338.
+Rahman, F. (1975). The philosophy of Mulla Sadra. State University of New
+York Press.
+Taylor, C. (2007). A secular age. Belknap Press of Harvard University Press=
+.
+
+--00000000000042daaf06629ec718
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><br><div dir=3D"auto"><br></div><div dir=3D"auto">LUPA AK=
+AN ADA: TAKSONOMI FAKTOR, MOTIF, DAN EFEK PENOLAKAN METAFISIKA DALAM PERADA=
+BAN MODERN</div><div dir=3D"auto">[Nama Penulis]</div><div dir=3D"auto">[Af=
+iliasi] =C2=B7 [Surel]</div><div dir=3D"auto">Abstrak</div><div dir=3D"auto=
+">Artikel ini mengajukan diagnosis sistematis atas kesulitan dan penolakan =
+terhadap metafisika=E2=80=94yakni penyelidikan tentang realitas sebagai rea=
+litas (eksistensi itu sendiri)=E2=80=94dalam peradaban modern. Dengan anali=
+sis konseptual dan hermeneutik komparatif atas tradisi Thomistik, Sadrian, =
+dan fenomenologi-eksistensial Heidegger, artikel ini membedakan tiga katego=
+ri penjelas: (1) tiga faktor kognitif-struktural yang membuat eksistensi su=
+lit ditangkap (pesona keragaman, anggapan bahwa pengetahuan menyebabkan eks=
+istensi, serta karakter diferensial bahasa dan logika); (2) satu motif kehe=
+ndak yang kontingen (keengganan menerima konsekuensi otoritatif dari pengak=
+uan atas Wujud yang Niscaya); dan (3) efek historis-kultural yang mengendap=
+ (reduksi ontologi menjadi kosmologi, pergeseran filsafat dari objek menjad=
+i instrumen, pengajaran metafisika sebagai sejarah semata dengan terlewatny=
+a mata rantai Mulla Sadra, serta reduksi makna eksistensi menjadi kuiditas)=
+. Artikel ini juga menyoroti simetri antara penolak dan pembela agama yang =
+sama-sama berpijak pada premis bahwa yang tak terpikirkan berada di luar ja=
+ngkauan akal. State of novelty artikel terletak pada pemisahan analitis fak=
+tor=E2=80=93motif=E2=80=93efek, perumusan kekeliruan inferensi &quot;tak te=
+rpikirkan, maka tak ada&quot;, dan pembacaan modernitas melalui pergeseran =
+dari prinsipalitas wujud ke prinsipalitas kuiditas sebagai kerangka tafsir =
+filosofis, bukan penjelasan kausal tunggal.</div><div dir=3D"auto">Kata kun=
+ci: metafisika, ontologi, wujud, kuiditas, prinsipalitas wujud, saintisme, =
+sekularisasi, lupa akan Ada, gap penelitian, kebaruan</div><div dir=3D"auto=
+">Abstract</div><div dir=3D"auto">This article offers a systematic diagnosi=
+s of the difficulty and rejection of metaphysics=E2=80=94understood as inqu=
+iry into reality as reality (existence itself)=E2=80=94in modern civilizati=
+on. Through conceptual analysis and comparative hermeneutics across the Tho=
+mistic, Sadrian, and Heideggerian traditions, it distinguishes three explan=
+atory categories: (1) three cognitive-structural factors that make existenc=
+e difficult to grasp (the fascination with multiplicity, the assumption tha=
+t knowledge causes existence, and the differentiating character of language=
+ and logic); (2) one contingent volitional motive (reluctance to accept the=
+ authoritative consequences of acknowledging a Necessary Being); and (3) hi=
+storical-cultural effects (the reduction of ontology to cosmology, the shif=
+t of philosophy from object to instrument, the teaching of metaphysics as m=
+ere history with the Sadrian link overlooked, and the reduction of existenc=
+e to quiddity). It also examines the symmetry between critics and defenders=
+ of religion who share the premise that the unthinkable lies beyond reason.=
+ Its novelty lies in the factor=E2=80=93motive=E2=80=93effect taxonomy, the=
+ formulation of the inferential fallacy &quot;unthinkable, therefore non-ex=
+istent&quot;, and the application of the shift from the primacy of existenc=
+e to the primacy of quiddity as an interpretive lens on modernity rather th=
+an a single causal claim.</div><div dir=3D"auto">Keywords: metaphysics, ont=
+ology, existence, quiddity, primacy of existence, scientism, secularization=
+, forgetting of Being, research gap, novelty</div><div dir=3D"auto">1. Pend=
+ahuluan</div><div dir=3D"auto">Metafisika, atau filsafat ontologi, secara k=
+lasik didefinisikan sebagai penyelidikan tentang &quot;ada sebagai ada&quot=
+; (to on hei on), sebagaimana dirumuskan Aristoteles. Objeknya bukan realit=
+as material sebagaimana dibatasi oleh ilmu-ilmu empiris, melainkan eksisten=
+si itu sendiri, yang mendahului dan mendasari segala keragaman. Meskipun ob=
+jek ini tidak tersusun secara komposit dan bersifat mendasar, ia sering dia=
+nggap paling sulit dipahami secara konseptual, bahkan dianggap tidak bermak=
+na atau tidak ada.</div><div dir=3D"auto">1.1 State of the Art dan Research=
+ Gap</div><div dir=3D"auto">Kajian mengenai krisis, pergeseran, atau penola=
+kan metafisika dalam tradisi filsafat dan studi modernitas telah berkembang=
+ melalui beberapa jalur utama. Heidegger (1962; 2000) mendiagnosis modernit=
+as dan sejarah filsafat Barat sebagai Seinsvergessenheit (&quot;lupa akan A=
+da&quot;) yang memperlakukan Ada seolah-olah entitas atau hal yang ada. Gil=
+son (1952) menyingkap kecenderungan dominan dalam sejarah filsafat Barat ya=
+ng lebih mengutamakan esensi daripada akt keberadaan (esse). Dalam kajian s=
+ekularisasi dan kritik terhadap modernitas, al-Attas (1978) dan Nasr (1989)=
+ mengaitkan krisis pengetahuan modern dengan terputusnya kerangka metafisis=
+ tradisional, sementara Taylor (2007) dan Gillespie (2008) menelusuri dinam=
+ika teologis, kultural, dan historis yang membentuk era sekuler dan moderni=
+tas. Di sisi lain, positivisme logis (Carnap, 1959) secara eksplisit menola=
+k kebermaknaan kognitif proposisi metafisis, sementara ontologi analitik ko=
+ntemporer (Quine, 1948; Lewis, 1986; Armstrong, 1997; Chalmers, Manley, &am=
+p; Wasserman, 2009) menghidupkan kembali diskursus ontologi namun umumnya b=
+erpusat pada pertanyaan &quot;apa saja yang ada&quot;, komitmen teoretis, k=
+ategori, atau truthmakers.</div><div dir=3D"auto">Meskipun literatur terseb=
+ut kaya dan signifikan, terdapat celah penelitian (research gap) yang belum=
+ tergarap secara terpadu:</div><div dir=3D"auto">=C2=A0* Pencampuran jenis =
+penjelasan: Kajian tentang penolakan atau peminggiran metafisika sering men=
+campuradukkan hambatan kognitif-struktural yang dialami manusia secara umum=
+, dorongan kehendak yang kontingen (seperti penghindaran konsekuensi otorit=
+atif dari Wujud yang Niscaya), serta endapan historis, institusional, dan k=
+urikuler dalam satu narasi yang tidak terpilah.</div><div dir=3D"auto">=C2=
+=A0* Kurangnya artikulasi atas kekeliruan inferensial dan simetri premis: B=
+elum banyak kajian yang merumuskan secara eksplisit lompatan inferensial da=
+ri &quot;tidak dapat dikonsepkan atau dibatasi secara penuh&quot; menjadi &=
+quot;tidak ada&quot; (&quot;tak terpikirkan, maka tak ada&quot;) sekaligus =
+mengaitkannya dengan simetri sikap antara penolak realitas metafisis dan se=
+bagian pembela agama yang sama-sama memisahkan Yang Mutlak dari jangkauan a=
+kal.</div><div dir=3D"auto">=C2=A0* Keterputusan pembacaan ontologis lintas=
+-tradisi dan praktik pengajaran: Kajian perbandingan antara prinsipalitas w=
+ujud (ashalat al-wujud) dalam tradisi Sadrian (Rahman, 1975), pembedaan ese=
+nsi dan esse dalam Thomisme, serta kritik lupa akan Ada dalam fenomenologi =
+Heidegger jarang dihubungkan secara langsung dengan gejala pengajaran metaf=
+isika sebagai sejarah semata=E2=80=94termasuk terlewatnya mata rantai perke=
+mbangan ontologi pasca-Ibnu Rusyd hingga Mulla Sadra.</div><div dir=3D"auto=
+">1.2 Pernyataan Kebaruan (Novelty Statement) dan Tujuan Artikel</div><div =
+dir=3D"auto">Artikel ini mengisi research gap tersebut dengan pernyataan ke=
+baruan yang tegas: kebaruan artikel ini tidak terletak pada penciptaan kons=
+ep ontologis baru=E2=80=94karena pembedaan wujud dan mahiyah, esse dan esen=
+si, ashalat al-wujud, serta Seinsvergessenheit sudah berakar kuat dalam lit=
+eratur yang dirujuk=E2=80=94melainkan pada arsitektur taksonomi penjelas, p=
+erumusan kekeliruan inferensial, dan penerapan kerangka prinsipalitas wujud=
+ vs. kuiditas sebagai lensa tafsir atas modernitas dan praktik keilmuan.</d=
+iv><div dir=3D"auto">Secara spesifik, artikel ini bergerak melalui tiga lan=
+gkah: (1) menjelaskan makna &quot;realitas sebagai realitas&quot;, ketepata=
+n istilah teknis, serta alasan mengapa keberatan klasik Kant dan Hume tidak=
+ mengenai tesis tentang eksistensi sebagai akt; (2) menyusun taksonomi fakt=
+or, motif, dan efek untuk membedakan secara tertib penyebab struktural, dor=
+ongan kehendak, dan endapan peradaban; dan (3) menafsirkan arah peradaban m=
+odern melalui pergeseran dari prinsipalitas wujud ke prinsipalitas kuiditas=
+ sebagai kerangka tafsir filosofis, bukan penjelasan kausal tunggal.</div><=
+div dir=3D"auto">2. Metode</div><div dir=3D"auto">Kajian ini bersifat filos=
+ofis-konseptual dengan dua pendekatan. Pertama, analisis konseptual untuk m=
+emperjelas pembedaan antara eksistensi dan kuiditas, ketepatan istilah tekn=
+is, serta kedudukan bahasa dan logika. Kedua, hermeneutik komparatif atas t=
+iga tradisi=E2=80=94Thomisme (Aquinas), filsafat Islam pasca-Sadra (Rahman,=
+ 1975), dan fenomenologi-eksistensial Heidegger (1962; 2000)=E2=80=94dengan=
+ Kant (1998), Hume, positivisme logis (Carnap, 1959), serta ontologi analit=
+ik kontemporer (Quine, 1948; Lewis, 1986; Armstrong, 1997; Chalmers dkk., 2=
+009) sebagai lawan bicara kritis dan pembanding. Sumber utama berupa teks-t=
+eks klasik dan karya sekunder kanonik. Klaim historis dalam artikel ini dir=
+umuskan sebagai tafsir atas arah umum peradaban, bukan sebagai pembuktian k=
+ausal tunggal. Keterbatasan metodologis ini dibahas pada bagian diskusi.</d=
+iv><div dir=3D"auto">3. Realitas sebagai Realitas: Eksistensi dan Kuiditas<=
+/div><div dir=3D"auto">3.1 Pembedaan dasar dan ketepatan istilah</div><div =
+dir=3D"auto">Tradisi filsafat Islam membedakan mahiyah (kuiditas, &quot;apa=
+-nya&quot; sesuatu) dari wujud (adanya). Kuiditas menjawab pertanyaan &quot=
+;apa itu?&quot;; ia memuat batas, definisi, dan identitas. Aquinas dalam De=
+ Ente et Essentia membedakan esensi dari esse (akt keberadaan) dan menegask=
+an bahwa ens bukan genus, sehingga tidak dapat didefinisikan lewat jenis da=
+n pembeda. Mulla Sadra (lihat Rahman, 1975) melangkah lebih jauh dengan tes=
+is prinsipalitas wujud: yang secara hakiki ada adalah wujud, sedangkan kuid=
+itas merupakan abstraksi mental yang dibentuk ketika akal membaca batas-bat=
+as atau determinasi (ta&#39;ayyun) dari perwujudan.</div><div dir=3D"auto">=
+Dalam artikel ini, istilah kuiditas dan esensi digunakan secara fungsional =
+sepadan untuk merujuk pada aspek &quot;apa&quot; atau struktur definisional=
+ suatu hal, sedangkan istilah batas merujuk pada garis demarkasi konseptual=
+ atau ontologis yang membedakan satu hal dari yang lain. Pembedaan ini pent=
+ing agar &quot;kuiditas&quot; tidak dicampuradukkan dengan &quot;batas&quot=
+; itu sendiri: kuiditas adalah isi konseptual yang terbatasi, sementara eks=
+istensi adalah akt yang mewujudkannya.</div><div dir=3D"auto">Contoh sederh=
+ana: sebuah meja berwarna cokelat, persegi, berbahan kayu, berat, dan keras=
+. Semua sifat itu menjawab &quot;apa&quot;. Namun sebelum semua jawaban itu=
+, meja itu ada. Keberadaan bukan salah satu sifatnya, melainkan akt yang me=
+mungkinkan sifat-sifat itu hadir dan dibicarakan. Keragaman sifat hadir dal=
+am realitas, tetapi bukan realitas sebagai realitas.</div><div dir=3D"auto"=
+>3.2 Keberatan Kant dan Hume</div><div dir=3D"auto">Kant (1998) menyatakan =
+bahwa &quot;ada&quot; bukan predikat riil, yaitu bukan sesuatu yang menamba=
+h isi pada konsep suatu hal. Keberatan ini sering dipakai untuk menolak bah=
+wa eksistensi dapat menjadi objek penyelidikan tersendiri. Namun posisi yan=
+g dibela di sini tidak mengklaim bahwa eksistensi adalah tambahan &quot;apa=
+&quot; pada sesuatu. Sebaliknya, eksistensi berada di luar kategori &quot;a=
+pa&quot; sama sekali; ia adalah akt yang mendasari setiap &quot;apa&quot;. =
+Dengan demikian, keberatan Kant, yang tepat bila ditujukan pada eksistensi =
+sebagai predikat konseptual, tidak mengenai tesis tentang eksistensi sebaga=
+i akt.</div><div dir=3D"auto">3.3 Makna &quot;sederhana&quot;</div><div dir=
+=3D"auto">Pernyataan bahwa realitas sebagai realitas &quot;sederhana&quot; =
+dan &quot;tak bercabang&quot; tidak berarti eksistensi mudah ditangkap oleh=
+ konsep atau memiliki isi yang dapat diuraikan. Maknanya adalah bahwa eksis=
+tensi tidak tersusun dari bagian-bagian atau komposisi (non-komposit / basi=
+th) dan tidak terkurung dalam batas kuiditas. Kesederhanaan di sini adalah =
+ketiadaan komposisi dan ketiadaan batas, bukan kekayaan atribut. Pernyataan=
+ ini sendiri adalah bahasa yang bekerja secara negatif dan menunjuk, sebaga=
+imana dibahas pada bagian 4.3.</div><div dir=3D"auto">4. Tiga Faktor Kesuli=
+tan</div><div dir=3D"auto">Istilah faktor dipakai untuk hambatan kognitif-s=
+truktural yang berlaku secara umum pada manusia, termasuk mereka yang tulus=
+ mencari kebenaran.</div><div dir=3D"auto">4.1 Pesona keragaman</div><div d=
+ir=3D"auto">Manusia terpikat oleh yang tampak, terdengar, tercium, berdimen=
+si, berbatas, dan berwarna-warni. Keragaman fenomenal ini menyita perhatian=
+ sehingga kesadaran awal tentang eksistensi terabaikan, dan yang beragam di=
+ambil sebagai realitas itu sendiri. Ibarat gelombang yang begitu memukau hi=
+ngga orang lupa bahwa semuanya adalah samudra. Kecenderungan ini sejajar de=
+ngan apa yang Heidegger (1962) sebut sebagai kecenderungan memperlakukan Ad=
+a sebagai salah satu hal yang ada.</div><div dir=3D"auto">4.2 Pengetahuan d=
+ianggap sebagai penyebab eksistensi</div><div dir=3D"auto">Faktor kedua ada=
+lah pencampuran epistemologi (bagaimana kita tahu) dengan ontologi (apa yan=
+g ada). Persepsi dijadikan titik tolak: yang dipersepsi ditingkatkan menjad=
+i yang terindra, lalu harus teruji, terukur, dan terbuktikan. Realitas seol=
+ah baru sah setelah melewati proses pengetahuan manusia. Padahal pengetahua=
+n adalah jalan menuju realitas, bukan sebabnya. Sesuatu tidak mulai ada kar=
+ena diketahui; ia diketahui karena sudah ada.</div><div dir=3D"auto">Kritik=
+ ini tidak ditujukan kepada sains. Sains adalah metode yang berharga untuk =
+mempelajari aspek tertentu dari yang ada. Yang dikritik ialah saintisme, ya=
+kni klaim filosofis=E2=80=94bukan klaim saintifik=E2=80=94bahwa hanya yang =
+terukur dan teruji yang nyata. Klaim itu sendiri tidak dapat diuji oleh met=
+ode sains; ia adalah posisi metafisis yang menyamar sebagai netralitas.</di=
+v><div dir=3D"auto">4.3 Bahasa dan logika</div><div dir=3D"auto">Bahasa dan=
+ logika bekerja melalui pembedaan, pengategorian, dan pembentukan keragaman=
+ konseptual. Logika mengolah realitas menjadi citra mental, dan bahasa mena=
+ndai tiap citra dengan kata; setiap kata menunjuk sesuatu yang telah dibeda=
+kan, dibatasi, dan diberi identitas. Dengan demikian, keduanya membawa pemi=
+kiran ke dunia keragaman konseptual.</div><div dir=3D"auto">Di sini muncul =
+ketegangan: metafisika hendak membahas yang mendahului seluruh keragaman, t=
+etapi hanya memiliki sarana yang bekerja lewat keragaman. Hal ini bukan kon=
+tradiksi diri asalkan status bahasa dan logika dalam wacana metafisis dipah=
+ami dengan tepat. Keduanya tidak dipakai untuk mendefinisikan eksistensi, y=
+ang mustahil karena definisi memberi batas. Keduanya dipakai secara negatif=
+ dan sebagai penunjuk: menyingkirkan anggapan bahwa eksistensi adalah salah=
+ satu dari yang beragam, lalu mengarahkan perhatian kepada yang selalu suda=
+h hadir. Seperti jari yang menunjuk bulan, ia berguna sejauh orang melihat =
+ke arah yang ditunjuk, bukan pada jarinya. Cara kerja ini sejalan dengan tr=
+adisi teologi negatif dan penggunaan tanbih (peringatan) dalam tradisi hikm=
+ah.</div><div dir=3D"auto">5. Dari Kesulitan ke Keputusasaan</div><div dir=
+=3D"auto">Kesulitan di atas tidak berhenti pada ketidakpahaman. Banyak oran=
+g memaksa diri memahami sesuatu yang bukan objek pemahaman konseptual, yait=
+u yang tak dapat dibatasi, dikonsepkan, atau dijawab dengan &quot;apa&quot;=
+. Ketika pemahaman konseptual yang dikejar terus gagal, muncul keputusasaan=
+ epistemik. Dari sini diambil salah satu dari tiga jalan: menganggapnya tid=
+ak ada, menolak keberadaannya, atau mengaku tidak tahu dan tidak peduli (ag=
+nostisisme). Padahal kegagalan itu bukan bukti ketiadaan objek, melainkan k=
+etidaksesuaian alat konseptual dengan yang dituju. Dimensi psikologis ini, =
+menurut penelusuran penulis, jarang dieksplisitkan dalam literatur, meskipu=
+n tradisi apofatik banyak membahas ketakterpahaman.</div><div dir=3D"auto">=
+6. Motif di Balik Penolakan</div><div dir=3D"auto">Istilah motif dibedakan =
+dari faktor. Faktor menjelaskan mengapa orang sulit menangkap eksistensi se=
+cara konseptual dan berlaku umum. Motif menjelaskan mengapa sebagian orang =
+secara sadar maupun setengah sadar enggan menerimanya; ia adalah dorongan k=
+ehendak yang kontingen=E2=80=94dapat hadir atau tidak pada seseorang.</div>=
+<div dir=3D"auto">Penulis mengajukan dugaan bahwa terdapat motif eksistensi=
+al-otoritatif yang cukup sering muncul dalam penolakan terhadap metafisika =
+ontologis: keengganan tunduk pada tatanan atau otoritas yang melampaui oton=
+omi kehendak subjek. Alur konseptualnya dapat dirangkai secara bertahap. Pe=
+nyelidikan tentang eksistensi, bila ditempuh sampai ke akarnya, menuntun pa=
+da Wujud yang Niscaya. Bagi sebagian orang, implikasi eksistensial dari pen=
+gakuan atas Wujud yang Niscaya terasa mengikat atau bersinggungan dengan ot=
+oritas keagamaan dan moral yang menuntut kepatuhan. Menolak metafisika menj=
+adi cara paling hulu untuk menjauh dari implikasi otoritatif tersebut, baik=
+ dalam bentuk otoritas institusional maupun keengganan terikat pada apa pun=
+ di luar kehendak diri.</div><div dir=3D"auto">Namun pembedaan analitis tet=
+ap perlu dijaga: tidak setiap penolak metafisika didorong oleh keengganan t=
+erhadap otoritas, dan tidak setiap penolakan terhadap Wujud yang Niscaya la=
+hir dari motif kehendak. Sebagian penolakan justru berakar pada komitmen ep=
+istemologis atau metodologis tertentu=E2=80=94misalnya pembatasan ketat pad=
+a kriteria empiris, logis-linguistik, atau koherensi tertentu=E2=80=94yang =
+harus dibedakan dari motif eksistensial-otoritatif. Klaim bahwa motif pengh=
+indaran otoritas &quot;cukup sering muncul&quot; merupakan dugaan berbasis =
+pengamatan, bukan hasil survei. Lebih jauh, penjelasan motivasional tidak m=
+embuktikan benar atau salahnya metafisika. Menunjuk motif seseorang tidak m=
+enggugurkan argumennya (genetic fallacy); uraian ini hanya membantu menjela=
+skan mengapa penolakan bertahan, sedangkan pembuktian metafisika terletak p=
+ada argumen, bukan pada penelusuran motif.</div><div dir=3D"auto">7. Fondas=
+i Peradaban Modern</div><div dir=3D"auto">7.1 Arus sejarah dan ketegangan o=
+toritas</div><div dir=3D"auto">Pandangan yang menyingkirkan metafisika onto=
+logis bukan sekadar kecenderungan individual yang terpisah. Dalam peradaban=
+ modern, kecenderungan ini berkelindan dengan pergeseran historis sejak Ren=
+aisans, mengeras pada Pencerahan dan positivisme, serta beririsan dengan re=
+volusi ilmiah, konflik keagamaan, dan pergeseran otoritas epistemik maupun =
+politik. Proses ini tentu tidak seragam: metafisika skolastik tetap hidup l=
+ama sesudah Renaisans, dan banyak tokoh awal modern tetap religius. Kajian =
+historis menunjukkan hubungan yang kompleks antara teologi, otoritas, dan l=
+ahirnya modernitas (Gillespie, 2008; Taylor, 2007), sehingga tafsir di sini=
+ tidak dimaksudkan sebagai penjelasan kausal tunggal.</div><div dir=3D"auto=
+">Salah satu jalur historis-kultural yang memperparah situasi ini ialah ket=
+egangan dan trauma akibat dominasi institusi keagamaan yang kerap membawa-b=
+awa nama Tuhan untuk melegitimasi kekuasaan, yang akarnya sudah terasa seja=
+k dinamika skolastik dan konflik keagamaan. Sasaran penolakan pada mulanya =
+sering kali bukan metafisika sebagai disiplin murni, melainkan klaim otorit=
+as dan doktrin keagamaan. Namun ketika konsep tentang Yang Mutlak atau Wuju=
+d yang Niscaya ditarik ke dalam pusaran penolakan terhadap otoritas tersebu=
+t, penolakan terhadap otoritas melebar menjadi penolakan atau pengabaian te=
+rhadap objek metafisis itu sendiri.</div><div dir=3D"auto">7.2 Kekeliruan i=
+nferensi: &quot;tak terpikirkan, maka tak ada&quot;</div><div dir=3D"auto">=
+Pada titik ini kerap terjadi kekeliruan inferensi: yang semula berarti &quo=
+t;tidak dapat dikonsepkan atau dibatasi secara penuh oleh pikiran&quot; dip=
+erlakukan seolah berarti &quot;tidak ada&quot;. Karena tidak dapat dikonsep=
+kan, apalagi dibuktikan secara empiris, maka dianggap tidak ada. Padahal ke=
+takterkonsepan justru merupakan konsekuensi dari ketakterbatasan atau sifat=
+ non-komposit suatu realitas, bukan bukti ketiadaan. Konsep selalu membatas=
+i; maka yang melampaui batas konsep tidak otomatis menjadi nihil. Kekelirua=
+n ini dapat dirumuskan: dari premis &quot;X tidak dapat dikonsepkan&quot; d=
+itarik kesimpulan &quot;X tidak ada&quot;, padahal premis itu hanya menunju=
+kkan bahwa X bukan objek konsep yang utuh, bukan bahwa X bukan realitas.</d=
+iv><div dir=3D"auto">7.3 Simetri premis: iman tanpa rasionalitas</div><div =
+dir=3D"auto">Premis bahwa &quot;yang tak terpikirkan tidak dapat dijangkau =
+akal&quot; tidak hanya dipegang para penolaknya. Sebagian kalangan agamawan=
+ sendiri menerima premis yang sama. Akibatnya, keyakinan yang semula bertum=
+pu pada pemahaman rasional digeser menjadi apa yang kerap dipahami sebagai =
+faith semata=E2=80=94yakni sikap kehendak atau emosi yang dipisahkan dari p=
+ertimbangan rasional. Hal ini kontras dengan tradisi yang memandang iman se=
+laras dengan pencarian dan penyingkapan rasional, seperti fides quaerens in=
+tellectum pada Anselmus, atau tashdiq dan ma&#39;rifah dalam tradisi kalam =
+dan hikmah. Pergeseran ke iman yang terpisah dari rasionalitas tampak, deng=
+an nuansa yang berbeda-beda, pada kecenderungan tertentu dalam sola fide Lu=
+ther yang kritis terhadap filsafat, pada Kierkegaard, dan pada Kant yang me=
+mbatasi pengetahuan &quot;untuk memberi ruang bagi iman&quot; (Kant, 1998).=
+ Di sisi lain, tradisi Thomistik dan Sadrian tetap mempertahankan jalur ras=
+ional menuju Wujud Niscaya.</div><div dir=3D"auto">Simetri inilah yang menc=
+olok: pihak yang bersengketa bertemu pada premis yang sama, bahwa akal tida=
+k memiliki pijakan yang memadai atas Yang Mutlak. Yang satu menyimpulkan ba=
+hwa karena itu Ia tidak ada; yang lain menyimpulkan bahwa karena itu Ia han=
+ya dapat diimani tanpa akal. Keduanya menutup pintu dialog rasional mengena=
+i eksistensi.</div><div dir=3D"auto">7.4 Dari prinsipalitas wujud ke prinsi=
+palitas kuiditas</div><div dir=3D"auto">Dalam pergeseran ini, bukan hanya p=
+osisi metafisika yang berubah; makna eksistensi pun ikut menyempit. Kata &q=
+uot;eksistensi&quot; tetap dipakai, tetapi sering disamakan dengan kuiditas=
+ atau esensi: sesuatu dianggap ada sejauh memiliki isi konseptual, sifat ya=
+ng teridentifikasi, atau kriteria yang dapat diukur dan diverifikasi. Dalam=
+ terminologi tradisi Sadrian, inilah pergeseran dari ashalat al-wujud ke as=
+halat al-mahiyah. Heidegger (1962; 2000) mengidentifikasi gejala serupa seb=
+agai &quot;lupa akan Ada&quot;; Gilson (1952) menunjukkan kecenderungan ser=
+upa dalam sejarah filsafat Barat. Keselarasan sorotan dari berbagai tradisi=
+ ini menunjukkan bahwa persoalan tersebut bukan sekadar isu satu aliran, me=
+lainkan pergeseran mendalam menuju budaya &quot;apa&quot;=E2=80=94yang kaya=
+ akan klasifikasi dan fungsi, tetapi kehilangan kepekaan terhadap pertanyaa=
+n &quot;ada&quot;.</div><div dir=3D"auto">8. Efek: Filsafat tanpa Metafisik=
+a</div><div dir=3D"auto">Istilah efek dipakai untuk akibat-akibat yang meng=
+endap dalam praktik intelektual dan institusional sebagai kelanjutan dari f=
+aktor dan motif di atas.</div><div dir=3D"auto">8.1 Ontologi direduksi menj=
+adi kosmologi</div><div dir=3D"auto">Kata &quot;ontologi&quot; masih dipaka=
+i, tetapi isinya berubah. Kosmologi di sini bukan sekadar astronomi atau ko=
+smologi fisik, melainkan telaah tentang tatanan dan isi dunia yang beragam:=
+ apa saja yang ada, jenis-jenisnya, kategorinya, dan susunannya. Yang dibah=
+as adalah komposisi dan kategori isi dunia, bukan akt atau dasar yang membu=
+atnya ada. Rumusan Quine (1948) bahwa pertanyaan ontologis adalah pertanyaa=
+n &quot;apa yang ada&quot; yang dijawab lewat komitmen teori menjadi ilustr=
+asi jelas dari pergeseran ke arah inventarisasi entitas dan kategori.</div>=
+<div dir=3D"auto">8.2 Filsafat dari objek menjadi instrumen</div><div dir=
+=3D"auto">Semula filsafat dikenali dari apa yang ditelaahnya, yaitu realita=
+s. Kini ia sering dikenali dari cara berpikir atau prosedur analisisnya: lo=
+gis, sistematis, dan runtut. Asalkan sebuah pemikiran memenuhi syarat prose=
+dural itu, apa pun objeknya, ia disebut filsafat. Filsafat pun bergeser men=
+jadi sistem, metode, atau analisis bahasa, bukan lagi penyelidikan langsung=
+ atas kenyataan. Pergeseran ini sejajar dengan faktor kedua: keduanya memin=
+dahkan pusat perhatian dari yang ada ke cara kita mengakses atau memprosesn=
+ya.</div><div dir=3D"auto">8.3 Metafisika diposisikan di luar rasionalitas<=
+/div><div dir=3D"auto">Metafisika kemudian disejajarkan dengan pandangan ya=
+ng dianggap irasional atau tidak ilmiah, seperti folklor, dongeng, dan mito=
+s. Secara historis, positivisme logis secara terbuka menyatakan proposisi m=
+etafisika tidak bermakna kognitif (Carnap, 1959). Dalam penggunaan populer,=
+ &quot;metafisika&quot; juga sering diasosiasikan dengan hal gaib atau para=
+normal, sehingga maknanya sebagai penyelidikan tentang ada makin kabur.</di=
+v><div dir=3D"auto">8.4 Pengucilan bukan netral</div><div dir=3D"auto">Peng=
+ucilan ini sendiri bukan temuan netral. Menyatakan bahwa realitas hanyalah =
+yang terukur, teruji, atau terurai dalam kategori tertentu adalah klaim ten=
+tang hakikat realitas=E2=80=94sehingga ia sendiri merupakan posisi metafisi=
+s. Metafisika tidak benar-benar lenyap, melainkan terselip ke dalam asumsi =
+dasar yang tidak lagi diperiksa secara kritis.</div><div dir=3D"auto">8.5 M=
+etafisika sebagai sejarah: kurikulum dan kasus Mulla Sadra</div><div dir=3D=
+"auto">Salah satu dampak yang terasa dalam praktik akademik ada pada pengaj=
+aran filsafat. Di banyak program studi filsafat, termasuk di perguruan ting=
+gi Islam, metafisika kerap diajarkan sebagai sejarah pemikiran, bukan sebag=
+ai penyelidikan yang masih hidup. Mahasiswa mempelajari biografi, karya, da=
+n periodisasi tokoh: Socrates, Plato, Aristoteles, dan Plotinus; dalam trad=
+isi Islam, penerjemahan pada masa al-Kindi, lalu al-Farabi, Ibnu Sina, dan =
+sering dihentikan pada Ibnu Rusyd. Yang jarang digali secara mendalam ialah=
+ persoalan eksistensi itu sendiri: apa itu wujud, bagaimana hubungannya den=
+gan kuiditas, dan bagaimana argumen-argumen tersebut dapat diuji dan dikemb=
+angkan hari ini. Pengamatan ini bersifat indikatif berdasarkan pengalaman p=
+engajaran dan pembacaan kurikulum, bukan hasil survei statistik menyeluruh.=
+</div><div dir=3D"auto">Sejarah filsafat tentu memiliki nilai penting. Pers=
+oalannya muncul ketika sejarah menggantikan penyelidikan: filsafat dipelaja=
+ri sebagai galeri pemikiran masa lalu, sehingga metafisika tampak sebagai s=
+esuatu yang telah selesai. Hal ini mempertegas pergeseran dari objek ke ins=
+trumen pada bagian 8.2: filsafat dinilai dari kemampuan mendeskripsikan ata=
+u menganalisis wacana, bukan dari pergulatan dengan persoalan realitas.</di=
+v><div dir=3D"auto">Kasus Mulla Sadra memperlihatkan bagaimana pola ini bek=
+erja. Narasi yang lazim diajarkan sering menempatkan puncak atau akhir fils=
+afat Islam pada Ibnu Rusyd, seolah tradisi itu berhenti setelahnya. Padahal=
+ tradisi hikmah terus berkembang melalui Suhrawardi, Ibnu Arabi, Mir Damad,=
+ dan memuncak pada Mulla Sadra, yang merumuskan prinsipalitas wujud (Rahman=
+, 1975). Ketika pemikiran Sadra semakin banyak dikaji dalam literatur filsa=
+fat Islam modern=E2=80=94antara lain melalui karya Allamah Thabathaba&#39;i=
+ seperti Bidayat al-Hikmah dan Nihayat al-Hikmah serta meningkatnya perhati=
+an akademik terhadap tradisi intelektual Iran pasca-1979=E2=80=94banyak pen=
+gamat terkejut mendapati kematangan perdebatan ontologi pada fase yang sela=
+ma ini kurang mendapat porsi dalam kurikulum standar. Gejala keterkejutan i=
+tu sendiri mengindikasikan bahwa pendekatan yang terlalu terpaku pada perio=
+disasi sejarah tanpa menggarap tema wujud dapat membuat mata rantai penting=
+ dalam perkembangan ontologi luput dari perhatian.</div><div dir=3D"auto">9=
+. Diskusi</div><div dir=3D"auto">9.1 Posisi terhadap literatur dan state of=
+ novelty</div><div dir=3D"auto">Literatur yang ada telah memberikan sumbang=
+an besar dalam memetakan krisis ontologi dan modernitas: Gilson (1952) meny=
+ingkap kecenderungan filsafat Barat mengutamakan esensi; Heidegger (1962; 2=
+000) mendiagnosis lupa akan Ada secara historis; al-Attas (1978) dan Nasr (=
+1989) mengkritik sekularisasi ilmu melalui kerangka metafisika tradisional;=
+ Taylor (2007) dan Gillespie (2008) menelaah kompleksitas teologis-historis=
+ modernitas; Carnap (1959) merumuskan penolakan positivisme logis; sementar=
+a Quine (1948), Lewis (1986), Armstrong (1997), dan Chalmers dkk. (2009) me=
+wakili kebangkitan ontologi analitik.</div><div dir=3D"auto">State of novel=
+ty artikel ini terletak pada sintesis kritis dan empat kontribusi konseptua=
+l berikut:</div><div dir=3D"auto">=C2=A0* Taksonomi faktor=E2=80=93motif=E2=
+=80=93efek yang memisahkan hambatan kognitif-struktural (faktor), dorongan =
+kehendak yang kontingen (motif), dan endapan institusional-kurikuler (efek)=
+, sehingga penjelasan motivasional tidak jatuh menjadi genetic fallacy.</di=
+v><div dir=3D"auto">=C2=A0* Penambahan lapisan kognitif-struktural (tiga fa=
+ktor) di samping diagnosis historis Heidegger dan kritik sekularisasi.</div=
+><div dir=3D"auto">=C2=A0* Perumusan kekeliruan inferensi &quot;tak terpiki=
+rkan, maka tak ada&quot; serta simetri premis antara penolak dan pembela ag=
+ama beserta lintasan keputusasaan epistemik.</div><div dir=3D"auto">=C2=A0*=
+ Penerapan pergeseran dari prinsipalitas wujud ke prinsipalitas kuiditas se=
+bagai lensa membaca arah peradaban modern dan praktik pengajaran filsafat y=
+ang memperlakukan metafisika sekadar sebagai sejarah.</div><div dir=3D"auto=
+">9.2 Keberatan dan jawaban</div><div dir=3D"auto">Keberatan 1: Tesis ini b=
+ergantung pada pengandaian metafisika yang dipersoalkan. Benar bahwa pembel=
+aan tuntas atas prinsipalitas wujud memerlukan argumen tersendiri yang bera=
+da di luar cakupan artikel ini. Artikel ini membatasi diri pada diagnosis a=
+tas kesulitan dan penolakan, bukan pada pembuktian metafisika. Validitas te=
+sis ontologisnya bertumpu pada argumen metafisika tersendiri, bukan pada pe=
+nelusuran faktor, motif, atau efek.</div><div dir=3D"auto">Keberatan 2: Kla=
+im tentang ontologi kontemporer terlalu menggeneralisasi. Karya Armstrong (=
+1997), Lewis (1986), dan kumpulan studi dalam Chalmers, Manley, dan Wasserm=
+an (2009) menunjukkan bahwa diskusi metafisika dan ontologi memang hidup ke=
+mbali dalam tradisi analitik. Namun terdapat perbedaan fokus yang mendasar:=
+ metafisika analitik kontemporer umumnya memusatkan perhatian pada ontologi=
+ kategori, modalitas, atau truthmakers (menjawab &quot;apa saja yang ada&qu=
+ot; dan syarat kebenarannya), sedangkan kritik artikel ini menyasar dimensi=
+ eksistensial-ontologis dari akt keberadaan itu sendiri (&quot;ada sebagai =
+ada&quot;). Perbedaan titik tumpu ini membuat argumen artikel tetap relevan=
+ sebagai kritik perspektif, meskipun tentu perlu diuji lebih lanjut dalam d=
+ialog yang lebih rinci dengan metafisika analitik.</div><div dir=3D"auto">K=
+eberatan 3: Klaim tentang motif dan komitmen epistemologis belum teruji sec=
+ara empiris. Klaim bahwa motif penghindaran otoritas cukup sering muncul me=
+rupakan dugaan berbasis pengamatan, dan harus dibedakan dari komitmen epist=
+emologis murni. Penelitian lanjutan di bidang psikologi agama, sosiologi pe=
+ngetahuan, atau studi sejarah intelektual dapat menguji atau mengoreksi pro=
+porsi motif-motif ini. Kerangka faktor-motif tetap berguna secara analitis =
+meskipun klaim frekuensinya bersifat tentatif.</div><div dir=3D"auto">Keber=
+atan 4: Tafsir sejarah terlalu sederhana. Hubungan antara agama, sains, oto=
+ritas, dan modernitas bersifat kompleks dan berlapis. Artikel ini merumuska=
+n trauma atau ketegangan akibat otoritas keagamaan sebagai salah satu jalur=
+ historis-kultural yang beririsan dengan faktor lain, bukan sebagai penjela=
+san tunggal yang meniadakan kompleksitas sejarah.</div><div dir=3D"auto">9.=
+3 Implikasi</div><div dir=3D"auto">Implikasinya tidak hanya bersifat teoret=
+is. Ketika eksistensi disempitkan menjadi yang terukur, terklasifikasi, ata=
+u berguna secara fungsional, manusia cenderung menilai segala sesuatu=E2=80=
+=94termasuk dirinya sendiri=E2=80=94berdasarkan fungsi, atribut, dan keguna=
+annya. Kesadaran ontologis mengembalikan perhatian pada kenyataan yang lebi=
+h mendasar: bahwa sesuatu ada mendahului dan melampaui seluruh penjelasan t=
+entang &quot;apa&quot; ia. Bagi pendidikan filsafat dan studi agama, implik=
+asi ini mendorong peninjauan ulang kurikulum agar pembedaan eksistensi dan =
+kuiditas tidak sekadar menjadi catatan sejarah, serta mengkaji kembali prem=
+is yang memisahkan akal dan iman secara kaku.</div><div dir=3D"auto">10. Ke=
+simpulan</div><div dir=3D"auto">Kesulitan memahami metafisika tidak terleta=
+k pada kerumitan objeknya. Realitas sebagai realitas justru bersifat mendas=
+ar dan non-komposit, sehingga tidak dapat ditangkap oleh batas-batas konsep=
+. Kesulitannya berakar pada tiga faktor kognitif-struktural: pesona keragam=
+an, pencampuran pengetahuan dengan penyebab eksistensi, dan karakter difere=
+nsial bahasa serta logika. Pada sebagian orang, hambatan ini beririsan deng=
+an motif kehendak yang kontingen=E2=80=94seperti keengganan menerima konsek=
+uensi otoritatif dari pengakuan atas Wujud yang Niscaya=E2=80=94di samping =
+komitmen epistemologis yang berbeda. Dalam konteks peradaban modern, dinami=
+ka ini berkelindan dengan ketegangan akibat otoritas keagamaan, kekeliruan =
+inferensi &quot;tak terpikirkan, maka tak ada&quot;, serta simetri premis a=
+ntara pihak yang menolak dan pihak yang membela agama. Akibatnya, mengendap=
+lah berbagai efek: ontologi menyempit menjadi kosmologi, filsafat bergeser =
+menjadi instrumen atau prosedur, metafisika kerap dipandang di luar rasiona=
+litas atau sekadar menjadi arsip sejarah, dan makna eksistensi tereduksi me=
+njadi kuiditas.</div><div dir=3D"auto">Kajian lanjutan dapat memperdalam pe=
+ngujian historiografis atas transisi modernitas, menelaah motif dan komitme=
+n epistemologis secara lebih terukur, meninjau kurikulum filsafat secara si=
+stematis, serta memperluas dialog kritis antara ontologi eksistensial dan m=
+etafisika analitik kontemporer.</div><div dir=3D"auto">Daftar Pustaka</div>=
+<div dir=3D"auto">Al-Attas, S. M. N. (1978). Islam and secularism. ABIM.</d=
+iv><div dir=3D"auto">Aquinas, T. De ente et essentia [On being and essence]=
+.</div><div dir=3D"auto">Armstrong, D. M. (1997). A world of states of affa=
+irs. Cambridge University Press.</div><div dir=3D"auto">Carnap, R. (1959). =
+The elimination of metaphysics through logical analysis of language. Dalam =
+A. J. Ayer (Ed.), Logical positivism (hlm. 60=E2=80=9381). Free Press. (Kar=
+ya asli diterbitkan 1932)</div><div dir=3D"auto">Chalmers, D. J., Manley, D=
+., &amp; Wasserman, R. (Eds.). (2009). Metaphysics: New essays on the found=
+ations of ontology. Oxford University Press.</div><div dir=3D"auto">Gillesp=
+ie, M. A. (2008). The theological origins of modernity. University of Chica=
+go Press.</div><div dir=3D"auto">Gilson, E. (1952). Being and some philosop=
+hers (2nd ed.). Pontifical Institute of Mediaeval Studies.</div><div dir=3D=
+"auto">Heidegger, M. (1962). Being and time (J. Macquarrie &amp; E. Robinso=
+n, Trans.). Harper &amp; Row. (Karya asli diterbitkan 1927)</div><div dir=
+=3D"auto">Heidegger, M. (2000). Introduction to metaphysics (G. Fried &amp;=
+ R. Polt, Trans.). Yale University Press.</div><div dir=3D"auto">Kant, I. (=
+1998). Critique of pure reason (P. Guyer &amp; A. W. Wood, Trans.). Cambrid=
+ge University Press. (Karya asli diterbitkan 1781/1787)</div><div dir=3D"au=
+to">Lewis, D. (1986). On the plurality of worlds. Blackwell.</div><div dir=
+=3D"auto">Nasr, S. H. (1989). Knowledge and the sacred. State University of=
+ New York Press.</div><div dir=3D"auto">Quine, W. V. O. (1948). On what the=
+re is. The Review of Metaphysics, 2(5), 21=E2=80=9338.</div><div dir=3D"aut=
+o">Rahman, F. (1975). The philosophy of Mulla Sadra. State University of Ne=
+w York Press.</div><div dir=3D"auto">Taylor, C. (2007). A secular age. Belk=
+nap Press of Harvard University Press.</div><div dir=3D"auto"><br></div></d=
+iv>
+
+--00000000000042daaf06629ec718--

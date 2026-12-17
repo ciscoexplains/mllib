@@ -1,0 +1,1032 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp1409611wrx;
+        Sat, 12 Dec 2026 11:58:38 -0800 (PST)
+X-Received: by 2002:a05:651c:b07:b0:3ad:fc9d:3b94 with SMTP id 38308e7fff4ca-3b41412c61dmr5472741fa.2.1797105518673;
+        Sat, 12 Dec 2026 11:58:38 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797105518; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=ERPgOKq+Tqxnrb6rXyv+dmicqxTQ7fXKLiG6HmoIxhemMKoHbDP4hFBXPRzMvnhcmz
+         1BYeSWJP3xSVQrYqA1uM/+EhfQg9/ninbi/YDV/61a6u5uOOdV57E6Q8JL7MJ+DwP0Mv
+         +/PB6UpitEryQ+BDO+5t6RaVGeMtO0B1JZtsKK+Cws43yJinENzRf6Luuj9qBY9LpeXI
+         avA8+S3GYlatgPAGRGqfAHe5AQcFVYGfnC6ifuS8vTid9oz4UEVpzr+62ZJkDMTO+hQL
+         ehdZWjqhK+fsmBG3FFN/XazlPD0LN18D6yE5gJhiwYxXmjQZ3wkgwqrxOZLczkAHYj29
+         bmjw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=iN4At93RS5RMdG2XXD0dr0thw1B041LNbLdV1I690lo=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=ovBDlbh5fIo53k2Nx2ECNnM/nqq4xwjcwC7CZvKDYfy6WmdcGOOCtgW0D4yuni+twn
+         rXYCQhG2l07LewDsOtq0nm3/AYbaKVDl2RX1C+RWcktqPPmTQP2hOQPjW3JgMWpkWimM
+         F8qLkimadSr7HXGsn8FzhaYsimEiT3JTY/iUrYurPHqRY0yuOk1SO3W0Cezgw/AXKETy
+         ACQFVFiAxXV1eObYLGTNh0ulrppERUuvxz7Vde392gv0kkpiDcRAduPPI/Hf+RBZJqwC
+         PFM2hKUio56MPrd83NbPdAdIbr64FpfcOqO+Yn8lQ9a/HgYcNlVcOsuN+4qYIFdEJvh9
+         ixPQ==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=slHbA65C;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 38308e7fff4ca-3b472640577sor3250181fa.1.2026.12.12.11.58.38
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Sat, 12 Dec 2026 11:58:38 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=slHbA65C;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797105518; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rUCV6CFYdYu0nWg64quz5fz7eWBz5H44Gkd0nrpNzYI2OHCgZwDcdbbuV1W8j9eCRR
+         cc9xAoVUiis29Aymke/xLi5sPW6z9ZakXZylBp3nTkcneLpIgYnJGqoUC5Ju07jZlj7G
+         8KvFehClaJwz0q1EIz0nTqlJ4qiHZYPnBqp1b9hscikpdXpC3IL6j8/Ie4F3JZ0F8Lbc
+         T1X3jfqKSnMve/9Awhs+UdRo+PTZx774LvaA8cxq+t6hFdgWe9sn2vAeQ5jrMb+9jM4U
+         bRS4+HFSbz5W048cwU9Ufd5UnB4pW8DE722hxv8DZ32PpwaS2iSyTneMvLx7AMw/BVaV
+         DJnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=iN4At93RS5RMdG2XXD0dr0thw1B041LNbLdV1I690lo=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=V3LrujqGFFLuy1HrVvx0QRQzqPUXNmvup4kucfpjXgtj7Tqmli0+StkKQv4v6Np5e+
+         6n7elwR2WjJVdTmP01yiLv5ojfQzjEk0sw2oCJlGJILyBGIyY1AX4wLmsAtt/BVOktaZ
+         b3QLRwzzp7bRvQMSHqrS24qRkoqkM9myu7EDsSHKBfzJRiejhom9PVZV0N7FLtdkCqBl
+         1TmSR2uDv26+514pK+g6GaHK+av7bJtMmkjSAF9KJh9u/xgGPJS8oWfhsoY98QsvEanX
+         O981dN4Xn0ytggsoQIeE5++aZZ943LV5yikXjqau9A82xfjLuLbSgWCLpps0CiRLasXm
+         EKsg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797105518; x=1797710318; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iN4At93RS5RMdG2XXD0dr0thw1B041LNbLdV1I690lo=;
+        b=slHbA65CXTXkmQrW2FOvumnBHxJuXR1+T3fcTYtVZh5Kqtb2qtP919hgKcQQX6BzSY
+         urDJdkhRWBRoHxe+FMN/+XYkIAb9tIH57tXgy+OURkHX2DkuXaSn6VxBHdxlXyIiYG9c
+         wVHYUOcEw/DGTR/Uei2BolBq8qjinaolCUZ63nQMHY2xoqztZYLgIIcux9CfwmaG5NOd
+         XbacWzknuu+4nGCSKB4kdBSnJC9aJIU9FIvy4BpRrkGLiXxBpr7UsN71qZ6K71wvRWal
+         hDTCsV14SZf0XrjAaGub6f33rAt08FZkjqFThl2cUuE/xQpMXCMxOag7oPJ31m3A4kCM
+         JlSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797105518; x=1797710318;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iN4At93RS5RMdG2XXD0dr0thw1B041LNbLdV1I690lo=;
+        b=Y6vHYA+wJcGnjOrTwgup1ZgUnOF6DGBGCLR3wTemPltWVVWOucuykq41iTqBEC+KQR
+         qU2YLmBsUNtNA0HZIn9CVtWZyrwymv9TzqmYJbFfySVD9xRyqwS++nQREiP1+QAS/Oo6
+         WAtSTveTrym2om52cEISRcl9A2oj4dneFbjCvuOgzk/ZpK5rGNddfv1khH14Sd4pC9wI
+         QQl8lX/ZJ2HuRHV0YG1hv0vMlwQEvcMzev1hUafLfNFN69uOhqKABTAXhsA4cHwrIM2n
+         uyS9idlq63y56Fm8fbvzmOJkETY05r1JPtoJ5vifskr2uzkhpccZAIfXBVoYeJ3xbliR
+         32tw==
+X-Gm-Message-State: AB4q+uFi3TQplzrdtTm9DLZGqo7TWnRODXZ0+wxvYKMNlBuVkwZFz3HA
+	RlHJFxS6/YMOZXP1qmtJPYUsqSTprGaC/4j/aVQz1i53nEOWTJVF/2r7CQL3UDLmEDmaR9iBKVF
+	LTX0Y0Jcy1xGOSeseRuET/xFsBp10AgQ6
+X-Gm-Gg: AZFdTZfri3oRLcyogf8TvbsuKC8AVQsb8lMzkMdiZKLzOPs8aCEYo4Ie4LkY9ysyBt/
+	oMEWlYMtjvLXWE5ulWjAUx9KptE3Y3vg2VjhgtzV1iaEJN6iNWKrJ34vmIHGhU7GVOxCc7Lvc6v
+	0YcscMMLR4BDMGtf6V+MJQ7j7kjIckBZtj2RP7g//kCruy1cnqFs67eqKDtjAO/c4MwhxAnEYZP
+	QDaqYfuiA1B/EuWajxbQysVEkYB3qLD2CDgIv+75FNZCnPvCtDMcnA9Rp45nOVK9C8vxlBJTEnA
+	QyAIOkTv3EQt8GkJaf8S6EfUmXbWtQ0ZbtKFSuQAeKPVODO80ANNMcDnAsGKYBZhtVJMzEpM22U
+	1iPOzl8N5e5XbhhET8TPdv8H6eINVzg==
+X-Received: by 2002:a05:6512:ad2:b0:5c4:fd37:869d with SMTP id
+ 2adb3069b0e04-5c51280bab2mr670967e87.29.1797105517928; Sat, 12 Dec 2026
+ 11:58:37 -0800 (PST)
+MIME-Version: 1.0
+References: <CAEXpEyN1KOCEhMG5JdEY--Z3shAO5eEhazRtZCXyL=OFAnQkOw@mail.gmail.com>
+In-Reply-To: <CAEXpEyN1KOCEhMG5JdEY--Z3shAO5eEhazRtZCXyL=OFAnQkOw@mail.gmail.com>
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sun, 13 Dec 2026 02:58:23 +0700
+X-Gm-Features: Aa3M54ptcgFS8eSv2aeyPFpkQ34dgHc_PVv3VqS8bQZbIli7Po17-5-BK-4brQo
+Message-ID: <CAEXpEyMnLsdk+wA=ixvDAygoF9rj4ZDpxr3Woai5Hk0Gy3toLQ@mail.gmail.com>
+Subject: Fwd: Individuasi Eksistensial dan Kesesuatuan Wujud dalam Filsafat
+ Mulla Sadra
+To: ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="0000000000000524d20662753cba"
+
+--0000000000000524d20662753cba
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sat, 12 Dec 2026 at 20.38
+Subject: Individuasi Eksistensial dan Kesesuatuan Wujud dalam Filsafat
+Mulla Sadra
+To: <muhsinlabib.tv@gmail.com>
+
+
+Individuasi Eksistensial dan Kesesuatuan Wujud dalam Filsafat Mulla Sadra
+
+*Penulis:* [Nama Penulis] *Afiliasi:* [Institusi / Program Studi]
+*Korespondensi:* [Alamat Email]
+Abstrak
+
+Artikel ini mengkaji apakah Tuhan dapat disebut "individu" (*fard*),
+"berindividuasi" (*mutasyakhkhish*), dan "sesuatu" (*syai'*) tanpa terjebak
+ke dalam *tasybih* (penyerupaan) maupun *ta'thil* (penafian), dengan
+bertolak dari teori individuasi eksistensial (*tasyakhkhush*) dalam
+filsafat Mulla Sadra dan kodifikasi sistematisnya dalam *Bidayat al-Hikmah*
+dan *Nihayat al-Hikmah* karya Allamah Thabathaba'i. Melalui analisis
+konseptual atas Ibnu Sina, Mulla Sadra, dan Thabathaba'i=E2=80=94serta ruju=
+kan
+tekstual dalam *al-Kafi* dan *al-Tauhid*=E2=80=94artikel ini menelusuri bat=
+as
+antara makna teologis dan logis atas *fard*, menguji relasi wujud dan
+mahiyah dalam penentuan realitas, serta menyingkap akar kekeliruan
+penolakan terhadap individuasi dan personalitas Tuhan. Hasil kajian
+menunjukkan bahwa individuasi hakiki bertumpu pada wujud itu sendiri=E2=80=
+=94yang
+bersifat meliputi (*ihathi*) dan identik dengan Zat pada Wajibul
+Wujud=E2=80=94sehingga kesesuatuan (*syai'iyyah*) dan personalitas dalam ar=
+ti
+kesempurnaan wujud dapat ditegaskan secara ontologis tanpa membatasi atau
+menyamakan Tuhan dengan maujud yang bermahiyah.
+
+*Kata kunci:* individuasi eksistensial; *tasyakhkhush*; wujud dan mahiyah;
+wujud murni; kesesuatuan; tauhid; Mulla Sadra; Ibnu Sina; Thabathaba'i
+Abstract
+
+This article examines whether God can be described as an "individual" (
+*fard*), as "individuated" (*mutasyakhkhish*), and as a "thing" (*syai'*)
+without falling into anthropomorphism (*tasybih*) or negation (*ta'thil*).
+Grounded in Mulla Sadra's theory of existential individuation (
+*tasyakhkhush*) and its systematic formulation in Allamah
+Thabathaba'i's *Bidayat
+al-Hikmah* and *Nihayat al-Hikmah*, the study analyzes conceptual arguments
+from Avicenna, Mulla Sadra, and Thabathaba'i alongside textual references
+from *al-Kafi* and *al-Tauhid*. It distinguishes the theological and
+logical senses of *fard*, tests the relation between existence and quiddity
+in grounding reality, and diagnoses the conflation underlying objections to
+divine individuation and personhood. The analysis shows that genuine
+individuation is rooted in existence itself=E2=80=94encompassing (*ihathi*)=
+ and
+identical with the Essence in the Necessary Existent=E2=80=94allowing thing=
+ness and
+personhood in the sense of existential perfection to be affirmed
+ontologically without delimiting God or assimilating Him to quiddity-bound
+beings.
+
+*Keywords:* existential individuation; *tasyakhkhush*; existence and
+quiddity; pure existence; thingness; divine unity; Mulla Sadra; Avicenna;
+Thabathaba'i
+1. Pendahuluan
+
+Kata "esa" lahir dari dunia hitungan: satu apel, satu manusia, satu
+bintang. Dalam dunia itu, "satu" selalu merupakan satu di antara yang lain,
+sebuah unit yang dapat ditambah menjadi dua. Ketika kata ini diarahkan
+kepada Tuhan, muncul pertanyaan yang tidak sederhana. Apakah Tuhan "esa"
+dalam pengertian yang sama? Apakah Ia individu sebagaimana Zaid adalah
+individu dari spesies manusia? Apakah Ia "sesuatu"?
+
+Pertanyaan ini penting karena menentukan apakah tauhid dipahami sebagai
+pernyataan kuantitatif tentang jumlah tuhan, atau sebagai pernyataan
+ontologis tentang modus wujud yang sama sekali berbeda dari wujud segala
+yang lain. Dua kesalahan mengintai di kedua sisi. Menetapkan Tuhan sebagai
+individu dalam pengertian logis berarti menempatkan-Nya di bawah suatu
+universal, yaitu *tasybih*. Menafikan bahwa Ia sesuatu yang ada dan
+tertentu berarti menjadikan-Nya abstraksi kosong, yaitu *ta'thil*.
+
+Artikel ini berupaya menjawab empat pertanyaan: (1) dalam makna apa istilah
+*fard* sahih atau tertolak bagi Tuhan? (2) dengan apa suatu maujud
+berindividuasi, dan bagaimana hal itu berlaku bagi Wajibul Wujud? (3) dalam
+makna apa Tuhan dapat disebut "sesuatu"? dan (4) mengapa sebagian pemikir
+menolak individuasi dan personalitas Tuhan, serta di mana letak kekeliruan
+penolakan itu?
+2. Metode Penelitian
+
+Kajian ini bersifat kualitatif dengan pendekatan analisis konseptual dan
+tekstual. Sumber utama adalah karya filsafat Ibnu Sina (*al-Syifa'*, bagian
+*Ilahiyyat*; *al-Isyarat wa al-Tanbihat*), Mulla Sadra (*al-Hikmah
+al-Muta'aliyah*, *al-Syawahid al-Rububiyyah*), dan Allamah
+Thabathaba'i (*Bidayat
+al-Hikmah*, *Nihayat al-Hikmah*). Riwayat-riwayat tauhid dalam *al-Kafi*
+karya al-Kulayni dan *al-Tauhid* karya al-Shaduq digunakan sebagai rujukan
+pendukung.=C2=B9 Telaah dilakukan dengan merekonstruksi distingsi-distingsi
+kunci, kemudian menguji konsistensi argumennya secara logis dan ontologis.
+3. Dua Makna *Fard*
+
+Dalam tradisi Islam, *al-Fard* termasuk nama Tuhan, dan dalam pengertian
+teologis ini berarti Yang Tunggal dan Tersendiri, tanpa sekutu dan padanan.
+
+Dalam logika dan metafisika, *fard* mempunyai arti lain, yaitu *mishdaq*,
+contoh konkret dari suatu konsep universal. Zaid adalah *fard* dari
+"manusia". Menjadi *fard* dalam arti ini berarti berbagi mahiyah dengan
+yang lain dan dibedakan dari mereka oleh sesuatu yang tambahan. Dalam arti
+inilah Tuhan bukan *fard*, sebab Ia tidak bermahiyah dan tidak berada di
+bawah genus atau spesies mana pun. Keesaan-Nya juga bukan keesaan bilangan,
+yang selalu memungkinkan hadirnya yang kedua, melainkan keesaan yang tidak
+terbagi, baik dalam wujud, akal, maupun imajinasi. Distingsi ini selaras
+dengan riwayat al-Shaduq dalam *al-Tauhid* tentang empat makna "satu" yang
+disampaikan Amirul Mukminin (as) kepada seorang Arab Badui, yang menolak
+makna bilangan dan makna jenis bagi Allah.=C2=B2
+4. Problem Individuasi: Aksiden atau Wujud
+
+Pertanyaan berikutnya ialah dengan apa sesuatu menjadi dirinya yang
+tertentu. Dalam tradisi peripatetik, jawaban yang umum adalah *'awaridh
+musyakhkhishah*, yakni aksiden pengindividuasi seperti kuantitas, tempat,
+waktu, dan posisi. Zaid berbeda dari Amr karena tinggi badan, tempat, dan
+waktu kelahirannya.
+
+Jawaban ini menghadapi keberatan mendasar. Setiap aksiden, sebagai konsep,
+adalah universal: "tinggi 170 cm" dapat berlaku pada banyak orang. Menumpuk
+universal di atas universal tidak menghasilkan partikular, sebab himpunan
+konsep, sebanyak apa pun, tetap dapat berlaku pada lebih dari satu.
+
+Karena itu, dalam posisi yang dinisbahkan kepada al-Farabi dan kemudian
+dikokohkan Mulla Sadra dalam *al-Asfar* dan *al-Syawahid al-Rububiyyah*,
+individuasi dikembalikan kepada wujud.=C2=B3 Aksiden-aksiden hanyalah tanda=
+ (
+*amarat*) dan konsekuensi individuasi pada maujud material; penyebutannya
+sebagai "pengindividuasi" dalam tradisi sebelumnya hanya bersifat *majazi*
+(penanda eksternal), bukan sebab ontologis yang melahirkan keindividualan
+itu sendiri. Konsep selalu terbuka bagi banyak contoh, sedangkan wujud
+adalah kehadiran itu sendiri, dan kehadiran tidak pernah universal. Dalam
+kerangka ini, wujud dan individuasi bertukar-ganti: yang ada secara aktual
+adalah yang tertentu.
+5. *Tasyakhkhush* dalam *Bidayat al-Hikmah* dan *Nihayat al-Hikmah*
+
+Allamah Thabathaba'i merumuskan teori ini secara sistematis dalam dua teks
+ajar filsafat hikmah, *Bidayat al-Hikmah* dan *Nihayat al-Hikmah*.=E2=81=B4
+Pembahasannya terletak dalam bab tentang kesatuan dan kejamakan (*al-wahdah
+wa al-katsrah*), dan dapat diringkas dalam empat langkah:
+
+   1. *Hakikat tasyakhkhush.* Sesuatu disebut individual bila ia tertentu
+   sedemikian rupa sehingga tidak dapat dipredikatkan pada banyak hal (*imt=
+ina'
+   al-shidq 'ala katsirin*). Sifat ini tidak berasal dari konsep. Setiap
+   konsep, sekompleks apa pun rangkaiannya, tetap universal di dalam akal, =
+dan
+   dapat berlaku pada lebih dari satu.
+   2. *Mahiyah tidak berindividuasi dengan dirinya.* Menurut kaidah klasik,
+   mahiyah pada dirinya tidak lain kecuali dirinya sendiri: ia tidak univer=
+sal
+   dan tidak partikular, tidak satu dan tidak banyak. Keuniversalan hadir
+   padanya di akal, dan keindividualan hadir padanya di luar akal. Sumber
+   keindividualan itu adalah wujud. Karena itu mahiyah berindividuasi denga=
+n
+   wujud.
+   3. *Wujud berindividuasi dengan dirinya sendiri.* Jika wujud memerlukan
+   pengindividuasi lain, pengindividuasi itu harus berupa sesuatu yang tela=
+h
+   ada dan tertentu, sehingga terjadi daur atau *tasalsul*. Maka wujud
+   tidak memerlukan pengindividuasi di luar dirinya. Wujud adalah individua=
+l
+   dengan zatnya, dan di sinilah titik tolak bahwa wujud dan individuasi
+   bertukar-ganti. Adapun aksiden yang lazim disebut pengindividuasi hanyal=
+ah
+   penanda dan konsekuensi pada maujud material, bukan sebabnya.
+   4. *Penerapan pada Wajibul Wujud.* Pada seluruh makhluk, wujud berpadu
+   dengan mahiyah, dan setiap wujud bergradasi sesuai batasnya. Wajibul Wuj=
+ud
+   adalah wujud tanpa mahiyah dan tanpa batas, wujud murni (*shirf al-wujud=
+*).
+   Tidak ada mahiyah yang menjadi tempat berbagi, dan tidak ada batas yang
+   dapat memisahkan antara dua wujud tak terbatas. Andaikan ada dua,
+   masing-masing harus kehilangan sesuatu yang dimiliki yang lain, padahal
+   wujud tak terbatas tidak kehilangan apa pun. Maka individuasi Tuhan tida=
+k
+   berasal dari apa pun yang ditambahkan, sebab Ia sendiri adalah hakikat
+   wujud yang paling kuat. Kaidah Sadra menyatakan bahwa sesuatu yang murni
+   tidak dapat berganda dan tidak dapat berulang (*shirf al-syai' la
+   yatsanna wa la yatakarrar*).=E2=81=B5
+
+6. Argumen dari Wajibul Wujud dan Pergeseran Kerangka Ontologis
+
+Ibnu Sina mencapai kesimpulan serupa dari arah lain melalui analisis
+keniscayaan wujud. Andaikan keniscayaan wujud adalah makna bersama yang
+dapat dimiliki lebih dari satu, maka masing-masing pemiliknya harus
+dibedakan oleh sesuatu di luar keniscayaan itu, sehingga ketertentuannya
+bergantung pada faktor tambahan. Yang bergantung adalah akibat, padahal
+Wajibul Wujud, menurut definisinya, tidak bersebab. Maka ketertentuan-Nya
+berasal dari Zat-Nya sendiri.=E2=81=B6
+
+Kesimpulan ini mengandung dua penegasan. Pertama, Tuhan memang tertentu: Ia
+bukan abstraksi atau "keilahian" umum yang dapat dimiliki bersama. Kedua,
+ketertentuan-Nya tidak berasal dari apa pun di luar diri-Nya. Ia mustahil
+berlaku pada banyak hal, bukan karena Ia partikular di bawah suatu
+universal, melainkan karena tidak ada universal yang dapat menaungi-Nya.
+
+Meski demikian, perlu dicatat pergeseran kerangka ontologis antara Ibnu
+Sina dan filsafat hikmah Mulla Sadra serta Thabathaba'i. Dalam kerangka
+Ibnu Sina, *wujud* masih dipahami sebagai sesuatu yang *za'id* (tambahan)
+atas *mahiyah* pada maujud-maujud yang mungkin (*mumkinat*), sementara pada
+Wajibul Wujud keesaan dan keniscayaan menyatu tanpa komposisi mahiyah.
+Mulla Sadra dan Thabathaba'i melangkah lebih jauh dengan menetapkan *ashala=
+t
+al-wujud* (keaslian wujud): wujudlah yang menjadi realitas fundamental dan
+mahiyah hanyalah batas abstraktif. Dengan titik pijak ini, argumen Ibnu
+Sina tentang ketidakmungkinan kejamakan pada Wajibul Wujud bertemu dengan
+rumusan Thabathaba'i tentang kemurnian wujud dan berujung pada identitas
+individuasi dengan Zat.
+7. Perbedaan karena Batas dan Perbedaan karena Liputan
+
+Individuasi eksistensial Tuhan tidak boleh dibayangkan sebagai individuasi
+makhluk yang diperbesar. Makhluk berbeda satu dari yang lain karena batas:
+batu ini bukan batu itu karena keduanya saling membatasi. Individuasi
+makhluk dengan demikian selalu bercampur dengan ketiadaan, yakni ia adalah
+dirinya sejauh bukan selainnya.
+
+Individuasi eksistensial tidak berstruktur demikian. Tuhan tidak menjadi
+diri-Nya dengan menolak yang lain, sebab tidak ada "yang lain" di luar
+wujud yang dapat menjadi batas-Nya. Perbedaan-Nya dari makhluk adalah
+perbedaan antara Yang Meliputi dan yang diliputi (*tamayyuz ihathi*), bukan
+perbedaan dua hal yang berdampingan. Formulasi ini sejalan dengan ungkapan
+yang diriwayatkan dari Amirul Mukminin (as) bahwa keterpisahan-Nya dari
+makhluk adalah keterpisahan sifat, bukan keterpisahan pengasingan.=E2=81=B7=
+ Mulla
+Sadra merumuskan intinya dalam kaidah *basith al-haqiqah kull al-asyya'*:
+hakikat yang sederhana adalah segala sesuatu, dan bukan sesuatu pun
+darinya.=E2=81=B8
+
+Dengan demikian, keesaan Tuhan bukan keesaan yang berhadapan dengan
+kemajemukan, melainkan keesaan yang meliputinya. Keesaan bilangan selalu
+dikelilingi angka lain; keesaan hakiki tidak memiliki "luar" tempat angka
+kedua dapat berdiri.
+8. Apakah Tuhan Sesuatu? Kesesuatuan sebagai Kesesuaian dengan Wujud
+
+Pertanyaan tentang kesesuatuan Tuhan dijawab terutama oleh sebuah prinsip
+filosofis: kesesuatuan (*syai'iyyah*) bersesuaian dengan wujud (*musawaqah*=
+).
+Keduanya sama luas dalam kebenarannya: setiap maujud adalah sesuatu, dan
+setiap sesuatu adalah maujud. Yang dimaksud dengan kesesuatuan di sini
+adalah ketetapan dan keterwujudan, bukan mahiyah yang terbatas. Karena itu
+para *hukama* menyatakan bahwa kesesuatuan itu dengan wujud, bukan dengan
+mahiyah, suatu konsekuensi langsung dari prinsip keaslian wujud (*ashalat
+al-wujud*).
+
+Prinsip ini bertumpu pada penolakan terhadap tesis kesesuatuan yang tidak
+ada (*syai'iyyat al-ma'dum*), yang dipegang sebagian mutakallim Muktazilah.
+Jika yang tidak ada pun mempunyai ketetapan sebagai "sesuatu", kesesuatuan
+akan terlepas dari wujud, dan kesesuaian itu runtuh. Menurut Mulla Sadra,
+keterwujudan sesuatu adalah wujudnya itu sendiri, sedangkan mahiyahnya
+hanyalah batas dan hasil abstraksi dari wujud tersebut.
+
+Konsekuensinya dalam ilmu ketuhanan jelas. Bila kesesuatuan bersesuaian
+dengan wujud, maka yang paling berhak atas kesesuatuan adalah yang paling
+sempurna wujudnya, yaitu Wajibul Wujud, wujud murni. Dengan demikian Tuhan
+bukan hanya boleh disebut sesuatu, tetapi lebih berhak atas kesesuatuan
+daripada segala sesuatu. Penafian mutlak bahwa Tuhan sesuatu mengandung
+*ta'thil*, karena meniadakan realitas-Nya. Sebaliknya, menyamakan
+kesesuatuan-Nya dengan kesesuatuan makhluk mengandung *tasybih*.
+
+Perbedaan keduanya terletak pada cara berlakunya konsep. "Sesuatu" adalah
+konsep yang berlaku secara bersama pada tingkat makna, tetapi acuannya
+bertingkat sesuai prinsip gradasi wujud (*tasykik*). Pada Tuhan, acuannya
+adalah wujud murni tanpa batas. Pada makhluk, acuannya adalah wujud yang
+terbatas, bercampur kemungkinan dan mahiyah. Maka ungkapan "Allah sesuatu,
+tetapi tidak seperti sesuatu apa pun" tidak mengandung kontradiksi. Bagian
+pertama menetapkan realitas dengan dasar kesesuaian, dan bagian kedua
+menafikan keserupaan dalam hal batas dan mahiyah.
+
+Kesimpulan filosofis ini selaras dengan teks-teks wahyu. Al-Qur'an
+menafikan keserupaan-Nya dengan apa pun (QS al-Syura [42]: 11), dan
+riwayat-riwayat dalam *al-Kafi* dan *al-Tauhid* menetapkan Allah sebagai
+"sesuatu" yang keluar dari batas penafian dan batas penyerupaan.=E2=81=B9
+9. Keberatan dan Tanggapan: Mengapa Individuasi dan Personalitas Tuhan
+Ditolak
+
+Sebagian pemikir menolak bahwa Tuhan berindividuasi atau memiliki
+personalitas. Penolakan ini umumnya dimaksudkan untuk menjaga tauhid. Namun
+analisis di atas menunjukkan bahwa ia bertumpu pada satu premis
+tersembunyi, yaitu bahwa individuasi selalu berarti pembatasan oleh
+mahiyah. Premis ini benar bagi makhluk, tetapi dipindahkan begitu saja
+kepada Tuhan. Individu dibayangkan sebagai sesuatu yang berbeda dari yang
+lain karena batas, dan batas itu dibayangkan berasal dari mahiyah, yakni
+jenis, sifat, dan ukuran. Maka pernyataan "Tuhan berindividuasi" terbaca
+sebagai "Tuhan terbatas dan bermahiyah". Padahal filsafat hikmah tidak
+pernah mengklaim demikian. Akar kekeliruannya adalah kaburnya pembedaan
+antara wujud dan mahiyah.
+
+Kekaburan itu menghasilkan dua kesalahan yang saling berlawanan. Kelompok
+pertama menyamakan individuasi dengan mahiyah, lalu menolak bahwa Tuhan
+berindividuasi. Akibatnya Tuhan menjadi prinsip impersonal, abstraksi, atau
+"dasar segala yang ada" yang tidak tertentu. Ini bermuara pada *ta'thil*.
+Kelompok kedua menerima individuasi, tetapi tetap membayangkannya dengan
+model mahiyah, sehingga Tuhan menjadi sosok yang berbatas dan berbentuk.
+Ini bermuara pada *tasybih*. Keduanya berbagi kesalahan yang sama, yaitu
+hanya mengenal satu model individuasi, individuasi melalui mahiyah. *Hikmah
+muta'aliyah* membuka model yang lain: individuasi eksistensial, yakni
+individuasi dengan wujud itu sendiri. Dalam model ini, ketertentuan dan
+ketakterbatasan tidak lagi bertentangan.
+9.1. Dua Jenis *Fard*: Keberatan Batas dan Teritori
+
+Keberatan paling kuat terhadap individuasi eksistensial Tuhan berbunyi
+demikian. Setiap *fard*, setiap individu, mempunyai batas dan teritori,
+yakni ia berhenti di mana yang lain mulai. Bila Tuhan adalah *fard*, Ia
+terbatas. Karena Tuhan tidak terbatas, Ia bukan *fard*, dan karena itu Ia
+impersonal.
+
+Keberatan ini sahih bentuk logikanya, tetapi premis mayornya hanya berlaku
+bagi satu jenis *fard*. Pembedaan wujud dan mahiyah memperlihatkan bahwa
+*fard* mempunyai dua jenis yang berbeda secara hakiki:
+
+   - *Pertama, fard sebagai wujud yang bermahiyah.* Pada seluruh makhluk,
+   wujud berpadu dengan mahiyah, dan mahiyahlah yang menjadi batas wujud it=
+u.
+   Zaid adalah manusia, bukan kuda; berukuran sekian, bukan lebih; berada d=
+i
+   sini, bukan di sana. Setiap "bukan" itu adalah batas, dan setiap batas
+   berasal dari mahiyah. Maka *fard* jenis ini pasti terbatas, sebab
+   keindividualannya dibangun dengan penolakan terhadap yang lain. Di sini
+   premis keberatan itu benar sepenuhnya.
+   - *Kedua, fard sebagai wujud semata (shirf al-wujud).* Pada Wajibul
+   Wujud tidak ada mahiyah, dan karena itu tidak ada batas yang bersumber d=
+ari
+   mahiyah. Keindividualan-Nya tidak berupa penolakan terhadap yang lain,
+   melainkan konsekuensi dari kemurnian wujud itu sendiri. Individuasi di s=
+ini
+   adalah akibat (*lazim*) dari wujud, bukan pembatas bagi wujud. Maka
+   *fard* jenis ini justru niscaya tidak terbatas: andaikan ia terbatas,
+   berarti ia bercampur ketiadaan dan mahiyah, dan berhenti menjadi wujud
+   murni.
+
+Dengan demikian, hubungan antara individuasi dan keterbatasan tidak
+bersifat niscaya, melainkan hanya terjadi bila individuasi dibangun di atas
+mahiyah. Kesimpulan "setiap *fard* terbatas" menyamakan dua hal yang
+berbeda, yaitu individuasi dan pembatasan. Individuasi adalah ketertentuan,
+sedangkan pembatasan adalah ketertentuan yang disertai ketiadaan. Pada
+makhluk keduanya berhimpun, pada Tuhan hanya yang pertama yang ada.
+
+Mengenai teritori, gagasan "teritori" mengandaikan ruang bersama tempat dua
+hal saling berbatasan. Pengandaian ini hanya masuk akal bagi maujud yang
+berada di tingkat wujud terbatas. Wujud tak terbatas tidak mempunyai
+"luar", sehingga tidak ada garis tempat ia berhenti. Hubungan-Nya dengan
+makhluk bukan hubungan dua wilayah yang berdampingan, melainkan hubungan
+Yang Meliputi dengan yang diliputi, dan makhluk sendiri adalah
+ketergantungan murni (*ta'alluq mahdh*) pada-Nya.
+
+Ketertentuan sebagai syarat kenyataan. Argumen paling ringkas bagi
+individuasi eksistensial Tuhan bertolak dari kenyataan Tuhan itu sendiri.
+Bila Tuhan nyata, Ia pasti tertentu (*muta'ayyin*), sebab yang tidak
+tertentu hanyalah konsep umum yang hanya ada di akal. Yang nyata di luar
+akal selalu individual, dan ketertentuan di luar akal itulah yang disebut
+individuasi (*tasyakhkhush*). Maka menafikan individuasi dari Tuhan sama
+dengan menafikan kenyataan-Nya, dan itu adalah *ta'thil*. Pertanyaan
+berikutnya ialah apa yang membuat-Nya tertentu. Jawabannya bukan sesuatu di
+luar Zat-Nya, sebab yang ditambahkan menuntut sebab, sedangkan Wajibul
+Wujud tidak bersebab. Maka yang membuat-Nya tertentu adalah wujud-Nya
+sendiri. Individuasi-Nya identik dengan wujud-Nya.
+
+Dari sini keterbatasan tidak lagi mengikuti. Wujud yang menjadi
+individuasi-Nya adalah wujud murni, tidak bercampur mahiyah, tidak
+bercampur kemungkinan, dan tidak bercampur ketiadaan. Karena tidak ada
+sesuatu pun selain wujud pada-Nya, tidak ada pula sesuatu yang
+membatasi-Nya.
+
+Dalam kerangka yang sama, istilah "personal" dan "personalitas" perlu
+dibedakan secara cermat dari konsep antropomorfisnya. Bila "personalitas"
+dipahami sebagai pusat kesadaran atau kehendak yang berbatas,
+berpartikularitas partitif, atau terpisah secara spasial-fisik seperti
+subjek manusiawi, maka ia bertumpu pada mahiyah dan harus ditolak bagi
+Tuhan. Sebaliknya, bila "personalitas" dipahami secara ontologis sebagai
+kepenuhan kesempurnaan wujud=E2=80=94di mana ilmu, hidup, dan kuasa merupak=
+an
+esensi aktualisasi wujud murni itu sendiri (*'ayn al-dzat*), sekaligus
+melandasi keberadaan-Nya sebagai Realitas yang hidup, mengetahui,
+berkehendak, dan dapat disapa tanpa batas=E2=80=94maka ia bukan reduksi men=
+jadi
+sekadar sifat abstrak ataupun proyeksi antropomorfis, melainkan penegasan
+atas ketakterbatasan aktualitas wujud itu sendiri. Personalitas yang
+terbatas adalah personalitas wujud yang bercampur mahiyah; personalitas
+yang tak terbatas adalah personalitas wujud yang murni.
+10. Batas Bahasa: *Mutasyakhkhish* dan *Syakhsh*
+
+Perlu dijaga satu kehati-hatian terminologis. *Mutasyakhkhish* dalam
+pengertian filosofis, yaitu tertentu dengan wujud, tidak sama dengan
+*syakhsh* dalam bahasa sehari-hari, yang membawa bayangan rupa, batas, dan
+tubuh. Riwayat-riwayat Ahlulbait (as) secara tegas menafikan jisim dan rupa
+dari Allah.=C2=B9=E2=81=B0 Karena itu rumusan yang tepat adalah bahwa Tuhan=
+ tertentu dan
+berindividuasi dengan Zat-Nya, tanpa menyebut-Nya "sosok". Di titik ini
+filsafat dan wahyu saling menjaga: filsafat memastikan Tuhan bukan konsep
+kosong, dan wahyu memastikan ketertentuan itu tidak merosot menjadi
+antropomorfisme.
+11. Simpulan
+
+Kajian ini menegaskan bahwa ketegangan antara penegasan realitas Tuhan dan
+penjagaan kesucian-Nya dari penyerupaan berakar pada bagaimana individuasi
+dan kesesuatuan dipahami. Melalui kerangka *tasyakhkhush* dan *ashalat
+al-wujud* dalam filsafat Mulla Sadra dan Thabathaba'i, terlihat bahwa
+*al-Fard* dalam arti teologis dan "sesuatu" dalam arti kesesuaian dengan
+wujud (*musawaqah*) sahih dan justru mencapai kepenuhannya pada wujud murni
+(*shirf al-wujud*), sementara *fard* dalam pengertian logis-*mishdaq*
+maupun keindividualan yang dibatasi mahiyah tidak berlaku bagi Wajibul
+Wujud. Demikian pula, individuasi eksistensial yang bersifat meliputi (
+*ihathi*) menyingkap bahwa ketertentuan ontologis dan ketakterbatasan tidak
+saling meniadakan, sehingga personalitas dalam arti kesempurnaan wujud
+dapat ditegaskan tanpa menyeret Tuhan ke dalam batas mahiyah maupun
+teritori.
+
+Jika tauhid dipahami sebagai hitungan, keesaan Tuhan hanya kebetulan bahwa
+tidak ada yang kedua. Jika dipahami secara ontologis, tidak ada yang kedua
+karena memang tidak mungkin ada yang kedua. Ia Esa, tetapi tidak dengan
+bilangan.
+Catatan Akhir
+
+   1. Rujukan utama riwayat tauhid merujuk pada *al-Kafi* (khususnya *Kitab
+   al-Tauhid*) karya al-Kulayni dan *al-Tauhid* karya al-Shaduq; penunjukan
+   bab, sanad, dan nomor hadis rinci disesuaikan dengan edisi kritis yang
+   digunakan pada naskah siap terbit.
+   2. Lihat al-Shaduq, *al-Tauhid*, pembahasan mengenai makna *wahid*
+   (satu) dalam dialog Amirul Mukminin Ali bin Abi Thalib (as) dengan seora=
+ng
+   Badui.
+   3. Rujukan dasar dapat ditelusuri pada al-Farabi, *al-Ta'liqat*, serta
+   Mulla Sadra, *al-Hikmah al-Muta'aliyah fi al-Asfar al-'Aqliyyah
+   al-Arba'ah* dan *al-Syawahid al-Rububiyyah fi al-Manahij al-Sulukiyyah*.
+   4. Lihat Muhammad Husain Thabathaba'i, *Bidayat al-Hikmah* dan *Nihayat
+   al-Hikmah*, khususnya bagian *al-wahdah wa al-katsrah* serta pembahasan
+   *tasyakhkhush* dan *al-wujud wa al-mahiyah*.
+   5. Kaidah *shirf al-syai' la yatsanna wa la yatakarrar* merujuk pada
+   prinsip kemurnian hakikat dalam *al-Hikmah al-Muta'aliyah* Mulla Sadra.
+   6. Bandingkan pembahasan Wajibul Wujud dan ketunggalan keniscayaan wujud
+   dalam Ibnu Sina, *al-Syifa': al-Ilahiyyat*, dan *al-Isyarat wa
+   al-Tanbihat*.
+   7. Lihat riwayat dalam *al-Kafi* dan *al-Tauhid* mengenai kemahaesaan
+   dan ketidakserupaan Tuhan dengan makhluk.
+   8. Prinsip *basith al-haqiqah kull al-asyya'* merupakan salah satu
+   kaidah fundamental dalam *al-Hikmah al-Muta'aliyah* karya Mulla Sadra.
+   9. Lihat QS al-Syura [42]: 11 serta riwayat-riwayat tentang penetapan
+   "sesuatu" (*syai'*) bagi Allah dalam *al-Kafi* dan *al-Tauhid*.
+   10. Lihat riwayat-riwayat penafian *jism* dan *shurah* bagi Allah dalam
+   *al-Tauhid* karya al-Shaduq dan *al-Kafi* karya al-Kulayni.
+
+Daftar Pustaka
+
+al-Farabi. *al-Ta'liqat*.
+
+Ibnu Sina. *al-Isyarat wa al-Tanbihat*, dengan syarah Nashiruddin al-Thusi.
+Qom: Nasyr al-Balaghah.
+
+Ibnu Sina. *al-Syifa': al-Ilahiyyat*. Ed. Ibrahim Madkour. Kairo: al-Hay'ah
+al-'Ammah li Syu'un al-Mathabi' al-Amiriyyah, 1960.
+
+al-Kulayni, Muhammad bin Ya'qub. *al-Kafi*, Kitab al-Tauhid. Ed. 'Ali Akbar
+al-Ghaffari. Teheran: Dar al-Kutub al-Islamiyyah.
+
+Mulla Sadra. *al-Hikmah al-Muta'aliyah fi al-Asfar al-'Aqliyyah al-Arba'ah*=
+.
+Beirut: Dar Ihya' al-Turats al-'Arabi, 1981.
+
+Mulla Sadra. *al-Syawahid al-Rububiyyah fi al-Manahij al-Sulukiyyah*. Ed.
+Jalaluddin Asytiyani. Masyhad: al-Markaz al-Jami'i li al-Nasyr.
+
+al-Shaduq, Muhammad bin 'Ali bin Babawaih. *al-Tauhid*. Ed. Hasyim
+al-Husaini al-Tehrani. Qom: Jama'at al-Mudarrisin.
+
+Thabathaba'i, Muhammad Husain. *Bidayat al-Hikmah*. Qom: Mu'assasat
+al-Nasyr al-Islami.
+
+Thabathaba'i, Muhammad Husain. *Nihayat al-Hikmah*. Ed. 'Abbas 'Ali
+al-Zari'i al-Sabzawari. Qom: Mu'assasat al-Nasyr al-Islami.
+
+*Al-Qur'an al-Karim*.
+
+--0000000000000524d20662753cba
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><div><br><div class=3D"gmail_quote gmail_quote_container"><d=
+iv dir=3D"ltr" class=3D"gmail_attr">---------- Forwarded message ---------<=
+br>From: <strong class=3D"gmail_sendername" dir=3D"auto">Muhsin Labib</stro=
+ng> <span dir=3D"auto">&lt;<a href=3D"mailto:labibmuhsin@gmail.com">labibmu=
+hsin@gmail.com</a>&gt;</span><br>Date: Sat, 12 Dec 2026 at 20.38<br>Subject=
+: Individuasi Eksistensial dan Kesesuatuan Wujud dalam Filsafat Mulla Sadra=
+<br>To:  &lt;<a href=3D"mailto:muhsinlabib.tv@gmail.com">muhsinlabib.tv@gma=
+il.com</a>&gt;<br></div><br><br><div style=3D"font-size:inherit"><h1 style=
+=3D"font-size:inherit">Individuasi Eksistensial dan Kesesuatuan Wujud dalam=
+ Filsafat Mulla Sadra</h1>
+<p style=3D"font-size:inherit"><strong>Penulis:</strong> [Nama Penulis]
+<strong>Afiliasi:</strong> [Institusi / Program Studi]
+<strong>Korespondensi:</strong> [Alamat Email]</p>
+<h2 style=3D"font-size:inherit">Abstrak</h2>
+<p style=3D"font-size:inherit">Artikel ini mengkaji apakah Tuhan dapat dise=
+but &quot;individu&quot; (<em>fard</em>), &quot;berindividuasi&quot; (<em>m=
+utasyakhkhish</em>), dan &quot;sesuatu&quot; (<em>syai&#39;</em>) tanpa ter=
+jebak ke dalam <em>tasybih</em> (penyerupaan) maupun <em>ta&#39;thil</em> (=
+penafian), dengan bertolak dari teori individuasi eksistensial (<em>tasyakh=
+khush</em>) dalam filsafat Mulla Sadra dan kodifikasi sistematisnya dalam <=
+em>Bidayat al-Hikmah</em> dan <em>Nihayat al-Hikmah</em> karya Allamah Thab=
+athaba&#39;i. Melalui analisis konseptual atas Ibnu Sina, Mulla Sadra, dan =
+Thabathaba&#39;i=E2=80=94serta rujukan tekstual dalam <em>al-Kafi</em> dan =
+<em>al-Tauhid</em>=E2=80=94artikel ini menelusuri batas antara makna teolog=
+is dan logis atas <em>fard</em>, menguji relasi wujud dan mahiyah dalam pen=
+entuan realitas, serta menyingkap akar kekeliruan penolakan terhadap indivi=
+duasi dan personalitas Tuhan. Hasil kajian menunjukkan bahwa individuasi ha=
+kiki bertumpu pada wujud itu sendiri=E2=80=94yang bersifat meliputi (<em>ih=
+athi</em>) dan identik dengan Zat pada Wajibul Wujud=E2=80=94sehingga keses=
+uatuan (<em>syai&#39;iyyah</em>) dan personalitas dalam arti kesempurnaan w=
+ujud dapat ditegaskan secara ontologis tanpa membatasi atau menyamakan Tuha=
+n dengan maujud yang bermahiyah.</p>
+<p style=3D"font-size:inherit"><strong>Kata kunci:</strong> individuasi eks=
+istensial; <em>tasyakhkhush</em>; wujud dan mahiyah; wujud murni; kesesuatu=
+an; tauhid; Mulla Sadra; Ibnu Sina; Thabathaba&#39;i</p>
+<h2 style=3D"font-size:inherit">Abstract</h2>
+<p style=3D"font-size:inherit">This article examines whether God can be des=
+cribed as an &quot;individual&quot; (<em>fard</em>), as &quot;individuated&=
+quot; (<em>mutasyakhkhish</em>), and as a &quot;thing&quot; (<em>syai&#39;<=
+/em>) without falling into anthropomorphism (<em>tasybih</em>) or negation =
+(<em>ta&#39;thil</em>). Grounded in Mulla Sadra&#39;s theory of existential=
+ individuation (<em>tasyakhkhush</em>) and its systematic formulation in Al=
+lamah Thabathaba&#39;i&#39;s <em>Bidayat al-Hikmah</em> and <em>Nihayat al-=
+Hikmah</em>, the study analyzes conceptual arguments from Avicenna, Mulla S=
+adra, and Thabathaba&#39;i alongside textual references from <em>al-Kafi</e=
+m> and <em>al-Tauhid</em>. It distinguishes the theological and logical sen=
+ses of <em>fard</em>, tests the relation between existence and quiddity in =
+grounding reality, and diagnoses the conflation underlying objections to di=
+vine individuation and personhood. The analysis shows that genuine individu=
+ation is rooted in existence itself=E2=80=94encompassing (<em>ihathi</em>) =
+and identical with the Essence in the Necessary Existent=E2=80=94allowing t=
+hingness and personhood in the sense of existential perfection to be affirm=
+ed ontologically without delimiting God or assimilating Him to quiddity-bou=
+nd beings.</p>
+<p style=3D"font-size:inherit"><strong>Keywords:</strong> existential indiv=
+iduation; <em>tasyakhkhush</em>; existence and quiddity; pure existence; th=
+ingness; divine unity; Mulla Sadra; Avicenna; Thabathaba&#39;i</p>
+<h2 style=3D"font-size:inherit">1. Pendahuluan</h2>
+<p style=3D"font-size:inherit">Kata &quot;esa&quot; lahir dari dunia hitung=
+an: satu apel, satu manusia, satu bintang. Dalam dunia itu, &quot;satu&quot=
+; selalu merupakan satu di antara yang lain, sebuah unit yang dapat ditamba=
+h menjadi dua. Ketika kata ini diarahkan kepada Tuhan, muncul pertanyaan ya=
+ng tidak sederhana. Apakah Tuhan &quot;esa&quot; dalam pengertian yang sama=
+? Apakah Ia individu sebagaimana Zaid adalah individu dari spesies manusia?=
+ Apakah Ia &quot;sesuatu&quot;?</p>
+<p style=3D"font-size:inherit">Pertanyaan ini penting karena menentukan apa=
+kah tauhid dipahami sebagai pernyataan kuantitatif tentang jumlah tuhan, at=
+au sebagai pernyataan ontologis tentang modus wujud yang sama sekali berbed=
+a dari wujud segala yang lain. Dua kesalahan mengintai di kedua sisi. Menet=
+apkan Tuhan sebagai individu dalam pengertian logis berarti menempatkan-Nya=
+ di bawah suatu universal, yaitu <em>tasybih</em>. Menafikan bahwa Ia sesua=
+tu yang ada dan tertentu berarti menjadikan-Nya abstraksi kosong, yaitu <em=
+>ta&#39;thil</em>.</p>
+<p style=3D"font-size:inherit">Artikel ini berupaya menjawab empat pertanya=
+an: (1) dalam makna apa istilah <em>fard</em> sahih atau tertolak bagi Tuha=
+n? (2) dengan apa suatu maujud berindividuasi, dan bagaimana hal itu berlak=
+u bagi Wajibul Wujud? (3) dalam makna apa Tuhan dapat disebut &quot;sesuatu=
+&quot;? dan (4) mengapa sebagian pemikir menolak individuasi dan personalit=
+as Tuhan, serta di mana letak kekeliruan penolakan itu?</p>
+<h2 style=3D"font-size:inherit">2. Metode Penelitian</h2>
+<p style=3D"font-size:inherit">Kajian ini bersifat kualitatif dengan pendek=
+atan analisis konseptual dan tekstual. Sumber utama adalah karya filsafat I=
+bnu Sina (<em>al-Syifa&#39;</em>, bagian <em>Ilahiyyat</em>; <em>al-Isyarat=
+ wa al-Tanbihat</em>), Mulla Sadra (<em>al-Hikmah al-Muta&#39;aliyah</em>, =
+<em>al-Syawahid al-Rububiyyah</em>), dan Allamah Thabathaba&#39;i (<em>Bida=
+yat al-Hikmah</em>, <em>Nihayat al-Hikmah</em>). Riwayat-riwayat tauhid dal=
+am <em>al-Kafi</em> karya al-Kulayni dan <em>al-Tauhid</em> karya al-Shaduq=
+ digunakan sebagai rujukan pendukung.=C2=B9 Telaah dilakukan dengan merekon=
+struksi distingsi-distingsi kunci, kemudian menguji konsistensi argumennya =
+secara logis dan ontologis.</p>
+<h2 style=3D"font-size:inherit">3. Dua Makna <em>Fard</em></h2>
+<p style=3D"font-size:inherit">Dalam tradisi Islam, <em>al-Fard</em> termas=
+uk nama Tuhan, dan dalam pengertian teologis ini berarti Yang Tunggal dan T=
+ersendiri, tanpa sekutu dan padanan.</p>
+<p style=3D"font-size:inherit">Dalam logika dan metafisika, <em>fard</em> m=
+empunyai arti lain, yaitu <em>mishdaq</em>, contoh konkret dari suatu konse=
+p universal. Zaid adalah <em>fard</em> dari &quot;manusia&quot;. Menjadi <e=
+m>fard</em> dalam arti ini berarti berbagi mahiyah dengan yang lain dan dib=
+edakan dari mereka oleh sesuatu yang tambahan. Dalam arti inilah Tuhan buka=
+n <em>fard</em>, sebab Ia tidak bermahiyah dan tidak berada di bawah genus =
+atau spesies mana pun. Keesaan-Nya juga bukan keesaan bilangan, yang selalu=
+ memungkinkan hadirnya yang kedua, melainkan keesaan yang tidak terbagi, ba=
+ik dalam wujud, akal, maupun imajinasi. Distingsi ini selaras dengan riwaya=
+t al-Shaduq dalam <em>al-Tauhid</em> tentang empat makna &quot;satu&quot; y=
+ang disampaikan Amirul Mukminin (as) kepada seorang Arab Badui, yang menola=
+k makna bilangan dan makna jenis bagi Allah.=C2=B2</p>
+<h2 style=3D"font-size:inherit">4. Problem Individuasi: Aksiden atau Wujud<=
+/h2>
+<p style=3D"font-size:inherit">Pertanyaan berikutnya ialah dengan apa sesua=
+tu menjadi dirinya yang tertentu. Dalam tradisi peripatetik, jawaban yang u=
+mum adalah <em>&#39;awaridh musyakhkhishah</em>, yakni aksiden pengindividu=
+asi seperti kuantitas, tempat, waktu, dan posisi. Zaid berbeda dari Amr kar=
+ena tinggi badan, tempat, dan waktu kelahirannya.</p>
+<p style=3D"font-size:inherit">Jawaban ini menghadapi keberatan mendasar. S=
+etiap aksiden, sebagai konsep, adalah universal: &quot;tinggi 170 cm&quot; =
+dapat berlaku pada banyak orang. Menumpuk universal di atas universal tidak=
+ menghasilkan partikular, sebab himpunan konsep, sebanyak apa pun, tetap da=
+pat berlaku pada lebih dari satu.</p>
+<p style=3D"font-size:inherit">Karena itu, dalam posisi yang dinisbahkan ke=
+pada al-Farabi dan kemudian dikokohkan Mulla Sadra dalam <em>al-Asfar</em> =
+dan <em>al-Syawahid al-Rububiyyah</em>, individuasi dikembalikan kepada wuj=
+ud.=C2=B3 Aksiden-aksiden hanyalah tanda (<em>amarat</em>) dan konsekuensi =
+individuasi pada maujud material; penyebutannya sebagai &quot;pengindividua=
+si&quot; dalam tradisi sebelumnya hanya bersifat <em>majazi</em> (penanda e=
+ksternal), bukan sebab ontologis yang melahirkan keindividualan itu sendiri=
+. Konsep selalu terbuka bagi banyak contoh, sedangkan wujud adalah kehadira=
+n itu sendiri, dan kehadiran tidak pernah universal. Dalam kerangka ini, wu=
+jud dan individuasi bertukar-ganti: yang ada secara aktual adalah yang tert=
+entu.</p>
+<h2 style=3D"font-size:inherit">5. <em>Tasyakhkhush</em> dalam <em>Bidayat =
+al-Hikmah</em> dan <em>Nihayat al-Hikmah</em></h2>
+<p style=3D"font-size:inherit">Allamah Thabathaba&#39;i merumuskan teori in=
+i secara sistematis dalam dua teks ajar filsafat hikmah, <em>Bidayat al-Hik=
+mah</em> dan <em>Nihayat al-Hikmah</em>.=E2=81=B4 Pembahasannya terletak da=
+lam bab tentang kesatuan dan kejamakan (<em>al-wahdah wa al-katsrah</em>), =
+dan dapat diringkas dalam empat langkah:</p>
+<ol style=3D"font-size:inherit"><li><strong>Hakikat <em>tasyakhkhush</em>.<=
+/strong> Sesuatu disebut individual bila ia tertentu sedemikian rupa sehing=
+ga tidak dapat dipredikatkan pada banyak hal (<em>imtina&#39; al-shidq &#39=
+;ala katsirin</em>). Sifat ini tidak berasal dari konsep. Setiap konsep, se=
+kompleks apa pun rangkaiannya, tetap universal di dalam akal, dan dapat ber=
+laku pada lebih dari satu.</li><li><strong>Mahiyah tidak berindividuasi den=
+gan dirinya.</strong> Menurut kaidah klasik, mahiyah pada dirinya tidak lai=
+n kecuali dirinya sendiri: ia tidak universal dan tidak partikular, tidak s=
+atu dan tidak banyak. Keuniversalan hadir padanya di akal, dan keindividual=
+an hadir padanya di luar akal. Sumber keindividualan itu adalah wujud. Kare=
+na itu mahiyah berindividuasi dengan wujud.</li><li><strong>Wujud berindivi=
+duasi dengan dirinya sendiri.</strong> Jika wujud memerlukan pengindividuas=
+i lain, pengindividuasi itu harus berupa sesuatu yang telah ada dan tertent=
+u, sehingga terjadi daur atau <em>tasalsul</em>. Maka wujud tidak memerluka=
+n pengindividuasi di luar dirinya. Wujud adalah individual dengan zatnya, d=
+an di sinilah titik tolak bahwa wujud dan individuasi bertukar-ganti. Adapu=
+n aksiden yang lazim disebut pengindividuasi hanyalah penanda dan konsekuen=
+si pada maujud material, bukan sebabnya.</li><li><strong>Penerapan pada Waj=
+ibul Wujud.</strong> Pada seluruh makhluk, wujud berpadu dengan mahiyah, da=
+n setiap wujud bergradasi sesuai batasnya. Wajibul Wujud adalah wujud tanpa=
+ mahiyah dan tanpa batas, wujud murni (<em>shirf al-wujud</em>). Tidak ada =
+mahiyah yang menjadi tempat berbagi, dan tidak ada batas yang dapat memisah=
+kan antara dua wujud tak terbatas. Andaikan ada dua, masing-masing harus ke=
+hilangan sesuatu yang dimiliki yang lain, padahal wujud tak terbatas tidak =
+kehilangan apa pun. Maka individuasi Tuhan tidak berasal dari apa pun yang =
+ditambahkan, sebab Ia sendiri adalah hakikat wujud yang paling kuat. Kaidah=
+ Sadra menyatakan bahwa sesuatu yang murni tidak dapat berganda dan tidak d=
+apat berulang (<em>shirf al-syai&#39; la yatsanna wa la yatakarrar</em>).=
+=E2=81=B5</li></ol>
+<h2 style=3D"font-size:inherit">6. Argumen dari Wajibul Wujud dan Pergesera=
+n Kerangka Ontologis</h2>
+<p style=3D"font-size:inherit">Ibnu Sina mencapai kesimpulan serupa dari ar=
+ah lain melalui analisis keniscayaan wujud. Andaikan keniscayaan wujud adal=
+ah makna bersama yang dapat dimiliki lebih dari satu, maka masing-masing pe=
+miliknya harus dibedakan oleh sesuatu di luar keniscayaan itu, sehingga ket=
+ertentuannya bergantung pada faktor tambahan. Yang bergantung adalah akibat=
+, padahal Wajibul Wujud, menurut definisinya, tidak bersebab. Maka keterten=
+tuan-Nya berasal dari Zat-Nya sendiri.=E2=81=B6</p>
+<p style=3D"font-size:inherit">Kesimpulan ini mengandung dua penegasan. Per=
+tama, Tuhan memang tertentu: Ia bukan abstraksi atau &quot;keilahian&quot; =
+umum yang dapat dimiliki bersama. Kedua, ketertentuan-Nya tidak berasal dar=
+i apa pun di luar diri-Nya. Ia mustahil berlaku pada banyak hal, bukan kare=
+na Ia partikular di bawah suatu universal, melainkan karena tidak ada unive=
+rsal yang dapat menaungi-Nya.</p>
+<p style=3D"font-size:inherit">Meski demikian, perlu dicatat pergeseran ker=
+angka ontologis antara Ibnu Sina dan filsafat hikmah Mulla Sadra serta Thab=
+athaba&#39;i. Dalam kerangka Ibnu Sina, <em>wujud</em> masih dipahami sebag=
+ai sesuatu yang <em>za&#39;id</em> (tambahan) atas <em>mahiyah</em> pada ma=
+ujud-maujud yang mungkin (<em>mumkinat</em>), sementara pada Wajibul Wujud =
+keesaan dan keniscayaan menyatu tanpa komposisi mahiyah. Mulla Sadra dan Th=
+abathaba&#39;i melangkah lebih jauh dengan menetapkan <em>ashalat al-wujud<=
+/em> (keaslian wujud): wujudlah yang menjadi realitas fundamental dan mahiy=
+ah hanyalah batas abstraktif. Dengan titik pijak ini, argumen Ibnu Sina ten=
+tang ketidakmungkinan kejamakan pada Wajibul Wujud bertemu dengan rumusan T=
+habathaba&#39;i tentang kemurnian wujud dan berujung pada identitas individ=
+uasi dengan Zat.</p>
+<h2 style=3D"font-size:inherit">7. Perbedaan karena Batas dan Perbedaan kar=
+ena Liputan</h2>
+<p style=3D"font-size:inherit">Individuasi eksistensial Tuhan tidak boleh d=
+ibayangkan sebagai individuasi makhluk yang diperbesar. Makhluk berbeda sat=
+u dari yang lain karena batas: batu ini bukan batu itu karena keduanya sali=
+ng membatasi. Individuasi makhluk dengan demikian selalu bercampur dengan k=
+etiadaan, yakni ia adalah dirinya sejauh bukan selainnya.</p>
+<p style=3D"font-size:inherit">Individuasi eksistensial tidak berstruktur d=
+emikian. Tuhan tidak menjadi diri-Nya dengan menolak yang lain, sebab tidak=
+ ada &quot;yang lain&quot; di luar wujud yang dapat menjadi batas-Nya. Perb=
+edaan-Nya dari makhluk adalah perbedaan antara Yang Meliputi dan yang dilip=
+uti (<em>tamayyuz ihathi</em>), bukan perbedaan dua hal yang berdampingan. =
+Formulasi ini sejalan dengan ungkapan yang diriwayatkan dari Amirul Mukmini=
+n (as) bahwa keterpisahan-Nya dari makhluk adalah keterpisahan sifat, bukan=
+ keterpisahan pengasingan.=E2=81=B7 Mulla Sadra merumuskan intinya dalam ka=
+idah <em>basith al-haqiqah kull al-asyya&#39;</em>: hakikat yang sederhana =
+adalah segala sesuatu, dan bukan sesuatu pun darinya.=E2=81=B8</p>
+<p style=3D"font-size:inherit">Dengan demikian, keesaan Tuhan bukan keesaan=
+ yang berhadapan dengan kemajemukan, melainkan keesaan yang meliputinya. Ke=
+esaan bilangan selalu dikelilingi angka lain; keesaan hakiki tidak memiliki=
+ &quot;luar&quot; tempat angka kedua dapat berdiri.</p>
+<h2 style=3D"font-size:inherit">8. Apakah Tuhan Sesuatu? Kesesuatuan sebaga=
+i Kesesuaian dengan Wujud</h2>
+<p style=3D"font-size:inherit">Pertanyaan tentang kesesuatuan Tuhan dijawab=
+ terutama oleh sebuah prinsip filosofis: kesesuatuan (<em>syai&#39;iyyah</e=
+m>) bersesuaian dengan wujud (<em>musawaqah</em>). Keduanya sama luas dalam=
+ kebenarannya: setiap maujud adalah sesuatu, dan setiap sesuatu adalah mauj=
+ud. Yang dimaksud dengan kesesuatuan di sini adalah ketetapan dan keterwuju=
+dan, bukan mahiyah yang terbatas. Karena itu para <em>hukama</em> menyataka=
+n bahwa kesesuatuan itu dengan wujud, bukan dengan mahiyah, suatu konsekuen=
+si langsung dari prinsip keaslian wujud (<em>ashalat al-wujud</em>).</p>
+<p style=3D"font-size:inherit">Prinsip ini bertumpu pada penolakan terhadap=
+ tesis kesesuatuan yang tidak ada (<em>syai&#39;iyyat al-ma&#39;dum</em>), =
+yang dipegang sebagian mutakallim Muktazilah. Jika yang tidak ada pun mempu=
+nyai ketetapan sebagai &quot;sesuatu&quot;, kesesuatuan akan terlepas dari =
+wujud, dan kesesuaian itu runtuh. Menurut Mulla Sadra, keterwujudan sesuatu=
+ adalah wujudnya itu sendiri, sedangkan mahiyahnya hanyalah batas dan hasil=
+ abstraksi dari wujud tersebut.</p>
+<p style=3D"font-size:inherit">Konsekuensinya dalam ilmu ketuhanan jelas. B=
+ila kesesuatuan bersesuaian dengan wujud, maka yang paling berhak atas kese=
+suatuan adalah yang paling sempurna wujudnya, yaitu Wajibul Wujud, wujud mu=
+rni. Dengan demikian Tuhan bukan hanya boleh disebut sesuatu, tetapi lebih =
+berhak atas kesesuatuan daripada segala sesuatu. Penafian mutlak bahwa Tuha=
+n sesuatu mengandung <em>ta&#39;thil</em>, karena meniadakan realitas-Nya. =
+Sebaliknya, menyamakan kesesuatuan-Nya dengan kesesuatuan makhluk mengandun=
+g <em>tasybih</em>.</p>
+<p style=3D"font-size:inherit">Perbedaan keduanya terletak pada cara berlak=
+unya konsep. &quot;Sesuatu&quot; adalah konsep yang berlaku secara bersama =
+pada tingkat makna, tetapi acuannya bertingkat sesuai prinsip gradasi wujud=
+ (<em>tasykik</em>). Pada Tuhan, acuannya adalah wujud murni tanpa batas. P=
+ada makhluk, acuannya adalah wujud yang terbatas, bercampur kemungkinan dan=
+ mahiyah. Maka ungkapan &quot;Allah sesuatu, tetapi tidak seperti sesuatu a=
+pa pun&quot; tidak mengandung kontradiksi. Bagian pertama menetapkan realit=
+as dengan dasar kesesuaian, dan bagian kedua menafikan keserupaan dalam hal=
+ batas dan mahiyah.</p>
+<p style=3D"font-size:inherit">Kesimpulan filosofis ini selaras dengan teks=
+-teks wahyu. Al-Qur&#39;an menafikan keserupaan-Nya dengan apa pun (QS al-S=
+yura [42]: 11), dan riwayat-riwayat dalam <em>al-Kafi</em> dan <em>al-Tauhi=
+d</em> menetapkan Allah sebagai &quot;sesuatu&quot; yang keluar dari batas =
+penafian dan batas penyerupaan.=E2=81=B9</p>
+<h2 style=3D"font-size:inherit">9. Keberatan dan Tanggapan: Mengapa Individ=
+uasi dan Personalitas Tuhan Ditolak</h2>
+<p style=3D"font-size:inherit">Sebagian pemikir menolak bahwa Tuhan berindi=
+viduasi atau memiliki personalitas. Penolakan ini umumnya dimaksudkan untuk=
+ menjaga tauhid. Namun analisis di atas menunjukkan bahwa ia bertumpu pada =
+satu premis tersembunyi, yaitu bahwa individuasi selalu berarti pembatasan =
+oleh mahiyah. Premis ini benar bagi makhluk, tetapi dipindahkan begitu saja=
+ kepada Tuhan. Individu dibayangkan sebagai sesuatu yang berbeda dari yang =
+lain karena batas, dan batas itu dibayangkan berasal dari mahiyah, yakni je=
+nis, sifat, dan ukuran. Maka pernyataan &quot;Tuhan berindividuasi&quot; te=
+rbaca sebagai &quot;Tuhan terbatas dan bermahiyah&quot;. Padahal filsafat h=
+ikmah tidak pernah mengklaim demikian. Akar kekeliruannya adalah kaburnya p=
+embedaan antara wujud dan mahiyah.</p>
+<p style=3D"font-size:inherit">Kekaburan itu menghasilkan dua kesalahan yan=
+g saling berlawanan. Kelompok pertama menyamakan individuasi dengan mahiyah=
+, lalu menolak bahwa Tuhan berindividuasi. Akibatnya Tuhan menjadi prinsip =
+impersonal, abstraksi, atau &quot;dasar segala yang ada&quot; yang tidak te=
+rtentu. Ini bermuara pada <em>ta&#39;thil</em>. Kelompok kedua menerima ind=
+ividuasi, tetapi tetap membayangkannya dengan model mahiyah, sehingga Tuhan=
+ menjadi sosok yang berbatas dan berbentuk. Ini bermuara pada <em>tasybih</=
+em>. Keduanya berbagi kesalahan yang sama, yaitu hanya mengenal satu model =
+individuasi, individuasi melalui mahiyah. <em>Hikmah muta&#39;aliyah</em> m=
+embuka model yang lain: individuasi eksistensial, yakni individuasi dengan =
+wujud itu sendiri. Dalam model ini, ketertentuan dan ketakterbatasan tidak =
+lagi bertentangan.</p>
+<h3 style=3D"font-size:inherit">9.1. Dua Jenis <em>Fard</em>: Keberatan Bat=
+as dan Teritori</h3>
+<p style=3D"font-size:inherit">Keberatan paling kuat terhadap individuasi e=
+ksistensial Tuhan berbunyi demikian. Setiap <em>fard</em>, setiap individu,=
+ mempunyai batas dan teritori, yakni ia berhenti di mana yang lain mulai. B=
+ila Tuhan adalah <em>fard</em>, Ia terbatas. Karena Tuhan tidak terbatas, I=
+a bukan <em>fard</em>, dan karena itu Ia impersonal.</p>
+<p style=3D"font-size:inherit">Keberatan ini sahih bentuk logikanya, tetapi=
+ premis mayornya hanya berlaku bagi satu jenis <em>fard</em>. Pembedaan wuj=
+ud dan mahiyah memperlihatkan bahwa <em>fard</em> mempunyai dua jenis yang =
+berbeda secara hakiki:</p>
+<ul style=3D"font-size:inherit"><li><strong>Pertama, <em>fard</em> sebagai =
+wujud yang bermahiyah.</strong> Pada seluruh makhluk, wujud berpadu dengan =
+mahiyah, dan mahiyahlah yang menjadi batas wujud itu. Zaid adalah manusia, =
+bukan kuda; berukuran sekian, bukan lebih; berada di sini, bukan di sana. S=
+etiap &quot;bukan&quot; itu adalah batas, dan setiap batas berasal dari mah=
+iyah. Maka <em>fard</em> jenis ini pasti terbatas, sebab keindividualannya =
+dibangun dengan penolakan terhadap yang lain. Di sini premis keberatan itu =
+benar sepenuhnya.</li><li><strong>Kedua, <em>fard</em> sebagai wujud semata=
+ (<em>shirf al-wujud</em>).</strong> Pada Wajibul Wujud tidak ada mahiyah, =
+dan karena itu tidak ada batas yang bersumber dari mahiyah. Keindividualan-=
+Nya tidak berupa penolakan terhadap yang lain, melainkan konsekuensi dari k=
+emurnian wujud itu sendiri. Individuasi di sini adalah akibat (<em>lazim</e=
+m>) dari wujud, bukan pembatas bagi wujud. Maka <em>fard</em> jenis ini jus=
+tru niscaya tidak terbatas: andaikan ia terbatas, berarti ia bercampur keti=
+adaan dan mahiyah, dan berhenti menjadi wujud murni.</li></ul>
+<p style=3D"font-size:inherit">Dengan demikian, hubungan antara individuasi=
+ dan keterbatasan tidak bersifat niscaya, melainkan hanya terjadi bila indi=
+viduasi dibangun di atas mahiyah. Kesimpulan &quot;setiap <em>fard</em> ter=
+batas&quot; menyamakan dua hal yang berbeda, yaitu individuasi dan pembatas=
+an. Individuasi adalah ketertentuan, sedangkan pembatasan adalah ketertentu=
+an yang disertai ketiadaan. Pada makhluk keduanya berhimpun, pada Tuhan han=
+ya yang pertama yang ada.</p>
+<p style=3D"font-size:inherit">Mengenai teritori, gagasan &quot;teritori&qu=
+ot; mengandaikan ruang bersama tempat dua hal saling berbatasan. Pengandaia=
+n ini hanya masuk akal bagi maujud yang berada di tingkat wujud terbatas. W=
+ujud tak terbatas tidak mempunyai &quot;luar&quot;, sehingga tidak ada gari=
+s tempat ia berhenti. Hubungan-Nya dengan makhluk bukan hubungan dua wilaya=
+h yang berdampingan, melainkan hubungan Yang Meliputi dengan yang diliputi,=
+ dan makhluk sendiri adalah ketergantungan murni (<em>ta&#39;alluq mahdh</e=
+m>) pada-Nya.</p>
+<p style=3D"font-size:inherit">Ketertentuan sebagai syarat kenyataan. Argum=
+en paling ringkas bagi individuasi eksistensial Tuhan bertolak dari kenyata=
+an Tuhan itu sendiri. Bila Tuhan nyata, Ia pasti tertentu (<em>muta&#39;ayy=
+in</em>), sebab yang tidak tertentu hanyalah konsep umum yang hanya ada di =
+akal. Yang nyata di luar akal selalu individual, dan ketertentuan di luar a=
+kal itulah yang disebut individuasi (<em>tasyakhkhush</em>). Maka menafikan=
+ individuasi dari Tuhan sama dengan menafikan kenyataan-Nya, dan itu adalah=
+ <em>ta&#39;thil</em>. Pertanyaan berikutnya ialah apa yang membuat-Nya ter=
+tentu. Jawabannya bukan sesuatu di luar Zat-Nya, sebab yang ditambahkan men=
+untut sebab, sedangkan Wajibul Wujud tidak bersebab. Maka yang membuat-Nya =
+tertentu adalah wujud-Nya sendiri. Individuasi-Nya identik dengan wujud-Nya=
+.</p>
+<p style=3D"font-size:inherit">Dari sini keterbatasan tidak lagi mengikuti.=
+ Wujud yang menjadi individuasi-Nya adalah wujud murni, tidak bercampur mah=
+iyah, tidak bercampur kemungkinan, dan tidak bercampur ketiadaan. Karena ti=
+dak ada sesuatu pun selain wujud pada-Nya, tidak ada pula sesuatu yang memb=
+atasi-Nya.</p>
+<p style=3D"font-size:inherit">Dalam kerangka yang sama, istilah &quot;pers=
+onal&quot; dan &quot;personalitas&quot; perlu dibedakan secara cermat dari =
+konsep antropomorfisnya. Bila &quot;personalitas&quot; dipahami sebagai pus=
+at kesadaran atau kehendak yang berbatas, berpartikularitas partitif, atau =
+terpisah secara spasial-fisik seperti subjek manusiawi, maka ia bertumpu pa=
+da mahiyah dan harus ditolak bagi Tuhan. Sebaliknya, bila &quot;personalita=
+s&quot; dipahami secara ontologis sebagai kepenuhan kesempurnaan wujud=E2=
+=80=94di mana ilmu, hidup, dan kuasa merupakan esensi aktualisasi wujud mur=
+ni itu sendiri (<em>&#39;ayn al-dzat</em>), sekaligus melandasi keberadaan-=
+Nya sebagai Realitas yang hidup, mengetahui, berkehendak, dan dapat disapa =
+tanpa batas=E2=80=94maka ia bukan reduksi menjadi sekadar sifat abstrak ata=
+upun proyeksi antropomorfis, melainkan penegasan atas ketakterbatasan aktua=
+litas wujud itu sendiri. Personalitas yang terbatas adalah personalitas wuj=
+ud yang bercampur mahiyah; personalitas yang tak terbatas adalah personalit=
+as wujud yang murni.</p>
+<h2 style=3D"font-size:inherit">10. Batas Bahasa: <em>Mutasyakhkhish</em> d=
+an <em>Syakhsh</em></h2>
+<p style=3D"font-size:inherit">Perlu dijaga satu kehati-hatian terminologis=
+. <em>Mutasyakhkhish</em> dalam pengertian filosofis, yaitu tertentu dengan=
+ wujud, tidak sama dengan <em>syakhsh</em> dalam bahasa sehari-hari, yang m=
+embawa bayangan rupa, batas, dan tubuh. Riwayat-riwayat Ahlulbait (as) seca=
+ra tegas menafikan jisim dan rupa dari Allah.=C2=B9=E2=81=B0 Karena itu rum=
+usan yang tepat adalah bahwa Tuhan tertentu dan berindividuasi dengan Zat-N=
+ya, tanpa menyebut-Nya &quot;sosok&quot;. Di titik ini filsafat dan wahyu s=
+aling menjaga: filsafat memastikan Tuhan bukan konsep kosong, dan wahyu mem=
+astikan ketertentuan itu tidak merosot menjadi antropomorfisme.</p>
+<h2 style=3D"font-size:inherit">11. Simpulan</h2>
+<p style=3D"font-size:inherit">Kajian ini menegaskan bahwa ketegangan antar=
+a penegasan realitas Tuhan dan penjagaan kesucian-Nya dari penyerupaan bera=
+kar pada bagaimana individuasi dan kesesuatuan dipahami. Melalui kerangka <=
+em>tasyakhkhush</em> dan <em>ashalat al-wujud</em> dalam filsafat Mulla Sad=
+ra dan Thabathaba&#39;i, terlihat bahwa <em>al-Fard</em> dalam arti teologi=
+s dan &quot;sesuatu&quot; dalam arti kesesuaian dengan wujud (<em>musawaqah=
+</em>) sahih dan justru mencapai kepenuhannya pada wujud murni (<em>shirf a=
+l-wujud</em>), sementara <em>fard</em> dalam pengertian logis-<em>mishdaq</=
+em> maupun keindividualan yang dibatasi mahiyah tidak berlaku bagi Wajibul =
+Wujud. Demikian pula, individuasi eksistensial yang bersifat meliputi (<em>=
+ihathi</em>) menyingkap bahwa ketertentuan ontologis dan ketakterbatasan ti=
+dak saling meniadakan, sehingga personalitas dalam arti kesempurnaan wujud =
+dapat ditegaskan tanpa menyeret Tuhan ke dalam batas mahiyah maupun teritor=
+i.</p>
+<p style=3D"font-size:inherit">Jika tauhid dipahami sebagai hitungan, keesa=
+an Tuhan hanya kebetulan bahwa tidak ada yang kedua. Jika dipahami secara o=
+ntologis, tidak ada yang kedua karena memang tidak mungkin ada yang kedua. =
+Ia Esa, tetapi tidak dengan bilangan.</p>
+<h2 style=3D"font-size:inherit">Catatan Akhir</h2>
+<ol style=3D"font-size:inherit"><li>Rujukan utama riwayat tauhid merujuk pa=
+da <em>al-Kafi</em> (khususnya <em>Kitab al-Tauhid</em>) karya al-Kulayni d=
+an <em>al-Tauhid</em> karya al-Shaduq; penunjukan bab, sanad, dan nomor had=
+is rinci disesuaikan dengan edisi kritis yang digunakan pada naskah siap te=
+rbit.</li><li>Lihat al-Shaduq, <em>al-Tauhid</em>, pembahasan mengenai makn=
+a <em>wahid</em> (satu) dalam dialog Amirul Mukminin Ali bin Abi Thalib (as=
+) dengan seorang Badui.</li><li>Rujukan dasar dapat ditelusuri pada al-Fara=
+bi, <em>al-Ta&#39;liqat</em>, serta Mulla Sadra, <em>al-Hikmah al-Muta&#39;=
+aliyah fi al-Asfar al-&#39;Aqliyyah al-Arba&#39;ah</em> dan <em>al-Syawahid=
+ al-Rububiyyah fi al-Manahij al-Sulukiyyah</em>.</li><li>Lihat Muhammad Hus=
+ain Thabathaba&#39;i, <em>Bidayat al-Hikmah</em> dan <em>Nihayat al-Hikmah<=
+/em>, khususnya bagian <em>al-wahdah wa al-katsrah</em> serta pembahasan <e=
+m>tasyakhkhush</em> dan <em>al-wujud wa al-mahiyah</em>.</li><li>Kaidah <em=
+>shirf al-syai&#39; la yatsanna wa la yatakarrar</em> merujuk pada prinsip =
+kemurnian hakikat dalam <em>al-Hikmah al-Muta&#39;aliyah</em> Mulla Sadra.<=
+/li><li>Bandingkan pembahasan Wajibul Wujud dan ketunggalan keniscayaan wuj=
+ud dalam Ibnu Sina, <em>al-Syifa&#39;: al-Ilahiyyat</em>, dan <em>al-Isyara=
+t wa al-Tanbihat</em>.</li><li>Lihat riwayat dalam <em>al-Kafi</em> dan <em=
+>al-Tauhid</em> mengenai kemahaesaan dan ketidakserupaan Tuhan dengan makhl=
+uk.</li><li>Prinsip <em>basith al-haqiqah kull al-asyya&#39;</em> merupakan=
+ salah satu kaidah fundamental dalam <em>al-Hikmah al-Muta&#39;aliyah</em> =
+karya Mulla Sadra.</li><li>Lihat QS al-Syura [42]: 11 serta riwayat-riwayat=
+ tentang penetapan &quot;sesuatu&quot; (<em>syai&#39;</em>) bagi Allah dala=
+m <em>al-Kafi</em> dan <em>al-Tauhid</em>.</li><li>Lihat riwayat-riwayat pe=
+nafian <em>jism</em> dan <em>shurah</em> bagi Allah dalam <em>al-Tauhid</em=
+> karya al-Shaduq dan <em>al-Kafi</em> karya al-Kulayni.</li></ol>
+<h2 style=3D"font-size:inherit">Daftar Pustaka</h2>
+<p style=3D"font-size:inherit">al-Farabi. <em>al-Ta&#39;liqat</em>.</p>
+<p style=3D"font-size:inherit">Ibnu Sina. <em>al-Isyarat wa al-Tanbihat</em=
+>, dengan syarah Nashiruddin al-Thusi. Qom: Nasyr al-Balaghah.</p>
+<p style=3D"font-size:inherit">Ibnu Sina. <em>al-Syifa&#39;: al-Ilahiyyat</=
+em>. Ed. Ibrahim Madkour. Kairo: al-Hay&#39;ah al-&#39;Ammah li Syu&#39;un =
+al-Mathabi&#39; al-Amiriyyah, 1960.</p>
+<p style=3D"font-size:inherit">al-Kulayni, Muhammad bin Ya&#39;qub. <em>al-=
+Kafi</em>, Kitab al-Tauhid. Ed. &#39;Ali Akbar al-Ghaffari. Teheran: Dar al=
+-Kutub al-Islamiyyah.</p>
+<p style=3D"font-size:inherit">Mulla Sadra. <em>al-Hikmah al-Muta&#39;aliya=
+h fi al-Asfar al-&#39;Aqliyyah al-Arba&#39;ah</em>. Beirut: Dar Ihya&#39; a=
+l-Turats al-&#39;Arabi, 1981.</p>
+<p style=3D"font-size:inherit">Mulla Sadra. <em>al-Syawahid al-Rububiyyah f=
+i al-Manahij al-Sulukiyyah</em>. Ed. Jalaluddin Asytiyani. Masyhad: al-Mark=
+az al-Jami&#39;i li al-Nasyr.</p>
+<p style=3D"font-size:inherit">al-Shaduq, Muhammad bin &#39;Ali bin Babawai=
+h. <em>al-Tauhid</em>. Ed. Hasyim al-Husaini al-Tehrani. Qom: Jama&#39;at a=
+l-Mudarrisin.</p>
+<p style=3D"font-size:inherit">Thabathaba&#39;i, Muhammad Husain. <em>Biday=
+at al-Hikmah</em>. Qom: Mu&#39;assasat al-Nasyr al-Islami.</p>
+<p style=3D"font-size:inherit">Thabathaba&#39;i, Muhammad Husain. <em>Nihay=
+at al-Hikmah</em>. Ed. &#39;Abbas &#39;Ali al-Zari&#39;i al-Sabzawari. Qom:=
+ Mu&#39;assasat al-Nasyr al-Islami.</p>
+<p style=3D"font-size:inherit"><em>Al-Qur&#39;an al-Karim</em>.</p>
+</div>
+</div></div>
+
+--0000000000000524d20662753cba--

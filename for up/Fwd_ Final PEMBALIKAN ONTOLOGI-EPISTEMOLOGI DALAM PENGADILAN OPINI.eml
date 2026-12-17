@@ -1,0 +1,1748 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp1409792wrx;
+        Sat, 12 Dec 2026 11:59:05 -0800 (PST)
+X-Received: by 2002:a05:651c:1101:b0:3af:ef88:e442 with SMTP id 38308e7fff4ca-3b41412cbe7mr4594611fa.1.1797105545574;
+        Sat, 12 Dec 2026 11:59:05 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797105545; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=svJm2FhESNenULfOlyU2KHJo/zVtG9leRjUVWQgPsYtgvOP2kP2TSdonoKdSkgDm2U
+         oImCdUKpz9FVkwDnaML5gYYdeTg2R4Xvg2auAB56XLueKsGfc5CXh1yQ/IhEygUhPSF0
+         dwXdfsu3sd5cM3jRuyeQMMnMQdHgKw2QsK7zv3snfj/jcZoB0w/35amj3U5OlglaLUQB
+         H5/w+OkzkLA+3uy3PefTDfRPCJDU7eoKietrPZ6qc5ySUSl75KdbvoAkcpbWMplPqG91
+         wS1eilny/rkKgmrlMy9k9oFHqaaJp2jypRrHNkli+9d7t7EHyBjYFsDt/CyHPpeLmfJn
+         GvyA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=UPd11oFAwnttdfBEf2ugu98tYA2rTchGJ5HkD5sV4Vg=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=PSdjfaCPaOBCEZRwjaoi4BwckNYBqJXGFkkUWJeCaU6cYmzfkvcABg0zgae1zdo1c6
+         JwhcAamAmu0Joa70wXv011x8YsVXR7lqTZAlScv7hDSrWPUGpL3CL71fkn1Ksji4SqCa
+         gR+1qlic6Kqk/JKTX+b3yQHZDkvMFULAq5e10JFpXzXtl8eFRxClazG6cH9YVj74wMJJ
+         MDEnvgOxI/PynrFuHWrnzhovcNkE+v7E5jxCTdFfLeqnD+xqFKSTRJaxU166Bk8twPek
+         8EQtkgX0RnZUZyLvB3tGRM5NUDtHlQzBN5pqwqOb0bKjG5NpXmxdQz0opQUaQFMJCpD9
+         vabA==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=pzicQpm1;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 38308e7fff4ca-3b46a045399sor1942671fa.0.2026.12.12.11.59.05
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Sat, 12 Dec 2026 11:59:05 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=pzicQpm1;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797105545; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bkYJ5Q4BSWcrQoAQpAuYxppEbmihC1embaxfVW7hd51PevFm8BTZkTmjEFT12zD9fI
+         crwmaV7vJSFUFgOZ37Y4dAZNXltkPhv5GMnxhVrezMZ64RXpej8bCX5+gIErC4cY4ZAu
+         gY8mA4xiDPKe4tC/xZ0951qkZrnfY57lnRZbna3q6SooTtRFduLgiTDPxlWnTAGDV2FT
+         /35TquQQZ8+OThtZqvMPigkO+IpIGkyQBnF2GQDd+zjHJzZWa0wTucz9sYfhEH18eEWk
+         fL2HIhEjQ+1Dx/X3gZYtdCeq17TXX+e1lBMCA15IkHsmmLPKP9w+8E1TO5CHRKYqtLqb
+         /2lg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=UPd11oFAwnttdfBEf2ugu98tYA2rTchGJ5HkD5sV4Vg=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=ZexL+hZHK+LhTjDkFHbkUqEAv/PlBaK5ZZxBQdeRIbHkXq5GGLDTsf7rbSsITlc1oD
+         bbttGrMEUbaYCfNEGpPnTzz1rjMz+20832DPQjXPKG0MhLzPpgJG5KnN+BzgFU5QMqs8
+         JLDdA1hSG0AZuGNbuP0MbOw2hAUmzu0akdU+Yd4CaBB8Z66rK/GDZR7LnkdyZiVg5DP3
+         t/dZNqLMCydYlpgvB3n5hBuSaSTdIvGWWTiyHl6ku3RT4x0NdyQ9ithYRTBNyHyj9Bhr
+         20bpXv+st7oIfHnHtXZN3ay4+cuFdiN0WRJ9OFY8xJeYvgLgWDk4VYSyEy/PqXsuqnqN
+         VuqQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797105545; x=1797710345; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UPd11oFAwnttdfBEf2ugu98tYA2rTchGJ5HkD5sV4Vg=;
+        b=pzicQpm1DPlklO90BAActeqGcW8QE4XXZpFs/F1JjTloDDtvNlW3Uv3swW+SxSJkQS
+         PlZzCR2RPTgzPS4YF6OHYTbu5nZuXi3kksUoPmRzHqGs01JXIYy1gl/M6bPCW80YwpLP
+         QjX7RCRbQO6K+4mOi/b+BOWtLtyvz0UvDNF1tktRgX+xIVcb79Pi2R0Gxfn4STiafNBR
+         M5sqUhb8Z/3UX/WwbffFvn60bracYmVYQx/FJI3CWoEqkJD1NHenIfd6+CCh84atjP0e
+         zD0s0A9Ix/wFy1Dbs/s9/8jRiX1EkHe2/JWFqDF20SJEcQXQ9WvFNJrEB3M5Mc7xz08J
+         ZVlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797105545; x=1797710345;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UPd11oFAwnttdfBEf2ugu98tYA2rTchGJ5HkD5sV4Vg=;
+        b=U+zK178BJo6oWysa/Icg1J1LtgkZn+9MBon5Be2RXbxR9IZb2s5F4ovG7mG4/ns0Dm
+         X0/NKcfqvIEaMyhvXOqQT0iGwS3mKNYvNwZerzyibf9FrhycjNoEfbXLFzHnsNynArSg
+         LNUvbr822q/KygaI1bbiZjS4CxeJ/OYEdEGSJOob9K4qozQi1n1vnT6JnzRlclH+/IwA
+         awVEi8aBz6xvDZ5c70D8+5/AtaaALwmEcYXEcHw8oursb6chYH4xJm2dfjFSDaYoaOZc
+         rBNMxz87lShvvPKoDVhb563LYHJVDbYkNEpJOIA9l4/zCJLU8YcbykNZ+9ycMucc3wn5
+         iiIA==
+X-Gm-Message-State: AB4q+uEVjMdcRMr8DiPz6A/SwNq2diNJxCbriSfscKuQ3mnL+mPhfYBS
+	bnjQCDej23pOVpJqCeh2EZvkEFEb5i6vXYI6LEXZzTXHz9UQpZo/x6knpARw7oZ57ShZeByLhUI
+	PSSmWfO/VVWAV2C75JUj08WdlrUaIzcPz
+X-Gm-Gg: AZFdTZeGQvCyIqf68+Gl5NAidVO8Q7GsqkNGlwWtsBjGkkBABymfj10tks1tP2b1VD+
+	sLe4yCLUMCC814eyVLpZq1eh4uJNIP6KF2IBmSgdeCA1vHdlquq7ZEoSTTz2LoDcpX1t0/rcQhM
+	3dt5iGG4hEVHETm0LzUxfLIQR2JMzkLs2EapBCAbdHF5XRehr8b/gW+9NRV7BANZ8RCoeNGqtQ4
+	jfCOn+x+TUJVLAuyhJFRC2vrdSYIQ8WFvTPcZvV+h44jye8fMocHPuP+s3FVXUsq8OokA2J+Mzg
+	HdjNizOItHcn0bp08R5lPlRcNQKWw/g7hZPcy2MzkhwT3SQx8NlCXXFCpVAR0ybefSsYruMkwTu
+	y3/gPVI3skEeOEMbaEBUYAoLF/1sMEQ==
+X-Received: by 2002:a05:6512:1582:b0:5bf:b96b:89f4 with SMTP id
+ 2adb3069b0e04-5c5127d14cbmr579371e87.19.1797105544712; Sat, 12 Dec 2026
+ 11:59:04 -0800 (PST)
+MIME-Version: 1.0
+References: <CAEXpEyP=jgATPenr8kQbqSgVmKRTe2JQ2hq1eOMAju5LFB5ejw@mail.gmail.com>
+In-Reply-To: <CAEXpEyP=jgATPenr8kQbqSgVmKRTe2JQ2hq1eOMAju5LFB5ejw@mail.gmail.com>
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sun, 13 Dec 2026 02:58:50 +0700
+X-Gm-Features: Aa3M54oQaZpcpsJuKUq7HYrOb3tsnHXc2Cqlvyuot-aijWSlYzUAr5HNfFtf2Qw
+Message-ID: <CAEXpEyOU=49DXHYmPg0pe8PFzsYb1MA1Jo_DL6EsQr8Qb2Rn2A@mail.gmail.com>
+Subject: Fwd: Final PEMBALIKAN ONTOLOGI-EPISTEMOLOGI DALAM PENGADILAN OPINI
+To: ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="0000000000009ddaf30662753d2f"
+
+--0000000000009ddaf30662753d2f
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sat, 12 Dec 2026 at 07.55
+Subject: Final PEMBALIKAN ONTOLOGI-EPISTEMOLOGI DALAM PENGADILAN OPINI
+To: <muhsinlabib.tv@gmail.com>
+
+
+PEMBALIKAN ONTOLOGI-EPISTEMOLOGI DALAM PENGADILAN OPINI
+Kritik Filosofis terhadap Dominasi Prasangka, Konstruksi Fakta, dan
+Penghukuman Sosial Sebelum Pembuktian Hukum
+Abstrak
+Pengadilan opini terjadi ketika vonis mengenai kesalahan seseorang atau
+suatu kelompok terbentuk sebelum pembuktian hukum atau verifikasi memadai
+rampung. Kajian umum menyoroti fenomena ini lewat komunikasi, psikologi
+massa, kebebasan pers, dan praduga tak bersalah. Artikel ini menawarkan
+pijakan yang lebih dasar: analisis ontologis-epistemologis atas pengadilan
+opini. Argumen utamanya adalah bahwa fenomena ini membalik urutan
+pembenaran: realitas yang semestinya menjadi objek pengenalan dan penguji
+kebenaran justru ditempatkan di bawah konstruksi pengetahuan yang
+digerakkan prasangka dan opini. Pembalikan ini tidak mengubah keberadaan
+peristiwa atau hakikat entitas, melainkan mengubah pihak yang dianggap
+berhak menetapkan apa yang nyata. Akibatnya, fakta tidak lagi menguji
+kesimpulan, melainkan diseleksi dan ditafsirkan agar sesuai dengan
+kesimpulan yang telah telanjur terbentuk. Melalui telaah
+filosofis-konseptual atas epistemologi sosial, filsafat fakta, psikologi
+kognitif, teori tindak tutur, dan filsafat hukum, artikel ini merumuskan
+empat konsep utama=E2=80=94pembalikan prioritas ontologis, asimetri praduga=
+,
+legitimasi sosial atas prasangka, dan subordinasi fakta terhadap
+opini=E2=80=94serta melacak akar mentalitasnya pada tradisi cogito dan wuju=
+d
+sosialnya sebagai pengambilalihan otoritas deklaratif oleh pihak yang tidak
+berwenang. Kerangka ini menjelaskan bagaimana opini yang dikerahkan dan
+suara paling bising dapat menormalisasi penghukuman sosial dan kezaliman
+kolektif terhadap individu maupun kelompok agama atau etnik sebelum
+pembuktian hukum selesai.
+Kata kunci: ontologi, epistemologi, pengadilan opini, asimetri praduga,
+subordinasi fakta, otoritas deklaratif, kezaliman kolektif, epistemologi
+sosial, filsafat hukum.
+1. Pendahuluan
+Dalam ruang publik masa kini, kesimpulan mengenai kesalahan seorang tokoh,
+kelompok sosial, kelompok agama, atau kelompok etnik kerap terbentuk jauh
+sebelum proses pemeriksaan atau verifikasi selesai. Informasi yang belum
+utuh, dugaan liar, komentar, dan tudingan segera menyatu menjadi persepsi
+kolektif. Pada titik tertentu, pihak yang dituduh sudah diperlakukan
+seolah-olah bersalah sebelum mekanisme pembuktian bekerja tuntas.
+Fenomena ini lazim disebut trial by media atau pengadilan oleh media, dan
+kian meluas ketika media sosial menjadikan setiap pengguna produsen
+sekaligus penyebar narasi. Opini kini digerakkan oleh jejaring digital,
+kelompok kepentingan, aktor politik, figur berpengaruh, serta mobilisasi
+massa yang sengaja dikerahkan.
+Wright dan Ross (1997) menunjukkan bahwa ketergantungan pada pemberitaan
+kejahatan berkaitan dengan persepsi kesalahan terdakwa sebelum vonis
+dijatuhkan. Studi mengenai publikasi praperadilan juga memperlihatkan bahwa
+paparan informasi awal dapat memengaruhi penilaian calon pengambil
+keputusan (Kovera, 2002; Ruva, 2024).
+Namun, pengadilan opini tidak cukup dibaca sekadar sebagai sensasi media,
+disinformasi, atau bias psikologis. Persoalan yang lebih mendasar terletak
+pada cara pengetahuan publik dibentuk dan kemudian diperlakukan sebagai
+realitas itu sendiri.
+Pola ini tampak pada tokoh yang sejak awal memiliki banyak penentang:
+perkara hukum yang menimpanya sering disambut sebagai pembenaran atas
+sentimen lama dan kemenangan politik atau psikologis sebelum pembuktian
+rampung. Sebaliknya, pada tokoh yang pernah dipuja saat berkuasa lalu
+terseret perkara hukum, pemujaan tanpa periksa dapat seketika berubah
+menjadi hujatan tanpa periksa. Kutubnya berbalik, tetapi polanya sama:
+kesimpulan mendahului pengujian. Kesalahan hukum hanya sah ditetapkan
+melalui pengadilan; ketika vonis sosial mendahului pembuktian, yang bekerja
+bukan lagi pencarian kebenaran, melainkan penetapan sepihak.
+Mekanisme yang sama bekerja ketika sasarannya adalah kelompok agama,
+kelompok etnik, atau kelompok sosial tertentu. Melalui narasi yang
+dikerahkan, tindakan satu orang atau segelintir oknum digeneralisasi
+sebagai watak seluruh kelompok, lalu perlahan mengkristal menjadi kezaliman
+yang terasa wajar. Mengapa kezaliman semacam itu bisa dinormalisasi? Karena
+opini. Opini publik sering kali dibentuk oleh suara terbanyak yang paling
+bising=E2=80=94yang paling keras, paling sering berulang, dan paling mengua=
+sai
+ruang gema=E2=80=94sehingga kebisingan kuantitatif dan emosional disalahart=
+ikan
+sebagai kebenaran objektif atau kehendak moral mayoritas.
+Dalam situasi demikian, masyarakat tidak lagi bertanya apa yang
+sungguh-sungguh terjadi, melainkan bertolak dari keyakinan tentang siapa
+yang patut dipersalahkan lalu mencari bahan pembenarnya.
+Di sinilah letak persoalan filosofisnya. Dalam relasi yang wajar, realitas
+adalah objek yang hendak diketahui, sementara proses epistemologis
+berfungsi mengenali dan mengujinya. Pengetahuan selalu memuat konsep,
+tafsiran, dan keterbatasan perspektif, tetapi tetap harus terbuka terhadap
+koreksi dari objek yang diketahui.
+Pengadilan opini membalikkan relasi tersebut: penilaian mendahului
+pemeriksaan realitas, lalu fakta diterima, ditolak, atau ditafsirkan
+mengikuti opini yang sudah jadi. Artikel ini menyebut kondisi tersebut
+pembalikan prioritas ontologis dalam pembentukan pengetahuan publik.
+Pembalikan ini tidak berarti opini manusia secara harfiah menciptakan atau
+mengubah realitas. Peristiwa yang terjadi tidak berubah karena persepsi
+berbeda, sebagaimana hakikat suatu kelompok tidak berubah karena label
+kolektif. Yang dibalik adalah tatanan pembenaran: representasi
+epistemologis mengambil alih kedudukan realitas sebagai dasar pengujian,
+dan tindakan menganggap serta menuduh diperlakukan seolah-olah berwenang
+menetapkan apa yang nyata.
+Artikel ini berfokus pada empat pertanyaan:
+* Bagaimana relasi ontologi dan epistemologi menjelaskan terbentuknya
+pengadilan opini?
+* Bagaimana prasangka dan sentimen lama=E2=80=94pada individu maupun
+kelompok=E2=80=94memengaruhi penerimaan dan tafsiran fakta?
+* Bagaimana dominasi opini yang digerakkan suara paling bising memperoleh
+legitimasi sosial, mengambil alih otoritas deklaratif prosedur peradilan,
+dan menormalisasi kezaliman kolektif?
+* Bagaimana asimetri praduga menjelaskan ketidakadilan epistemologis
+sebelum pembuktian atau verifikasi sah?
+Tujuannya adalah menyusun kerangka filosofis yang menjelaskan pengadilan
+opini sebagai penghukuman sosial dan kezaliman kolektif yang berakar pada
+pembalikan prioritas ontologis, bukan sekadar gejala komunikasi publik.
+2. Landasan Filosofis dan Kerangka Teoretis
+2.1. Prioritas ontologis atas pengetahuan
+Ontologi membahas keberadaan dan hakikat realitas, sedangkan epistemologi
+membahas kemungkinan, sumber, batas, dan validitas pengetahuan manusia
+tentang realitas tersebut. Keduanya saling bertaut tanpa dapat disamakan:
+manusia mengetahui lewat proses epistemologis, tetapi realitas yang
+diketahui tidak bergantung pada pengetahuan manusia untuk ada.
+Dalam tradisi realisme filosofis, realitas tidak direduksi menjadi isi
+kesadaran subjek, dan nilai kebenaran pernyataan tidak semata-mata
+ditentukan oleh keyakinan yang mengucapkannya (Stanford Encyclopedia of
+Philosophy, entri "Realism"). Hal serupa berlaku pada fakta: istilah
+"fakta" dapat merujuk pada keadaan yang benar-benar terjadi, keadaan
+perkara yang teramati secara empiris, atau proposisi benar tentang suatu
+keadaan. Mencampuradukkan ketiganya mengaburkan batas antara realitas,
+pengetahuan, dan klaim atas realitas (Stanford Encyclopedia of Philosophy,
+entri "Facts").
+Dalam pengadilan opini, pembedaan ini krusial. Realitas suatu peristiwa
+atau keadaan sosial tidak berubah karena pendapat khalayak, tetapi
+pengetahuan khalayak dapat terdistorsi oleh informasi parsial, tafsiran
+keliru, atau kepentingan tertentu.
+Prioritas ontologis bukan berarti manusia mengakses realitas tanpa
+perantara epistemologis, melainkan bahwa realitas harus tetap menjadi norma
+korektif bagi setiap klaim pengetahuan. Kebenaran sebagai kesesuaian
+pernyataan dengan keadaan yang dinyatakannya tetap menjadi tolok ukur
+regulatif, meski manusia selalu menafsirkan lewat konsep dan sudut pandang
+tertentu. Epistemologi menyingkap realitas, tetapi tidak boleh
+menggantikannya.
+2.2. Epistemologi sosial dan kekuasaan pengetahuan
+Pengetahuan publik dibentuk bukan hanya oleh pengalaman individual,
+melainkan juga oleh jejaring sosial, institusi, saluran komunikasi,
+otoritas, dan pola kepercayaan (Goldman, 1999). Kirmayer (2024) menunjukkan
+bahwa keyakinan publik tumbuh dalam komunitas epistemik yang memiliki
+norma, figur otoritas, kebiasaan berpikir, dan mekanisme pengesahan
+tertentu.
+Karena itu, penerimaan atas suatu informasi bergantung pula pada siapa yang
+menyebarkannya, alur distribusinya, dan besarnya daya mobilisasi atau
+otoritas sosial sumbernya.
+Fricker (2007) merumuskan epistemic injustice untuk menangkap ketidakadilan
+yang menimpa seseorang sebagai subjek pengetahuan. Salah satu bentuknya,
+testimonial injustice, terjadi ketika kesaksian seseorang dipandang kurang
+kredibel akibat prasangka terhadap identitas atau posisi sosialnya.
+Pohlhaus (2014) menegaskan bahwa kerugian epistemik primer tidak berhenti
+pada penurunan tingkat kredibilitas, melainkan menyangkut posisi seseorang
+atau kelompok sebagai pemberi pengetahuan yang sah.
+Dalam pengadilan opini, pihak yang telah terstigma dapat mengalami defisit
+kredibilitas sehingga pembelaannya dinilai lewat prasangka, bukan lewat
+argumen dan bukti. Lebih jauh, ketika narasi menyasar kelompok agama atau
+etnik secara kolektif, terbentuk struktur pengetahuan bersama yang membuat
+tuduhan kolektif terasa lebih mudah dipercaya daripada klarifikasinya.
+2.3. Bias konfirmasi dan pembentukan keyakinan
+Dalam psikologi kognitif, confirmation bias menunjukkan kecenderungan
+mencari, menerima, dan menafsirkan informasi agar sejalan dengan keyakinan
+awal. Kunda (1990) menjelaskan bahwa penalaran juga dapat digerakkan oleh
+motif=E2=80=94keinginan mencapai kesimpulan tertentu=E2=80=94sehingga bukti=
+ dipilih dan
+ditimbang secara timpang. Brashier dan Marsh (2020) menambahkan bahwa
+penilaian atas kebenaran informasi dipengaruhi oleh kemudahan pemrosesan,
+afeksi, serta kecocokan dengan ingatan yang sudah ada.
+Dalam pengadilan opini, pola ini menutup ruang koreksi: informasi yang
+merugikan tokoh atau kelompok yang tidak disukai cepat diterima, sedangkan
+penjelasan yang meringankan mudah dicurigai.
+Nguyen (2020) membedakan epistemic bubble dan echo chamber. Gelembung
+epistemik terjadi ketika suara atau bukti alternatif tidak menjangkau ruang
+informasi seseorang; ruang gema terjadi ketika sumber dan pandangan yang
+berbeda secara aktif didiskreditkan. Keduanya membantu menjelaskan mengapa
+opini tetap bertahan meski ada fakta yang menyangkalnya. Namun, bias
+konfirmasi (kecenderungan kognitif) dan ruang gema (struktur sosial
+informasi) berbeda dari pengadilan opini, yakni mekanisme penghukuman
+sosial yang memanfaatkan kedua struktur tersebut.
+2.4. Epistemologi pembuktian hukum
+Filsafat hukum menegaskan perbedaan mendasar antara opini publik dan
+pembuktian yudisial. Ho (2008) menyatakan bahwa penetapan fakta di
+pengadilan menuntut keyakinan yang dapat dipertanggungjawabkan secara
+rasional berdasarkan bukti, bukan sekadar selera atau dugaan pribadi. Amaya
+(2012) menekankan pentingnya koherensi dan tanggung jawab epistemik dalam
+menilai bukti, termasuk menimbang hipotesis alternatif dan potensi
+kekeliruan penalaran.
+Hakim tetap melakukan penafsiran, tetapi penafsiran itu terikat aturan
+pembuktian, prosedur, kesetaraan hak para pihak, dan kewajiban memberi
+alasan yang teruji. Perbedaan utamanya dengan pengadilan opini terletak
+pada mekanisme koreksi: peradilan formal memiliki prosedur pengujian ulang
+dan koreksi putusan, sedangkan pengadilan opini nyaris tidak memiliki
+kewajiban mengoreksi vonisnya sendiri.
+2.5. Tindak tutur dan otoritas deklaratif
+Melalui teori tindak tutur, Austin (1962) menunjukkan bahwa sebagian ujaran
+tidak sekadar melukiskan keadaan, melainkan melakukan tindakan. Searle
+(1969; 1995; 2010) mengembangkan hal ini menjadi teori deklarasi: ujaran
+tertentu, jika disampaikan oleh pihak berwenang dalam prosedur yang sah,
+menciptakan fakta institusional=E2=80=94seperti putusan bersalah oleh hakim=
+ di
+persidangan.
+Dua implikasinya penting bagi argumen ini: pertama, fakta institusional
+berbeda dari fakta peristiwa; kedua, daya pembentuk deklarasi bergantung
+pada otoritas dan prosedur. Tanpa kewenangan dan prosedur yang sah, ucapan
+yang sama tidak menciptakan fakta institusional apa pun.
+3. Metode Penelitian
+Penelitian ini memakai pendekatan filosofis-konseptual dengan tiga pisau
+analisis: ontologis, epistemologis, dan normatif.
+* Analisis ontologis membedakan realitas peristiwa atau entitas dari
+representasi atau konstruksi pengetahuan publik mengenainya.
+* Analisis epistemologis menelusuri bagaimana informasi diterima,
+ditafsirkan, diuji, dan memperoleh legitimasi sebagai pengetahuan bersama.
+* Analisis normatif mengkaji dampak pengadilan opini terhadap keadilan,
+kebebasan berpendapat, praduga tak bersalah, perlindungan kelompok rentan,
+dan independensi peradilan.
+Kajian ini merujuk pada literatur filsafat realisme, epistemologi sosial,
+ketidakadilan epistemik, psikologi kognitif, teori tindak tutur, komunikasi
+hukum, dan filsafat pembuktian, melalui empat langkah:
+* Membedakan relasi realitas, fakta, dan opini.
+* Mengurai mekanisme pembalikan prioritas ontologis dalam pengetahuan
+publik.
+* Menghubungkan prasangka, asimetri praduga, legitimasi opini, otoritas
+deklaratif, serta penghukuman sosial atau kezaliman kolektif.
+* Merumuskan model konseptual dan proposisi teoretis untuk pengujian
+empiris lanjutan.
+Pertanyaan pertama dijawab terutama di Bagian 4, pertanyaan kedua di Bagian
+4.4 dan 5, pertanyaan ketiga di Bagian 4.5, 6, dan 8, serta pertanyaan
+keempat di Bagian 5. Artikel ini tidak mengadili kasus atau pihak tertentu,
+melainkan membedah struktur penilaian publik atas subjek yang menghadapi
+tudingan atau perkara hukum.
+4. Pembalikan Ontologi-Epistemologi dalam Pengadilan Opini
+4.1. Urutan pengetahuan yang semestinya
+Dalam mengenali realitas, keadaan yang sungguh terjadi berbeda dari
+kesimpulan yang ditarik manusia. Ketika suatu perbuatan dituduhkan,
+pertanyaan awalnya adalah apa yang sebenarnya terjadi, lalu diikuti
+pengumpulan informasi, pemeriksaan bukti, pengujian kesaksian, dan analisis
+alternatif:
+> Realitas peristiwa =E2=86=92 Pengumpulan informasi =E2=86=92 Pemeriksaan =
+bukti =E2=86=92
+Penalaran =E2=86=92 Kesimpulan.
+>
+Dalam urutan ini, kesimpulan lahir dari pengujian dan tetap terbuka
+terhadap koreksi bila muncul bukti baru. Peradilan yang adil bertumpu pada
+prinsip serupa: hakim tidak memulai pemeriksaan dengan vonis yang sudah
+ditetapkan, melainkan menguji bukti lewat prosedur hukum. Meski pelaku
+peradilan tetap memiliki latar belakang dan potensi bias, prosedur
+dirancang untuk membatasi subjektivitas melalui uji bukti dan argumentasi.
+4.2. Urutan terbalik dalam pengadilan opini
+Pengadilan opini membalik urutan tersebut. Penilaian awal terhadap
+seseorang atau kelompok muncul sebelum fakta diperiksa secara menyeluruh,
+lalu menjadi kacamata untuk membaca setiap informasi yang masuk:
+> Prasangka =E2=86=92 Opini =E2=86=92 Kesimpulan awal =E2=86=92 Seleksi inf=
+ormasi =E2=86=92 Interpretasi
+fakta =E2=86=92 Vonis sosial.
+>
+Di sini, opini tidak lagi lahir dari uji realitas, melainkan menentukan
+cara realitas dibaca. Seseorang yang sejak awal dibenci dapat melihat
+hampir seluruh perilakunya dibaca secara negatif: diam dianggap pengakuan,
+membela diri dianggap manipulasi, dan mengklarifikasi dianggap berkelit.
+Pola yang sama menimpa kelompok agama atau etnik yang distigmatisasi: ulah
+individu dipukul rata sebagai watak kolektif, sementara klarifikasi
+kelompok dicurigai sebagai kamuflase atau ancaman.
+Informasi yang mendukung opini cepat diterima, sedangkan informasi yang
+menyangkalnya diabaikan atau dipatahkan kredibilitasnya. Realitas tidak
+lagi mengoreksi opini; opini justru mengatur penerimaan terhadap realitas.
+4.3. Apakah fakta benar-benar dibangun oleh opini?
+Klaim bahwa fakta dibentuk oleh opini perlu dibedakan secara tegas. Secara
+ontologis, suatu peristiwa tidak menjadi nyata hanya karena banyak orang
+meyakininya; pengulangan tuduhan tidak membuat peristiwa yang tidak pernah
+terjadi menjadi ada. Namun, secara epistemologis, pengetahuan publik
+tentang peristiwa memang dapat dikonstruksi lewat pemilihan dan penafsiran
+informasi.
+Tiga lapisan berikut perlu dibedakan agar tidak tumpang tindih:
+* Realitas peristiwa: keadaan yang benar-benar berlangsung.
+* Fakta yang diketahui: keadaan yang dikenali manusia melalui informasi,
+kesaksian, dan bukti.
+* Fakta yang dinyatakan terbukti: keadaan yang ditetapkan melalui prosedur
+pembuktian hukum yang sah.
+Pengadilan opini mengacaukan lapisan kedua dan ketiga. Gambaran yang
+terbentuk dari informasi terpilih diperlakukan sebagai fakta final. Jadi,
+yang dibentuk oleh opini bukanlah keberadaan peristiwanya, melainkan
+representasi sosial atas peristiwa itu. Inilah inti pembalikan
+ontologi-epistemologi yang dibahas artikel ini.
+4.4. Fakta sebagai subordinat opini
+Ketika opini telanjur menjadi kesimpulan awal, fakta kehilangan perannya
+sebagai penguji dan pengoreksi. Bukti yang sejalan dengan opini mudah
+diterima, sementara bukti yang berlawanan dianggap janggal, tidak relevan,
+atau bermotif tersembunyi.
+Subordinasi fakta terhadap opini adalah kondisi ketika penerimaan dan
+tafsiran informasi ditentukan terutama oleh kesesuaiannya dengan kesimpulan
+yang sudah terbentuk, bukan oleh kekuatan pembuktiannya.
+Konsep ini melampaui motivated reasoning (Kunda, 1990). Penalaran bermotif
+menyoroti bagaimana individu menyeleksi bukti demi kesimpulan yang
+dikehendaki, sedangkan subordinasi fakta terhadap opini menunjukkan
+bagaimana kesimpulan awal menjadi norma sosial penerimaan bukti=E2=80=94seh=
+ingga
+pihak yang semula tidak memiliki motif pribadi pun ikut terdorong menerima
+atau menolak fakta mengikuti arus opini dominan.
+4.5. Akar historis: dari cogito ke pengambilalihan otoritas deklaratif
+Pembalikan ini bukan sekadar persoalan komunikasi, melainkan berakar pada
+pergeseran mentalitas dalam filsafat modern yang kerap dikaitkan dengan
+cogito Descartes: "aku berpikir, maka aku ada."
+Pembacaan yang cermat perlu membedakan fungsi cogito dari klaim idealis
+atau konstruktivis yang ekstrem. Cogito menegaskan kepastian eksistensi
+subjek berpikir sebagai titik tolak epistemologis, lalu Descartes
+melanjutkan langkah-langkah dalam Meditationes (1641) untuk menjamin
+keberadaan dunia di luar subjek. Gagasan bahwa struktur pengetahuan subjek
+membentuk cara realitas tampak lebih tepat dirujuk pada pembedaan fenomena
+dan noumena pada Kant (1781/1787)=E2=80=94dan bahkan Kant tetap mempertahan=
+kan "hal
+pada dirinya" sebagai batas di luar ciptaan pengetahuan.
+Dalam pengadilan opini, titik tolak itu mengalami radikalisasi populer:
+dari "aku berpikir, maka aku ada" bergeser menjadi "aku menganggap, aku
+menuduh, aku menetapkan, maka itulah yang terjadi." Tindakan menganggap dan
+menuduh diperlakukan seolah-olah menciptakan apa yang dianggap nyata.
+Di sinilah teori deklarasi Searle relevan. Deklarasi menciptakan fakta
+institusional hanya jika diucapkan oleh pihak berwenang dalam prosedur
+sah=E2=80=94seperti hakim di pengadilan, bukan massa. Pengadilan opini adal=
+ah
+pengambilalihan otoritas deklaratif oleh pihak yang tidak memilikinya:
+vonis yang hanya sah lewat prosedur pembuktian diucapkan oleh pihak yang
+tidak terikat prosedur apa pun.
+Hal ini menjelaskan mengapa klaim "aku menuduh, maka itulah yang terjadi"
+terasa "nyata" secara sosial. Vonis sosial memang menimbulkan akibat
+nyata=E2=80=94reputasi hancur, kepercayaan runtuh, atau pada kelompok terte=
+ntu
+muncul diskriminasi, pengucilan, dan persekusi yang terasa wajar. Namun,
+akibat sosial bukan fakta hukum, dan fakta hukum bukan realitas peristiwa.
+Yang dibalik bukanlah keberadaan realitas, melainkan klaim atas kuasa
+menetapkan fakta.
+5. Asimetri Praduga dan Ketidakadilan Epistemologis
+5.1. Praduga yang tidak seimbang
+Asas praduga tak bersalah melindungi seseorang agar tidak diperlakukan
+sebagai bersalah sebelum kesalahan itu dibuktikan secara hukum. Dalam
+kehidupan sosial, sering muncul kecenderungan sebaliknya: individu atau
+kelompok yang sudah terbebani stigma atau permusuhan menghadapi tuduhan
+dengan ruang pembelaan yang jauh lebih sempit.
+Asimetri praduga adalah ketimpangan dalam membuka dan menerima kemungkinan
+mengenai kesalahan atau ketidakbersalahan seseorang atau suatu kelompok
+sebelum pembuktian selesai.
+Konsep ini tidak menuntut penyamarataan bobot bukti; bila bukti memang kuat
+mengarah pada suatu kesimpulan, penilaian harus mengikuti kekuatan bukti
+tersebut. Masalah muncul ketika kemungkinan yang berlawanan disingkirkan
+bukan karena lemahnya bukti, melainkan karena antipati atau prasangka
+terhadap pihak yang diperiksa. Sebaliknya, asimetri praduga juga dapat
+terjadi karena kekaguman atau solidaritas kelompok yang menutup kemungkinan
+bersalah. Pada kedua kutub, distribusi kemungkinan diatur oleh sikap
+terhadap subjek, bukan oleh bobot pembuktian.
+5.2. Kebencian sebagai modal interpretasi
+Kebencian atau permusuhan terhadap individu atau kelompok tertentu sering
+kali sudah ada sebelum kasus muncul=E2=80=94berakar pada konflik kepentinga=
+n,
+rivalitas politik, friksi identitas, sentimen keagamaan atau etnik, atau
+ketidaksepakatan sikap.
+Ketika perkara atau tudingan mencuat, sentimen lama mendapat panggung baru.
+Kelompok yang sejak lama ingin menjatuhkan atau meminggirkan pihak tersebut
+memperlakukan tudingan awal sebagai pembenaran dan kemenangan sebelum
+pembuktian selesai.
+Di sinilah kebencian bekerja sebagai modal interpretasi: kejadian baru
+tidak dinilai secara mandiri, melainkan ditarik ke dalam narasi negatif
+yang sudah ada, dan tuduhan lama yang tidak relevan ikut ditempelkan.
+Akibatnya, satu kasus dapat meluas menjadi penghukuman atas seluruh
+identitas sosial seseorang atau kezaliman kolektif atas suatu kelompok.
+5.3. Ketidakadilan dalam distribusi kredibilitas
+Testimonial injustice dari Fricker (2007) menjelaskan bagaimana stigma atau
+prasangka menurunkan kredibilitas kesaksian seseorang. Dalam pengadilan
+opini, defisit kredibilitas ini meluas menjadi pola kolektif: penuduh mudah
+dipercaya karena selaras dengan opini dominan, sedangkan pihak yang dituduh
+kehilangan kredibilitas bahkan sebelum keterangannya diuji, sehingga gagal
+memperoleh ruang setara untuk menjelaskan realitas yang menyangkut dirinya
+atau kelompoknya.
+Asimetri praduga berbeda dari defisit kredibilitas Fricker dalam dua hal.
+Pertama, Fricker memusatkan perhatian pada penilaian atas kesaksian,
+sedangkan asimetri praduga mencakup distribusi kemungkinan secara
+luas=E2=80=94termasuk kemungkinan yang belum sempat dikemukakan. Kedua, def=
+isit
+kredibilitas bertumpu pada prasangka identitas yang melekat pada penutur,
+sedangkan asimetri praduga juga dapat dipicu dinamika kasus, mobilisasi
+antarkelompok, atau pembalikan sikap publik dari pemujaan menjadi hujatan.
+6. Kekuasaan dan Produksi Kebenaran Publik
+6.1. Opini dominan dan ketimpangan kekuasaan
+Opini publik tidak selalu lahir secara spontan dan merata. Ketimpangan
+akses pada media, modal, organisasi, jaringan politik, atau mobilisasi
+digital memberi sebagian aktor daya lebih besar untuk mengarahkan perhatian
+publik.
+Dominasi suatu opini tidak otomatis membuktikan bahwa opini itu lahir
+secara mandiri atau memiliki validitas lebih tinggi. Kekuatan
+sosial=E2=80=94seberapa luas suatu pendapat tersebar dan dipatuhi=E2=80=94t=
+idak identik
+dengan kekuatan epistemologis=E2=80=94seberapa kuat alasan dan bukti yang
+menopangnya.
+6.2. Dari sentimen partikular menuju legitimasi mayoritas
+Legitimasi sosial atas prasangka adalah proses ketika prasangka yang semula
+bersifat partikular memperoleh pengakuan sebagai penilaian yang wajar,
+objektif, atau mayoritas melalui pengulangan, otoritas sumber, dan tekanan
+kelompok, sehingga penolakan terhadapnya dianggap sebagai pembelaan
+terhadap kesalahan atau pengkhianatan terhadap kelompok.
+Proses ini umumnya berjalan bertahap:
+* Muncul sentimen negatif terhadap individu atau kelompok tertentu, baik
+dari kelompok sempit maupun dari provokasi terarah.
+* Sentimen diperkuat lewat pemberitaan, komentar, pengulangan, dan
+pengerahan opini.
+* Narasi negatif menjadi dominan, sering kali karena didorong oleh suara
+terbanyak yang paling bising yang menenggelamkan suara moderat dan
+verifikasi fakta.
+* Narasi itu memperoleh legitimasi sosial: pihak yang meragukannya dicap
+membela kesalahan atau punya agenda tersembunyi, sehingga kezaliman
+terhadap pihak yang dituduh perlahan dinormalisasi.
+Pada titik ini, jumlah orang yang meneriakkan tuduhan diperlakukan
+seolah-olah menambah bukti. Epistemologi sosial memang mengakui nilai
+kesepakatan banyak pihak bila kesepakatan itu lahir secara independen
+melalui jalur penalaran yang berbeda (Coady, 1992; Goldman, 1999). Namun,
+pengulangan dari satu sumber atau teriakan paling bising tidak menambah
+bukti sebanyak jumlah suaranya. Kuantitas dan kebisingan opini tidak
+meningkatkan validitas kebenaran bila tidak ditopang independensi dan
+pembuktian.
+6.3. Logika publik dan validitas penalaran
+Di ruang publik, suatu klaim kerap diterima karena sering diulang,
+disuarakan figur berpengaruh, digerakkan suara paling bising, atau sesuai
+selera mayoritas. Pola ini dapat disebut logika publik: mekanisme
+penerimaan sosial yang menjadikan popularitas, kebisingan, dan dominasi
+sebagai tolok ukur kebenaran.
+Logika publik berbeda dari validitas penalaran. Validitas menyangkut
+hubungan logis antara premis dan kesimpulan, sedangkan kebenaran kesimpulan
+menuntut premis yang benar serta bukti yang memadai. Suara mayoritas atau
+suara paling bising tidak memiliki keunggulan epistemologis semata karena
+jumlah atau volumenya. Ketika logika publik menggantikan pengujian, opini
+merebut otoritas yang seharusnya milik pembuktian.
+6.4. Algoritma dan penguatan narasi
+Arsitektur media sosial dapat mempertebal pola ini dengan membatasi
+perjumpaan lintas pandangan. Melalui epistemic bubble (suara alternatif
+tidak terjangkau) dan echo chamber (suara alternatif didiskreditkan secara
+aktif) sebagaimana diuraikan Nguyen (2020), pengguna terus disuguhi materi
+yang meneguhkan keyakinannya. Selain itu, repetisi dan familiaritas
+memudahkan pemrosesan informasi sehingga klaim berulang terasa lebih benar,
+meski kualitas pembuktiannya tidak bertambah (Brashier dan Marsh, 2020).
+7. Kekacauan Kategori Hukum dan Vonis Sosial
+Gejala pengadilan opini yang paling kasatmata tampak pada pencampuradukan
+status hukum: istilah tersangka, terdakwa, dan terpidana sering dipakai
+seolah-olah bermakna sama. Padahal, ketiganya merujuk pada tahap dan
+kedudukan hukum yang berbeda.
+Dalam hukum acara pidana Indonesia=E2=80=94sebagaimana diatur dalam Undang-=
+Undang
+Nomor 20 Tahun 2025 tentang Kitab Undang-Undang Hukum Acara
+Pidana=E2=80=94penetapan status awal berbeda dari putusan pemidanaan yang t=
+elah
+berkekuatan hukum tetap (periksa kembali nomor pasal spesifik serta
+ketentuan berlakunya pada naskah resmi undang-undang sebelum pengiriman
+akhir).
+Dalam pengadilan opini, batas prosedural ini kerap runtuh: penetapan dugaan
+atau status awal langsung diperlakukan sebagai vonis bersalah. Status
+prosedural berubah menjadi label sosial, sehingga perdebatan publik tidak
+lagi menyoal pembuktian, melainkan langsung memperlakukan pihak yang
+disasar sebagai pihak yang sudah bersalah.
+8. Pengambilalihan Fungsi Pembuktian dan Penghukuman Sosial
+8.1. Pengadilan opini sebagai pengadilan tanpa prosedur
+Berbeda dari pengadilan formal, pengadilan opini tidak mewajibkan
+keberimbangan dengar pendapat, tidak menerapkan standar pembuktian hukum,
+dan tidak menyediakan mekanisme banding atas vonis sosialnya. Namun,
+dampaknya sangat nyata: reputasi, kepercayaan, kedudukan, rasa aman, dan
+peluang hidup seseorang atau kelompok dapat rusak parah sebelum proses
+hukum selesai.
+Ketimpangan juga tampak pada laju penyebaran dan pemulihan: tuduhan
+menyebar cepat dan luas, sedangkan klarifikasi atau pemulihan nama baik
+sering kalah gaung dan waktu. Akibatnya, penghukuman sosial atau kezaliman
+kolektif dapat berlangsung terus meskipun kemudian terbukti tidak bersalah.
+8.2. Subordinasi pembuktian terhadap opini
+Istilah subordinasi pembuktian terhadap opini merujuk pada keadaan ketika
+opini yang sudah terbentuk menguasai penerimaan dan tafsiran fakta.
+Penalaran tidak lagi berangkat dari pengujian bukti, melainkan dari
+pencarian pembenaran atas kesimpulan awal:
+* Urutan berorientasi pembuktian: Realitas peristiwa =E2=86=92 Informasi da=
+n bukti
+=E2=86=92 Pemeriksaan =E2=86=92 Kesimpulan hukum.
+* Pola pengadilan opini: Prasangka =E2=86=92 Opini dominan =E2=86=92 Vonis =
+sosial =E2=86=92 Seleksi
+fakta =E2=86=92 Penguatan vonis.
+Pada pola kedua, fakta yang bertentangan dengan opini mudah tersisih.
+8.3. Ancaman terhadap independensi peradilan
+Opini dominan tidak secara otomatis menentukan putusan hakim, tetapi dapat
+menciptakan tekanan sosial yang memengaruhi atmosfer pemeriksaan, persepsi
+terhadap saksi dan pembelaan, serta kepercayaan publik pada peradilan.
+Kajian mengenai publikasi praperadilan menunjukkan bahwa informasi awal
+sebelum sidang berpotensi memengaruhi penilaian pengambil keputusan (Wright
+dan Ross, 1997; Ruva, 2024). Oleh sebab itu, independensi peradilan dalam
+menguji fakta berdasarkan hukum harus dijaga dari tekanan opini massa.
+9. Model Konseptual Pembalikan Ontologi-Epistemologi
+Model konseptual pengadilan opini dalam artikel ini terdiri atas lima unsur
+utama:
+* Realitas objektif: peristiwa, tindakan, atau keadaan sosial yang sungguh
+terjadi dan menjadi objek pemeriksaan, di luar penentuan opini publik.
+* Prasangka awal: citra, stigma, kebencian, sentimen antarkelompok,
+kepentingan mobilisasi, atau kekaguman yang belum teruji sebelum
+pemeriksaan lengkap.
+* Pembalikan prioritas ontologis: opini yang lahir dari prasangka dijadikan
+kerangka utama memahami realitas, sehingga keterbukaan terhadap koreksi
+melemah dan tindakan menuduh diperlakukan seolah-olah menetapkan apa yang
+nyata.
+* Subordinasi fakta: fakta yang sejalan dengan opini diterima, sedangkan
+fakta yang bertentangan diseleksi, dicurigai, atau ditolak.
+* Penghukuman sosial: opini dominan=E2=80=94sering diperkuat suara terbanya=
+k yang
+paling bising=E2=80=94mendapat legitimasi, mengambil alih otoritas deklarat=
+if
+prosedur peradilan, dan menghasilkan vonis kolektif atau kezaliman yang
+ternormalisasi.
+Alur konseptualnya dapat diringkas sebagai berikut:
+> Realitas =E2=86=92 Prasangka awal =E2=86=92 Pembalikan prioritas ontologi=
+s =E2=86=92 Dominasi
+opini =E2=86=92 Subordinasi fakta =E2=86=92 Penghukuman sosial.
+>
+Alur ini menggambarkan kecenderungan struktural, bukan hukum sebab-akibat
+mekanis yang selalu identik pada tiap kasus. Keterkaitan empat konsep
+utamanya dirangkum pada tabel berikut:
+| Konsep | Peran dalam kerangka konseptual |
+|---|---|
+| Pembalikan prioritas ontologis | Menjelaskan akar filosofis pengadilan
+opini, dengan pengambilalihan otoritas deklaratif sebagai wujud sosialnya |
+| Asimetri praduga | Menjelaskan ketimpangan dalam membuka dan menerima
+kemungkinan sebelum pembuktian selesai |
+| Legitimasi sosial atas prasangka | Menjelaskan penguatan opini lewat
+kekuasaan, suara paling bising, dan mayoritas yang menormalisasi kezaliman =
+|
+| Subordinasi fakta terhadap opini | Menjelaskan pergeseran penerimaan
+bukti dari pengujian menuju pembenaran kesimpulan awal |
+10. Proposisi Teoretis
+Enam proposisi konseptual diajukan untuk pengujian empiris lebih lanjut:
+* Proposisi 1. Semakin kuat prasangka terhadap seseorang atau kelompok=E2=
+=80=94baik
+negatif maupun positif=E2=80=94semakin besar kecenderungan informasi yang s=
+esuai
+prasangka diterima ketimbang informasi yang menyangkalnya.
+* Proposisi 2. Semakin dominan opini awal di ruang publik, semakin besar
+kecenderungan fakta ditafsirkan mengikuti kesimpulan yang telah terbentuk.
+* Proposisi 3. Ketimpangan kekuatan dalam produksi, mobilisasi, dan
+distribusi informasi=E2=80=94termasuk dominasi suara terbanyak yang paling
+bising=E2=80=94memperbesar peluang prasangka partikular menjadi opini domin=
+an yang
+menormalisasi penghukuman sosial.
+* Proposisi 4. Semakin kuat asimetri praduga, semakin sempit ruang
+epistemologis bagi individu atau kelompok untuk mengajukan penjelasan dan
+alternatif tafsiran.
+* Proposisi 5. Ketika status prosedural hukum atau stigma publik
+diperlakukan sebagai bukti kesalahan moral, sosial, atau kolektif, batas
+antara dugaan, pembuktian, dan putusan menjadi kabur.
+* Proposisi 6. Semakin kuat subordinasi pembuktian terhadap opini dan
+pengambilalihan otoritas deklaratif oleh opini publik, semakin besar risiko
+terbentuknya penghukuman sosial atau kezaliman kolektif sebelum putusan
+berkekuatan tetap.
+Proposisi ini dirumuskan sebagai kerangka konseptual awal yang memerlukan
+operasionalisasi dan pengujian empiris atas pemberitaan kasus, pola
+penyebaran opini digital, stigmatisasi kelompok, dan reaksi terhadap bukti
+yang menyanggah keyakinan awal.
+11. Implikasi Filosofis dan Normatif
+11.1. Mengembalikan prioritas realitas dalam pembentukan pengetahuan
+Realitas perlu dikembalikan sebagai acuan korektif bagi pengetahuan.
+Penafsiran tidak dapat dihindari, tetapi harus tetap terbuka pada pengujian
+dan koreksi agar pengetahuan tidak berubah menjadi ruang tertutup yang
+hanya membenarkan prasangka. Kebenaran tidak ditentukan oleh kerasnya suara
+atau kuatnya emosi, melainkan oleh keterhubungan yang dapat
+dipertanggungjawabkan dengan realitas yang dinyatakan.
+11.2. Membangun simetri praduga
+Ruang publik perlu membiasakan pertimbangan atas kemungkinan alternatif.
+Saat seseorang atau kelompok dituduh, kemungkinan salah memang harus diuji,
+tetapi kemungkinan informasi belum lengkap, terjadi generalisasi keliru,
+atau tuduhan tidak benar juga harus tetap terbuka. Sikap ini bukan
+pembelaan buta, melainkan upaya menjaga penilaian agar tidak dikendalikan
+kebencian, sentimen kelompok, atau pemujaan.
+11.3. Memisahkan opini, moralitas, dan status hukum
+Penilaian moral atau kritik atas suatu tindakan tidak sama dengan penetapan
+kesalahan hukum, dan kekeliruan individu tidak otomatis menjadi kesalahan
+kolektif suatu kelompok agama atau etnik. Sentimen politik maupun
+pengerahan massa tidak dapat menggantikan pembuktian, dan kritik yang sah
+tidak boleh meluas menjadi kezaliman kolektif atas tudingan yang belum
+terbukti.
+11.4. Menjaga independensi pembuktian dan otoritas deklaratif
+Pengadilan harus tetap menjadi ruang uji bukti berdasarkan hukum, tanpa
+tunduk pada tekanan opini publik. Wewenang menyatakan kesalahan secara
+mengikat berada pada prosedur peradilan yang sah, bukan pada massa.
+Pengawasan publik terhadap proses hukum tetap penting, tetapi harus
+dibedakan dari penghukuman.
+11.5. Mengembangkan tanggung jawab epistemologis publik
+Setiap penyebar informasi atau penuduh memikul tanggung jawab untuk
+membedakan fakta, dugaan, tafsiran, dan kesimpulan. Kebebasan berpendapat
+tidak menghapus tanggung jawab atas kebenaran klaim dan dampak sosialnya,
+terutama ketika narasi berpotensi memicu kezaliman terhadap individu maupun
+kelompok.
+12. Diskusi: Kebaruan dan Posisi Konseptual Artikel
+Trial by media, bias konfirmasi, echo chamber, motivated reasoning, dan
+epistemic injustice telah banyak dikaji dalam komunikasi, psikologi,
+epistemologi sosial, dan filsafat hukum. Kebaruan artikel ini tidak
+terletak pada klaim bahwa penghukuman lewat opini atau prasangka baru
+muncul sekarang, melainkan pada penyatuan unsur-unsur tersebut ke dalam
+satu kerangka ontologis-epistemologis:
+* Menempatkan pembalikan prioritas ontologis sebagai akar filosofis:
+kekeliruannya bukan sekadar salah memproses informasi, melainkan menjadikan
+representasi pengetahuan pengganti realitas dan menjadikan tuduhan penentu
+apa yang dianggap nyata.
+* Merumuskan asimetri praduga untuk menjelaskan ketimpangan distribusi
+kemungkinan dan kredibilitas pada individu maupun kelompok, melampaui fokus
+kesaksian individual.
+* Menguraikan subordinasi fakta terhadap opini sebagai norma sosial
+penerimaan bukti=E2=80=94yang kerap digerakkan suara paling bising hingga
+menormalisasi kezaliman=E2=80=94bukan sekadar motif psikologis perorangan.
+* Menghubungkan mekanisme epistemologis tersebut dengan penghukuman sosial
+sebelum pembuktian hukum selesai melalui pengambilalihan otoritas
+deklaratif oleh pihak yang tidak berwenang.
+Kerangka ini tidak menolak peran interaksi sosial dalam pengetahuan,
+perlunya penafsiran dalam hukum, maupun pembentukan fakta institusional
+lewat deklarasi. Kritiknya menyasar situasi ketika penafsiran menutup diri
+dari koreksi dan opini merebut otoritas penentu fakta tanpa prosedur yang
+sah. Klaim kebaruan ini tetap perlu ditopang telaah literatur sistematis
+sebelum naskah diajukan sebagai versi final.
+13. Kesimpulan
+Pengadilan opini tidak cukup dipahami sebagai kebiasaan menjatuhkan vonis
+sebelum putusan pengadilan; akarnya terletak pada pembalikan prioritas
+ontologis dalam pembentukan pengetahuan publik. Dalam relasi yang
+semestinya, realitas menjadi objek yang diketahui dan diuji melalui proses
+epistemologis yang tetap terbuka pada koreksi bukti.
+Dalam pengadilan opini, urutan itu berbalik: prasangka melahirkan opini,
+opini mengarahkan kesimpulan, lalu kesimpulan menyeleksi dan menafsirkan
+fakta. Fakta yang sejalan dengan opini diangkat, sedangkan fakta yang
+menyangkal disisihkan. Opini pun mengambil alih fungsi pembuktian, dan
+massa=E2=80=94yang sering digerakkan suara terbanyak yang paling bising=E2=
+=80=94mengambil
+alih otoritas deklaratif di luar prosedur sah sehingga kezaliman tampak
+dinormalisasi.
+Empat konsep yang dirumuskan dalam artikel ini=E2=80=94pembalikan prioritas
+ontologis, asimetri praduga, legitimasi sosial atas prasangka, dan
+subordinasi fakta terhadap opini=E2=80=94membantu menjelaskan bagaimana pen=
+ghukuman
+sosial dan kezaliman kolektif terhadap individu maupun kelompok agama atau
+etnik dapat terbentuk sebelum pembuktian hukum rampung.
+Kerangka ini tidak dimaksudkan untuk membenarkan pihak yang bersalah maupun
+meniadakan kontrol publik. Dukungan massa tidak membuat klaim otomatis
+benar, sebagaimana stigma atau kebisingan opini tidak membuat pihak yang
+dituduh otomatis bersalah. Setiap tudingan tetap harus diuji lewat bukti.
+Ketika fakta dipaksa tunduk pada opini, ruang publik tidak lagi mencari
+kebenaran, melainkan sekadar memproduksi pembenaran atas vonis yang sudah
+telanjur dijatuhkan.
+Daftar Pustaka
+Amaya, A. (2012). Justification, coherence, and epistemic responsibility in
+legal fact-finding. Episteme. (Periksa dan lengkapi detail volume, nomor
+edisi, dan nomor halaman sebelum submit.)
+Austin, J. L. (1962). How to do things with words. Clarendon Press.
+Brashier, N. M., & Marsh, E. J. (2020). Judging truth. Annual Review of
+Psychology, 71, 499=E2=80=93515. https://doi.org/10.1146/annurev-psych-0104=
+19-050807
+Coady, C. A. J. (1992). Testimony: A philosophical study. Clarendon Press.
+Descartes, R. (1641). Meditationes de prima philosophia. (Sesuaikan rincian
+edisi/terjemahan yang dikutip.)
+Fricker, M. (2007). Epistemic injustice: Power and the ethics of knowing.
+Oxford University Press.
+Goldman, A. I. (1999). Knowledge in a social world. Oxford University Press=
+.
+Ho, H. L. (2008). A philosophy of evidence law: Justice in the search for
+truth. Oxford University Press.
+Kant, I. (1787). Kritik der reinen Vernunft (2nd ed.). (Karya pertama
+terbit 1781; sesuaikan edisi dan nomor halaman/B-pagination yang dikutip.)
+Kirmayer, L. J. (2024). Science and sanity: A social epistemology of
+misinformation, disinformation, and the limits of knowledge. Transcultural
+Psychiatry, 61(5). https://doi.org/10.1177/13634615241296301
+Kovera, M. B. (2002). The effects of general pretrial publicity on juror
+decisions: An examination of moderators and mediating mechanisms. Law and
+Human Behavior, 26(1), 43=E2=80=9372. https://doi.org/10.1023/A:10138292249=
+20
+Kunda, Z. (1990). The case for motivated reasoning. Psychological Bulletin,
+108(3), 480=E2=80=93498.
+Nguyen, C. T. (2020). Echo chambers and epistemic bubbles. Episteme, 17(2),
+141=E2=80=93161. https://doi.org/10.1017/epi.2018.32
+Pohlhaus, G., Jr. (2014). Discerning the primary epistemic harm in cases of
+testimonial injustice. Social Epistemology, 28(2), 99=E2=80=93114.
+https://doi.org/10.1080/02691728.2013.782581
+Ruva, C. L. (2024). Pretrial publicity's effects on jurors' and judges'
+decisions. In The Cambridge handbook of psychology and legal
+decision-making. Cambridge University Press. (Periksa dan lengkapi
+penyunting serta rentang halaman bab sebelum submit.)
+Searle, J. R. (1969). Speech acts: An essay in the philosophy of language.
+Cambridge University Press.
+Searle, J. R. (1995). The construction of social reality. Free Press.
+Searle, J. R. (2010). Making the social world: The structure of human
+civilization. Oxford University Press.
+Stanford Encyclopedia of Philosophy. (n.d.). Facts. (Lengkapi nama penulis,
+tanggal revisi, dan tautan resmi entri.)
+Stanford Encyclopedia of Philosophy. (n.d.). Realism. (Lengkapi nama
+penulis, tanggal revisi, dan tautan resmi entri.)
+Undang-Undang Nomor 20 Tahun 2025 tentang Kitab Undang-Undang Hukum Acara
+Pidana. (Periksa nomor pasal dan ketentuan berlakunya pada teks resmi.)
+Wright, J. W., II, & Ross, S. D. (1997). Trial by media?: Media reliance,
+knowledge of crime and perception of criminal defendants. Communication Law
+and Policy, 2(4), 397=E2=80=93416. https://doi.org/10.1080/1081168970936863=
+2
+Catatan di luar naskah (tidak ikut diunggah)
+Ringkasan penyempurnaan pada iterasi ini:
+* Generalisasi kolektif pada kelompok agama dan etnik: Penajaman argumen
+dan contoh konseptual ditambahkan di Abstrak, Pendahuluan, Bagian 2.2, 4.2,
+5.2=E2=80=935.3, 6.2, 8.1, 9, 10, 11.3, 12, dan Kesimpulan mengenai bagaima=
+na opini
+yang dikerahkan menggeneralisasi tindakan individu menjadi label kolektif
+serta menormalisasi kezaliman.
+* Perapian gaya bahasa: Kalimat-kalimat diperpadat, pengulangan antarbagian
+dikurangi, dan penomoran/poin dirapikan agar alur lebih tajam tanpa
+mengurangi ketepatan konsep ontologi-epistemologi dan hukum.
+* Format sitasi dan daftar pustaka: Daftar pustaka diseragamkan dengan
+format penulis-tahun bergaya APA, serta diberi penanda verifikasi yang
+jelas pada bagian metadata yang belum dikonfirmasi penuh (Amaya 2012, Ruva
+2024, entri SEP, UU No. 20 Tahun 2025, rincian edisi/halaman klasik, dan
+telaah literatur sistematis).
+
+Kerangka kajian literatur sistematis berikut dirancang untuk menguji dan
+menempatkan secara presisi posisi konseptual artikel Anda (Pembalikan
+Ontologi-Epistemologi dalam Pengadilan Opini) di antara tiga tradisi kajian
+yang paling berdekatan: trial by media, epistemic injustice, dan echo
+chamber (serta epistemic bubble).
+1. Tujuan dan Pertanyaan Kajian Literatur (RQ-SLR)
+Kajian literatur sistematis ini tidak dimaksudkan sekadar meringkas
+publikasi lama, melainkan memetakan batas penjelasan literatur yang ada dan
+celah konseptual yang diisi oleh artikel Anda.
+* SLR-RQ1 (Trial by Media): Sejauh mana literatur trial by media dan
+publikasi praperadilan menjelaskan mekanisme penghukuman sosial pada
+individu maupun kelompok, serta apakah kajian tersebut menyentuh pembalikan
+tatanan pembenaran ontologis-epistemologis?
+* SLR-RQ2 (Epistemic Injustice): Bagaimana literatur ketidakadilan
+epistemik (seperti testimonial injustice dan kerugian epistemik primer)
+membingkai prasangka terhadap subjek atau kelompok, dan di mana letak
+perluasan yang ditawarkan oleh konsep asimetri praduga serta legitimasi
+sosial atas prasangka?
+* SLR-RQ3 (Echo Chamber & Epistemic Bubble): Bagaimana literatur struktur
+jaringan informasi, bias konfirmasi, dan penalaran bermotif menjelaskan
+bertahannya narasi keliru, serta bagaimana konsep subordinasi fakta
+terhadap opini, suara terbanyak yang paling bising, dan pengambilalihan
+otoritas deklaratif melampaui penjelasan tersebut?
+2. Protokol Pencarian dan Kriteria Seleksi
+String Pencarian Tematik (Disesuaikan untuk Basis Data Akademik seperti
+Scopus, Web of Science, DOAJ, dan Google Scholar)
+* Klaster 1 =E2=80=94 Trial by Media & Penghukuman Sosial:
+("trial by media" OR "pretrial publicity" OR "media trial") AND ("social
+punishment" OR "public shaming" OR "presumption of innocence" OR "stigma")
+* Klaster 2 =E2=80=94 Epistemic Injustice & Prasangka Kelompok:
+("epistemic injustice" OR "testimonial injustice" OR "epistemic harm") AND
+("prejudice" OR "group stigma" OR "collective blame" OR "social
+epistemology")
+* Klaster 3 =E2=80=94 Echo Chamber, Epistemic Bubble, & Bias:
+("echo chamber" OR "epistemic bubble" OR "confirmation bias" OR "motivated
+reasoning") AND ("public opinion" OR "misinformation" OR "group
+polarization" OR "authority")
+* Klaster 4 =E2=80=94 Filsafat Fakta, Realisme, & Tindak Tutur Deklaratif:
+("ontological" AND "epistemological") AND ("facts" OR "realism" OR "speech
+acts" OR "declaratives" OR "institutional facts")
+Kriteria Inklusi dan Eksklusi
+| Kriteria | Inklusi | Eksklusi |
+|---|---|---|
+| Rentang waktu | Literatur klasik fondasional tanpa batas tahun (untuk
+filsafat & teori dasar) serta publikasi empiris/konseptual mutakhir
+(khususnya dinamika media sosial dan hukum mutakhir). | Opini populer
+non-akademik, berita harian tanpa analisis sistematis, atau catatan kasus
+tanpa kerangka analitis. |
+| Bahasa | Bahasa Inggris dan Bahasa Indonesia. | Bahasa lain di luar
+cakupan telaah penulis. |
+| Fokus kajian | Mekanisme pembentukan opini publik, prasangka
+individual/kelompok, bias bukti, otoritas deklaratif/yudisial, atau relasi
+ontologi-epistemologi dalam klaim kebenaran. | Kajian teknis murni
+(misalnya arsitektur algoritma tanpa implikasi epistemik/sosial) atau
+perkara hukum doktrinal sempit tanpa dimensi pengetahuan publik. |
+| Jenis publikasi | Artikel jurnal peer-reviewed, buku akademik, bunga
+rampai ilmiah, dan rujukan ensiklopedia filsafat baku. | Naskah draf belum
+terverifikasi atau sumber sekunder anonim. |
+3. Matriks Pemetaan Literatur vs. Posisi Kebaruan Artikel
+Matriks ini menyusun garis demarkasi yang akan Anda isi dengan kutipan
+studi spesifik saat mengeksekusi pencarian literatur:
+| Dimensi Analisis | Trial by Media & Psikologi Hukum | Epistemic Injustice
+& Epistemologi Sosial | Echo Chamber & Bias Kognitif | Posisi Kebaruan
+Artikel Anda |
+|---|---|---|---|---|
+| Fokus utama | Dampak pemberitaan/publisitas awal pada persepsi bersalah
+atau keputusan pengambil keputusan. | Ketidakadilan pada kapasitas
+subjek/kelompok sebagai pemberi atau penerima pengetahuan. | Struktur
+jaringan informasi, pengulangan, dan bias pemrosesan/motif keyakinan. |
+Pembalikan prioritas ontologis dalam tatanan pembenaran: opini mendahului
+pemeriksaan realitas. |
+| Sasaran subjek | Umumnya tertuduh/terdakwa individu atau tokoh publik
+dalam kasus hukum. | Individu terpinggirkan atau kelompok identitas (sering
+pada ranah kesaksian/kredibilitas). | Individu/kelompok pengguna dalam
+jaringan atau kelompok polarisasi. | Individu/tokoh sekaligus kelompok
+sosial, agama, atau etnik yang digeneralisasi menjadi kezaliman kolektif. |
+| Peran fakta & bukti | Fakta hukum vs. informasi praperadilan/media. |
+Fakta/kesaksian yang terdistorsi oleh prasangka kredibilitas atau sumber
+daya konseptual. | Bukti yang disaring oleh motif, afeksi, familiaritas,
+atau penolakan sumber luar. | Subordinasi fakta terhadap opini sebagai
+norma sosial kolektif, bukan sekadar motif individual. |
+| Mekanisme legitimasi & kekuasaan | Tekanan media, sensasionalisme, dan
+pengaruh publik atas atmosfer peradilan. | Otoritas epistemik, kredibilitas
+sosial, dan ketimpangan posisi subjek. | Homofili jaringan, pengulangan,
+dan penolakan suara alternatif. | Suara terbanyak yang paling bising,
+legitimasi sosial atas prasangka, dan pengambilalihan otoritas deklaratif
+massa. |
+| Akar filosofis & implikasi normatif | Perlindungan praduga tak bersalah
+dan keadilan prosedural/imparsialitas. | Keadilan epistemik dan pengakuan
+kapasitas subjek/kelompok. | Kesehatan ekosistem informasi dan
+literasi/kewaspadaan bias. | Pergeseran mentalitas pasca-cogito menuju
+klaim konstitutif "menuduh berarti menetapkan", menormalisasi kezaliman
+bila tak dikoreksi. |
+4. Alur Penyajian dalam Naskah (Di Mana Posisi SLR Ini Ditempatkan)
+Agar tidak mengubah struktur utama naskah yang sudah matang, Anda dapat
+menyusun hasil kajian literatur sistematis ini sebagai bagian pelengkap
+atau sub-bagian khusus sebelum Bagian 12 (Diskusi: Kebaruan dan Posisi
+Konseptual Artikel) dengan alur tiga langkah:
+* Pemetaan batas masing-masing tradisi: Tunjukkan bahwa trial by media kuat
+pada dampak pemberitaan terhadap persepsi kesalahan dan proses hukum,
+epistemic injustice kuat pada ketimpangan kredibilitas dan posisi
+subjek/kelompok, sementara echo chamber serta bias kognitif kuat pada
+struktur penguatan narasi dan pemrosesan informasi.
+* Identifikasi titik buta lintas-tradisi: Tunjukkan bahwa jarang ada
+kerangka yang menyatukan (a) pembalikan urutan ontologis-epistemologis
+dalam pembenaran, (b) generalisasi kolektif pada kelompok agama atau etnik
+hingga menormalisasi kezaliman, (c) peran suara terbanyak yang paling
+bising sebagai legitimasi semu, dan (d) pengambilalihan otoritas deklaratif
+di luar prosedur sah.
+* Penguncian klaim kebaruan di Bagian 12: Hubungkan temuan SLR langsung ke
+empat pilar kebaruan artikel Anda sehingga klaim kebaruan bersifat
+komparatif-argumentatif, bukan sekadar deklaratif.
+5. Checklist Eksekusi Verifikasi Sebelum Finalisasi Naskah
+* [ ] Lakukan penelusuran basis data menggunakan string di Bagian 2 dan
+catat jumlah studi yang terjaring, disaring, serta masuk analisis akhir
+(jika ingin disajikan ringkas sebagai alur seleksi).
+* [ ] Masukkan minimal 2=E2=80=933 rujukan empiris/konseptual spesifik pada=
+ tiap
+klaster (selain rujukan yang sudah ada di naskah) agar pemetaan literatur
+tidak bertumpu pada satu-dua studi saja.
+* [ ] Pastikan seluruh sitasi baru dicantumkan secara konsisten di Daftar
+Pustaka dengan format yang sama seperti naskah utama.
+
+--0000000000009ddaf30662753d2f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><div><br><div class=3D"gmail_quote gmail_quote_container"><d=
+iv dir=3D"ltr" class=3D"gmail_attr">---------- Forwarded message ---------<=
+br>From: <strong class=3D"gmail_sendername" dir=3D"auto">Muhsin Labib</stro=
+ng> <span dir=3D"auto">&lt;<a href=3D"mailto:labibmuhsin@gmail.com">labibmu=
+hsin@gmail.com</a>&gt;</span><br>Date: Sat, 12 Dec 2026 at 07.55<br>Subject=
+: Final PEMBALIKAN ONTOLOGI-EPISTEMOLOGI DALAM PENGADILAN OPINI<br>To:  &lt=
+;<a href=3D"mailto:muhsinlabib.tv@gmail.com">muhsinlabib.tv@gmail.com</a>&g=
+t;<br></div><br><br><div style=3D"font-size:inherit">PEMBALIKAN ONTOLOGI-EP=
+ISTEMOLOGI DALAM PENGADILAN OPINI<br style=3D"font-size:inherit">Kritik Fil=
+osofis terhadap Dominasi Prasangka, Konstruksi Fakta, dan Penghukuman Sosia=
+l Sebelum Pembuktian Hukum<br style=3D"font-size:inherit">Abstrak<br style=
+=3D"font-size:inherit">Pengadilan opini terjadi ketika vonis mengenai kesal=
+ahan seseorang atau suatu kelompok terbentuk sebelum pembuktian hukum atau =
+verifikasi memadai rampung. Kajian umum menyoroti fenomena ini lewat komuni=
+kasi, psikologi massa, kebebasan pers, dan praduga tak bersalah. Artikel in=
+i menawarkan pijakan yang lebih dasar: analisis ontologis-epistemologis ata=
+s pengadilan opini. Argumen utamanya adalah bahwa fenomena ini membalik uru=
+tan pembenaran: realitas yang semestinya menjadi objek pengenalan dan pengu=
+ji kebenaran justru ditempatkan di bawah konstruksi pengetahuan yang digera=
+kkan prasangka dan opini. Pembalikan ini tidak mengubah keberadaan peristiw=
+a atau hakikat entitas, melainkan mengubah pihak yang dianggap berhak menet=
+apkan apa yang nyata. Akibatnya, fakta tidak lagi menguji kesimpulan, melai=
+nkan diseleksi dan ditafsirkan agar sesuai dengan kesimpulan yang telah tel=
+anjur terbentuk. Melalui telaah filosofis-konseptual atas epistemologi sosi=
+al, filsafat fakta, psikologi kognitif, teori tindak tutur, dan filsafat hu=
+kum, artikel ini merumuskan empat konsep utama=E2=80=94pembalikan prioritas=
+ ontologis, asimetri praduga, legitimasi sosial atas prasangka, dan subordi=
+nasi fakta terhadap opini=E2=80=94serta melacak akar mentalitasnya pada tra=
+disi cogito dan wujud sosialnya sebagai pengambilalihan otoritas deklaratif=
+ oleh pihak yang tidak berwenang. Kerangka ini menjelaskan bagaimana opini =
+yang dikerahkan dan suara paling bising dapat menormalisasi penghukuman sos=
+ial dan kezaliman kolektif terhadap individu maupun kelompok agama atau etn=
+ik sebelum pembuktian hukum selesai.<br style=3D"font-size:inherit">Kata ku=
+nci: ontologi, epistemologi, pengadilan opini, asimetri praduga, subordinas=
+i fakta, otoritas deklaratif, kezaliman kolektif, epistemologi sosial, fils=
+afat hukum.<br style=3D"font-size:inherit">1. Pendahuluan<br style=3D"font-=
+size:inherit">Dalam ruang publik masa kini, kesimpulan mengenai kesalahan s=
+eorang tokoh, kelompok sosial, kelompok agama, atau kelompok etnik kerap te=
+rbentuk jauh sebelum proses pemeriksaan atau verifikasi selesai. Informasi =
+yang belum utuh, dugaan liar, komentar, dan tudingan segera menyatu menjadi=
+ persepsi kolektif. Pada titik tertentu, pihak yang dituduh sudah diperlaku=
+kan seolah-olah bersalah sebelum mekanisme pembuktian bekerja tuntas.<br st=
+yle=3D"font-size:inherit">Fenomena ini lazim disebut trial by media atau pe=
+ngadilan oleh media, dan kian meluas ketika media sosial menjadikan setiap =
+pengguna produsen sekaligus penyebar narasi. Opini kini digerakkan oleh jej=
+aring digital, kelompok kepentingan, aktor politik, figur berpengaruh, sert=
+a mobilisasi massa yang sengaja dikerahkan.<br style=3D"font-size:inherit">=
+Wright dan Ross (1997) menunjukkan bahwa ketergantungan pada pemberitaan ke=
+jahatan berkaitan dengan persepsi kesalahan terdakwa sebelum vonis dijatuhk=
+an. Studi mengenai publikasi praperadilan juga memperlihatkan bahwa paparan=
+ informasi awal dapat memengaruhi penilaian calon pengambil keputusan (Kove=
+ra, 2002; Ruva, 2024).<br style=3D"font-size:inherit">Namun, pengadilan opi=
+ni tidak cukup dibaca sekadar sebagai sensasi media, disinformasi, atau bia=
+s psikologis. Persoalan yang lebih mendasar terletak pada cara pengetahuan =
+publik dibentuk dan kemudian diperlakukan sebagai realitas itu sendiri.<br =
+style=3D"font-size:inherit">Pola ini tampak pada tokoh yang sejak awal memi=
+liki banyak penentang: perkara hukum yang menimpanya sering disambut sebaga=
+i pembenaran atas sentimen lama dan kemenangan politik atau psikologis sebe=
+lum pembuktian rampung. Sebaliknya, pada tokoh yang pernah dipuja saat berk=
+uasa lalu terseret perkara hukum, pemujaan tanpa periksa dapat seketika ber=
+ubah menjadi hujatan tanpa periksa. Kutubnya berbalik, tetapi polanya sama:=
+ kesimpulan mendahului pengujian. Kesalahan hukum hanya sah ditetapkan mela=
+lui pengadilan; ketika vonis sosial mendahului pembuktian, yang bekerja buk=
+an lagi pencarian kebenaran, melainkan penetapan sepihak.<br style=3D"font-=
+size:inherit">Mekanisme yang sama bekerja ketika sasarannya adalah kelompok=
+ agama, kelompok etnik, atau kelompok sosial tertentu. Melalui narasi yang =
+dikerahkan, tindakan satu orang atau segelintir oknum digeneralisasi sebaga=
+i watak seluruh kelompok, lalu perlahan mengkristal menjadi kezaliman yang =
+terasa wajar. Mengapa kezaliman semacam itu bisa dinormalisasi? Karena opin=
+i. Opini publik sering kali dibentuk oleh suara terbanyak yang paling bisin=
+g=E2=80=94yang paling keras, paling sering berulang, dan paling menguasai r=
+uang gema=E2=80=94sehingga kebisingan kuantitatif dan emosional disalaharti=
+kan sebagai kebenaran objektif atau kehendak moral mayoritas.<br style=3D"f=
+ont-size:inherit">Dalam situasi demikian, masyarakat tidak lagi bertanya ap=
+a yang sungguh-sungguh terjadi, melainkan bertolak dari keyakinan tentang s=
+iapa yang patut dipersalahkan lalu mencari bahan pembenarnya.<br style=3D"f=
+ont-size:inherit">Di sinilah letak persoalan filosofisnya. Dalam relasi yan=
+g wajar, realitas adalah objek yang hendak diketahui, sementara proses epis=
+temologis berfungsi mengenali dan mengujinya. Pengetahuan selalu memuat kon=
+sep, tafsiran, dan keterbatasan perspektif, tetapi tetap harus terbuka terh=
+adap koreksi dari objek yang diketahui.<br style=3D"font-size:inherit">Peng=
+adilan opini membalikkan relasi tersebut: penilaian mendahului pemeriksaan =
+realitas, lalu fakta diterima, ditolak, atau ditafsirkan mengikuti opini ya=
+ng sudah jadi. Artikel ini menyebut kondisi tersebut pembalikan prioritas o=
+ntologis dalam pembentukan pengetahuan publik.<br style=3D"font-size:inheri=
+t">Pembalikan ini tidak berarti opini manusia secara harfiah menciptakan at=
+au mengubah realitas. Peristiwa yang terjadi tidak berubah karena persepsi =
+berbeda, sebagaimana hakikat suatu kelompok tidak berubah karena label kole=
+ktif. Yang dibalik adalah tatanan pembenaran: representasi epistemologis me=
+ngambil alih kedudukan realitas sebagai dasar pengujian, dan tindakan menga=
+nggap serta menuduh diperlakukan seolah-olah berwenang menetapkan apa yang =
+nyata.<br style=3D"font-size:inherit">Artikel ini berfokus pada empat perta=
+nyaan:<br style=3D"font-size:inherit"> * Bagaimana relasi ontologi dan epis=
+temologi menjelaskan terbentuknya pengadilan opini?<br style=3D"font-size:i=
+nherit"> * Bagaimana prasangka dan sentimen lama=E2=80=94pada individu maup=
+un kelompok=E2=80=94memengaruhi penerimaan dan tafsiran fakta?<br style=3D"=
+font-size:inherit"> * Bagaimana dominasi opini yang digerakkan suara paling=
+ bising memperoleh legitimasi sosial, mengambil alih otoritas deklaratif pr=
+osedur peradilan, dan menormalisasi kezaliman kolektif?<br style=3D"font-si=
+ze:inherit"> * Bagaimana asimetri praduga menjelaskan ketidakadilan epistem=
+ologis sebelum pembuktian atau verifikasi sah?<br style=3D"font-size:inheri=
+t">Tujuannya adalah menyusun kerangka filosofis yang menjelaskan pengadilan=
+ opini sebagai penghukuman sosial dan kezaliman kolektif yang berakar pada =
+pembalikan prioritas ontologis, bukan sekadar gejala komunikasi publik.<br =
+style=3D"font-size:inherit">2. Landasan Filosofis dan Kerangka Teoretis<br =
+style=3D"font-size:inherit">2.1. Prioritas ontologis atas pengetahuan<br st=
+yle=3D"font-size:inherit">Ontologi membahas keberadaan dan hakikat realitas=
+, sedangkan epistemologi membahas kemungkinan, sumber, batas, dan validitas=
+ pengetahuan manusia tentang realitas tersebut. Keduanya saling bertaut tan=
+pa dapat disamakan: manusia mengetahui lewat proses epistemologis, tetapi r=
+ealitas yang diketahui tidak bergantung pada pengetahuan manusia untuk ada.=
+<br style=3D"font-size:inherit">Dalam tradisi realisme filosofis, realitas =
+tidak direduksi menjadi isi kesadaran subjek, dan nilai kebenaran pernyataa=
+n tidak semata-mata ditentukan oleh keyakinan yang mengucapkannya (Stanford=
+ Encyclopedia of Philosophy, entri &quot;Realism&quot;). Hal serupa berlaku=
+ pada fakta: istilah &quot;fakta&quot; dapat merujuk pada keadaan yang bena=
+r-benar terjadi, keadaan perkara yang teramati secara empiris, atau proposi=
+si benar tentang suatu keadaan. Mencampuradukkan ketiganya mengaburkan bata=
+s antara realitas, pengetahuan, dan klaim atas realitas (Stanford Encyclope=
+dia of Philosophy, entri &quot;Facts&quot;).<br style=3D"font-size:inherit"=
+>Dalam pengadilan opini, pembedaan ini krusial. Realitas suatu peristiwa at=
+au keadaan sosial tidak berubah karena pendapat khalayak, tetapi pengetahua=
+n khalayak dapat terdistorsi oleh informasi parsial, tafsiran keliru, atau =
+kepentingan tertentu.<br style=3D"font-size:inherit">Prioritas ontologis bu=
+kan berarti manusia mengakses realitas tanpa perantara epistemologis, melai=
+nkan bahwa realitas harus tetap menjadi norma korektif bagi setiap klaim pe=
+ngetahuan. Kebenaran sebagai kesesuaian pernyataan dengan keadaan yang diny=
+atakannya tetap menjadi tolok ukur regulatif, meski manusia selalu menafsir=
+kan lewat konsep dan sudut pandang tertentu. Epistemologi menyingkap realit=
+as, tetapi tidak boleh menggantikannya.<br style=3D"font-size:inherit">2.2.=
+ Epistemologi sosial dan kekuasaan pengetahuan<br style=3D"font-size:inheri=
+t">Pengetahuan publik dibentuk bukan hanya oleh pengalaman individual, mela=
+inkan juga oleh jejaring sosial, institusi, saluran komunikasi, otoritas, d=
+an pola kepercayaan (Goldman, 1999). Kirmayer (2024) menunjukkan bahwa keya=
+kinan publik tumbuh dalam komunitas epistemik yang memiliki norma, figur ot=
+oritas, kebiasaan berpikir, dan mekanisme pengesahan tertentu.<br style=3D"=
+font-size:inherit">Karena itu, penerimaan atas suatu informasi bergantung p=
+ula pada siapa yang menyebarkannya, alur distribusinya, dan besarnya daya m=
+obilisasi atau otoritas sosial sumbernya.<br style=3D"font-size:inherit">Fr=
+icker (2007) merumuskan epistemic injustice untuk menangkap ketidakadilan y=
+ang menimpa seseorang sebagai subjek pengetahuan. Salah satu bentuknya, tes=
+timonial injustice, terjadi ketika kesaksian seseorang dipandang kurang kre=
+dibel akibat prasangka terhadap identitas atau posisi sosialnya. Pohlhaus (=
+2014) menegaskan bahwa kerugian epistemik primer tidak berhenti pada penuru=
+nan tingkat kredibilitas, melainkan menyangkut posisi seseorang atau kelomp=
+ok sebagai pemberi pengetahuan yang sah.<br style=3D"font-size:inherit">Dal=
+am pengadilan opini, pihak yang telah terstigma dapat mengalami defisit kre=
+dibilitas sehingga pembelaannya dinilai lewat prasangka, bukan lewat argume=
+n dan bukti. Lebih jauh, ketika narasi menyasar kelompok agama atau etnik s=
+ecara kolektif, terbentuk struktur pengetahuan bersama yang membuat tuduhan=
+ kolektif terasa lebih mudah dipercaya daripada klarifikasinya.<br style=3D=
+"font-size:inherit">2.3. Bias konfirmasi dan pembentukan keyakinan<br style=
+=3D"font-size:inherit">Dalam psikologi kognitif, confirmation bias menunjuk=
+kan kecenderungan mencari, menerima, dan menafsirkan informasi agar sejalan=
+ dengan keyakinan awal. Kunda (1990) menjelaskan bahwa penalaran juga dapat=
+ digerakkan oleh motif=E2=80=94keinginan mencapai kesimpulan tertentu=E2=80=
+=94sehingga bukti dipilih dan ditimbang secara timpang. Brashier dan Marsh =
+(2020) menambahkan bahwa penilaian atas kebenaran informasi dipengaruhi ole=
+h kemudahan pemrosesan, afeksi, serta kecocokan dengan ingatan yang sudah a=
+da.<br style=3D"font-size:inherit">Dalam pengadilan opini, pola ini menutup=
+ ruang koreksi: informasi yang merugikan tokoh atau kelompok yang tidak dis=
+ukai cepat diterima, sedangkan penjelasan yang meringankan mudah dicurigai.=
+<br style=3D"font-size:inherit">Nguyen (2020) membedakan epistemic bubble d=
+an echo chamber. Gelembung epistemik terjadi ketika suara atau bukti altern=
+atif tidak menjangkau ruang informasi seseorang; ruang gema terjadi ketika =
+sumber dan pandangan yang berbeda secara aktif didiskreditkan. Keduanya mem=
+bantu menjelaskan mengapa opini tetap bertahan meski ada fakta yang menyang=
+kalnya. Namun, bias konfirmasi (kecenderungan kognitif) dan ruang gema (str=
+uktur sosial informasi) berbeda dari pengadilan opini, yakni mekanisme peng=
+hukuman sosial yang memanfaatkan kedua struktur tersebut.<br style=3D"font-=
+size:inherit">2.4. Epistemologi pembuktian hukum<br style=3D"font-size:inhe=
+rit">Filsafat hukum menegaskan perbedaan mendasar antara opini publik dan p=
+embuktian yudisial. Ho (2008) menyatakan bahwa penetapan fakta di pengadila=
+n menuntut keyakinan yang dapat dipertanggungjawabkan secara rasional berda=
+sarkan bukti, bukan sekadar selera atau dugaan pribadi. Amaya (2012) meneka=
+nkan pentingnya koherensi dan tanggung jawab epistemik dalam menilai bukti,=
+ termasuk menimbang hipotesis alternatif dan potensi kekeliruan penalaran.<=
+br style=3D"font-size:inherit">Hakim tetap melakukan penafsiran, tetapi pen=
+afsiran itu terikat aturan pembuktian, prosedur, kesetaraan hak para pihak,=
+ dan kewajiban memberi alasan yang teruji. Perbedaan utamanya dengan pengad=
+ilan opini terletak pada mekanisme koreksi: peradilan formal memiliki prose=
+dur pengujian ulang dan koreksi putusan, sedangkan pengadilan opini nyaris =
+tidak memiliki kewajiban mengoreksi vonisnya sendiri.<br style=3D"font-size=
+:inherit">2.5. Tindak tutur dan otoritas deklaratif<br style=3D"font-size:i=
+nherit">Melalui teori tindak tutur, Austin (1962) menunjukkan bahwa sebagia=
+n ujaran tidak sekadar melukiskan keadaan, melainkan melakukan tindakan. Se=
+arle (1969; 1995; 2010) mengembangkan hal ini menjadi teori deklarasi: ujar=
+an tertentu, jika disampaikan oleh pihak berwenang dalam prosedur yang sah,=
+ menciptakan fakta institusional=E2=80=94seperti putusan bersalah oleh haki=
+m di persidangan.<br style=3D"font-size:inherit">Dua implikasinya penting b=
+agi argumen ini: pertama, fakta institusional berbeda dari fakta peristiwa;=
+ kedua, daya pembentuk deklarasi bergantung pada otoritas dan prosedur. Tan=
+pa kewenangan dan prosedur yang sah, ucapan yang sama tidak menciptakan fak=
+ta institusional apa pun.<br style=3D"font-size:inherit">3. Metode Peneliti=
+an<br style=3D"font-size:inherit">Penelitian ini memakai pendekatan filosof=
+is-konseptual dengan tiga pisau analisis: ontologis, epistemologis, dan nor=
+matif.<br style=3D"font-size:inherit"> * Analisis ontologis membedakan real=
+itas peristiwa atau entitas dari representasi atau konstruksi pengetahuan p=
+ublik mengenainya.<br style=3D"font-size:inherit"> * Analisis epistemologis=
+ menelusuri bagaimana informasi diterima, ditafsirkan, diuji, dan memperole=
+h legitimasi sebagai pengetahuan bersama.<br style=3D"font-size:inherit"> *=
+ Analisis normatif mengkaji dampak pengadilan opini terhadap keadilan, kebe=
+basan berpendapat, praduga tak bersalah, perlindungan kelompok rentan, dan =
+independensi peradilan.<br style=3D"font-size:inherit">Kajian ini merujuk p=
+ada literatur filsafat realisme, epistemologi sosial, ketidakadilan epistem=
+ik, psikologi kognitif, teori tindak tutur, komunikasi hukum, dan filsafat =
+pembuktian, melalui empat langkah:<br style=3D"font-size:inherit"> * Membed=
+akan relasi realitas, fakta, dan opini.<br style=3D"font-size:inherit"> * M=
+engurai mekanisme pembalikan prioritas ontologis dalam pengetahuan publik.<=
+br style=3D"font-size:inherit"> * Menghubungkan prasangka, asimetri praduga=
+, legitimasi opini, otoritas deklaratif, serta penghukuman sosial atau keza=
+liman kolektif.<br style=3D"font-size:inherit"> * Merumuskan model konseptu=
+al dan proposisi teoretis untuk pengujian empiris lanjutan.<br style=3D"fon=
+t-size:inherit">Pertanyaan pertama dijawab terutama di Bagian 4, pertanyaan=
+ kedua di Bagian 4.4 dan 5, pertanyaan ketiga di Bagian 4.5, 6, dan 8, sert=
+a pertanyaan keempat di Bagian 5. Artikel ini tidak mengadili kasus atau pi=
+hak tertentu, melainkan membedah struktur penilaian publik atas subjek yang=
+ menghadapi tudingan atau perkara hukum.<br style=3D"font-size:inherit">4. =
+Pembalikan Ontologi-Epistemologi dalam Pengadilan Opini<br style=3D"font-si=
+ze:inherit">4.1. Urutan pengetahuan yang semestinya<br style=3D"font-size:i=
+nherit">Dalam mengenali realitas, keadaan yang sungguh terjadi berbeda dari=
+ kesimpulan yang ditarik manusia. Ketika suatu perbuatan dituduhkan, pertan=
+yaan awalnya adalah apa yang sebenarnya terjadi, lalu diikuti pengumpulan i=
+nformasi, pemeriksaan bukti, pengujian kesaksian, dan analisis alternatif:<=
+br style=3D"font-size:inherit">&gt; Realitas peristiwa =E2=86=92 Pengumpula=
+n informasi =E2=86=92 Pemeriksaan bukti =E2=86=92 Penalaran =E2=86=92 Kesim=
+pulan.<br style=3D"font-size:inherit">&gt; <br style=3D"font-size:inherit">=
+Dalam urutan ini, kesimpulan lahir dari pengujian dan tetap terbuka terhada=
+p koreksi bila muncul bukti baru. Peradilan yang adil bertumpu pada prinsip=
+ serupa: hakim tidak memulai pemeriksaan dengan vonis yang sudah ditetapkan=
+, melainkan menguji bukti lewat prosedur hukum. Meski pelaku peradilan teta=
+p memiliki latar belakang dan potensi bias, prosedur dirancang untuk membat=
+asi subjektivitas melalui uji bukti dan argumentasi.<br style=3D"font-size:=
+inherit">4.2. Urutan terbalik dalam pengadilan opini<br style=3D"font-size:=
+inherit">Pengadilan opini membalik urutan tersebut. Penilaian awal terhadap=
+ seseorang atau kelompok muncul sebelum fakta diperiksa secara menyeluruh, =
+lalu menjadi kacamata untuk membaca setiap informasi yang masuk:<br style=
+=3D"font-size:inherit">&gt; Prasangka =E2=86=92 Opini =E2=86=92 Kesimpulan =
+awal =E2=86=92 Seleksi informasi =E2=86=92 Interpretasi fakta =E2=86=92 Von=
+is sosial.<br style=3D"font-size:inherit">&gt; <br style=3D"font-size:inher=
+it">Di sini, opini tidak lagi lahir dari uji realitas, melainkan menentukan=
+ cara realitas dibaca. Seseorang yang sejak awal dibenci dapat melihat hamp=
+ir seluruh perilakunya dibaca secara negatif: diam dianggap pengakuan, memb=
+ela diri dianggap manipulasi, dan mengklarifikasi dianggap berkelit. Pola y=
+ang sama menimpa kelompok agama atau etnik yang distigmatisasi: ulah indivi=
+du dipukul rata sebagai watak kolektif, sementara klarifikasi kelompok dicu=
+rigai sebagai kamuflase atau ancaman.<br style=3D"font-size:inherit">Inform=
+asi yang mendukung opini cepat diterima, sedangkan informasi yang menyangka=
+lnya diabaikan atau dipatahkan kredibilitasnya. Realitas tidak lagi mengore=
+ksi opini; opini justru mengatur penerimaan terhadap realitas.<br style=3D"=
+font-size:inherit">4.3. Apakah fakta benar-benar dibangun oleh opini?<br st=
+yle=3D"font-size:inherit">Klaim bahwa fakta dibentuk oleh opini perlu dibed=
+akan secara tegas. Secara ontologis, suatu peristiwa tidak menjadi nyata ha=
+nya karena banyak orang meyakininya; pengulangan tuduhan tidak membuat peri=
+stiwa yang tidak pernah terjadi menjadi ada. Namun, secara epistemologis, p=
+engetahuan publik tentang peristiwa memang dapat dikonstruksi lewat pemilih=
+an dan penafsiran informasi.<br style=3D"font-size:inherit">Tiga lapisan be=
+rikut perlu dibedakan agar tidak tumpang tindih:<br style=3D"font-size:inhe=
+rit"> * Realitas peristiwa: keadaan yang benar-benar berlangsung.<br style=
+=3D"font-size:inherit"> * Fakta yang diketahui: keadaan yang dikenali manus=
+ia melalui informasi, kesaksian, dan bukti.<br style=3D"font-size:inherit">=
+ * Fakta yang dinyatakan terbukti: keadaan yang ditetapkan melalui prosedur=
+ pembuktian hukum yang sah.<br style=3D"font-size:inherit">Pengadilan opini=
+ mengacaukan lapisan kedua dan ketiga. Gambaran yang terbentuk dari informa=
+si terpilih diperlakukan sebagai fakta final. Jadi, yang dibentuk oleh opin=
+i bukanlah keberadaan peristiwanya, melainkan representasi sosial atas peri=
+stiwa itu. Inilah inti pembalikan ontologi-epistemologi yang dibahas artike=
+l ini.<br style=3D"font-size:inherit">4.4. Fakta sebagai subordinat opini<b=
+r style=3D"font-size:inherit">Ketika opini telanjur menjadi kesimpulan awal=
+, fakta kehilangan perannya sebagai penguji dan pengoreksi. Bukti yang seja=
+lan dengan opini mudah diterima, sementara bukti yang berlawanan dianggap j=
+anggal, tidak relevan, atau bermotif tersembunyi.<br style=3D"font-size:inh=
+erit">Subordinasi fakta terhadap opini adalah kondisi ketika penerimaan dan=
+ tafsiran informasi ditentukan terutama oleh kesesuaiannya dengan kesimpula=
+n yang sudah terbentuk, bukan oleh kekuatan pembuktiannya.<br style=3D"font=
+-size:inherit">Konsep ini melampaui motivated reasoning (Kunda, 1990). Pena=
+laran bermotif menyoroti bagaimana individu menyeleksi bukti demi kesimpula=
+n yang dikehendaki, sedangkan subordinasi fakta terhadap opini menunjukkan =
+bagaimana kesimpulan awal menjadi norma sosial penerimaan bukti=E2=80=94seh=
+ingga pihak yang semula tidak memiliki motif pribadi pun ikut terdorong men=
+erima atau menolak fakta mengikuti arus opini dominan.<br style=3D"font-siz=
+e:inherit">4.5. Akar historis: dari cogito ke pengambilalihan otoritas dekl=
+aratif<br style=3D"font-size:inherit">Pembalikan ini bukan sekadar persoala=
+n komunikasi, melainkan berakar pada pergeseran mentalitas dalam filsafat m=
+odern yang kerap dikaitkan dengan cogito Descartes: &quot;aku berpikir, mak=
+a aku ada.&quot;<br style=3D"font-size:inherit">Pembacaan yang cermat perlu=
+ membedakan fungsi cogito dari klaim idealis atau konstruktivis yang ekstre=
+m. Cogito menegaskan kepastian eksistensi subjek berpikir sebagai titik tol=
+ak epistemologis, lalu Descartes melanjutkan langkah-langkah dalam Meditati=
+ones (1641) untuk menjamin keberadaan dunia di luar subjek. Gagasan bahwa s=
+truktur pengetahuan subjek membentuk cara realitas tampak lebih tepat diruj=
+uk pada pembedaan fenomena dan noumena pada Kant (1781/1787)=E2=80=94dan ba=
+hkan Kant tetap mempertahankan &quot;hal pada dirinya&quot; sebagai batas d=
+i luar ciptaan pengetahuan.<br style=3D"font-size:inherit">Dalam pengadilan=
+ opini, titik tolak itu mengalami radikalisasi populer: dari &quot;aku berp=
+ikir, maka aku ada&quot; bergeser menjadi &quot;aku menganggap, aku menuduh=
+, aku menetapkan, maka itulah yang terjadi.&quot; Tindakan menganggap dan m=
+enuduh diperlakukan seolah-olah menciptakan apa yang dianggap nyata.<br sty=
+le=3D"font-size:inherit">Di sinilah teori deklarasi Searle relevan. Deklara=
+si menciptakan fakta institusional hanya jika diucapkan oleh pihak berwenan=
+g dalam prosedur sah=E2=80=94seperti hakim di pengadilan, bukan massa. Peng=
+adilan opini adalah pengambilalihan otoritas deklaratif oleh pihak yang tid=
+ak memilikinya: vonis yang hanya sah lewat prosedur pembuktian diucapkan ol=
+eh pihak yang tidak terikat prosedur apa pun.<br style=3D"font-size:inherit=
+">Hal ini menjelaskan mengapa klaim &quot;aku menuduh, maka itulah yang ter=
+jadi&quot; terasa &quot;nyata&quot; secara sosial. Vonis sosial memang meni=
+mbulkan akibat nyata=E2=80=94reputasi hancur, kepercayaan runtuh, atau pada=
+ kelompok tertentu muncul diskriminasi, pengucilan, dan persekusi yang tera=
+sa wajar. Namun, akibat sosial bukan fakta hukum, dan fakta hukum bukan rea=
+litas peristiwa. Yang dibalik bukanlah keberadaan realitas, melainkan klaim=
+ atas kuasa menetapkan fakta.<br style=3D"font-size:inherit">5. Asimetri Pr=
+aduga dan Ketidakadilan Epistemologis<br style=3D"font-size:inherit">5.1. P=
+raduga yang tidak seimbang<br style=3D"font-size:inherit">Asas praduga tak =
+bersalah melindungi seseorang agar tidak diperlakukan sebagai bersalah sebe=
+lum kesalahan itu dibuktikan secara hukum. Dalam kehidupan sosial, sering m=
+uncul kecenderungan sebaliknya: individu atau kelompok yang sudah terbebani=
+ stigma atau permusuhan menghadapi tuduhan dengan ruang pembelaan yang jauh=
+ lebih sempit.<br style=3D"font-size:inherit">Asimetri praduga adalah ketim=
+pangan dalam membuka dan menerima kemungkinan mengenai kesalahan atau ketid=
+akbersalahan seseorang atau suatu kelompok sebelum pembuktian selesai.<br s=
+tyle=3D"font-size:inherit">Konsep ini tidak menuntut penyamarataan bobot bu=
+kti; bila bukti memang kuat mengarah pada suatu kesimpulan, penilaian harus=
+ mengikuti kekuatan bukti tersebut. Masalah muncul ketika kemungkinan yang =
+berlawanan disingkirkan bukan karena lemahnya bukti, melainkan karena antip=
+ati atau prasangka terhadap pihak yang diperiksa. Sebaliknya, asimetri prad=
+uga juga dapat terjadi karena kekaguman atau solidaritas kelompok yang menu=
+tup kemungkinan bersalah. Pada kedua kutub, distribusi kemungkinan diatur o=
+leh sikap terhadap subjek, bukan oleh bobot pembuktian.<br style=3D"font-si=
+ze:inherit">5.2. Kebencian sebagai modal interpretasi<br style=3D"font-size=
+:inherit">Kebencian atau permusuhan terhadap individu atau kelompok tertent=
+u sering kali sudah ada sebelum kasus muncul=E2=80=94berakar pada konflik k=
+epentingan, rivalitas politik, friksi identitas, sentimen keagamaan atau et=
+nik, atau ketidaksepakatan sikap.<br style=3D"font-size:inherit">Ketika per=
+kara atau tudingan mencuat, sentimen lama mendapat panggung baru. Kelompok =
+yang sejak lama ingin menjatuhkan atau meminggirkan pihak tersebut memperla=
+kukan tudingan awal sebagai pembenaran dan kemenangan sebelum pembuktian se=
+lesai.<br style=3D"font-size:inherit">Di sinilah kebencian bekerja sebagai =
+modal interpretasi: kejadian baru tidak dinilai secara mandiri, melainkan d=
+itarik ke dalam narasi negatif yang sudah ada, dan tuduhan lama yang tidak =
+relevan ikut ditempelkan. Akibatnya, satu kasus dapat meluas menjadi penghu=
+kuman atas seluruh identitas sosial seseorang atau kezaliman kolektif atas =
+suatu kelompok.<br style=3D"font-size:inherit">5.3. Ketidakadilan dalam dis=
+tribusi kredibilitas<br style=3D"font-size:inherit">Testimonial injustice d=
+ari Fricker (2007) menjelaskan bagaimana stigma atau prasangka menurunkan k=
+redibilitas kesaksian seseorang. Dalam pengadilan opini, defisit kredibilit=
+as ini meluas menjadi pola kolektif: penuduh mudah dipercaya karena selaras=
+ dengan opini dominan, sedangkan pihak yang dituduh kehilangan kredibilitas=
+ bahkan sebelum keterangannya diuji, sehingga gagal memperoleh ruang setara=
+ untuk menjelaskan realitas yang menyangkut dirinya atau kelompoknya.<br st=
+yle=3D"font-size:inherit">Asimetri praduga berbeda dari defisit kredibilita=
+s Fricker dalam dua hal. Pertama, Fricker memusatkan perhatian pada penilai=
+an atas kesaksian, sedangkan asimetri praduga mencakup distribusi kemungkin=
+an secara luas=E2=80=94termasuk kemungkinan yang belum sempat dikemukakan. =
+Kedua, defisit kredibilitas bertumpu pada prasangka identitas yang melekat =
+pada penutur, sedangkan asimetri praduga juga dapat dipicu dinamika kasus, =
+mobilisasi antarkelompok, atau pembalikan sikap publik dari pemujaan menjad=
+i hujatan.<br style=3D"font-size:inherit">6. Kekuasaan dan Produksi Kebenar=
+an Publik<br style=3D"font-size:inherit">6.1. Opini dominan dan ketimpangan=
+ kekuasaan<br style=3D"font-size:inherit">Opini publik tidak selalu lahir s=
+ecara spontan dan merata. Ketimpangan akses pada media, modal, organisasi, =
+jaringan politik, atau mobilisasi digital memberi sebagian aktor daya lebih=
+ besar untuk mengarahkan perhatian publik.<br style=3D"font-size:inherit">D=
+ominasi suatu opini tidak otomatis membuktikan bahwa opini itu lahir secara=
+ mandiri atau memiliki validitas lebih tinggi. Kekuatan sosial=E2=80=94sebe=
+rapa luas suatu pendapat tersebar dan dipatuhi=E2=80=94tidak identik dengan=
+ kekuatan epistemologis=E2=80=94seberapa kuat alasan dan bukti yang menopan=
+gnya.<br style=3D"font-size:inherit">6.2. Dari sentimen partikular menuju l=
+egitimasi mayoritas<br style=3D"font-size:inherit">Legitimasi sosial atas p=
+rasangka adalah proses ketika prasangka yang semula bersifat partikular mem=
+peroleh pengakuan sebagai penilaian yang wajar, objektif, atau mayoritas me=
+lalui pengulangan, otoritas sumber, dan tekanan kelompok, sehingga penolaka=
+n terhadapnya dianggap sebagai pembelaan terhadap kesalahan atau pengkhiana=
+tan terhadap kelompok.<br style=3D"font-size:inherit">Proses ini umumnya be=
+rjalan bertahap:<br style=3D"font-size:inherit"> * Muncul sentimen negatif =
+terhadap individu atau kelompok tertentu, baik dari kelompok sempit maupun =
+dari provokasi terarah.<br style=3D"font-size:inherit"> * Sentimen diperkua=
+t lewat pemberitaan, komentar, pengulangan, dan pengerahan opini.<br style=
+=3D"font-size:inherit"> * Narasi negatif menjadi dominan, sering kali karen=
+a didorong oleh suara terbanyak yang paling bising yang menenggelamkan suar=
+a moderat dan verifikasi fakta.<br style=3D"font-size:inherit"> * Narasi it=
+u memperoleh legitimasi sosial: pihak yang meragukannya dicap membela kesal=
+ahan atau punya agenda tersembunyi, sehingga kezaliman terhadap pihak yang =
+dituduh perlahan dinormalisasi.<br style=3D"font-size:inherit">Pada titik i=
+ni, jumlah orang yang meneriakkan tuduhan diperlakukan seolah-olah menambah=
+ bukti. Epistemologi sosial memang mengakui nilai kesepakatan banyak pihak =
+bila kesepakatan itu lahir secara independen melalui jalur penalaran yang b=
+erbeda (Coady, 1992; Goldman, 1999). Namun, pengulangan dari satu sumber at=
+au teriakan paling bising tidak menambah bukti sebanyak jumlah suaranya. Ku=
+antitas dan kebisingan opini tidak meningkatkan validitas kebenaran bila ti=
+dak ditopang independensi dan pembuktian.<br style=3D"font-size:inherit">6.=
+3. Logika publik dan validitas penalaran<br style=3D"font-size:inherit">Di =
+ruang publik, suatu klaim kerap diterima karena sering diulang, disuarakan =
+figur berpengaruh, digerakkan suara paling bising, atau sesuai selera mayor=
+itas. Pola ini dapat disebut logika publik: mekanisme penerimaan sosial yan=
+g menjadikan popularitas, kebisingan, dan dominasi sebagai tolok ukur keben=
+aran.<br style=3D"font-size:inherit">Logika publik berbeda dari validitas p=
+enalaran. Validitas menyangkut hubungan logis antara premis dan kesimpulan,=
+ sedangkan kebenaran kesimpulan menuntut premis yang benar serta bukti yang=
+ memadai. Suara mayoritas atau suara paling bising tidak memiliki keunggula=
+n epistemologis semata karena jumlah atau volumenya. Ketika logika publik m=
+enggantikan pengujian, opini merebut otoritas yang seharusnya milik pembukt=
+ian.<br style=3D"font-size:inherit">6.4. Algoritma dan penguatan narasi<br =
+style=3D"font-size:inherit">Arsitektur media sosial dapat mempertebal pola =
+ini dengan membatasi perjumpaan lintas pandangan. Melalui epistemic bubble =
+(suara alternatif tidak terjangkau) dan echo chamber (suara alternatif didi=
+skreditkan secara aktif) sebagaimana diuraikan Nguyen (2020), pengguna teru=
+s disuguhi materi yang meneguhkan keyakinannya. Selain itu, repetisi dan fa=
+miliaritas memudahkan pemrosesan informasi sehingga klaim berulang terasa l=
+ebih benar, meski kualitas pembuktiannya tidak bertambah (Brashier dan Mars=
+h, 2020).<br style=3D"font-size:inherit">7. Kekacauan Kategori Hukum dan Vo=
+nis Sosial<br style=3D"font-size:inherit">Gejala pengadilan opini yang pali=
+ng kasatmata tampak pada pencampuradukan status hukum: istilah tersangka, t=
+erdakwa, dan terpidana sering dipakai seolah-olah bermakna sama. Padahal, k=
+etiganya merujuk pada tahap dan kedudukan hukum yang berbeda.<br style=3D"f=
+ont-size:inherit">Dalam hukum acara pidana Indonesia=E2=80=94sebagaimana di=
+atur dalam Undang-Undang Nomor 20 Tahun 2025 tentang Kitab Undang-Undang Hu=
+kum Acara Pidana=E2=80=94penetapan status awal berbeda dari putusan pemidan=
+aan yang telah berkekuatan hukum tetap (periksa kembali nomor pasal spesifi=
+k serta ketentuan berlakunya pada naskah resmi undang-undang sebelum pengir=
+iman akhir).<br style=3D"font-size:inherit">Dalam pengadilan opini, batas p=
+rosedural ini kerap runtuh: penetapan dugaan atau status awal langsung dipe=
+rlakukan sebagai vonis bersalah. Status prosedural berubah menjadi label so=
+sial, sehingga perdebatan publik tidak lagi menyoal pembuktian, melainkan l=
+angsung memperlakukan pihak yang disasar sebagai pihak yang sudah bersalah.=
+<br style=3D"font-size:inherit">8. Pengambilalihan Fungsi Pembuktian dan Pe=
+nghukuman Sosial<br style=3D"font-size:inherit">8.1. Pengadilan opini sebag=
+ai pengadilan tanpa prosedur<br style=3D"font-size:inherit">Berbeda dari pe=
+ngadilan formal, pengadilan opini tidak mewajibkan keberimbangan dengar pen=
+dapat, tidak menerapkan standar pembuktian hukum, dan tidak menyediakan mek=
+anisme banding atas vonis sosialnya. Namun, dampaknya sangat nyata: reputas=
+i, kepercayaan, kedudukan, rasa aman, dan peluang hidup seseorang atau kelo=
+mpok dapat rusak parah sebelum proses hukum selesai.<br style=3D"font-size:=
+inherit">Ketimpangan juga tampak pada laju penyebaran dan pemulihan: tuduha=
+n menyebar cepat dan luas, sedangkan klarifikasi atau pemulihan nama baik s=
+ering kalah gaung dan waktu. Akibatnya, penghukuman sosial atau kezaliman k=
+olektif dapat berlangsung terus meskipun kemudian terbukti tidak bersalah.<=
+br style=3D"font-size:inherit">8.2. Subordinasi pembuktian terhadap opini<b=
+r style=3D"font-size:inherit">Istilah subordinasi pembuktian terhadap opini=
+ merujuk pada keadaan ketika opini yang sudah terbentuk menguasai penerimaa=
+n dan tafsiran fakta. Penalaran tidak lagi berangkat dari pengujian bukti, =
+melainkan dari pencarian pembenaran atas kesimpulan awal:<br style=3D"font-=
+size:inherit"> * Urutan berorientasi pembuktian: Realitas peristiwa =E2=86=
+=92 Informasi dan bukti =E2=86=92 Pemeriksaan =E2=86=92 Kesimpulan hukum.<b=
+r style=3D"font-size:inherit"> * Pola pengadilan opini: Prasangka =E2=86=92=
+ Opini dominan =E2=86=92 Vonis sosial =E2=86=92 Seleksi fakta =E2=86=92 Pen=
+guatan vonis.<br style=3D"font-size:inherit">Pada pola kedua, fakta yang be=
+rtentangan dengan opini mudah tersisih.<br style=3D"font-size:inherit">8.3.=
+ Ancaman terhadap independensi peradilan<br style=3D"font-size:inherit">Opi=
+ni dominan tidak secara otomatis menentukan putusan hakim, tetapi dapat men=
+ciptakan tekanan sosial yang memengaruhi atmosfer pemeriksaan, persepsi ter=
+hadap saksi dan pembelaan, serta kepercayaan publik pada peradilan. Kajian =
+mengenai publikasi praperadilan menunjukkan bahwa informasi awal sebelum si=
+dang berpotensi memengaruhi penilaian pengambil keputusan (Wright dan Ross,=
+ 1997; Ruva, 2024). Oleh sebab itu, independensi peradilan dalam menguji fa=
+kta berdasarkan hukum harus dijaga dari tekanan opini massa.<br style=3D"fo=
+nt-size:inherit">9. Model Konseptual Pembalikan Ontologi-Epistemologi<br st=
+yle=3D"font-size:inherit">Model konseptual pengadilan opini dalam artikel i=
+ni terdiri atas lima unsur utama:<br style=3D"font-size:inherit"> * Realita=
+s objektif: peristiwa, tindakan, atau keadaan sosial yang sungguh terjadi d=
+an menjadi objek pemeriksaan, di luar penentuan opini publik.<br style=3D"f=
+ont-size:inherit"> * Prasangka awal: citra, stigma, kebencian, sentimen ant=
+arkelompok, kepentingan mobilisasi, atau kekaguman yang belum teruji sebelu=
+m pemeriksaan lengkap.<br style=3D"font-size:inherit"> * Pembalikan priorit=
+as ontologis: opini yang lahir dari prasangka dijadikan kerangka utama mema=
+hami realitas, sehingga keterbukaan terhadap koreksi melemah dan tindakan m=
+enuduh diperlakukan seolah-olah menetapkan apa yang nyata.<br style=3D"font=
+-size:inherit"> * Subordinasi fakta: fakta yang sejalan dengan opini diteri=
+ma, sedangkan fakta yang bertentangan diseleksi, dicurigai, atau ditolak.<b=
+r style=3D"font-size:inherit"> * Penghukuman sosial: opini dominan=E2=80=94=
+sering diperkuat suara terbanyak yang paling bising=E2=80=94mendapat legiti=
+masi, mengambil alih otoritas deklaratif prosedur peradilan, dan menghasilk=
+an vonis kolektif atau kezaliman yang ternormalisasi.<br style=3D"font-size=
+:inherit">Alur konseptualnya dapat diringkas sebagai berikut:<br style=3D"f=
+ont-size:inherit">&gt; Realitas =E2=86=92 Prasangka awal =E2=86=92 Pembalik=
+an prioritas ontologis =E2=86=92 Dominasi opini =E2=86=92 Subordinasi fakta=
+ =E2=86=92 Penghukuman sosial.<br style=3D"font-size:inherit">&gt; <br styl=
+e=3D"font-size:inherit">Alur ini menggambarkan kecenderungan struktural, bu=
+kan hukum sebab-akibat mekanis yang selalu identik pada tiap kasus. Keterka=
+itan empat konsep utamanya dirangkum pada tabel berikut:<br style=3D"font-s=
+ize:inherit">| Konsep | Peran dalam kerangka konseptual |<br style=3D"font-=
+size:inherit">|---|---|<br style=3D"font-size:inherit">| Pembalikan priorit=
+as ontologis | Menjelaskan akar filosofis pengadilan opini, dengan pengambi=
+lalihan otoritas deklaratif sebagai wujud sosialnya |<br style=3D"font-size=
+:inherit">| Asimetri praduga | Menjelaskan ketimpangan dalam membuka dan me=
+nerima kemungkinan sebelum pembuktian selesai |<br style=3D"font-size:inher=
+it">| Legitimasi sosial atas prasangka | Menjelaskan penguatan opini lewat =
+kekuasaan, suara paling bising, dan mayoritas yang menormalisasi kezaliman =
+|<br style=3D"font-size:inherit">| Subordinasi fakta terhadap opini | Menje=
+laskan pergeseran penerimaan bukti dari pengujian menuju pembenaran kesimpu=
+lan awal |<br style=3D"font-size:inherit">10. Proposisi Teoretis<br style=
+=3D"font-size:inherit">Enam proposisi konseptual diajukan untuk pengujian e=
+mpiris lebih lanjut:<br style=3D"font-size:inherit"> * Proposisi 1. Semakin=
+ kuat prasangka terhadap seseorang atau kelompok=E2=80=94baik negatif maupu=
+n positif=E2=80=94semakin besar kecenderungan informasi yang sesuai prasang=
+ka diterima ketimbang informasi yang menyangkalnya.<br style=3D"font-size:i=
+nherit"> * Proposisi 2. Semakin dominan opini awal di ruang publik, semakin=
+ besar kecenderungan fakta ditafsirkan mengikuti kesimpulan yang telah terb=
+entuk.<br style=3D"font-size:inherit"> * Proposisi 3. Ketimpangan kekuatan =
+dalam produksi, mobilisasi, dan distribusi informasi=E2=80=94termasuk domin=
+asi suara terbanyak yang paling bising=E2=80=94memperbesar peluang prasangk=
+a partikular menjadi opini dominan yang menormalisasi penghukuman sosial.<b=
+r style=3D"font-size:inherit"> * Proposisi 4. Semakin kuat asimetri praduga=
+, semakin sempit ruang epistemologis bagi individu atau kelompok untuk meng=
+ajukan penjelasan dan alternatif tafsiran.<br style=3D"font-size:inherit"> =
+* Proposisi 5. Ketika status prosedural hukum atau stigma publik diperlakuk=
+an sebagai bukti kesalahan moral, sosial, atau kolektif, batas antara dugaa=
+n, pembuktian, dan putusan menjadi kabur.<br style=3D"font-size:inherit"> *=
+ Proposisi 6. Semakin kuat subordinasi pembuktian terhadap opini dan pengam=
+bilalihan otoritas deklaratif oleh opini publik, semakin besar risiko terbe=
+ntuknya penghukuman sosial atau kezaliman kolektif sebelum putusan berkekua=
+tan tetap.<br style=3D"font-size:inherit">Proposisi ini dirumuskan sebagai =
+kerangka konseptual awal yang memerlukan operasionalisasi dan pengujian emp=
+iris atas pemberitaan kasus, pola penyebaran opini digital, stigmatisasi ke=
+lompok, dan reaksi terhadap bukti yang menyanggah keyakinan awal.<br style=
+=3D"font-size:inherit">11. Implikasi Filosofis dan Normatif<br style=3D"fon=
+t-size:inherit">11.1. Mengembalikan prioritas realitas dalam pembentukan pe=
+ngetahuan<br style=3D"font-size:inherit">Realitas perlu dikembalikan sebaga=
+i acuan korektif bagi pengetahuan. Penafsiran tidak dapat dihindari, tetapi=
+ harus tetap terbuka pada pengujian dan koreksi agar pengetahuan tidak beru=
+bah menjadi ruang tertutup yang hanya membenarkan prasangka. Kebenaran tida=
+k ditentukan oleh kerasnya suara atau kuatnya emosi, melainkan oleh keterhu=
+bungan yang dapat dipertanggungjawabkan dengan realitas yang dinyatakan.<br=
+ style=3D"font-size:inherit">11.2. Membangun simetri praduga<br style=3D"fo=
+nt-size:inherit">Ruang publik perlu membiasakan pertimbangan atas kemungkin=
+an alternatif. Saat seseorang atau kelompok dituduh, kemungkinan salah mema=
+ng harus diuji, tetapi kemungkinan informasi belum lengkap, terjadi general=
+isasi keliru, atau tuduhan tidak benar juga harus tetap terbuka. Sikap ini =
+bukan pembelaan buta, melainkan upaya menjaga penilaian agar tidak dikendal=
+ikan kebencian, sentimen kelompok, atau pemujaan.<br style=3D"font-size:inh=
+erit">11.3. Memisahkan opini, moralitas, dan status hukum<br style=3D"font-=
+size:inherit">Penilaian moral atau kritik atas suatu tindakan tidak sama de=
+ngan penetapan kesalahan hukum, dan kekeliruan individu tidak otomatis menj=
+adi kesalahan kolektif suatu kelompok agama atau etnik. Sentimen politik ma=
+upun pengerahan massa tidak dapat menggantikan pembuktian, dan kritik yang =
+sah tidak boleh meluas menjadi kezaliman kolektif atas tudingan yang belum =
+terbukti.<br style=3D"font-size:inherit">11.4. Menjaga independensi pembukt=
+ian dan otoritas deklaratif<br style=3D"font-size:inherit">Pengadilan harus=
+ tetap menjadi ruang uji bukti berdasarkan hukum, tanpa tunduk pada tekanan=
+ opini publik. Wewenang menyatakan kesalahan secara mengikat berada pada pr=
+osedur peradilan yang sah, bukan pada massa. Pengawasan publik terhadap pro=
+ses hukum tetap penting, tetapi harus dibedakan dari penghukuman.<br style=
+=3D"font-size:inherit">11.5. Mengembangkan tanggung jawab epistemologis pub=
+lik<br style=3D"font-size:inherit">Setiap penyebar informasi atau penuduh m=
+emikul tanggung jawab untuk membedakan fakta, dugaan, tafsiran, dan kesimpu=
+lan. Kebebasan berpendapat tidak menghapus tanggung jawab atas kebenaran kl=
+aim dan dampak sosialnya, terutama ketika narasi berpotensi memicu kezalima=
+n terhadap individu maupun kelompok.<br style=3D"font-size:inherit">12. Dis=
+kusi: Kebaruan dan Posisi Konseptual Artikel<br style=3D"font-size:inherit"=
+>Trial by media, bias konfirmasi, echo chamber, motivated reasoning, dan ep=
+istemic injustice telah banyak dikaji dalam komunikasi, psikologi, epistemo=
+logi sosial, dan filsafat hukum. Kebaruan artikel ini tidak terletak pada k=
+laim bahwa penghukuman lewat opini atau prasangka baru muncul sekarang, mel=
+ainkan pada penyatuan unsur-unsur tersebut ke dalam satu kerangka ontologis=
+-epistemologis:<br style=3D"font-size:inherit"> * Menempatkan pembalikan pr=
+ioritas ontologis sebagai akar filosofis: kekeliruannya bukan sekadar salah=
+ memproses informasi, melainkan menjadikan representasi pengetahuan penggan=
+ti realitas dan menjadikan tuduhan penentu apa yang dianggap nyata.<br styl=
+e=3D"font-size:inherit"> * Merumuskan asimetri praduga untuk menjelaskan ke=
+timpangan distribusi kemungkinan dan kredibilitas pada individu maupun kelo=
+mpok, melampaui fokus kesaksian individual.<br style=3D"font-size:inherit">=
+ * Menguraikan subordinasi fakta terhadap opini sebagai norma sosial peneri=
+maan bukti=E2=80=94yang kerap digerakkan suara paling bising hingga menorma=
+lisasi kezaliman=E2=80=94bukan sekadar motif psikologis perorangan.<br styl=
+e=3D"font-size:inherit"> * Menghubungkan mekanisme epistemologis tersebut d=
+engan penghukuman sosial sebelum pembuktian hukum selesai melalui pengambil=
+alihan otoritas deklaratif oleh pihak yang tidak berwenang.<br style=3D"fon=
+t-size:inherit">Kerangka ini tidak menolak peran interaksi sosial dalam pen=
+getahuan, perlunya penafsiran dalam hukum, maupun pembentukan fakta institu=
+sional lewat deklarasi. Kritiknya menyasar situasi ketika penafsiran menutu=
+p diri dari koreksi dan opini merebut otoritas penentu fakta tanpa prosedur=
+ yang sah. Klaim kebaruan ini tetap perlu ditopang telaah literatur sistema=
+tis sebelum naskah diajukan sebagai versi final.<br style=3D"font-size:inhe=
+rit">13. Kesimpulan<br style=3D"font-size:inherit">Pengadilan opini tidak c=
+ukup dipahami sebagai kebiasaan menjatuhkan vonis sebelum putusan pengadila=
+n; akarnya terletak pada pembalikan prioritas ontologis dalam pembentukan p=
+engetahuan publik. Dalam relasi yang semestinya, realitas menjadi objek yan=
+g diketahui dan diuji melalui proses epistemologis yang tetap terbuka pada =
+koreksi bukti.<br style=3D"font-size:inherit">Dalam pengadilan opini, uruta=
+n itu berbalik: prasangka melahirkan opini, opini mengarahkan kesimpulan, l=
+alu kesimpulan menyeleksi dan menafsirkan fakta. Fakta yang sejalan dengan =
+opini diangkat, sedangkan fakta yang menyangkal disisihkan. Opini pun menga=
+mbil alih fungsi pembuktian, dan massa=E2=80=94yang sering digerakkan suara=
+ terbanyak yang paling bising=E2=80=94mengambil alih otoritas deklaratif di=
+ luar prosedur sah sehingga kezaliman tampak dinormalisasi.<br style=3D"fon=
+t-size:inherit">Empat konsep yang dirumuskan dalam artikel ini=E2=80=94pemb=
+alikan prioritas ontologis, asimetri praduga, legitimasi sosial atas prasan=
+gka, dan subordinasi fakta terhadap opini=E2=80=94membantu menjelaskan baga=
+imana penghukuman sosial dan kezaliman kolektif terhadap individu maupun ke=
+lompok agama atau etnik dapat terbentuk sebelum pembuktian hukum rampung.<b=
+r style=3D"font-size:inherit">Kerangka ini tidak dimaksudkan untuk membenar=
+kan pihak yang bersalah maupun meniadakan kontrol publik. Dukungan massa ti=
+dak membuat klaim otomatis benar, sebagaimana stigma atau kebisingan opini =
+tidak membuat pihak yang dituduh otomatis bersalah. Setiap tudingan tetap h=
+arus diuji lewat bukti. Ketika fakta dipaksa tunduk pada opini, ruang publi=
+k tidak lagi mencari kebenaran, melainkan sekadar memproduksi pembenaran at=
+as vonis yang sudah telanjur dijatuhkan.<br style=3D"font-size:inherit">Daf=
+tar Pustaka<br style=3D"font-size:inherit">Amaya, A. (2012). Justification,=
+ coherence, and epistemic responsibility in legal fact-finding. Episteme. (=
+Periksa dan lengkapi detail volume, nomor edisi, dan nomor halaman sebelum =
+submit.)<br style=3D"font-size:inherit">Austin, J. L. (1962). How to do thi=
+ngs with words. Clarendon Press.<br style=3D"font-size:inherit">Brashier, N=
+. M., &amp; Marsh, E. J. (2020). Judging truth. Annual Review of Psychology=
+, 71, 499=E2=80=93515. <a href=3D"https://doi.org/10.1146/annurev-psych-010=
+419-050807" target=3D"_blank">https://doi.org/10.1146/annurev-psych-010419-=
+050807</a><br style=3D"font-size:inherit">Coady, C. A. J. (1992). Testimony=
+: A philosophical study. Clarendon Press.<br style=3D"font-size:inherit">De=
+scartes, R. (1641). Meditationes de prima philosophia. (Sesuaikan rincian e=
+disi/terjemahan yang dikutip.)<br style=3D"font-size:inherit">Fricker, M. (=
+2007). Epistemic injustice: Power and the ethics of knowing. Oxford Univers=
+ity Press.<br style=3D"font-size:inherit">Goldman, A. I. (1999). Knowledge =
+in a social world. Oxford University Press.<br style=3D"font-size:inherit">=
+Ho, H. L. (2008). A philosophy of evidence law: Justice in the search for t=
+ruth. Oxford University Press.<br style=3D"font-size:inherit">Kant, I. (178=
+7). Kritik der reinen Vernunft (2nd ed.). (Karya pertama terbit 1781; sesua=
+ikan edisi dan nomor halaman/B-pagination yang dikutip.)<br style=3D"font-s=
+ize:inherit">Kirmayer, L. J. (2024). Science and sanity: A social epistemol=
+ogy of misinformation, disinformation, and the limits of knowledge. Transcu=
+ltural Psychiatry, 61(5). <a href=3D"https://doi.org/10.1177/13634615241296=
+301" target=3D"_blank">https://doi.org/10.1177/13634615241296301</a><br sty=
+le=3D"font-size:inherit">Kovera, M. B. (2002). The effects of general pretr=
+ial publicity on juror decisions: An examination of moderators and mediatin=
+g mechanisms. Law and Human Behavior, 26(1), 43=E2=80=9372. <a href=3D"http=
+s://doi.org/10.1023/A:1013829224920" target=3D"_blank">https://doi.org/10.1=
+023/A:1013829224920</a><br style=3D"font-size:inherit">Kunda, Z. (1990). Th=
+e case for motivated reasoning. Psychological Bulletin, 108(3), 480=E2=80=
+=93498.<br style=3D"font-size:inherit">Nguyen, C. T. (2020). Echo chambers =
+and epistemic bubbles. Episteme, 17(2), 141=E2=80=93161. <a href=3D"https:/=
+/doi.org/10.1017/epi.2018.32" target=3D"_blank">https://doi.org/10.1017/epi=
+.2018.32</a><br style=3D"font-size:inherit">Pohlhaus, G., Jr. (2014). Disce=
+rning the primary epistemic harm in cases of testimonial injustice. Social =
+Epistemology, 28(2), 99=E2=80=93114. <a href=3D"https://doi.org/10.1080/026=
+91728.2013.782581" target=3D"_blank">https://doi.org/10.1080/02691728.2013.=
+782581</a><br style=3D"font-size:inherit">Ruva, C. L. (2024). Pretrial publ=
+icity&#39;s effects on jurors&#39; and judges&#39; decisions. In The Cambri=
+dge handbook of psychology and legal decision-making. Cambridge University =
+Press. (Periksa dan lengkapi penyunting serta rentang halaman bab sebelum s=
+ubmit.)<br style=3D"font-size:inherit">Searle, J. R. (1969). Speech acts: A=
+n essay in the philosophy of language. Cambridge University Press.<br style=
+=3D"font-size:inherit">Searle, J. R. (1995). The construction of social rea=
+lity. Free Press.<br style=3D"font-size:inherit">Searle, J. R. (2010). Maki=
+ng the social world: The structure of human civilization. Oxford University=
+ Press.<br style=3D"font-size:inherit">Stanford Encyclopedia of Philosophy.=
+ (n.d.). Facts. (Lengkapi nama penulis, tanggal revisi, dan tautan resmi en=
+tri.)<br style=3D"font-size:inherit">Stanford Encyclopedia of Philosophy. (=
+n.d.). Realism. (Lengkapi nama penulis, tanggal revisi, dan tautan resmi en=
+tri.)<br style=3D"font-size:inherit">Undang-Undang Nomor 20 Tahun 2025 tent=
+ang Kitab Undang-Undang Hukum Acara Pidana. (Periksa nomor pasal dan ketent=
+uan berlakunya pada teks resmi.)<br style=3D"font-size:inherit">Wright, J. =
+W., II, &amp; Ross, S. D. (1997). Trial by media?: Media reliance, knowledg=
+e of crime and perception of criminal defendants. Communication Law and Pol=
+icy, 2(4), 397=E2=80=93416. <a href=3D"https://doi.org/10.1080/108116897093=
+68632" target=3D"_blank">https://doi.org/10.1080/10811689709368632</a><br s=
+tyle=3D"font-size:inherit">Catatan di luar naskah (tidak ikut diunggah)<br =
+style=3D"font-size:inherit">Ringkasan penyempurnaan pada iterasi ini:<br st=
+yle=3D"font-size:inherit"> * Generalisasi kolektif pada kelompok agama dan =
+etnik: Penajaman argumen dan contoh konseptual ditambahkan di Abstrak, Pend=
+ahuluan, Bagian 2.2, 4.2, 5.2=E2=80=935.3, 6.2, 8.1, 9, 10, 11.3, 12, dan K=
+esimpulan mengenai bagaimana opini yang dikerahkan menggeneralisasi tindaka=
+n individu menjadi label kolektif serta menormalisasi kezaliman.<br style=
+=3D"font-size:inherit"> * Perapian gaya bahasa: Kalimat-kalimat diperpadat,=
+ pengulangan antarbagian dikurangi, dan penomoran/poin dirapikan agar alur =
+lebih tajam tanpa mengurangi ketepatan konsep ontologi-epistemologi dan huk=
+um.<br style=3D"font-size:inherit"> * Format sitasi dan daftar pustaka: Daf=
+tar pustaka diseragamkan dengan format penulis-tahun bergaya APA, serta dib=
+eri penanda verifikasi yang jelas pada bagian metadata yang belum dikonfirm=
+asi penuh (Amaya 2012, Ruva 2024, entri SEP, UU No. 20 Tahun 2025, rincian =
+edisi/halaman klasik, dan telaah literatur sistematis).<br style=3D"font-si=
+ze:inherit"><br style=3D"font-size:inherit">Kerangka kajian literatur siste=
+matis berikut dirancang untuk menguji dan menempatkan secara presisi posisi=
+ konseptual artikel Anda (Pembalikan Ontologi-Epistemologi dalam Pengadilan=
+ Opini) di antara tiga tradisi kajian yang paling berdekatan: trial by medi=
+a, epistemic injustice, dan echo chamber (serta epistemic bubble).<br style=
+=3D"font-size:inherit">1. Tujuan dan Pertanyaan Kajian Literatur (RQ-SLR)<b=
+r style=3D"font-size:inherit">Kajian literatur sistematis ini tidak dimaksu=
+dkan sekadar meringkas publikasi lama, melainkan memetakan batas penjelasan=
+ literatur yang ada dan celah konseptual yang diisi oleh artikel Anda.<br s=
+tyle=3D"font-size:inherit"> * SLR-RQ1 (Trial by Media): Sejauh mana literat=
+ur trial by media dan publikasi praperadilan menjelaskan mekanisme penghuku=
+man sosial pada individu maupun kelompok, serta apakah kajian tersebut meny=
+entuh pembalikan tatanan pembenaran ontologis-epistemologis?<br style=3D"fo=
+nt-size:inherit"> * SLR-RQ2 (Epistemic Injustice): Bagaimana literatur keti=
+dakadilan epistemik (seperti testimonial injustice dan kerugian epistemik p=
+rimer) membingkai prasangka terhadap subjek atau kelompok, dan di mana leta=
+k perluasan yang ditawarkan oleh konsep asimetri praduga serta legitimasi s=
+osial atas prasangka?<br style=3D"font-size:inherit"> * SLR-RQ3 (Echo Chamb=
+er &amp; Epistemic Bubble): Bagaimana literatur struktur jaringan informasi=
+, bias konfirmasi, dan penalaran bermotif menjelaskan bertahannya narasi ke=
+liru, serta bagaimana konsep subordinasi fakta terhadap opini, suara terban=
+yak yang paling bising, dan pengambilalihan otoritas deklaratif melampaui p=
+enjelasan tersebut?<br style=3D"font-size:inherit">2. Protokol Pencarian da=
+n Kriteria Seleksi<br style=3D"font-size:inherit">String Pencarian Tematik =
+(Disesuaikan untuk Basis Data Akademik seperti Scopus, Web of Science, DOAJ=
+, dan Google Scholar)<br style=3D"font-size:inherit"> * Klaster 1 =E2=80=94=
+ Trial by Media &amp; Penghukuman Sosial:<br style=3D"font-size:inherit">  =
+ (&quot;trial by media&quot; OR &quot;pretrial publicity&quot; OR &quot;med=
+ia trial&quot;) AND (&quot;social punishment&quot; OR &quot;public shaming&=
+quot; OR &quot;presumption of innocence&quot; OR &quot;stigma&quot;)<br sty=
+le=3D"font-size:inherit"> * Klaster 2 =E2=80=94 Epistemic Injustice &amp; P=
+rasangka Kelompok:<br style=3D"font-size:inherit">   (&quot;epistemic injus=
+tice&quot; OR &quot;testimonial injustice&quot; OR &quot;epistemic harm&quo=
+t;) AND (&quot;prejudice&quot; OR &quot;group stigma&quot; OR &quot;collect=
+ive blame&quot; OR &quot;social epistemology&quot;)<br style=3D"font-size:i=
+nherit"> * Klaster 3 =E2=80=94 Echo Chamber, Epistemic Bubble, &amp; Bias:<=
+br style=3D"font-size:inherit">   (&quot;echo chamber&quot; OR &quot;episte=
+mic bubble&quot; OR &quot;confirmation bias&quot; OR &quot;motivated reason=
+ing&quot;) AND (&quot;public opinion&quot; OR &quot;misinformation&quot; OR=
+ &quot;group polarization&quot; OR &quot;authority&quot;)<br style=3D"font-=
+size:inherit"> * Klaster 4 =E2=80=94 Filsafat Fakta, Realisme, &amp; Tindak=
+ Tutur Deklaratif:<br style=3D"font-size:inherit">   (&quot;ontological&quo=
+t; AND &quot;epistemological&quot;) AND (&quot;facts&quot; OR &quot;realism=
+&quot; OR &quot;speech acts&quot; OR &quot;declaratives&quot; OR &quot;inst=
+itutional facts&quot;)<br style=3D"font-size:inherit">Kriteria Inklusi dan =
+Eksklusi<br style=3D"font-size:inherit">| Kriteria | Inklusi | Eksklusi |<b=
+r style=3D"font-size:inherit">|---|---|---|<br style=3D"font-size:inherit">=
+| Rentang waktu | Literatur klasik fondasional tanpa batas tahun (untuk fil=
+safat &amp; teori dasar) serta publikasi empiris/konseptual mutakhir (khusu=
+snya dinamika media sosial dan hukum mutakhir). | Opini populer non-akademi=
+k, berita harian tanpa analisis sistematis, atau catatan kasus tanpa kerang=
+ka analitis. |<br style=3D"font-size:inherit">| Bahasa | Bahasa Inggris dan=
+ Bahasa Indonesia. | Bahasa lain di luar cakupan telaah penulis. |<br style=
+=3D"font-size:inherit">| Fokus kajian | Mekanisme pembentukan opini publik,=
+ prasangka individual/kelompok, bias bukti, otoritas deklaratif/yudisial, a=
+tau relasi ontologi-epistemologi dalam klaim kebenaran. | Kajian teknis mur=
+ni (misalnya arsitektur algoritma tanpa implikasi epistemik/sosial) atau pe=
+rkara hukum doktrinal sempit tanpa dimensi pengetahuan publik. |<br style=
+=3D"font-size:inherit">| Jenis publikasi | Artikel jurnal peer-reviewed, bu=
+ku akademik, bunga rampai ilmiah, dan rujukan ensiklopedia filsafat baku. |=
+ Naskah draf belum terverifikasi atau sumber sekunder anonim. |<br style=3D=
+"font-size:inherit">3. Matriks Pemetaan Literatur vs. Posisi Kebaruan Artik=
+el<br style=3D"font-size:inherit">Matriks ini menyusun garis demarkasi yang=
+ akan Anda isi dengan kutipan studi spesifik saat mengeksekusi pencarian li=
+teratur:<br style=3D"font-size:inherit">| Dimensi Analisis | Trial by Media=
+ &amp; Psikologi Hukum | Epistemic Injustice &amp; Epistemologi Sosial | Ec=
+ho Chamber &amp; Bias Kognitif | Posisi Kebaruan Artikel Anda |<br style=3D=
+"font-size:inherit">|---|---|---|---|---|<br style=3D"font-size:inherit">| =
+Fokus utama | Dampak pemberitaan/publisitas awal pada persepsi bersalah ata=
+u keputusan pengambil keputusan. | Ketidakadilan pada kapasitas subjek/kelo=
+mpok sebagai pemberi atau penerima pengetahuan. | Struktur jaringan informa=
+si, pengulangan, dan bias pemrosesan/motif keyakinan. | Pembalikan priorita=
+s ontologis dalam tatanan pembenaran: opini mendahului pemeriksaan realitas=
+. |<br style=3D"font-size:inherit">| Sasaran subjek | Umumnya tertuduh/terd=
+akwa individu atau tokoh publik dalam kasus hukum. | Individu terpinggirkan=
+ atau kelompok identitas (sering pada ranah kesaksian/kredibilitas). | Indi=
+vidu/kelompok pengguna dalam jaringan atau kelompok polarisasi. | Individu/=
+tokoh sekaligus kelompok sosial, agama, atau etnik yang digeneralisasi menj=
+adi kezaliman kolektif. |<br style=3D"font-size:inherit">| Peran fakta &amp=
+; bukti | Fakta hukum vs. informasi praperadilan/media. | Fakta/kesaksian y=
+ang terdistorsi oleh prasangka kredibilitas atau sumber daya konseptual. | =
+Bukti yang disaring oleh motif, afeksi, familiaritas, atau penolakan sumber=
+ luar. | Subordinasi fakta terhadap opini sebagai norma sosial kolektif, bu=
+kan sekadar motif individual. |<br style=3D"font-size:inherit">| Mekanisme =
+legitimasi &amp; kekuasaan | Tekanan media, sensasionalisme, dan pengaruh p=
+ublik atas atmosfer peradilan. | Otoritas epistemik, kredibilitas sosial, d=
+an ketimpangan posisi subjek. | Homofili jaringan, pengulangan, dan penolak=
+an suara alternatif. | Suara terbanyak yang paling bising, legitimasi sosia=
+l atas prasangka, dan pengambilalihan otoritas deklaratif massa. |<br style=
+=3D"font-size:inherit">| Akar filosofis &amp; implikasi normatif | Perlindu=
+ngan praduga tak bersalah dan keadilan prosedural/imparsialitas. | Keadilan=
+ epistemik dan pengakuan kapasitas subjek/kelompok. | Kesehatan ekosistem i=
+nformasi dan literasi/kewaspadaan bias. | Pergeseran mentalitas pasca-cogit=
+o menuju klaim konstitutif &quot;menuduh berarti menetapkan&quot;, menormal=
+isasi kezaliman bila tak dikoreksi. |<br style=3D"font-size:inherit">4. Alu=
+r Penyajian dalam Naskah (Di Mana Posisi SLR Ini Ditempatkan)<br style=3D"f=
+ont-size:inherit">Agar tidak mengubah struktur utama naskah yang sudah mata=
+ng, Anda dapat menyusun hasil kajian literatur sistematis ini sebagai bagia=
+n pelengkap atau sub-bagian khusus sebelum Bagian 12 (Diskusi: Kebaruan dan=
+ Posisi Konseptual Artikel) dengan alur tiga langkah:<br style=3D"font-size=
+:inherit"> * Pemetaan batas masing-masing tradisi: Tunjukkan bahwa trial by=
+ media kuat pada dampak pemberitaan terhadap persepsi kesalahan dan proses =
+hukum, epistemic injustice kuat pada ketimpangan kredibilitas dan posisi su=
+bjek/kelompok, sementara echo chamber serta bias kognitif kuat pada struktu=
+r penguatan narasi dan pemrosesan informasi.<br style=3D"font-size:inherit"=
+> * Identifikasi titik buta lintas-tradisi: Tunjukkan bahwa jarang ada kera=
+ngka yang menyatukan (a) pembalikan urutan ontologis-epistemologis dalam pe=
+mbenaran, (b) generalisasi kolektif pada kelompok agama atau etnik hingga m=
+enormalisasi kezaliman, (c) peran suara terbanyak yang paling bising sebaga=
+i legitimasi semu, dan (d) pengambilalihan otoritas deklaratif di luar pros=
+edur sah.<br style=3D"font-size:inherit"> * Penguncian klaim kebaruan di Ba=
+gian 12: Hubungkan temuan SLR langsung ke empat pilar kebaruan artikel Anda=
+ sehingga klaim kebaruan bersifat komparatif-argumentatif, bukan sekadar de=
+klaratif.<br style=3D"font-size:inherit">5. Checklist Eksekusi Verifikasi S=
+ebelum Finalisasi Naskah<br style=3D"font-size:inherit"> * [ ] Lakukan pene=
+lusuran basis data menggunakan string di Bagian 2 dan catat jumlah studi ya=
+ng terjaring, disaring, serta masuk analisis akhir (jika ingin disajikan ri=
+ngkas sebagai alur seleksi).<br style=3D"font-size:inherit"> * [ ] Masukkan=
+ minimal 2=E2=80=933 rujukan empiris/konseptual spesifik pada tiap klaster =
+(selain rujukan yang sudah ada di naskah) agar pemetaan literatur tidak ber=
+tumpu pada satu-dua studi saja.<br style=3D"font-size:inherit"> * [ ] Pasti=
+kan seluruh sitasi baru dicantumkan secara konsisten di Daftar Pustaka deng=
+an format yang sama seperti naskah utama.<br style=3D"font-size:inherit"><b=
+r style=3D"font-size:inherit"><br style=3D"font-size:inherit"></div>
+</div></div>
+
+--0000000000009ddaf30662753d2f--

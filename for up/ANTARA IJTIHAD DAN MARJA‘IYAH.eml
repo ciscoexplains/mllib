@@ -1,0 +1,1093 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp1871364wrx;
+        Sun, 13 Dec 2026 04:30:26 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AL+hErEvMxkqmIYmNyAhWEN/mCu0yCTVVTgBmRQ4MOaqlHpC6ih2jfMGYrhjXrC4S/QCYFrWVUE0XB83PteT/kge@gmail.com
+X-Received: by 2002:a05:6512:3e28:b0:5c3:9f5d:7390 with SMTP id 2adb3069b0e04-5c515f61c03mr1146995e87.36.1797165026355;
+        Sun, 13 Dec 2026 04:30:26 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797165026; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=KDMB5eydNlXD/SQuThz9w76uaGGJFiQ7aWcjKVVG4UMPcs3eRlY+6zozg0lLbZ5Sks
+         23ymwu5Mu2BqUA4EfvhsAEhw1ADgHVVLTjbv7K1p4pZX11sppadeK2Tld6PsXrhhBogg
+         CKB/PVL8xzSKbyCgLs6bX2de4uKgUcQpLxzt588zTxLcC7TYdir9RrhvDbFjmDmt4ZCv
+         XXLbSfcQlvlvTRxsxehsapU3YUHgATorazbUp/Hi5vqg0b8c1aBv+yc2YXz7VXRUSpxF
+         ap3Jo+TV8MDdR33gEyR27udHRfo4/u5oyreKiL9BxyugZVtwiZX5wcP9OOUpzGqotbZm
+         a20g==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=u+CHRbzpO/duZl+uxbA39ZkpjaHBF0okix6BhhTnUh8=;
+        fh=k55q2S4ARjsJ1uiHt01riKDSgp81IACxMqYPCzliXRg=;
+        b=OmXHPYQ58E6f8zLZXMAqBpf46Zpvi651VX7llgigZjhcIz/Eswt9KqOWWlvmEvBLGo
+         afgaTvcUrkFNPP67LbLzNvEUgUFfTTF3HDTi6FJQhyZZU2XL/g3VnafsaRx1M2q04K+Q
+         PEZra+btR0fzGzc7XrS26HktTbqArAD0o1fWRT0OWUgdkB0DqntHOqzZPa4ToFmNdZJr
+         3WuGUT/p5IPFoKs4rX1fDyYdmxtROSmti/nhDLfu3lzPILmYDGtMILkPBxgJJoyxqlUL
+         d3gX46clxJdhAyIOzUDpH1rBYDk6I/F5PakMnQ8DF6WftBmJ/Lig6EXIBABhBrpVRuZz
+         TV/g==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=n4NrXF2Y;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 38308e7fff4ca-3b5160e2ce6sor2587071fa.15.2026.12.13.04.30.26
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Sun, 13 Dec 2026 04:30:26 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=n4NrXF2Y;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797165026; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rzQsxQnxCZwCzvVWRLU0RNUNAr1+A/wieB671Ru0IY6rZhP36jmMsJGOdMTQH1f4FR
+         HKf3soY53T0eXjZy4QN8YsnLnl3xJueeJ8uI7COJIWOz+jyaQMbM1MkFf0bL5ZrZtgbp
+         5/JYAzEDj2Dc0y3dZtNj6hZtQFxolkLov5F92BxCcxZV7PinTyNKnq7F6F1xEmETjtvP
+         SdUic3R9R9wHMwwkXzEiCRiMQzxfbs04OTIvf67Tmo+dpxOwHzxerx2grB941MMsR12b
+         fQdfYZ5GYWGXcHeDBWEaa7poyQmB6ZpSrwBZ3DSS2vm4s+DjxDNN72DL1RbxPKCCHarh
+         k6eQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=u+CHRbzpO/duZl+uxbA39ZkpjaHBF0okix6BhhTnUh8=;
+        fh=k55q2S4ARjsJ1uiHt01riKDSgp81IACxMqYPCzliXRg=;
+        b=qmln8zRoHJwbmuz1ASy09znoVkP1zwjlaJyc7MpsoaLfxckDg82b8sukX0CTuEPlpP
+         VZ8ATHCHxydQsoI7iYvH98KBNhbuIba4mtDCOTTLQBzBl1JiImpu7E0EP2gzfAfDLMO3
+         MJ8OnmXvlH0xeHos3HkOqDcEn6sm+eHCwXT+1FEwcFgAwhHb7fz1vyo5ZN3mshKqFDEQ
+         E/Cy4b9MvbdOgxjArKwS4uCKjsaVxk1Ic8e0Nmct6JxzO9pzuAH6ALernkQjymXRcp63
+         4zgIm0xt2VcQeXunNQX994bCzbJXSo5fGaws8K/tuv8oBJH38dVX3G8drey/fH1fsBow
+         LUGg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797165026; x=1797769826; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=u+CHRbzpO/duZl+uxbA39ZkpjaHBF0okix6BhhTnUh8=;
+        b=n4NrXF2YEy0eZTHJVp/GqTDzVwM7PVl3c7LxDsoNT0AKTkhQNGX3X6ZOgqNuvFPan1
+         8N8UaEPzk4k4UVppJW1zt2rXw6DTOq4f0AgF1O2F3xwLymW8WjGniNTL0q01OeKflcEs
+         NkhJ89lPRC5EUFqMTixGTkwmEn7u3V5WKFcNyFbzvzJoOgbc8TLdtmP/rSA3KUnRGl0d
+         7SnWPBoSGqIaruWMvwoz0HLgPMU7AQeYvKKrhBVMO6uRiMr/yyrK7gAJjZfNqMsQ4p4W
+         HvxMyTPubjkF47V0hLELUgBDnI0eTljOCI1gSXp3aoIanNZTcpdPDjygzwHwFcN77weV
+         Hf4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797165026; x=1797769826;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u+CHRbzpO/duZl+uxbA39ZkpjaHBF0okix6BhhTnUh8=;
+        b=p6y3Sh9mRTp8ZGqn1TMl+gNCMmwMkmPatt34lPyBYz1X5tEWEkQRe98KPf0twtq9cr
+         gRW4CLFk7FVidFMm6mljNqx7yNBTYAZqHAhaxDLja9NRHlYkJPz35WRZHteFQue858wy
+         skx0NtAds7Qin/IJGZmQH44NQYUTsMP58qgF8NolQ54VDItGI09apVKQpyiHXxHRRAYz
+         0rrUTbomGKMlKc9KGF4+VnjUfGsvqmYc8xIybNXIzlr+iNkRmuL+PnPgJBLT9jr/WJ74
+         ZhqOFE9mEKc25iuT9qweWEv23DGzjZqSBMxzdjz88PWnNc5DqkLXwJL0jtucjFbxtrNI
+         2Biw==
+X-Forwarded-Encrypted: i=1; AL+hErHwjp/WVMHd41exR0Tj3k9Ebt0uALj6vF/2Bnm4EQqCF6iH0+PekAhxRY9DNUdRJ9aQFd9SPqAPxmsyj+SB@gmail.com
+X-Gm-Message-State: AB4q+uF7vrzjaI8OSdRvezraLRgXmG47o+F9qdv19s0ivGeAUP6vLlTr
+	9QkE4yiOAZgwaEJcONDK/A/jg5mUBmQp40WcnBZEMaatxm08keXSxsafkMh4Sgkfamales3IoOk
+	I2rEvSItzVFDEL6bAXX+CNmdGTaojtTiH
+X-Gm-Gg: AZFdTZcEJv7ozINkLePGD7OjZwPKcJj96nuRekw6iDEgn1iwNFt8nfWmE2duju516lK
+	V3lKwiq+GdcEULZmQ8VIOy2dVQFvwHlmX8C/pbdumFT2sQqg5T5YP+ep2tZXG2ChmX6auCEXdcx
+	vk/omH6HQXBiZ8/vMRRPOu8ooBHgYVby+q3UsONP8O4G9ZIC4p3AXDPePbQOcTi+UhY5OEvpV+V
+	kyl1VdFTDUP7+0ngph/RI4s/BnXqWIuPAG+SEgKhvIGokIcsdAGiKdqGQU4w4FMK7yVLx+Myiv2
+	m/zFYQ/p9WIZNWPISBS0ZXjF/eL+5www/qNKfkHAhPfluU9tzPka/qxF6L0KEUSqsvqHTBMv63E
+	tJnVubC6wtNhSGeQDHYu8Hl4aR5WGRFLMiAGeE5Vn1YkbkKfjp/U=
+X-Received: by 2002:a2e:a9a5:0:b0:3b0:2bbb:e7ee with SMTP id
+ 38308e7fff4ca-3b458ddc749mr9967401fa.6.1797165025115; Sun, 13 Dec 2026
+ 04:30:25 -0800 (PST)
+MIME-Version: 1.0
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sun, 13 Dec 2026 19:30:12 +0700
+X-Gm-Features: Aa3M54pZdy6wmeJfPber2QUbDA31er02xNRgmXEWMntjmGNNSGE1c4fh3_mWAfs
+Message-ID: <CAEXpEyMYhoPJjefzY0ppRVr0M1_LwcGEws0YNrF1ULOjOdhdTA@mail.gmail.com>
+Subject: =?UTF-8?Q?ANTARA_IJTIHAD_DAN_MARJA=E2=80=98IYAH?=
+To: muhsinlabib.tv@gmail.com, ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000ecc67f0662831619"
+
+--000000000000ecc67f0662831619
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+ANTARA IJTIHAD DAN MARJA=E2=80=98IYAH: Elaborasi Konseptual tentang Kualifi=
+kasi
+Mujtahid dan Aktualisasi Otoritas Marja=E2=80=98 dalam Tradisi Syiah Imamiy=
+ah
+
+*Muhsin Labib*
+Abstrak
+
+Dalam tradisi fikih Syiah Imamiyah, istilah *mujtahid* dan *marja=E2=80=98*=
+ kerap
+dipahami secara kurang presisi, baik sebagai dua jenjang keilmuan
+bertingkat maupun sebagai dua istilah yang dipertukarkan begitu saja.
+Pemahaman tersebut mengaburkan perbedaan antara kapasitas epistemik,
+pengakuan kelayakan keilmuan, persyaratan normatif rujukan taklid, dan
+aktualisasi fungsi *marja=E2=80=98iyah*. Artikel ini mengelaborasi hubungan
+konseptual antara *ijtihad*, *mujtahid*, *marja=E2=80=98iyah*, dan *marja=
+=E2=80=98* melalui
+kajian kepustakaan terhadap literatur fikih dan usul fikih Syiah Imamiyah
+berbahasa Arab dan Persia dengan pendekatan kualitatif dan analisis
+konseptual-tekstual. Artikel ini berargumen bahwa meskipun keduanya berada
+dalam jalur otoritas keilmuan yang berpijak pada pengakuan dan bukan klaim
+sepihak, *mujtahid* dan *marja=E2=80=98* memiliki cakupan syarat dan fungsi=
+ yang
+berbeda. Predikat *mujtahid* bertumpu pada kelayakan intelektual dan
+penguasaan metodologis dalam melakukan *istinbat* hukum yang diakui secara
+keilmuan, sedangkan kedudukan *marja=E2=80=98* menuntut persyaratan yang le=
+bih
+ketat=E2=80=94meliputi *a=E2=80=98lamiyah* (keunggulan dalam penyimpulan hu=
+kum), keadilan,
+hidup, laki-laki, dan kelahiran yang sah=E2=80=94yang dinilai melalui mekan=
+isme dan
+prosedur epistemik oleh pihak yang menilainya, bukan lewat pengakuan diri.
+Selain itu, aktualisasi fungsi *marja=E2=80=98iyah* menuntut ketersediaan f=
+atwa
+melalui jawaban atas persoalan fikih atau penyusunan maupun
+penyuntingan *risalah
+amaliyah*. Dengan demikian, setiap *marja=E2=80=98* wajib memenuhi kualifik=
+asi
+*mujtahid*, tetapi tidak setiap *mujtahid* memenuhi syarat atau menjalankan
+fungsi sebagai *marja=E2=80=98*.
+
+*Kata kunci:* *ijtihad*, *mujtahid*, *marja=E2=80=98iyah*, *marja=E2=80=98*=
+, *taklid*,
+*a=E2=80=98lamiyah*, *risalah amaliyah*, *Tahrir al-Wasilah*, Syiah Imamiya=
+h.
+1. Pendahuluan
+
+Dalam tradisi fikih Syiah Imamiyah, *ijtihad* dan *marja=E2=80=98iyah* meru=
+pakan
+dua konsep fundamental yang menopang otoritas keilmuan dan pengamalan hukum
+syariat. Dalam percakapan populer, keduanya sering dipertukarkan atau
+dipahami secara sederhana sebagai dua jenjang akademik yang berjalan
+otomatis: seseorang mencapai tingkat *mujtahid*, lalu dengan sendirinya
+naik ke tingkat berikutnya sebagai *marja=E2=80=98*.
+
+Pemahaman tersebut menyederhanakan kompleksitas normatif dan epistemik yang
+dibangun dalam literatur fikih Imamiyah. *Ijtihad* menunjuk pada kapasitas
+sekaligus aktivitas metodologis dalam menggali hukum syariat; *mujtahid*
+adalah predikat bagi seseorang yang telah teruji dan diakui memiliki
+kelayakan intelektual tersebut; *marja=E2=80=98iyah* adalah kedudukan otori=
+tatif
+sebagai rujukan hukum fikih dalam kerangka taklid; sedangkan *marja=E2=80=
+=98*
+adalah predikat bagi individu yang menempati kedudukan rujukan tersebut
+setelah memenuhi persyaratan tambahan dan melalui mekanisme pembuktian yang
+sah.
+
+Pembedaan ini penting karena pengakuan atas kelayakan *ijtihad* belum
+identik dengan pemenuhan seluruh syarat *marja=E2=80=98iyah*. Seorang fakih=
+ dapat
+diakui telah mencapai derajat *mujtahid* melalui pengujian dan pengakuan
+keilmuan, tetapi tidak menjadi *marja=E2=80=98* taklid=E2=80=94baik karena =
+tidak memenuhi
+salah satu syarat khusus *marja=E2=80=98* (misalnya syarat laki-laki atau
+keunggulan *a=E2=80=98lamiyah*), karena tidak memublikasikan fatwa untuk pu=
+blik,
+maupun karena tidak menjalankan fungsi pelayanan fatwa bagi *mukalid*.
+Sebaliknya, setiap *marja=E2=80=98* wajib terlebih dahulu memenuhi kualifik=
+asi
+*mujtahid*.
+
+Persoalan ini menjadi semakin krusial ketika otoritas politik bertemu
+dengan otoritas fikih pada figur yang sama, atau ketika publik menafsirkan
+pernyataan penolakan seseorang atas kedudukan *marja=E2=80=98*. Penelaahan =
+terhadap
+dinamika figur-figur utama memperjelas batas konseptual ini. Perjalanan
+otoritas fikih Imam Ruhullah al-Khomeini menunjukkan bahwa penyusunan *risa=
+lah
+amaliyah* tidak harus bermula dari penulisan teks baru sejak awal,
+melainkan dapat ditempuh melalui penyuntingan atas *risalah*
+pendahulunya=E2=80=94*Wasilatun
+Najah* karya Ayatullah al-Uzhma Sayyid Abu al-Hasan al-Isfahani=E2=80=94yan=
+g
+disesuaikan dengan hasil *ijtihad*-nya menjadi *Tahrir al-Wasilah*.=C2=B9
+Sementara itu, perjalanan Imam Sayyid Syahid Ali Khamenei memperlihatkan
+bagaimana jawaban atas berbagai persoalan fikih yang dihimpun dan
+diterbitkan dalam *Ajwibat al-Istifta=E2=80=99at* menjadi sarana akses bagi
+*mukalid* untuk menjadikan pandangan hukum beliau sebagai rujukan.=C2=B2 Ad=
+apun
+surat pernyataan Sayyid Mujtaba Khamenei pada 12 Desember 2026 yang menolak
+seruan agar beliau menerima atau menjalankan kedudukan *marja=E2=80=98*
+memperlihatkan perbedaan antara kelayakan berdasarkan prosedur penilaian,
+ketersediaan jawaban/fatwa, dan aktualisasi praktis relasi taklid.=C2=B3
+
+Artikel ini tidak bertujuan merumuskan doktrin fikih baru, melainkan
+mengelaborasi arsitektur konseptual yang telah mapan dalam literatur fikih
+Syiah Imamiyah melalui lima fokus utama: (1) pembedaan *ijtihad* dan
+*mujtahid* berbasis kelayakan intelektual dan pengakuan; (2) perbedaan
+persyaratan normatif antara *mujtahid* dan *marja=E2=80=98*; (3) tiga mekan=
+isme
+epistemik penetapan *a=E2=80=98lamiyah*; (4) peran *risalah amaliyah* dan
+penyebaran fatwa=E2=80=94termasuk model penyuntingan *risalah* pendahulu=E2=
+=80=94dalam
+aktualisasi *marja=E2=80=98iyah*; serta (5) batas relasi antara otoritas fi=
+kih dan
+otoritas politik.
+2. Metode Penelitian
+
+Penelitian ini merupakan kajian kepustakaan (*library research*) dengan
+pendekatan kualitatif melalui metode analisis konseptual dan pembacaan
+tekstual. Analisis dilakukan dengan memilah definisi terminologis,
+persyaratan normatif, mekanisme pembuktian epistemik, serta implikasi
+sosial-praktis dari konsep *ijtihad*, *mujtahid*, *marja=E2=80=98iyah*, *ma=
+rja=E2=80=98*,
+*taklid*, *a=E2=80=98lamiyah*, *fatwa*, dan *risalah amaliyah*.
+
+Sumber primer mencakup karya-karya fikih dan usul fikih otoritatif dalam
+tradisi Syiah Imamiyah berbahasa Arab dan Persia, terutama *Minhaj
+al-Salihin* dan *Tawdhih al-Masa=E2=80=99il* karya Ayatullah al-Uzhma Sayyi=
+d Ali
+al-Sistani, *Tahrir al-Wasilah* karya Imam Ruhullah al-Khomeini, *Kitab
+al-Ijtihad wa al-Taqlid* karya Ayatullah al-Uzhma Sayyid Abu al-Qasim
+al-Khu=E2=80=99i, serta *Ajwibat al-Istifta=E2=80=99at* karya Imam Sayyid S=
+yahid Ali
+Khamenei. Literatur sekunder serta pemberitaan media digunakan secara
+terbatas untuk memperjelas konteks historis dan dinamika aktual otoritas
+keagamaan.
+3. *Ijtihad* dan *Mujtahid*: Kapasitas Intelektual dan Pengakuan Keilmuan 3=
+.1.
+*Ijtihad* sebagai Kapasitas dan Proses Metodologis
+
+Secara terminologis, *ijtihad* adalah pengerahan segenap kemampuan
+intelektual secara metodologis untuk menyimpulkan hukum syariat (*istinbat*=
+)
+dari sumber-sumber yang diakui. *Ijtihad* bukan sekadar membaca teks
+keagamaan atau menyampaikan pendapat hukum secara insidental, melainkan
+menuntut penguasaan perangkat keilmuan=E2=80=94Al-Qur=E2=80=99an, hadis, il=
+mu *rijal*,
+*dirayah*, bahasa Arab, *usul al-fiqh*, serta kaidah-kaidah *istinbat*=E2=
+=80=94untuk
+menguji validitas dalil dan membangun argumentasi hukum.
+
+Dalam kerangka ini, *ijtihad* mencakup kapasitas epistemik sekaligus proses
+penggunaannya dalam menggali hukum. Seseorang tidak memperoleh kualifikasi
+ini hanya karena sering mengemukakan pandangan keagamaan, melainkan melalui
+penguasaan metodologis yang terukur dalam disiplin fikih dan *usul al-fiqh*=
+.
+3.2. *Mujtahid* dan Pengakuan atas Kelayakan Intelektual
+
+*Mujtahid* adalah predikat yang disematkan kepada seseorang yang telah
+memiliki kapasitas melakukan *ijtihad*. Dalam tradisi keilmuan *hawzah*,
+predikat *mujtahid* tidak lahir dari klaim pribadi, melainkan disahkan
+melalui proses pengujian dan pengakuan oleh otoritas keilmuan yang
+berkompeten bahwa yang bersangkutan telah memenuhi kelayakan intelektual
+dan metodologis untuk melakukan *istinbat* secara mandiri.
+
+Pengakuan ini bersifat keilmuan, bukan pengangkatan jabatan sosial-politik
+atau penetapan sebagai rujukan taklid publik. Seorang *mujtahid* dapat
+berijtihad untuk dirinya sendiri, mengajar, menulis karya ilmiah, atau
+menyusun kajian fikih tanpa menjadi *marja=E2=80=98*. Dengan demikian, dera=
+jat
+*mujtahid* merupakan tingkatan kompetensi ilmiah yang berdiri di atas
+pengakuan atas kapasitas intelektual, dan menjadi prasyarat dasar sebelum
+seseorang dapat dipertimbangkan dalam ranah *marja=E2=80=98iyah*.
+4. *Marja=E2=80=98iyah* dan *Marja=E2=80=98*: Otoritas dan Ketatnya Persyar=
+atan Rujukan
+Taklid 4.1. *Marja=E2=80=98iyah* sebagai Kedudukan Otoritatif
+
+Berbeda dari *ijtihad* yang berpusat pada kapasitas penyimpulan hukum,
+*marja=E2=80=98iyah* menunjuk pada kedudukan otoritatif dalam struktur fiki=
+h Syiah
+Imamiyah sebagai rujukan umat dalam mengamalkan hukum syariat melalui
+mekanisme taklid. *Marja=E2=80=98iyah* mempertemukan kelayakan normatif seo=
+rang
+fakih dengan relasi hukum antara fakih dan *mukalaf* yang merujuk kepadanya=
+.
+4.2. Perbedaan Persyaratan *Mujtahid* dan *Marja=E2=80=98*
+
+Kesalahan umum dalam menyamakan *mujtahid* dan *marja=E2=80=98* bersumber d=
+ari
+pengabaian terhadap fakta bahwa persyaratan menjadi *marja=E2=80=98* untuk =
+ditaklid
+jauh lebih banyak dan ketat dibandingkan syarat kelayakan sebagai *mujtahid=
+*.
+Untuk menjadi *mujtahid*, fokus utamanya adalah penguasaan metodologis dan
+kelayakan intelektual dalam *istinbat*. Bahkan, menurut pandangan sejumlah
+fakih, seorang perempuan yang menempuh pendidikan fikih hingga tingkat
+tinggi dapat mencapai derajat *mujtahid* dan berijtihad untuk dirinya
+sendiri, meskipun tidak memenuhi syarat sebagai *marja=E2=80=98* taklid bag=
+i publik.
+
+Sebaliknya, dalam literatur fikih seperti *Tahrir al-Wasilah* karya Imam
+Ruhullah al-Khomeini dan *Minhaj al-Salihin* karya Ayatullah al-Sistani,
+seseorang yang menjadi *marja=E2=80=98* taklid wajib memenuhi serangkaian s=
+yarat
+kumulatif: berakal, beriman (Imamiyah), hidup (untuk memulai taklid), adil
+(memiliki integritas moral dan konsistensi menjalankan kewajiban agama),
+laki-laki, terlahir dari perkawinan yang sah (*thaharat al-mawlid*), tidak
+terlampau mencintai dunia, serta memiliki keunggulan intelektual dalam
+penyimpulan hukum (*a=E2=80=98lamiyah*) pada masalah-masalah yang diperseli=
+sihkan.=E2=81=B4
+Dimensi Perbandingan *Mujtahid* *Marja=E2=80=98*
+*Inti Kategori* Predikat kapasitas keilmuan (*istinbat*) Predikat kedudukan
+otoritatif (rujukan taklid)
+*Basis Pengakuan* Lulus pengujian dan diakui memiliki kelayakan intelektual
+dalam fikih/*usul* Terpenuhinya syarat normatif taklid dan dinilai melalui
+mekanisme/prosedur identifikasi *a=E2=80=98lamiyah*
+*Cakupan Syarat* Berfokus pada kompetensi metodologis *istinbat* (termasuk
+dimungkinkan bagi perempuan menurut sebagian fakih) Syarat kumulatif lebih
+ketat: *ijtihad*, *a=E2=80=98lamiyah*, hidup, adil, laki-laki, kelahiran sa=
+h, dan
+integritas moral
+*Aktualisasi Praktis* Tidak mensyaratkan publikasi fatwa publik atau adanya
+*mukalid* Mensyaratkan ketersediaan fatwa/*risalah amaliyah* dan
+berjalannya relasi taklid
+
+Pemetaan tersebut menegaskan prinsip kategoris: *setiap marja=E2=80=98 waji=
+b
+memenuhi kualifikasi mujtahid, tetapi tidak setiap mujtahid memenuhi
+persyaratan maupun menjalankan kedudukan sebagai marja=E2=80=98*.
+5. *A=E2=80=98lamiyah* dan Tiga Mekanisme Penetapan Epistemik
+
+Di antara persyaratan tambahan bagi *marja=E2=80=98*, syarat yang paling se=
+ntral
+dalam diskusi fikih adalah *a=E2=80=98lamiyah*, yakni keunggulan intelektua=
+l
+seorang *mujtahid* dibandingkan *mujtahid* lainnya dalam memahami dalil dan
+melakukan penyimpulan hukum (*istinbat*) secara lebih tepat. Ayatullah
+al-Sistani menjelaskan bahwa *a=E2=80=98lam* adalah *mujtahid* yang lebih m=
+ampu
+melakukan *istinbat* karena penguasaan yang lebih luas dan mendalam
+terhadap sumber-sumber hukum serta penerapannya.=E2=81=B5 Dengan demikian,
+*a=E2=80=98lamiyah* adalah ukuran keunggulan epistemik, bukan popularitas, =
+usia,
+ataupun jabatan politik.
+
+Secara moral dan etis dalam tradisi kemarjaan, tidak lazim seorang fakih
+mengaku dirinya sendiri layak untuk ditaklid. Kelayakan seseorang untuk
+menjadi *marja=E2=80=98* ditentukan berdasarkan pihak yang melihat, menilai=
+, dan
+menetapkannya melalui mekanisme serta prosedur yang sah dalam fikih=E2=80=
+=94bukan
+melalui pengakuan sepihak dari yang bersangkutan. Dalam *Minhaj al-Salihin*
+dan *Tawdhih al-Masa=E2=80=99il*, literatur fikih Syiah Imamiyah menetapkan=
+ tiga
+mekanisme epistemik untuk mengetahui dan menetapkan *ijtihad* serta
+*a=E2=80=98lamiyah* seorang fakih:=E2=81=B6
+
+   1. *Pengujian dan pengetahuan langsung (al-=E2=80=98ilm al-wijdani):* Me=
+ngetahui
+   secara langsung keunggulan penyimpulan hukum seorang fakih melalui
+   pengujian keilmuan, pengajuan pertanyaan-pertanyaan fikih yang rumit, se=
+rta
+   penelaahan atas jawaban dan argumentasi istinbatnya. Mekanisme ini secar=
+a
+   alamiah hanya dapat dilakukan oleh kalangan yang memiliki kapasitas
+   keilmuan memadai untuk menilai kedalaman argumen fikih.
+   2. *Kesaksian dua mujtahid yang adil (al-bayyinah):* Penetapan melalui
+   kesaksian minimal dua orang *mujtahid* (atau dua ahli dari kalangan *ahl
+   al-khibrah*) yang adil=E2=80=94yakni memiliki reputasi moral yang terjag=
+a,
+   kredibilitas ilmiah, dan kapasitas menilai kualitas *istinbat*=E2=80=94b=
+ahwa
+   fakih tersebut adalah *a=E2=80=98lam*. Dalam rumusan tertentu, keteranga=
+n
+   seorang ahli yang sangat dipercaya juga dapat menjadi dasar keyakinan
+   sesuai ketentuan fikih yang diikuti.
+   3. *Kabar meluas yang melahirkan keyakinan (al-syuyu=E2=80=98 al-mufid l=
+i
+   al-=E2=80=98ilm aw al-itmi=E2=80=99nan):* Suara umum yang santer dan mel=
+uas di
+   lingkungan keilmuan dan masyarakat sehingga melahirkan keyakinan rasiona=
+l
+   yang tenang (*itmi=E2=80=99nan*) atas keunggulan keilmuan dan *a=E2=80=
+=98lamiyah* fakih
+   tersebut.
+
+Ketiga mekanisme ini memperlihatkan bahwa penetapan kelayakan *marja=E2=80=
+=98*
+bertumpu pada prosedur dan penilaian pihak yang menilainya, bukan pada
+klaim atau pengakuan diri pribadi.
+6. Fatwa, *Risalah Amaliyah*, dan Aktualisasi *Marja=E2=80=98iyah* 6.1. *Ri=
+salah
+Amaliyah* sebagai Pedoman Praktis dan Ketersediaan Fatwa
+
+Kelayakan objektif seorang fakih baru teraktualisasi menjadi fungsi
+*marja=E2=80=98iyah* yang berjalan secara praktis bagi publik apabila panda=
+ngan
+hukumnya tersedia. Ketersediaan tersebut terwujud melalui penyebaran
+tulisan yang menghimpun fatwa-fatwa praktis=E2=80=94yang dikenal sebagai *r=
+isalah
+amaliyah*=E2=80=94maupun melalui pemberian dan publikasi jawaban atas perta=
+nyaan
+fikih (*istifta=E2=80=99at*). *Risalah amaliyah* berfungsi sebagai pedoman =
+amaliah
+yang sistematis bagi *mukalid* dalam menjalankan kewajiban ibadah dan
+muamalah.
+
+Penyusunan *risalah amaliyah* pun tidak selalu dimulai dari penulisan
+naskah yang sepenuhnya baru sejak awal. Seorang *mujtahid* dan *marja=E2=80=
+=98*
+dapat menyusun *risalah amaliyah*-nya dengan menyunting dan menyesuaikan
+*risalah* milik guru atau pendahulunya. Sebagai contoh, Imam Ruhullah
+al-Khomeini=E2=80=94sebagai *mujtahid*, *marja=E2=80=98*, dan figur yang di=
+pandang *a=E2=80=98lam*
+serta salah satu *marja=E2=80=98* besar=E2=80=94menyusun *Tahrir al-Wasilah=
+* dengan
+merevisi/menyunting kitab *Wasilatun Najah* karya gurunya, Ayatullah
+al-Uzhma Sayyid Abu al-Hasan al-Isfahani.=E2=81=B7 Dalam pola penyuntingan =
+seperti
+ini, revisi dilakukan atas bagian-bagian yang tidak sesuai dengan hasil
+*ijtihad* dan pandangan fikih penyuntingnya; bagian yang tidak diubah
+berarti sejalan dengan pandangannya. Jadi, "revisi" di sini bukan tindakan
+mengoreksi atau menyalahkan fatwa *marja=E2=80=98* sebelumnya, melainkan
+penyesuaian sistematis dengan hasil *ijtihad* sendiri hingga terwujud
+pedoman amaliah yang utuh bagi *mukalid*.
+6.2. Pembacaan Kasus: Imam Sayyid Syahid Ali Khamenei dan Surat Pernyataan
+Sayyid Mujtaba Khamenei
+
+Dinamika antara kelayakan berdasarkan prosedur penilaian, ketersediaan
+jawaban/fatwa, dan aktualisasi praktis taklid tampak jelas dalam dua kasus
+berikut.
+
+Pertama, pada kasus Imam Sayyid Syahid Ali Khamenei, otoritas rujukan
+beliau teraktualisasi melalui pelayanan fatwa: beliau menjawab berbagai
+pertanyaan fikih yang diajukan masyarakat, lalu jawaban-jawaban tersebut
+dihimpun dan diterbitkan secara luas, antara lain dalam *Ajwibat
+al-Istifta=E2=80=99at*.=E2=81=B8 Ketersediaan jawaban hukum yang dapat diak=
+ses dan
+terkonfirmasi melalui mekanisme keilmuan memungkinkan *mukalid*
+menjadikannya pedoman taklid secara nyata.
+
+Kedua, surat pernyataan Sayyid Mujtaba Khamenei pada 12 Desember 2026 yang
+menolak seruan agar beliau menerima atau menjalankan kedudukan *marja=E2=80=
+=98*
+perlu dibaca secara cermat.=E2=81=B9 Pernyataan tersebut tidak dengan sendi=
+rinya
+membatalkan kelayakan keilmuan seseorang apabila menurut mekanisme dan
+prosedur fikih yang berlaku ia memenuhi syarat, dan tidak menghalangi orang
+yang meyakininya untuk bertaklid kepadanya apabila memang memperoleh
+jawaban hukum darinya. Namun, praktik taklid secara luas menjadi sulit atau
+tidak berjalan ketika yang bersangkutan tidak memberikan jawaban atas
+persoalan-persoalan fikih, tidak mengeluarkan fatwa tentang bertaklid
+kepada dirinya, dan justru menyerahkan atau mengarahkan rujukan kepada
+ulama atau *marja=E2=80=98* lain. Di sini tampak jelas: *kelayakan berdasar=
+kan
+prosedur penilaian pihak lain* dan *ketersediaan jawaban serta penyaluran
+rujukan fatwa* berperan menentukan dalam aktualisasi praktis *marja=E2=80=
+=98iyah*.
+Selain itu, anjuran agar para pengikut merujuk pada ketentuan fatwa
+mengenai kelanjutan taklid kepada *mujtahid* yang telah wafat atau beralih
+kepada *marja=E2=80=98* hidup menegaskan bahwa relasi taklid tunduk pada ka=
+idah
+fikih, bukan ikatan kekerabatan maupun jabatan politik.=C2=B9=E2=81=B0
+7. Otoritas Fikih dan Otoritas Politik
+
+Dalam kerangka pemikiran politik-fikih Syiah, *marja=E2=80=98iyah* dan *wil=
+ayat
+al-faqih* memiliki ruang lingkup serta dasar legitimasi yang berbeda.
+*Marja=E2=80=98iyah* berkaitan dengan otoritas fikih dalam rujukan taklid
+individual maupun kolektif atas hukum syariat, sedangkan *wilayat al-faqih*
+berkaitan dengan kewenangan kepemimpinan dan pengelolaan urusan publik
+dalam tatanan kenegaraan.
+
+Meskipun dalam sejarah keduanya dapat bertemu pada satu tokoh=E2=80=94sebag=
+aimana
+tampak pada Imam Ruhullah al-Khomeini maupun Imam Sayyid Syahid Ali
+Khamenei=E2=80=94kedua otoritas tersebut tidak identik. Jabatan kepemimpina=
+n
+politik tidak menggantikan syarat *a=E2=80=98lamiyah*, mekanisme penetapan =
+fikih,
+maupun ketersediaan fatwa yang berlaku dalam *marja=E2=80=98iyah*. Sebalikn=
+ya,
+kedudukan sebagai *marja=E2=80=98* tidak dengan sendirinya memuat kewenanga=
+n
+kepemimpinan politik publik apabila tidak disertai legitimasi
+konstitusional dan teori politik-fikih yang relevan.
+8. *Marja=E2=80=98iyah* sebagai Struktur Multi-Dimensi
+
+Berdasarkan keseluruhan uraian di atas, *marja=E2=80=98iyah* dapat dirumusk=
+an
+sebagai struktur otoritas fikih yang menautkan empat dimensi secara terpadu=
+:
+
+   1. *Dimensi normatif-epistemik:* terpenuhinya kualifikasi *ijtihad* dan
+   seluruh syarat khusus rujukan taklid (*a=E2=80=98lamiyah*, keadilan, hid=
+up,
+   laki-laki, dan kelahiran yang sah).
+   2. *Dimensi penilaian dan prosedur:* terukurnya kelayakan dan *a=E2=80=
+=98lamiyah*
+   melalui mekanisme serta prosedur yang sah dalam fikih berdasarkan penila=
+ian
+   pihak yang menilainya (pengujian langsung oleh pihak berkompeten, kesaks=
+ian
+   dua *mujtahid* yang adil, atau kabar meluas yang melahirkan keyakinan/
+   *syuyu=E2=80=98*), tanpa bergantung pada pengakuan diri.
+   3. *Dimensi fungsional:* tersedianya jawaban dan fatwa melalui pelayanan
+   *istifta=E2=80=99at* serta penyusunan atau penyuntingan *risalah amaliya=
+h*
+   sebagai pedoman praktis bagi *mukalid*.
+   4. *Dimensi relasional-sosial:* berjalannya praktik taklid oleh *mukalid=
+*
+   yang menyandarkan pengamalan syariatnya kepada fatwa rujukan yang diyaki=
+ni
+   dan dapat diakses.
+
+Keempat dimensi ini mencegah dua kekeliruan yang berlawanan: menyamakan
+setiap *mujtahid* secara otomatis dengan *marja=E2=80=98* tanpa memperhatik=
+an
+syarat tambahan serta mekanisme penetapan *a=E2=80=98lamiyah*, atau mereduk=
+si
+kedudukan *marja=E2=80=98* menjadi semata-mata pengaruh sosial dan jabatan =
+politik
+tanpa pijakan kompetensi epistemik.
+9. Kesimpulan
+
+*Ijtihad* dan *marja=E2=80=98iyah* bukanlah dua anak tangga yang berjalan o=
+tomatis
+dalam satu garis lurus, melainkan dua kategori otoritas keilmuan yang
+berbeda dalam cakupan syarat, mekanisme penetapan, dan fungsi praktisnya.
+*Mujtahid* adalah predikat bagi seseorang yang telah lulus uji kelayakan
+intelektual dan diakui memiliki kemampuan metodologis melakukan *istinbat*.
+Sementara itu, *marja=E2=80=98* adalah predikat bagi penyandang kedudukan
+*marja=E2=80=98iyah* yang memikul persyaratan jauh lebih ketat=E2=80=94teru=
+tama *a=E2=80=98lamiyah*,
+keadilan, hidup, laki-laki, dan kelahiran yang sah=E2=80=94yang tidak bersa=
+ndar
+pada pengakuan diri karena secara moral hal itu tidak lazim dalam tradisi
+kemarjaan, melainkan dinilai melalui mekanisme dan prosedur oleh pihak yang
+menilainya: pengujian langsung oleh pihak yang berkapasitas, kesaksian dua
+*mujtahid* yang adil, atau kabar meluas yang melahirkan keyakinan.
+
+Lebih jauh, kelayakan keilmuan baru teraktualisasi secara praktis dalam
+fungsi *marja=E2=80=98iyah* ketika disertai ketersediaan jawaban dan fatwa
+serta *risalah
+amaliyah* sebagai pedoman *mukalid*=E2=80=94baik melalui penulisan mandiri =
+maupun
+penyuntingan atas *risalah* pendahulu sesuai hasil *ijtihad* sendiri,
+sebagaimana tampak pada penyuntingan *Wasilatun Najah* menjadi *Tahrir
+al-Wasilah* oleh Imam Ruhullah al-Khomeini. Melalui kerangka ini, kasus *Ta=
+hrir
+al-Wasilah*, *Ajwibat al-Istifta=E2=80=99at* Imam Sayyid Syahid Ali Khamene=
+i,
+maupun surat pernyataan Sayyid Mujtaba Khamenei pada 12 Desember 2026 dapat
+dibaca secara proporsional: pernyataan penolakan tidak dengan sendirinya
+membatalkan kelayakan maupun potensi taklid bagi yang meyakininya dan
+memperoleh jawaban, tetapi ketiadaan penyediaan jawaban/fatwa serta
+penyerahan rujukan kepada ulama lain membuat praktik taklid kepada yang
+bersangkutan tidak berjalan secara luas; dan secara keseluruhan, otoritas
+*marja=E2=80=98iyah* bertumpu pada keterpaduan antara syarat normatif fikih=
+,
+prosedur penilaian pihak yang menilai, ketersediaan fatwa, dan praktik
+taklid umat.
+Catatan Kaki
+
+   1. Ruhullah al-Khomeini, *Tahrir al-Wasilah*, Jil. 1 (Qom: Mu=E2=80=99as=
+sasah
+   Dar al-Ilm, t.t.), sebagai penyuntingan/penyesuaian atas *Wasilatun
+   Najah* karya Sayyid Abu al-Hasan al-Isfahani berdasarkan hasil *ijtihad*
+   penyusunnya.
+   2. Imam Sayyid Syahid Ali Khamenei, *Ajwibat al-Istifta=E2=80=99at* (kum=
+pulan
+   jawaban atas pertanyaan-pertanyaan fikih).
+   3. Reuters, =E2=80=9CIran=E2=80=99s Khamenei Rejects Calls to Act as Top=
+ Shi=E2=80=99ite Muslim
+   Authority, State Media Reports,=E2=80=9D 12 Desember 2026,
+   https://www.reuters.com/world/middle-east/irans-khamenei-rejects-calls-a=
+ct-top-shiite-muslim-authority-state-media-reports-2026-12-12/
+   .
+   4. Ruhullah al-Khomeini, *Tahrir al-Wasilah*, Jil. 1, Kitab al-Ijtihad
+   wa al-Taqlid, Mas=E2=80=99alah 3; Ali al-Husayni al-Sistani, *Minhaj al-=
+Salihin*,
+   Kitab al-Taqlid, Mas=E2=80=99alah 2, edisi revisi 1445 H,
+   https://www.sistani.org/arabic/book/23720/3600/.
+   5. Al-Sistani, *Minhaj al-Salihin*, Kitab al-Taqlid, Mas=E2=80=99alah 8.
+   6. Al-Sistani, *Minhaj al-Salihin*, Kitab al-Taqlid, Mas=E2=80=99alah 20=
+; bdk.
+   Ali al-Husayni al-Sistani, *Tawdhih al-Masa=E2=80=99il*, bagian Ahkam al=
+-Taqlid,
+   Mas=E2=80=99alah 3, https://www.sistani.org/persian/book/50/1/.
+   7. Al-Khomeini, *Tahrir al-Wasilah*, Jil. 1.
+   8. Imam Sayyid Syahid Ali Khamenei, *Ajwibat al-Istifta=E2=80=99at*.
+   9. Reuters, =E2=80=9CIran=E2=80=99s Khamenei Rejects Calls to Act as Top=
+ Shi=E2=80=99ite Muslim
+   Authority,=E2=80=9D 12 Desember 2026.
+   10. Ibid.
+
+Daftar Pustaka
+
+   - Al-Isfahani, Abu al-Hasan. *Wasilatun Najah*.
+   - Al-Khomeini, Ruhullah. *Tahrir al-Wasilah*. Jil. 1. Qom: Mu=E2=80=99as=
+sasah
+   Dar al-Ilm, t.t.
+   - Al-Khu=E2=80=99i, Abu al-Qasim. *Kitab al-Ijtihad wa al-Taqlid*. Qom: =
+Dar
+   al-Ansariyan, t.t.
+   - Al-Mishkini, Ali. *Tahrir Tahrir al-Wasilah*. Qom: Dar al-Hadith, t.t.
+   - Al-Sistani, Ali al-Husayni. *Minhaj al-Salihin*. Kitab al-Taqlid.
+   Edisi revisi, 1445 H. https://www.sistani.org/arabic/book/23720/3600/.
+   - Al-Sistani, Ali al-Husayni. *Tawdhih al-Masa=E2=80=99il*. Bagian Ahkam
+   al-Taqlid. https://www.sistani.org/persian/book/50/1/.
+   - Khamenei, Imam Sayyid Syahid Ali. *Ajwibat al-Istifta=E2=80=99at*. Kum=
+pulan
+   jawaban atas pertanyaan-pertanyaan fikih.
+   - Legenhausen, Muhammad. =E2=80=9CAuthority from a Shi=E2=80=98ite Persp=
+ective.=E2=80=9D *Message
+   of Thaqalayn* 10, no. 1 (2009).
+   https://al-islam.org/message-thaqalayn/vol10-n1-2009/authority-shiite-pe=
+rspective-muhammad-legenhausen/authority-shiite
+   .
+   - Moussavi, Ahmad Kazemi. =E2=80=9CThe Establishment of the Position of
+   Marja=E2=80=98iyyat-i Taqlid in the Twelver-Shi=E2=80=98i Community.=E2=
+=80=9D *Iranian Studies*
+   18, no. 1 (1985): 35=E2=80=9351. https://doi.org/10.1080/002108685087016=
+46.
+   - Muthahhari, Murtadha. =E2=80=9CThe Principle of Ijtihad in Islam.=E2=
+=80=9D *Al-Serat*
+   10, no. 1.
+   https://al-islam.org/sw/al-serat/vol-10-no-1/principle-ijtihad-islam-mur=
+tadha-mutahhari/principle-ijtihad-islam
+   .
+   - Reuters. =E2=80=9CIran=E2=80=99s Khamenei Rejects Calls to Act as Top =
+Shi=E2=80=99ite Muslim
+   Authority, State Media Reports.=E2=80=9D 12 Desember 2026.
+   https://www.reuters.com/world/middle-east/irans-khamenei-rejects-calls-a=
+ct-top-shiite-muslim-authority-state-media-reports-2026-12-12/
+   .
+
+--000000000000ecc67f0662831619
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"font-size:inherit"><p style=3D"font-size:inherit"><span style=
+=3D"font-size:inherit">ANTARA IJTIHAD DAN MARJA=E2=80=98IYAH: Elaborasi Kon=
+septual tentang Kualifikasi Mujtahid dan Aktualisasi Otoritas Marja=E2=80=
+=98 dalam Tradisi Syiah Imamiyah</span><br></p>
+<p style=3D"font-size:inherit"><strong>Muhsin Labib</strong></p>
+<h2 style=3D"font-size:inherit">Abstrak</h2>
+<p style=3D"font-size:inherit">Dalam tradisi fikih Syiah Imamiyah, istilah =
+<em>mujtahid</em> dan <em>marja=E2=80=98</em> kerap dipahami secara kurang =
+presisi, baik sebagai dua jenjang keilmuan bertingkat maupun sebagai dua is=
+tilah yang dipertukarkan begitu saja. Pemahaman tersebut mengaburkan perbed=
+aan antara kapasitas epistemik, pengakuan kelayakan keilmuan, persyaratan n=
+ormatif rujukan taklid, dan aktualisasi fungsi <em>marja=E2=80=98iyah</em>.=
+ Artikel ini mengelaborasi hubungan konseptual antara <em>ijtihad</em>, <em=
+>mujtahid</em>, <em>marja=E2=80=98iyah</em>, dan <em>marja=E2=80=98</em> me=
+lalui kajian kepustakaan terhadap literatur fikih dan usul fikih Syiah Imam=
+iyah berbahasa Arab dan Persia dengan pendekatan kualitatif dan analisis ko=
+nseptual-tekstual. Artikel ini berargumen bahwa meskipun keduanya berada da=
+lam jalur otoritas keilmuan yang berpijak pada pengakuan dan bukan klaim se=
+pihak, <em>mujtahid</em> dan <em>marja=E2=80=98</em> memiliki cakupan syara=
+t dan fungsi yang berbeda. Predikat <em>mujtahid</em> bertumpu pada kelayak=
+an intelektual dan penguasaan metodologis dalam melakukan <em>istinbat</em>=
+ hukum yang diakui secara keilmuan, sedangkan kedudukan <em>marja=E2=80=98<=
+/em> menuntut persyaratan yang lebih ketat=E2=80=94meliputi <em>a=E2=80=98l=
+amiyah</em> (keunggulan dalam penyimpulan hukum), keadilan, hidup, laki-lak=
+i, dan kelahiran yang sah=E2=80=94yang dinilai melalui mekanisme dan prosed=
+ur epistemik oleh pihak yang menilainya, bukan lewat pengakuan diri. Selain=
+ itu, aktualisasi fungsi <em>marja=E2=80=98iyah</em> menuntut ketersediaan =
+fatwa melalui jawaban atas persoalan fikih atau penyusunan maupun penyuntin=
+gan <em>risalah amaliyah</em>. Dengan demikian, setiap <em>marja=E2=80=98</=
+em> wajib memenuhi kualifikasi <em>mujtahid</em>, tetapi tidak setiap <em>m=
+ujtahid</em> memenuhi syarat atau menjalankan fungsi sebagai <em>marja=E2=
+=80=98</em>.</p>
+<p style=3D"font-size:inherit"><strong>Kata kunci:</strong> <em>ijtihad</em=
+>, <em>mujtahid</em>, <em>marja=E2=80=98iyah</em>, <em>marja=E2=80=98</em>,=
+ <em>taklid</em>, <em>a=E2=80=98lamiyah</em>, <em>risalah amaliyah</em>, <e=
+m>Tahrir al-Wasilah</em>, Syiah Imamiyah.</p>
+<h2 style=3D"font-size:inherit">1. Pendahuluan</h2>
+<p style=3D"font-size:inherit">Dalam tradisi fikih Syiah Imamiyah, <em>ijti=
+had</em> dan <em>marja=E2=80=98iyah</em> merupakan dua konsep fundamental y=
+ang menopang otoritas keilmuan dan pengamalan hukum syariat. Dalam percakap=
+an populer, keduanya sering dipertukarkan atau dipahami secara sederhana se=
+bagai dua jenjang akademik yang berjalan otomatis: seseorang mencapai tingk=
+at <em>mujtahid</em>, lalu dengan sendirinya naik ke tingkat berikutnya seb=
+agai <em>marja=E2=80=98</em>.</p>
+<p style=3D"font-size:inherit">Pemahaman tersebut menyederhanakan kompleksi=
+tas normatif dan epistemik yang dibangun dalam literatur fikih Imamiyah. <e=
+m>Ijtihad</em> menunjuk pada kapasitas sekaligus aktivitas metodologis dala=
+m menggali hukum syariat; <em>mujtahid</em> adalah predikat bagi seseorang =
+yang telah teruji dan diakui memiliki kelayakan intelektual tersebut; <em>m=
+arja=E2=80=98iyah</em> adalah kedudukan otoritatif sebagai rujukan hukum fi=
+kih dalam kerangka taklid; sedangkan <em>marja=E2=80=98</em> adalah predika=
+t bagi individu yang menempati kedudukan rujukan tersebut setelah memenuhi =
+persyaratan tambahan dan melalui mekanisme pembuktian yang sah.</p>
+<p style=3D"font-size:inherit">Pembedaan ini penting karena pengakuan atas =
+kelayakan <em>ijtihad</em> belum identik dengan pemenuhan seluruh syarat <e=
+m>marja=E2=80=98iyah</em>. Seorang fakih dapat diakui telah mencapai deraja=
+t <em>mujtahid</em> melalui pengujian dan pengakuan keilmuan, tetapi tidak =
+menjadi <em>marja=E2=80=98</em> taklid=E2=80=94baik karena tidak memenuhi s=
+alah satu syarat khusus <em>marja=E2=80=98</em> (misalnya syarat laki-laki =
+atau keunggulan <em>a=E2=80=98lamiyah</em>), karena tidak memublikasikan fa=
+twa untuk publik, maupun karena tidak menjalankan fungsi pelayanan fatwa ba=
+gi <em>mukalid</em>. Sebaliknya, setiap <em>marja=E2=80=98</em> wajib terle=
+bih dahulu memenuhi kualifikasi <em>mujtahid</em>.</p>
+<p style=3D"font-size:inherit">Persoalan ini menjadi semakin krusial ketika=
+ otoritas politik bertemu dengan otoritas fikih pada figur yang sama, atau =
+ketika publik menafsirkan pernyataan penolakan seseorang atas kedudukan <em=
+>marja=E2=80=98</em>. Penelaahan terhadap dinamika figur-figur utama memper=
+jelas batas konseptual ini. Perjalanan otoritas fikih Imam Ruhullah al-Khom=
+eini menunjukkan bahwa penyusunan <em>risalah amaliyah</em> tidak harus ber=
+mula dari penulisan teks baru sejak awal, melainkan dapat ditempuh melalui =
+penyuntingan atas <em>risalah</em> pendahulunya=E2=80=94<em>Wasilatun Najah=
+</em> karya Ayatullah al-Uzhma Sayyid Abu al-Hasan al-Isfahani=E2=80=94yang=
+ disesuaikan dengan hasil <em>ijtihad</em>-nya menjadi <em>Tahrir al-Wasila=
+h</em>.=C2=B9 Sementara itu, perjalanan Imam Sayyid Syahid Ali Khamenei mem=
+perlihatkan bagaimana jawaban atas berbagai persoalan fikih yang dihimpun d=
+an diterbitkan dalam <em>Ajwibat al-Istifta=E2=80=99at</em> menjadi sarana =
+akses bagi <em>mukalid</em> untuk menjadikan pandangan hukum beliau sebagai=
+ rujukan.=C2=B2 Adapun surat pernyataan Sayyid Mujtaba Khamenei pada 12 Des=
+ember 2026 yang menolak seruan agar beliau menerima atau menjalankan kedudu=
+kan <em>marja=E2=80=98</em> memperlihatkan perbedaan antara kelayakan berda=
+sarkan prosedur penilaian, ketersediaan jawaban/fatwa, dan aktualisasi prak=
+tis relasi taklid.=C2=B3</p>
+<p style=3D"font-size:inherit">Artikel ini tidak bertujuan merumuskan doktr=
+in fikih baru, melainkan mengelaborasi arsitektur konseptual yang telah map=
+an dalam literatur fikih Syiah Imamiyah melalui lima fokus utama: (1) pembe=
+daan <em>ijtihad</em> dan <em>mujtahid</em> berbasis kelayakan intelektual =
+dan pengakuan; (2) perbedaan persyaratan normatif antara <em>mujtahid</em> =
+dan <em>marja=E2=80=98</em>; (3) tiga mekanisme epistemik penetapan <em>a=
+=E2=80=98lamiyah</em>; (4) peran <em>risalah amaliyah</em> dan penyebaran f=
+atwa=E2=80=94termasuk model penyuntingan <em>risalah</em> pendahulu=E2=80=
+=94dalam aktualisasi <em>marja=E2=80=98iyah</em>; serta (5) batas relasi an=
+tara otoritas fikih dan otoritas politik.</p>
+<h2 style=3D"font-size:inherit">2. Metode Penelitian</h2>
+<p style=3D"font-size:inherit">Penelitian ini merupakan kajian kepustakaan =
+(<em>library research</em>) dengan pendekatan kualitatif melalui metode ana=
+lisis konseptual dan pembacaan tekstual. Analisis dilakukan dengan memilah =
+definisi terminologis, persyaratan normatif, mekanisme pembuktian epistemik=
+, serta implikasi sosial-praktis dari konsep <em>ijtihad</em>, <em>mujtahid=
+</em>, <em>marja=E2=80=98iyah</em>, <em>marja=E2=80=98</em>, <em>taklid</em=
+>, <em>a=E2=80=98lamiyah</em>, <em>fatwa</em>, dan <em>risalah amaliyah</em=
+>.</p>
+<p style=3D"font-size:inherit">Sumber primer mencakup karya-karya fikih dan=
+ usul fikih otoritatif dalam tradisi Syiah Imamiyah berbahasa Arab dan Pers=
+ia, terutama <em>Minhaj al-Salihin</em> dan <em>Tawdhih al-Masa=E2=80=99il<=
+/em> karya Ayatullah al-Uzhma Sayyid Ali al-Sistani, <em>Tahrir al-Wasilah<=
+/em> karya Imam Ruhullah al-Khomeini, <em>Kitab al-Ijtihad wa al-Taqlid</em=
+> karya Ayatullah al-Uzhma Sayyid Abu al-Qasim al-Khu=E2=80=99i, serta <em>=
+Ajwibat al-Istifta=E2=80=99at</em> karya Imam Sayyid Syahid Ali Khamenei. L=
+iteratur sekunder serta pemberitaan media digunakan secara terbatas untuk m=
+emperjelas konteks historis dan dinamika aktual otoritas keagamaan.</p>
+<h2 style=3D"font-size:inherit">3. <em>Ijtihad</em> dan <em>Mujtahid</em>: =
+Kapasitas Intelektual dan Pengakuan Keilmuan</h2>
+<h3 style=3D"font-size:inherit">3.1. <em>Ijtihad</em> sebagai Kapasitas dan=
+ Proses Metodologis</h3>
+<p style=3D"font-size:inherit">Secara terminologis, <em>ijtihad</em> adalah=
+ pengerahan segenap kemampuan intelektual secara metodologis untuk menyimpu=
+lkan hukum syariat (<em>istinbat</em>) dari sumber-sumber yang diakui. <em>=
+Ijtihad</em> bukan sekadar membaca teks keagamaan atau menyampaikan pendapa=
+t hukum secara insidental, melainkan menuntut penguasaan perangkat keilmuan=
+=E2=80=94Al-Qur=E2=80=99an, hadis, ilmu <em>rijal</em>, <em>dirayah</em>, b=
+ahasa Arab, <em>usul al-fiqh</em>, serta kaidah-kaidah <em>istinbat</em>=E2=
+=80=94untuk menguji validitas dalil dan membangun argumentasi hukum.</p>
+<p style=3D"font-size:inherit">Dalam kerangka ini, <em>ijtihad</em> mencaku=
+p kapasitas epistemik sekaligus proses penggunaannya dalam menggali hukum. =
+Seseorang tidak memperoleh kualifikasi ini hanya karena sering mengemukakan=
+ pandangan keagamaan, melainkan melalui penguasaan metodologis yang terukur=
+ dalam disiplin fikih dan <em>usul al-fiqh</em>.</p>
+<h3 style=3D"font-size:inherit">3.2. <em>Mujtahid</em> dan Pengakuan atas K=
+elayakan Intelektual</h3>
+<p style=3D"font-size:inherit"><em>Mujtahid</em> adalah predikat yang disem=
+atkan kepada seseorang yang telah memiliki kapasitas melakukan <em>ijtihad<=
+/em>. Dalam tradisi keilmuan <em>hawzah</em>, predikat <em>mujtahid</em> ti=
+dak lahir dari klaim pribadi, melainkan disahkan melalui proses pengujian d=
+an pengakuan oleh otoritas keilmuan yang berkompeten bahwa yang bersangkuta=
+n telah memenuhi kelayakan intelektual dan metodologis untuk melakukan <em>=
+istinbat</em> secara mandiri.</p>
+<p style=3D"font-size:inherit">Pengakuan ini bersifat keilmuan, bukan penga=
+ngkatan jabatan sosial-politik atau penetapan sebagai rujukan taklid publik=
+. Seorang <em>mujtahid</em> dapat berijtihad untuk dirinya sendiri, mengaja=
+r, menulis karya ilmiah, atau menyusun kajian fikih tanpa menjadi <em>marja=
+=E2=80=98</em>. Dengan demikian, derajat <em>mujtahid</em> merupakan tingka=
+tan kompetensi ilmiah yang berdiri di atas pengakuan atas kapasitas intelek=
+tual, dan menjadi prasyarat dasar sebelum seseorang dapat dipertimbangkan d=
+alam ranah <em>marja=E2=80=98iyah</em>.</p>
+<h2 style=3D"font-size:inherit">4. <em>Marja=E2=80=98iyah</em> dan <em>Marj=
+a=E2=80=98</em>: Otoritas dan Ketatnya Persyaratan Rujukan Taklid</h2>
+<h3 style=3D"font-size:inherit">4.1. <em>Marja=E2=80=98iyah</em> sebagai Ke=
+dudukan Otoritatif</h3>
+<p style=3D"font-size:inherit">Berbeda dari <em>ijtihad</em> yang berpusat =
+pada kapasitas penyimpulan hukum, <em>marja=E2=80=98iyah</em> menunjuk pada=
+ kedudukan otoritatif dalam struktur fikih Syiah Imamiyah sebagai rujukan u=
+mat dalam mengamalkan hukum syariat melalui mekanisme taklid. <em>Marja=E2=
+=80=98iyah</em> mempertemukan kelayakan normatif seorang fakih dengan relas=
+i hukum antara fakih dan <em>mukalaf</em> yang merujuk kepadanya.</p>
+<h3 style=3D"font-size:inherit">4.2. Perbedaan Persyaratan <em>Mujtahid</em=
+> dan <em>Marja=E2=80=98</em></h3>
+<p style=3D"font-size:inherit">Kesalahan umum dalam menyamakan <em>mujtahid=
+</em> dan <em>marja=E2=80=98</em> bersumber dari pengabaian terhadap fakta =
+bahwa persyaratan menjadi <em>marja=E2=80=98</em> untuk ditaklid jauh lebih=
+ banyak dan ketat dibandingkan syarat kelayakan sebagai <em>mujtahid</em>. =
+Untuk menjadi <em>mujtahid</em>, fokus utamanya adalah penguasaan metodolog=
+is dan kelayakan intelektual dalam <em>istinbat</em>. Bahkan, menurut panda=
+ngan sejumlah fakih, seorang perempuan yang menempuh pendidikan fikih hingg=
+a tingkat tinggi dapat mencapai derajat <em>mujtahid</em> dan berijtihad un=
+tuk dirinya sendiri, meskipun tidak memenuhi syarat sebagai <em>marja=E2=80=
+=98</em> taklid bagi publik.</p>
+<p style=3D"font-size:inherit">Sebaliknya, dalam literatur fikih seperti <e=
+m>Tahrir al-Wasilah</em> karya Imam Ruhullah al-Khomeini dan <em>Minhaj al-=
+Salihin</em> karya Ayatullah al-Sistani, seseorang yang menjadi <em>marja=
+=E2=80=98</em> taklid wajib memenuhi serangkaian syarat kumulatif: berakal,=
+ beriman (Imamiyah), hidup (untuk memulai taklid), adil (memiliki integrita=
+s moral dan konsistensi menjalankan kewajiban agama), laki-laki, terlahir d=
+ari perkawinan yang sah (<em>thaharat al-mawlid</em>), tidak terlampau menc=
+intai dunia, serta memiliki keunggulan intelektual dalam penyimpulan hukum =
+(<em>a=E2=80=98lamiyah</em>) pada masalah-masalah yang diperselisihkan.=E2=
+=81=B4</p>
+<table style=3D"font-size:inherit"><tbody><tr><th>Dimensi Perbandingan</th>=
+<th><em>Mujtahid</em></th><th><em>Marja=E2=80=98</em></th></tr><tr><td><str=
+ong>Inti Kategori</strong></td><td>Predikat kapasitas keilmuan (<em>istinba=
+t</em>)</td><td>Predikat kedudukan otoritatif (rujukan taklid)</td></tr><tr=
+><td><strong>Basis Pengakuan</strong></td><td>Lulus pengujian dan diakui me=
+miliki kelayakan intelektual dalam fikih/<em>usul</em></td><td>Terpenuhinya=
+ syarat normatif taklid dan dinilai melalui mekanisme/prosedur identifikasi=
+ <em>a=E2=80=98lamiyah</em></td></tr><tr><td><strong>Cakupan Syarat</strong=
+></td><td>Berfokus pada kompetensi metodologis <em>istinbat</em> (termasuk =
+dimungkinkan bagi perempuan menurut sebagian fakih)</td><td>Syarat kumulati=
+f lebih ketat: <em>ijtihad</em>, <em>a=E2=80=98lamiyah</em>, hidup, adil, l=
+aki-laki, kelahiran sah, dan integritas moral</td></tr><tr><td><strong>Aktu=
+alisasi Praktis</strong></td><td>Tidak mensyaratkan publikasi fatwa publik =
+atau adanya <em>mukalid</em></td><td>Mensyaratkan ketersediaan fatwa/<em>ri=
+salah amaliyah</em> dan berjalannya relasi taklid</td></tr></tbody></table>
+<p style=3D"font-size:inherit">Pemetaan tersebut menegaskan prinsip kategor=
+is: <strong>setiap <em>marja=E2=80=98</em> wajib memenuhi kualifikasi <em>m=
+ujtahid</em>, tetapi tidak setiap <em>mujtahid</em> memenuhi persyaratan ma=
+upun menjalankan kedudukan sebagai <em>marja=E2=80=98</em></strong>.</p>
+<h2 style=3D"font-size:inherit">5. <em>A=E2=80=98lamiyah</em> dan Tiga Meka=
+nisme Penetapan Epistemik</h2>
+<p style=3D"font-size:inherit">Di antara persyaratan tambahan bagi <em>marj=
+a=E2=80=98</em>, syarat yang paling sentral dalam diskusi fikih adalah <em>=
+a=E2=80=98lamiyah</em>, yakni keunggulan intelektual seorang <em>mujtahid</=
+em> dibandingkan <em>mujtahid</em> lainnya dalam memahami dalil dan melakuk=
+an penyimpulan hukum (<em>istinbat</em>) secara lebih tepat. Ayatullah al-S=
+istani menjelaskan bahwa <em>a=E2=80=98lam</em> adalah <em>mujtahid</em> ya=
+ng lebih mampu melakukan <em>istinbat</em> karena penguasaan yang lebih lua=
+s dan mendalam terhadap sumber-sumber hukum serta penerapannya.=E2=81=B5 De=
+ngan demikian, <em>a=E2=80=98lamiyah</em> adalah ukuran keunggulan epistemi=
+k, bukan popularitas, usia, ataupun jabatan politik.</p>
+<p style=3D"font-size:inherit">Secara moral dan etis dalam tradisi kemarjaa=
+n, tidak lazim seorang fakih mengaku dirinya sendiri layak untuk ditaklid. =
+Kelayakan seseorang untuk menjadi <em>marja=E2=80=98</em> ditentukan berdas=
+arkan pihak yang melihat, menilai, dan menetapkannya melalui mekanisme sert=
+a prosedur yang sah dalam fikih=E2=80=94bukan melalui pengakuan sepihak dar=
+i yang bersangkutan. Dalam <em>Minhaj al-Salihin</em> dan <em>Tawdhih al-Ma=
+sa=E2=80=99il</em>, literatur fikih Syiah Imamiyah menetapkan tiga mekanism=
+e epistemik untuk mengetahui dan menetapkan <em>ijtihad</em> serta <em>a=E2=
+=80=98lamiyah</em> seorang fakih:=E2=81=B6</p>
+<ol style=3D"font-size:inherit"><li><strong>Pengujian dan pengetahuan langs=
+ung (<em>al-=E2=80=98ilm al-wijdani</em>):</strong> Mengetahui secara langs=
+ung keunggulan penyimpulan hukum seorang fakih melalui pengujian keilmuan, =
+pengajuan pertanyaan-pertanyaan fikih yang rumit, serta penelaahan atas jaw=
+aban dan argumentasi istinbatnya. Mekanisme ini secara alamiah hanya dapat =
+dilakukan oleh kalangan yang memiliki kapasitas keilmuan memadai untuk meni=
+lai kedalaman argumen fikih.</li><li><strong>Kesaksian dua <em>mujtahid</em=
+> yang adil (<em>al-bayyinah</em>):</strong> Penetapan melalui kesaksian mi=
+nimal dua orang <em>mujtahid</em> (atau dua ahli dari kalangan <em>ahl al-k=
+hibrah</em>) yang adil=E2=80=94yakni memiliki reputasi moral yang terjaga, =
+kredibilitas ilmiah, dan kapasitas menilai kualitas <em>istinbat</em>=E2=80=
+=94bahwa fakih tersebut adalah <em>a=E2=80=98lam</em>. Dalam rumusan terten=
+tu, keterangan seorang ahli yang sangat dipercaya juga dapat menjadi dasar =
+keyakinan sesuai ketentuan fikih yang diikuti.</li><li><strong>Kabar meluas=
+ yang melahirkan keyakinan (<em>al-syuyu=E2=80=98 al-mufid li al-=E2=80=98i=
+lm aw al-itmi=E2=80=99nan</em>):</strong> Suara umum yang santer dan meluas=
+ di lingkungan keilmuan dan masyarakat sehingga melahirkan keyakinan rasion=
+al yang tenang (<em>itmi=E2=80=99nan</em>) atas keunggulan keilmuan dan <em=
+>a=E2=80=98lamiyah</em> fakih tersebut.</li></ol>
+<p style=3D"font-size:inherit">Ketiga mekanisme ini memperlihatkan bahwa pe=
+netapan kelayakan <em>marja=E2=80=98</em> bertumpu pada prosedur dan penila=
+ian pihak yang menilainya, bukan pada klaim atau pengakuan diri pribadi.</p=
+>
+<h2 style=3D"font-size:inherit">6. Fatwa, <em>Risalah Amaliyah</em>, dan Ak=
+tualisasi <em>Marja=E2=80=98iyah</em></h2>
+<h3 style=3D"font-size:inherit">6.1. <em>Risalah Amaliyah</em> sebagai Pedo=
+man Praktis dan Ketersediaan Fatwa</h3>
+<p style=3D"font-size:inherit">Kelayakan objektif seorang fakih baru terakt=
+ualisasi menjadi fungsi <em>marja=E2=80=98iyah</em> yang berjalan secara pr=
+aktis bagi publik apabila pandangan hukumnya tersedia. Ketersediaan tersebu=
+t terwujud melalui penyebaran tulisan yang menghimpun fatwa-fatwa praktis=
+=E2=80=94yang dikenal sebagai <em>risalah amaliyah</em>=E2=80=94maupun mela=
+lui pemberian dan publikasi jawaban atas pertanyaan fikih (<em>istifta=E2=
+=80=99at</em>). <em>Risalah amaliyah</em> berfungsi sebagai pedoman amaliah=
+ yang sistematis bagi <em>mukalid</em> dalam menjalankan kewajiban ibadah d=
+an muamalah.</p>
+<p style=3D"font-size:inherit">Penyusunan <em>risalah amaliyah</em> pun tid=
+ak selalu dimulai dari penulisan naskah yang sepenuhnya baru sejak awal. Se=
+orang <em>mujtahid</em> dan <em>marja=E2=80=98</em> dapat menyusun <em>risa=
+lah amaliyah</em>-nya dengan menyunting dan menyesuaikan <em>risalah</em> m=
+ilik guru atau pendahulunya. Sebagai contoh, Imam Ruhullah al-Khomeini=E2=
+=80=94sebagai <em>mujtahid</em>, <em>marja=E2=80=98</em>, dan figur yang di=
+pandang <em>a=E2=80=98lam</em> serta salah satu <em>marja=E2=80=98</em> bes=
+ar=E2=80=94menyusun <em>Tahrir al-Wasilah</em> dengan merevisi/menyunting k=
+itab <em>Wasilatun Najah</em> karya gurunya, Ayatullah al-Uzhma Sayyid Abu =
+al-Hasan al-Isfahani.=E2=81=B7 Dalam pola penyuntingan seperti ini, revisi =
+dilakukan atas bagian-bagian yang tidak sesuai dengan hasil <em>ijtihad</em=
+> dan pandangan fikih penyuntingnya; bagian yang tidak diubah berarti sejal=
+an dengan pandangannya. Jadi, &quot;revisi&quot; di sini bukan tindakan men=
+goreksi atau menyalahkan fatwa <em>marja=E2=80=98</em> sebelumnya, melainka=
+n penyesuaian sistematis dengan hasil <em>ijtihad</em> sendiri hingga terwu=
+jud pedoman amaliah yang utuh bagi <em>mukalid</em>.</p>
+<h3 style=3D"font-size:inherit">6.2. Pembacaan Kasus: Imam Sayyid Syahid Al=
+i Khamenei dan Surat Pernyataan Sayyid Mujtaba Khamenei</h3>
+<p style=3D"font-size:inherit">Dinamika antara kelayakan berdasarkan prosed=
+ur penilaian, ketersediaan jawaban/fatwa, dan aktualisasi praktis taklid ta=
+mpak jelas dalam dua kasus berikut.</p>
+<p style=3D"font-size:inherit">Pertama, pada kasus Imam Sayyid Syahid Ali K=
+hamenei, otoritas rujukan beliau teraktualisasi melalui pelayanan fatwa: be=
+liau menjawab berbagai pertanyaan fikih yang diajukan masyarakat, lalu jawa=
+ban-jawaban tersebut dihimpun dan diterbitkan secara luas, antara lain dala=
+m <em>Ajwibat al-Istifta=E2=80=99at</em>.=E2=81=B8 Ketersediaan jawaban huk=
+um yang dapat diakses dan terkonfirmasi melalui mekanisme keilmuan memungki=
+nkan <em>mukalid</em> menjadikannya pedoman taklid secara nyata.</p>
+<p style=3D"font-size:inherit">Kedua, surat pernyataan Sayyid Mujtaba Khame=
+nei pada 12 Desember 2026 yang menolak seruan agar beliau menerima atau men=
+jalankan kedudukan <em>marja=E2=80=98</em> perlu dibaca secara cermat.=E2=
+=81=B9 Pernyataan tersebut tidak dengan sendirinya membatalkan kelayakan ke=
+ilmuan seseorang apabila menurut mekanisme dan prosedur fikih yang berlaku =
+ia memenuhi syarat, dan tidak menghalangi orang yang meyakininya untuk bert=
+aklid kepadanya apabila memang memperoleh jawaban hukum darinya. Namun, pra=
+ktik taklid secara luas menjadi sulit atau tidak berjalan ketika yang bersa=
+ngkutan tidak memberikan jawaban atas persoalan-persoalan fikih, tidak meng=
+eluarkan fatwa tentang bertaklid kepada dirinya, dan justru menyerahkan ata=
+u mengarahkan rujukan kepada ulama atau <em>marja=E2=80=98</em> lain. Di si=
+ni tampak jelas: <em>kelayakan berdasarkan prosedur penilaian pihak lain</e=
+m> dan <em>ketersediaan jawaban serta penyaluran rujukan fatwa</em> berpera=
+n menentukan dalam aktualisasi praktis <em>marja=E2=80=98iyah</em>. Selain =
+itu, anjuran agar para pengikut merujuk pada ketentuan fatwa mengenai kelan=
+jutan taklid kepada <em>mujtahid</em> yang telah wafat atau beralih kepada =
+<em>marja=E2=80=98</em> hidup menegaskan bahwa relasi taklid tunduk pada ka=
+idah fikih, bukan ikatan kekerabatan maupun jabatan politik.=C2=B9=E2=81=B0=
+</p>
+<h2 style=3D"font-size:inherit">7. Otoritas Fikih dan Otoritas Politik</h2>
+<p style=3D"font-size:inherit">Dalam kerangka pemikiran politik-fikih Syiah=
+, <em>marja=E2=80=98iyah</em> dan <em>wilayat al-faqih</em> memiliki ruang =
+lingkup serta dasar legitimasi yang berbeda. <em>Marja=E2=80=98iyah</em> be=
+rkaitan dengan otoritas fikih dalam rujukan taklid individual maupun kolekt=
+if atas hukum syariat, sedangkan <em>wilayat al-faqih</em> berkaitan dengan=
+ kewenangan kepemimpinan dan pengelolaan urusan publik dalam tatanan kenega=
+raan.</p>
+<p style=3D"font-size:inherit">Meskipun dalam sejarah keduanya dapat bertem=
+u pada satu tokoh=E2=80=94sebagaimana tampak pada Imam Ruhullah al-Khomeini=
+ maupun Imam Sayyid Syahid Ali Khamenei=E2=80=94kedua otoritas tersebut tid=
+ak identik. Jabatan kepemimpinan politik tidak menggantikan syarat <em>a=E2=
+=80=98lamiyah</em>, mekanisme penetapan fikih, maupun ketersediaan fatwa ya=
+ng berlaku dalam <em>marja=E2=80=98iyah</em>. Sebaliknya, kedudukan sebagai=
+ <em>marja=E2=80=98</em> tidak dengan sendirinya memuat kewenangan kepemimp=
+inan politik publik apabila tidak disertai legitimasi konstitusional dan te=
+ori politik-fikih yang relevan.</p>
+<h2 style=3D"font-size:inherit">8. <em>Marja=E2=80=98iyah</em> sebagai Stru=
+ktur Multi-Dimensi</h2>
+<p style=3D"font-size:inherit">Berdasarkan keseluruhan uraian di atas, <em>=
+marja=E2=80=98iyah</em> dapat dirumuskan sebagai struktur otoritas fikih ya=
+ng menautkan empat dimensi secara terpadu:</p>
+<ol style=3D"font-size:inherit"><li><strong>Dimensi normatif-epistemik:</st=
+rong> terpenuhinya kualifikasi <em>ijtihad</em> dan seluruh syarat khusus r=
+ujukan taklid (<em>a=E2=80=98lamiyah</em>, keadilan, hidup, laki-laki, dan =
+kelahiran yang sah).</li><li><strong>Dimensi penilaian dan prosedur:</stron=
+g> terukurnya kelayakan dan <em>a=E2=80=98lamiyah</em> melalui mekanisme se=
+rta prosedur yang sah dalam fikih berdasarkan penilaian pihak yang menilain=
+ya (pengujian langsung oleh pihak berkompeten, kesaksian dua <em>mujtahid</=
+em> yang adil, atau kabar meluas yang melahirkan keyakinan/<em>syuyu=E2=80=
+=98</em>), tanpa bergantung pada pengakuan diri.</li><li><strong>Dimensi fu=
+ngsional:</strong> tersedianya jawaban dan fatwa melalui pelayanan <em>isti=
+fta=E2=80=99at</em> serta penyusunan atau penyuntingan <em>risalah amaliyah=
+</em> sebagai pedoman praktis bagi <em>mukalid</em>.</li><li><strong>Dimens=
+i relasional-sosial:</strong> berjalannya praktik taklid oleh <em>mukalid</=
+em> yang menyandarkan pengamalan syariatnya kepada fatwa rujukan yang diyak=
+ini dan dapat diakses.</li></ol>
+<p style=3D"font-size:inherit">Keempat dimensi ini mencegah dua kekeliruan =
+yang berlawanan: menyamakan setiap <em>mujtahid</em> secara otomatis dengan=
+ <em>marja=E2=80=98</em> tanpa memperhatikan syarat tambahan serta mekanism=
+e penetapan <em>a=E2=80=98lamiyah</em>, atau mereduksi kedudukan <em>marja=
+=E2=80=98</em> menjadi semata-mata pengaruh sosial dan jabatan politik tanp=
+a pijakan kompetensi epistemik.</p>
+<h2 style=3D"font-size:inherit">9. Kesimpulan</h2>
+<p style=3D"font-size:inherit"><em>Ijtihad</em> dan <em>marja=E2=80=98iyah<=
+/em> bukanlah dua anak tangga yang berjalan otomatis dalam satu garis lurus=
+, melainkan dua kategori otoritas keilmuan yang berbeda dalam cakupan syara=
+t, mekanisme penetapan, dan fungsi praktisnya. <em>Mujtahid</em> adalah pre=
+dikat bagi seseorang yang telah lulus uji kelayakan intelektual dan diakui =
+memiliki kemampuan metodologis melakukan <em>istinbat</em>. Sementara itu, =
+<em>marja=E2=80=98</em> adalah predikat bagi penyandang kedudukan <em>marja=
+=E2=80=98iyah</em> yang memikul persyaratan jauh lebih ketat=E2=80=94teruta=
+ma <em>a=E2=80=98lamiyah</em>, keadilan, hidup, laki-laki, dan kelahiran ya=
+ng sah=E2=80=94yang tidak bersandar pada pengakuan diri karena secara moral=
+ hal itu tidak lazim dalam tradisi kemarjaan, melainkan dinilai melalui mek=
+anisme dan prosedur oleh pihak yang menilainya: pengujian langsung oleh pih=
+ak yang berkapasitas, kesaksian dua <em>mujtahid</em> yang adil, atau kabar=
+ meluas yang melahirkan keyakinan.</p>
+<p style=3D"font-size:inherit">Lebih jauh, kelayakan keilmuan baru teraktua=
+lisasi secara praktis dalam fungsi <em>marja=E2=80=98iyah</em> ketika diser=
+tai ketersediaan jawaban dan fatwa serta <em>risalah amaliyah</em> sebagai =
+pedoman <em>mukalid</em>=E2=80=94baik melalui penulisan mandiri maupun peny=
+untingan atas <em>risalah</em> pendahulu sesuai hasil <em>ijtihad</em> send=
+iri, sebagaimana tampak pada penyuntingan <em>Wasilatun Najah</em> menjadi =
+<em>Tahrir al-Wasilah</em> oleh Imam Ruhullah al-Khomeini. Melalui kerangka=
+ ini, kasus <em>Tahrir al-Wasilah</em>, <em>Ajwibat al-Istifta=E2=80=99at</=
+em> Imam Sayyid Syahid Ali Khamenei, maupun surat pernyataan Sayyid Mujtaba=
+ Khamenei pada 12 Desember 2026 dapat dibaca secara proporsional: pernyataa=
+n penolakan tidak dengan sendirinya membatalkan kelayakan maupun potensi ta=
+klid bagi yang meyakininya dan memperoleh jawaban, tetapi ketiadaan penyedi=
+aan jawaban/fatwa serta penyerahan rujukan kepada ulama lain membuat prakti=
+k taklid kepada yang bersangkutan tidak berjalan secara luas; dan secara ke=
+seluruhan, otoritas <em>marja=E2=80=98iyah</em> bertumpu pada keterpaduan a=
+ntara syarat normatif fikih, prosedur penilaian pihak yang menilai, keterse=
+diaan fatwa, dan praktik taklid umat.</p>
+<h2 style=3D"font-size:inherit">Catatan Kaki</h2>
+<ol style=3D"font-size:inherit"><li>Ruhullah al-Khomeini, <em>Tahrir al-Was=
+ilah</em>, Jil. 1 (Qom: Mu=E2=80=99assasah Dar al-Ilm, t.t.), sebagai penyu=
+ntingan/penyesuaian atas <em>Wasilatun Najah</em> karya Sayyid Abu al-Hasan=
+ al-Isfahani berdasarkan hasil <em>ijtihad</em> penyusunnya.</li><li>Imam S=
+ayyid Syahid Ali Khamenei, <em>Ajwibat al-Istifta=E2=80=99at</em> (kumpulan=
+ jawaban atas pertanyaan-pertanyaan fikih).</li><li>Reuters, =E2=80=9CIran=
+=E2=80=99s Khamenei Rejects Calls to Act as Top Shi=E2=80=99ite Muslim Auth=
+ority, State Media Reports,=E2=80=9D 12 Desember 2026, <a href=3D"https://w=
+ww.reuters.com/world/middle-east/irans-khamenei-rejects-calls-act-top-shiit=
+e-muslim-authority-state-media-reports-2026-12-12/">https://www.reuters.com=
+/world/middle-east/irans-khamenei-rejects-calls-act-top-shiite-muslim-autho=
+rity-state-media-reports-2026-12-12/</a>.</li><li>Ruhullah al-Khomeini, <em=
+>Tahrir al-Wasilah</em>, Jil. 1, Kitab al-Ijtihad wa al-Taqlid, Mas=E2=80=
+=99alah 3; Ali al-Husayni al-Sistani, <em>Minhaj al-Salihin</em>, Kitab al-=
+Taqlid, Mas=E2=80=99alah 2, edisi revisi 1445 H, <a href=3D"https://www.sis=
+tani.org/arabic/book/23720/3600/">https://www.sistani.org/arabic/book/23720=
+/3600/</a>.</li><li>Al-Sistani, <em>Minhaj al-Salihin</em>, Kitab al-Taqlid=
+, Mas=E2=80=99alah 8.</li><li>Al-Sistani, <em>Minhaj al-Salihin</em>, Kitab=
+ al-Taqlid, Mas=E2=80=99alah 20; bdk. Ali al-Husayni al-Sistani, <em>Tawdhi=
+h al-Masa=E2=80=99il</em>, bagian Ahkam al-Taqlid, Mas=E2=80=99alah 3, <a h=
+ref=3D"https://www.sistani.org/persian/book/50/1/">https://www.sistani.org/=
+persian/book/50/1/</a>.</li><li>Al-Khomeini, <em>Tahrir al-Wasilah</em>, Ji=
+l. 1.</li><li>Imam Sayyid Syahid Ali Khamenei, <em>Ajwibat al-Istifta=E2=80=
+=99at</em>.</li><li>Reuters, =E2=80=9CIran=E2=80=99s Khamenei Rejects Calls=
+ to Act as Top Shi=E2=80=99ite Muslim Authority,=E2=80=9D 12 Desember 2026.=
+</li><li>Ibid.</li></ol>
+<h2 style=3D"font-size:inherit">Daftar Pustaka</h2>
+<ul style=3D"font-size:inherit"><li>Al-Isfahani, Abu al-Hasan. <em>Wasilatu=
+n Najah</em>.</li><li>Al-Khomeini, Ruhullah. <em>Tahrir al-Wasilah</em>. Ji=
+l. 1. Qom: Mu=E2=80=99assasah Dar al-Ilm, t.t.</li><li>Al-Khu=E2=80=99i, Ab=
+u al-Qasim. <em>Kitab al-Ijtihad wa al-Taqlid</em>. Qom: Dar al-Ansariyan, =
+t.t.</li><li>Al-Mishkini, Ali. <em>Tahrir Tahrir al-Wasilah</em>. Qom: Dar =
+al-Hadith, t.t.</li><li>Al-Sistani, Ali al-Husayni. <em>Minhaj al-Salihin</=
+em>. Kitab al-Taqlid. Edisi revisi, 1445 H. <a href=3D"https://www.sistani.=
+org/arabic/book/23720/3600/">https://www.sistani.org/arabic/book/23720/3600=
+/</a>.</li><li>Al-Sistani, Ali al-Husayni. <em>Tawdhih al-Masa=E2=80=99il</=
+em>. Bagian Ahkam al-Taqlid. <a href=3D"https://www.sistani.org/persian/boo=
+k/50/1/">https://www.sistani.org/persian/book/50/1/</a>.</li><li>Khamenei, =
+Imam Sayyid Syahid Ali. <em>Ajwibat al-Istifta=E2=80=99at</em>. Kumpulan ja=
+waban atas pertanyaan-pertanyaan fikih.</li><li>Legenhausen, Muhammad. =E2=
+=80=9CAuthority from a Shi=E2=80=98ite Perspective.=E2=80=9D <em>Message of=
+ Thaqalayn</em> 10, no. 1 (2009). <a href=3D"https://al-islam.org/message-t=
+haqalayn/vol10-n1-2009/authority-shiite-perspective-muhammad-legenhausen/au=
+thority-shiite">https://al-islam.org/message-thaqalayn/vol10-n1-2009/author=
+ity-shiite-perspective-muhammad-legenhausen/authority-shiite</a>.</li><li>M=
+oussavi, Ahmad Kazemi. =E2=80=9CThe Establishment of the Position of Marja=
+=E2=80=98iyyat-i Taqlid in the Twelver-Shi=E2=80=98i Community.=E2=80=9D <e=
+m>Iranian Studies</em> 18, no. 1 (1985): 35=E2=80=9351. <a href=3D"https://=
+doi.org/10.1080/00210868508701646">https://doi.org/10.1080/0021086850870164=
+6</a>.</li><li>Muthahhari, Murtadha. =E2=80=9CThe Principle of Ijtihad in I=
+slam.=E2=80=9D <em>Al-Serat</em> 10, no. 1. <a href=3D"https://al-islam.org=
+/sw/al-serat/vol-10-no-1/principle-ijtihad-islam-murtadha-mutahhari/princip=
+le-ijtihad-islam">https://al-islam.org/sw/al-serat/vol-10-no-1/principle-ij=
+tihad-islam-murtadha-mutahhari/principle-ijtihad-islam</a>.</li><li>Reuters=
+. =E2=80=9CIran=E2=80=99s Khamenei Rejects Calls to Act as Top Shi=E2=80=99=
+ite Muslim Authority, State Media Reports.=E2=80=9D 12 Desember 2026. <a hr=
+ef=3D"https://www.reuters.com/world/middle-east/irans-khamenei-rejects-call=
+s-act-top-shiite-muslim-authority-state-media-reports-2026-12-12/">https://=
+www.reuters.com/world/middle-east/irans-khamenei-rejects-calls-act-top-shii=
+te-muslim-authority-state-media-reports-2026-12-12/</a>.</li></ul>
+</div>
+
+--000000000000ecc67f0662831619--

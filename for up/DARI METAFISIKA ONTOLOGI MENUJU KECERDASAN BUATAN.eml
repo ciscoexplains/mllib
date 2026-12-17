@@ -1,0 +1,1883 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp3551589wrx;
+        Mon, 14 Dec 2026 22:19:51 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AL+hErGWbAvaWi49a0vQotLWdmwf9LqTUBLXAwKB3DGg0F18ePfR0nVQeNeJ0gU+/MWBuSWf8r6Xgt3XGMk4Av1e@gmail.com
+X-Received: by 2002:a05:651c:1501:b0:3ad:f19b:f8e5 with SMTP id 38308e7fff4ca-3b4c294e07amr22323671fa.17.1797315591118;
+        Mon, 14 Dec 2026 22:19:51 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797315591; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=GT+8w+6A5tvdDEFpB12OcnbOmQu25ql5fVT9MGSGX3lajQYf4qlI7vbf43F24GWwFW
+         L1UT+mPEwjOi5ViPd5tQtYfErEagKw/zdX494JcA/WXu0+/1qBIdpfeQbz6U0U0SSdcv
+         E4h0aEI8mCYkXaTzqEemruQzqZdbwhd+sfLk1lAn/ZBGTjdC+Cx5OH46+IoqyuTCcIvw
+         /tLXQShdFOyIBO7jJKxEjhNm+CmQ98F7GbP44fdN/OHdPwxPvYgCRiFaEsf9cxLL3XYk
+         4sQmUMZyGPM8EEGgSaD5k29Tr61GWDSPs5hiXhOvymeYjNqxcF2fYz2f77L35KINZR8i
+         f/sQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=xe7G2S+Mx1vGRXgI8iWhT0p7k+QMrX2y9xVCSYHQWxg=;
+        fh=Wetm3wBnnlTJmS9Gy44CWzCazJtxyDwkIGIMfauluUc=;
+        b=TuQB0m6Yo2kFzGyVSwH9LpHmw/J08Z6Ek+mOZL+98Fqo9ecnsYyG9fNdxZmNKMfzhx
+         2TUwWlbAyqO6PRvdJT07oQbImS0V4ELHMsWS8nCXGU6Co6xdVOStZIDttRfUw576Hz11
+         NyTXW16TYLFv0Z6v55pFtGKj7tz3kwXHpg/y7efGwcfFrqXIVJm1xtYXu1totMp4HgrD
+         qSbOLktfAl3d8l7Ew+wfvoHW0Bs/OfZDv3S95hvf4fyyytFfT5ZvURi9oDE6WnniJ9M4
+         ItwlY8rS9XN+WoXIgqlSSLqVzhew95Q+QqnF8cXvuIJvcJQfV2q60w5SF0J9x53f+GpP
+         b1Yg==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=qGMn614p;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 38308e7fff4ca-3b8d97afbecsor850621fa.4.2026.12.14.22.19.50
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Mon, 14 Dec 2026 22:19:51 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=qGMn614p;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797315590; cv=none;
+        d=google.com; s=arc-20260327;
+        b=E9bJiBhB6uFkEWtH+1RibSmFfh57c7fB0T9GKGZJEJqDEglcJn6pgNd3j7NKy4qK6p
+         f80CMWkoXuPzkzIWaeRuU3L+cE6MkZ7cKKg/21/ZFHYgprgVywjUFIK+PDN2kTndDAN9
+         h6uvF+iiIJvuAG2hzEX6npQKFhwCmlXpgfNbKEILHMlouRH+CC8VItSif2H9KOTeK2qe
+         XKGlKxFtfDp4nBGWIOsrUDKF+mPtIxjPeW5P/9ASMp5hjHknY+VlE8rQ9AGMU21XAOPN
+         kfL4wWs63Sr7NEPvBxejZGEMR4gu8ZU3FaYFUQ2vKoivmD2waltZndsqOej6l25PKiPU
+         RlCg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=xe7G2S+Mx1vGRXgI8iWhT0p7k+QMrX2y9xVCSYHQWxg=;
+        fh=Wetm3wBnnlTJmS9Gy44CWzCazJtxyDwkIGIMfauluUc=;
+        b=Hp7xvsQ2Zz5bz6dHDKV3Vm7+r9/Lpxc2DkLYk4Tt1yx8do2IZxrPxDppM+6zaxCJLS
+         Xkebb7Gmad4YnKTZ5dFT9s4X3gOY9iweVqHA6WsJk3iveCsYSuRXUtC+ErbNdfwMJcve
+         EOJ0USgMUy/VsdYTmKH733jE7yYrx2/Njxp3ubCjLnpJVA0YN7vLizEjR9jRfT0uehOP
+         kh7Rv3OnF6GpIshA1gxPZ/ZuPIStwEdmEm34iXOQAtIrb616Ac5Ac1r5vDEeXrtVLh3V
+         WKcjViqR4aXgwhJP/97jjsuW2AvY+fyi6QZ/tKvRsoIbj0WgUCOThaxsTwgMd2u5JuNs
+         Euig==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797315590; x=1797920390; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=xe7G2S+Mx1vGRXgI8iWhT0p7k+QMrX2y9xVCSYHQWxg=;
+        b=qGMn614pTtEB5tSBHs3upwesoUyn6UIHN2n0sOXUTGoNXEr3GlphPT2j8kGWim7Zbl
+         7sCn6Y/CekEhD6WUC/QKVuFUbKbbDkxeCu7LxY3QJNetRyhl9r8hRtGO37N5ltRO21CA
+         ViGHNXiZnuK8o0n5Cz696IfiZVL4DrIg6Y6PRLn3MQfx9+M7IJ3VEh9863OqHAMN1CUh
+         nsiVSz3/B5nN09CPFwEwm1o8o9uwmUUkIoV9eu0tSPsWE7uwiVA188t76Ep1faGw5vjp
+         nC6vYD2QF4VPyKiJ8i0PJLIPvwMpqQaxcRrF0P80q6RbBhCzHrb9+z4q2jmU4P+RZSON
+         QneA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797315590; x=1797920390;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xe7G2S+Mx1vGRXgI8iWhT0p7k+QMrX2y9xVCSYHQWxg=;
+        b=Ex4jLpdlmdYnN6kPzKIrgTdnH+pUXQBSnpR0dJFbpTLsSzC0PAlI+7XjHneLlLDOrp
+         3pMXztowMhrwFAkvodiaTZ9w7bGAFe/sUL/7QC3yzBaor+J07i0U8Z1ntXw/xSdyTv4q
+         iro6eZ+30t7MGQTH5FatpgCpzcT0eSP3AJE79A+Hn9mMBqMens0t7AoeXWsJl6SIKWaT
+         cXvkKN3Y526yurzjl96vA47c+XC+A9nOk7nwLSrolMWBqgN+9yMGeJznHmeXViswB1sK
+         LirWwwuKsDU+Hccw9AJP2cXjy5D32XzgcAJv+y52AjDsU0ADzeJyJH2Z5QPbMV0IRrpL
+         VrSA==
+X-Forwarded-Encrypted: i=1; AL+hErEYF561oC4BoUJ4PxVdoEx9WnpnssPSAMYzXCu3xWdcQFF5FaIuXbWlMmQWjkYJEE32n6D5u0KGx5CB6IOB@gmail.com
+X-Gm-Message-State: AB4q+uEbkRaTnJa1vQ19y9PzU+/9w2nLjbAzt+M4Mk5WiYWwxofzfqjx
+	dcjpSUD3YZ+pJ3iXuxy19M5MUhHr80y/k0+QJK42qizZx+PN1lA7HbAIuaAhBrbx5lVGqkDCiVQ
+	5+O4Hc1Yjlwh6Xd7QsMwjDfqEA02bAg==
+X-Gm-Gg: AZFdTZf8PBMcKT5T8PVFMIg14kC+GHkl7PzKNd9JoNizVek6MToN6t+Hi8hTRC8dpFt
+	8lNTrlukxDiG5GXgAOQLY3cG30oOM4Sw9s7HVdqXBRcIeuRPJ59e0v+R2kn7Bi59UVwRpBDbQ4R
+	mwy+qUgi99BkxtEHqeQF0ShgmwOGcin83gDIxWPZZhPrb+BhQxXmv25UBLUYoW0Wd3d7jWaTq4L
+	BjXOPxe3yuJ2C1TLzweQ8vavuaTTlLVHxx8fI8C3UE9wchZBJLVCLZmBMgzyC7oFY8Q/pQDUN7r
+	u1QNBl9gXsc+1QPExjGBatbbTXikAnJDwvl65d6neqxBmF9vmXo6SS6CweSoLch2YitwFzrORdn
+	dVExv9NN4hNt/NpTkXwmJ7m2COGxwSw==
+X-Received: by 2002:a05:651c:222a:b0:3b0:4002:f8ed with SMTP id
+ 38308e7fff4ca-3b4c2e28dfemr24705821fa.22.1797315589240; Mon, 14 Dec 2026
+ 22:19:49 -0800 (PST)
+MIME-Version: 1.0
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Tue, 15 Dec 2026 13:19:37 +0700
+X-Gm-Features: Aa3M54ocvcM6ejg1_GYw3Zms2HKT9m6PKUqgvrIHKc-EXGGtbeI2Ato_lKJ1JsM
+Message-ID: <CAEXpEyMVG4RniE4GwaFTHUxjtNN93eHWfrkGB9iW+eZ_+OyZig@mail.gmail.com>
+Subject: DARI METAFISIKA ONTOLOGI MENUJU KECERDASAN BUATAN
+To: muhsinlabib.tv@gmail.com, ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="0000000000003efaef0662a625f5"
+
+--0000000000003efaef0662a625f5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+DARI METAFISIKA ONTOLOGI MENUJU KECERDASAN BUATAN
+
+Kesatuan Eksistensial, Matematika sebagai Bagian Ontologi, Algoritma, dan
+Kecerdasan Buatan sebagai Produk Aktivitas Kesadaran
+
+*Abstrak*
+
+Perkembangan kecerdasan buatan (Artificial Intelligence/AI) menghadirkan
+kemampuan mesin untuk mengolah informasi, mengenali pola, menyelesaikan
+persoalan matematis, dan menghasilkan respons yang menyerupai aktivitas
+intelektual manusia. Namun, kemampuan komputasional tersebut belum menjawab
+persoalan mendasar mengenai landasan ontologis matematika, algoritma, dan
+kecerdasan. Artikel ini mengajukan tesis bahwa matematika merupakan bagian
+dari ontologi dan metafisika, karena persoalan pokoknya, yakni kesatuan,
+kejamakan, identitas, dan kuantitas, adalah persoalan tentang eksistensi.
+Eksistensi mendahului persepsi dan kesadaran manusia. Kesatuan eksistensial
+merupakan kesederhanaan realitas yang bukan angka satu dan tidak tersusun
+dari satuan-satuan numerik. Melalui persepsi dan aktivitas kognitif,
+manusia mengenali determinasi, menetapkan batas berdasarkan kuiditas, dan
+membentuk satuan-satuan yang diartikulasikan sebagai bilangan. Dari
+artikulasi itu matematika berkembang sebagai bagian ontologi, dari
+matematika muncul algoritma sebagai prosedur operasional, dan dari
+algoritma muncul AI sebagai sistem pengolahan representasi. Dengan
+mendialogkan metafisika Mulla Sadra, filsafat matematika, dan filsafat
+komputasi, artikel ini membangun kerangka ketergantungan fondasional yang
+menempatkan matematika, algoritma, dan AI sebagai produk yang berurutan
+dari aktivitas kesadaran atas realitas. AI adalah produk kesadaran, bukan
+pemula, dan arah ketergantungan itu tidak dapat dibalik. Kebaruan artikel
+terletak pada penelusuran hubungan antara kesatuan eksistensial dan
+pembentukan satuan numerik sebagai fondasi untuk memahami matematika,
+algoritma, dan AI dalam satu kerangka argumentasi.
+
+*Kata kunci:* metafisika ontologi, kesatuan eksistensial, pembentukan
+bilangan, matematika, algoritma, kecerdasan buatan, kesadaran, Mulla Sadra.
+
+*1. Pendahuluan*
+
+Kecerdasan buatan telah mengubah cara manusia memproduksi, mengolah, dan
+menggunakan pengetahuan. Mesin kini mampu mengenali objek, menerjemahkan
+bahasa, menghasilkan tulisan, menganalisis data, menyelesaikan persoalan
+matematis, dan memberikan rekomendasi. Perkembangan tersebut memperlihatkan
+peningkatan kemampuan komputasional sekaligus memperluas wilayah aktivitas
+yang sebelumnya dianggap sebagai ciri khas kecerdasan manusia.
+
+Namun, keberhasilan teknologis itu menyisakan persoalan filosofis yang
+lebih mendasar. Apa yang memungkinkan matematika dan algoritma hadir
+sebagai struktur yang dapat dioperasikan mesin? Dari mana konsep bilangan
+dan satuan memperoleh landasannya? Di manakah kedudukan sistem yang
+mengolah representasi dalam tatanan realitas?
+
+Pertanyaan tersebut tidak cukup dijawab melalui kajian teknis mengenai
+perangkat keras, perangkat lunak, jaringan saraf, atau model pembelajaran
+mesin. Kajian teknis menjelaskan bagaimana sistem komputasional dirancang
+dan dijalankan, tetapi belum dengan sendirinya menjelaskan landasan
+ontologis yang memungkinkan objek, kuantitas, identitas, perbedaan, dan
+relasi menjadi sesuatu yang dapat direpresentasikan serta diolah.
+
+Persoalan itu membawa pembahasan kepada kedudukan matematika dalam
+ontologi. Sebelum sesuatu dihitung, sesuatu itu harus dapat dikenali
+sebagai satuan. Sebelum beberapa satuan dihimpun menjadi kejamakan, harus
+terdapat pembedaan yang memungkinkan satuan-satuan tersebut dikenali
+sebagai berbeda. Penghitungan dengan demikian mengandaikan persoalan yang
+lebih mendasar daripada operasi aritmetika, yakni bagaimana kesatuan dan
+kejamakan dimungkinkan. Persoalan kesatuan dan kejamakan itu sendiri adalah
+persoalan ontologis.
+
+Dalam filsafat matematika, status objek matematis telah dibahas melalui
+berbagai pendekatan. Platonisme matematis menempatkan objek matematika
+sebagai entitas abstrak yang tidak bergantung pada aktivitas mental
+manusia. Intuisionisme dan konstruktivisme, dengan ragam perbedaannya,
+memberikan tempat lebih besar kepada aktivitas konstruksi matematis.
+Husserl menelusuri pembentukan konsep bilangan melalui aktivitas menghimpun
+satuan-satuan dalam kesadaran, sedangkan Kant menjelaskan bilangan melalui
+sintesis dan skematisasi dalam aktivitas subjek yang mengetahui.[^1]
+Perdebatan tersebut memperlihatkan bahwa asal-usul dan status bilangan
+tidak dapat diselesaikan hanya dengan menjelaskan penggunaan simbol atau
+aturan penghitungan.
+
+Di sisi lain, filsafat kecerdasan buatan lebih banyak memperdebatkan
+hubungan antara komputasi, representasi, pemahaman, dan kesadaran. Argumen
+Chinese Room yang dikemukakan John Searle, misalnya, mempertanyakan apakah
+manipulasi simbol berdasarkan aturan formal dengan sendirinya menghasilkan
+pemahaman semantik.[^2] Perdebatan tersebut penting, tetapi tidak menjawab
+pertanyaan yang lebih awal, yaitu apa landasan ontologis yang memungkinkan
+simbol, bilangan, struktur matematis, dan prosedur algoritmis dibentuk.
+
+Di sinilah letak kesenjangan yang hendak diisi artikel ini. Metafisika
+Mulla Sadra tentang keasalan dan gradasi eksistensi, filsafat matematika
+tentang status bilangan, dan filsafat komputasi tentang algoritma dan AI
+umumnya berkembang dalam medan pembahasan yang berbeda. Artikel ini tidak
+mengklaim bahwa bidang-bidang tersebut belum pernah dihubungkan, dan
+tradisi filsafat Islam sendiri telah membahas kesatuan dan kejamakan
+sebagai persoalan metafisika. Kebaruan yang diajukan lebih khusus, yaitu
+penyusunan kerangka ketergantungan fondasional yang berangkat dari kesatuan
+eksistensial dan pembentukan kejamakan numerik, kemudian menempatkan
+matematika sebagai bagian ontologi, serta algoritma dan AI sebagai produk
+berurutan darinya.
+
+Artikel ini mengajukan tiga pertanyaan. Pertama, bagaimana kesatuan
+eksistensial berhubungan dengan pembentukan satuan dan kejamakan numerik?
+Kedua, mengapa matematika harus dipahami sebagai bagian dari ontologi dan
+metafisika, dan bagaimana algoritma serta AI muncul darinya? Ketiga,
+bagaimana kedudukan AI dapat dipahami sebagai sistem yang mengolah
+representasi tanpa menyamakan representasi dengan realitas yang
+direpresentasikan?
+
+Tesis utamanya adalah bahwa AI merupakan produk aktivitas kesadaran, bukan
+pemilik atau sumbernya dalam pengertian asal-usul. AI mengandaikan struktur
+matematis, prosedur algoritmis, representasi data, perangkat keras, dan
+infrastruktur material yang dibangun melalui aktivitas manusia.
+Ketergantungan ini tidak berarti bahwa perkembangan pengetahuan berlangsung
+satu arah saja. AI dapat membantu menemukan pola, menguji dugaan, dan
+mengembangkan pengetahuan matematis. Yang tidak dapat dibalik adalah urutan
+ketergantungan fondasionalnya: AI tidak menjadi landasan ontologis bagi
+eksistensi, kesadaran, atau kemungkinan matematika.
+
+*2. Eksistensi mendahului persepsi dan kesadaran*
+
+Pembahasan tentang pengetahuan harus dimulai dengan membedakan keberadaan
+dari pengenalan. Sesuatu tidak memperoleh keberadaannya hanya karena
+dipersepsi. Sebaliknya, persepsi mengandaikan sesuatu yang dapat hadir
+sebagai objek pengenalan. Jika keberadaan realitas sepenuhnya digantungkan
+kepada persepsi manusia, realitas akan direduksi menjadi aktivitas subjek.
+Pandangan semacam itu mengabaikan perbedaan antara sesuatu yang ada dan
+sesuatu yang diketahui.
+
+Eksistensi secara ontologis mendahului kesadaran manusia. Kesadaran tidak
+menciptakan keberadaan dari ketiadaan. Kesadaran merupakan bagian dari
+realitas dan sekaligus kondisi yang memungkinkan realitas hadir bagi subjek
+dalam pengalaman pengenalan. Prioritas eksistensi terhadap kesadaran bukan
+urutan waktu, melainkan urutan fondasional. Eksistensi tidak harus menunggu
+manusia menyadarinya agar dapat berada.
+
+Perlu dibedakan antara kesadaran primordial dan pengetahuan konseptual.
+Pengetahuan konseptual mengandaikan citra, konsep, gagasan, atau
+representasi tentang sesuatu. Seseorang mengenali objek melalui
+karakteristik yang dapat diidentifikasi dan diartikulasikan dalam
+pikirannya. Kesadaran primordial, sebagaimana digunakan dalam artikel ini,
+menunjuk kepada kondisi prakonseptual yang memungkinkan kehadiran dan
+pengenalan berlangsung sebelum realitas dirumuskan menjadi konsep-konsep
+diskursif.
+
+Istilah ini tidak dimaksudkan sebagai teori psikologis tentang tahap
+perkembangan kesadaran, dan tidak langsung disamakan dengan ilmu hudhuri.
+Kesadaran primordial menunjuk kepada kondisi mendasar yang memungkinkan
+keterbukaan subjek terhadap realitas, sedangkan ilmu hudhuri dalam filsafat
+Islam menunjuk kepada pengetahuan melalui kehadiran objek yang diketahui
+pada subjek, tanpa perantaraan representasi konseptual sebagaimana dalam
+ilmu husuli.
+
+Pembedaan ini penting ketika pemikiran Mulla Sadra digunakan sebagai
+kerangka. Dalam filsafatnya, pengetahuan bukan sekadar hubungan eksternal
+antara subjek dan objek, melainkan berakar pada wujud itu sendiri: semakin
+intens suatu wujud, semakin hadir ia bagi dirinya.[^3] Namun, gagasan ini
+tidak berarti bahwa seluruh pengetahuan manusia bersifat langsung, atau
+bahwa setiap aktivitas konseptual identik dengan ilmu hudhuri.
+
+Kesadaran manusia dengan demikian tidak ditempatkan di luar eksistensi. Ia
+merupakan bagian dari tatanan eksistensial yang memungkinkan realitas
+dikenali dan diartikulasikan. Dari sini dapat dipahami mengapa matematika
+dan komputasi tidak dapat dijadikan titik awal untuk menjelaskan seluruh
+pengetahuan. Keduanya mengandaikan aktivitas pengenalan dan pembentukan
+representasi yang lebih dahulu berlangsung dalam kehidupan intelektual
+manusia.
+
+*3. Kesatuan eksistensial dan kesederhanaan realitas*
+
+Sebelum membicarakan angka satu, dua, tiga, dan seterusnya, perlu dibedakan
+dua pengertian kesatuan. Dalam pengertian numerik, satu merupakan unit yang
+dapat dihitung, dibandingkan, dan ditempatkan dalam suatu deret bilangan.
+Kesatuan eksistensial memiliki pengertian berbeda. Ia bukan angka satu,
+bukan unit pertama, dan bukan satu objek di antara objek-objek lainnya.
+
+Dalam tradisi filsafat Islam, pembedaan ini dikenal sebagai perbedaan
+antara kesatuan hakiki (wa=E1=B8=A5dah =E1=B8=A5aq=C4=ABqiyyah) dan kesatua=
+n numerik (wa=E1=B8=A5dah
+=E2=80=98adadiyyah). Kesatuan numerik adalah kesatuan yang menjadi pangkal
+penghitungan. Kesatuan hakiki, dalam pengertian metafisis yang digunakan di
+sini, tidak menjadi anggota deret bilangan mana pun dan tidak memperoleh
+kesatuannya melalui penetapan akal sebagai unit yang dihitung.
+
+Kesatuan eksistensial merupakan landasan yang mendahului penetapan numerik.
+Ia bersifat sederhana (simple) dalam pengertian metafisis, yakni tidak
+memperoleh kesatuannya melalui penggabungan bagian-bagian. Ia bukan hasil
+penjumlahan beberapa unit dan tidak memerlukan angka satu untuk menjadi
+satu. Kesederhanaan ini tidak berarti bahwa realitas konkret tidak memiliki
+struktur atau determinasi. Maksudnya, kesatuan pada tingkat fundamental
+tidak dijelaskan sebagai hasil penjumlahan sejumlah unit yang telah ada
+sebelumnya.
+
+Karena itu, pernyataan bahwa yang ada secara fundamental adalah satu harus
+dipahami secara ontologis, bukan aritmetis. Satu dalam pengertian ini
+berarti kesatuan eksistensial, bukan bilangan yang memiliki posisi dalam
+sistem penghitungan.
+
+Kesatuan eksistensial juga tidak boleh dibayangkan sebagai objek raksasa
+yang mencakup seluruh objek lain. Pemahaman demikian masih menempatkannya
+dalam kategori objek dan keseluruhan kuantitatif. Kesatuan yang dibicarakan
+di sini menunjuk kepada prioritas eksistensi sebagai landasan realitas,
+bukan kepada suatu benda yang menempati ruang dan dapat dihitung.
+
+Ketakterbatasan metafisis dalam konteks ini harus dibedakan dari infinity
+matematis. Ketakterhinggaan matematis merupakan konsep formal yang
+digunakan dalam pembahasan deret, limit, himpunan, dan struktur matematis
+lainnya. Ketakterbatasan metafisis tidak menunjuk kepada jumlah yang sangat
+besar atau deret bilangan yang tidak berujung. Ia menunjuk kepada realitas
+yang tidak memperoleh kesatuannya melalui komposisi numerik, dan karena itu
+tidak berada dalam kategori kuantitas yang dapat dihitung.
+
+Pembedaan ini tidak dimaksudkan untuk menyamakan kesatuan eksistensial
+dengan satu entitas individual yang meniadakan seluruh keragaman aktual.
+Kesatuan yang dimaksud merupakan prinsip fondasional untuk memahami
+keberadaan, sedangkan keragaman konkret tetap dijelaskan melalui
+determinasi dan tingkat eksistensial masing-masing.
+
+*4. Pembentukan kejamakan melalui aktivitas kognitif*
+
+Jika eksistensi mendahului persepsi dan kesatuan eksistensial mendahului
+penetapan numerik, bagaimana kejamakan kemudian dikenal?
+
+Persepsi menghadirkan realitas kepada subjek, tetapi pengenalan tidak
+berhenti pada penerimaan inderawi. Akal mengidentifikasi karakteristik,
+mengenali determinasi, membedakan sesuatu dari yang lain, dan menetapkan
+batas konseptual. Melalui aktivitas tersebut, realitas dikenali sebagai
+sesuatu yang memiliki identitas tertentu.
+
+Kuiditas memiliki peran penting dalam proses ini. Kuiditas berkaitan dengan
+pertanyaan mengenai apa sesuatu itu. Melalui determinasi kuiditatif, akal
+mengenali karakteristik yang memungkinkan sesuatu dibedakan dari yang lain.
+Namun, kuiditas tidak identik dengan eksistensi. Eksistensi berkaitan
+dengan keberadaan, sedangkan kuiditas berkaitan dengan determinasi
+konseptual mengenai sesuatu. Dalam kerangka a=E1=B9=A3=C4=81lat al-wuj=C5=
+=ABd, kuiditas bukan
+sumber keberadaan, meskipun berfungsi penting dalam pengenalan dan
+artikulasi intelektual.
+
+Dasar objektif penetapan satuan dapat dijelaskan dalam kerangka Sadra.
+Kuiditas diabstraksi akal dari batas-batas (=E1=B8=A5ud=C5=ABd) wujud pada
+tingkat-tingkat gradasinya. Karena batas-batas itu nyata pada tingkat
+wujud, batas konseptual yang ditetapkan akal tidak muncul secara
+sewenang-wenang. Meskipun demikian, tindakan menjadikan sesuatu sebagai
+unit yang dihitung tetap merupakan aktivitas intelektual.
+
+Pembentukan satuan numerik berlangsung melalui beberapa operasi konseptual.
+Akal mengenali sesuatu, menetapkan batas yang relevan, memperlakukannya
+sebagai satu unit, lalu membedakannya dari unit lain. Ketika unit-unit
+tersebut dihimpun atau diurutkan, terbentuklah konsep kejamakan numerik.
+Pemahaman ini sejalan dengan tradisi klasik yang memahami bilangan sebagai
+kejamakan satuan, sebagaimana tampak pada Aristoteles dan pada definisi
+Euclid tentang unit dan bilangan.[^4]
+
+Analogi sebuah semangka dapat membantu menjelaskan proses ini, meskipun
+tidak sepenuhnya tepat. Semangka merupakan objek yang telah memiliki batas
+dan dapat dipotong secara fisik. Ketika akal memperlakukannya sebagai satu
+objek, berlangsung penetapan konseptual atas satuan. Jika semangka dipotong
+menjadi beberapa bagian dan setiap bagian diperlakukan sebagai unit
+tersendiri, masing-masing bagian tetap dihitung sebagai satu. Bagian
+pertama adalah satu, bagian kedua juga satu, dan bagian ketiga demikian
+pula.
+
+Angka dua muncul ketika akal menghimpun dua satuan yang dibedakan. Angka
+tiga muncul ketika akal menghimpun tiga satuan. Tidak ada substansi numerik
+bernama dua yang secara khusus berada pada bagian kedua, sebagaimana tidak
+ada substansi numerik bernama tiga yang berada pada bagian ketiga. Keduanya
+merupakan artikulasi numerik atas satuan-satuan yang dibedakan dan dihimpun
+oleh akal, atau atas posisi dalam suatu urutan.
+
+Dengan demikian, angka satu, dua, tiga, dan seterusnya tidak boleh
+disamakan dengan kesatuan eksistensial. Angka satu merupakan konsep numerik
+tentang unit, sedangkan kesatuan eksistensial mendahului pembentukan unit
+numerik tersebut.
+
+Pernyataan bahwa kejamakan numerik melibatkan aktivitas mental tidak
+berarti bahwa seluruh perbedaan di luar pikiran merupakan khayalan.
+Realitas memiliki determinasi dan perbedaan. Yang berlangsung melalui
+aktivitas akal adalah tindakan menetapkan determinasi tertentu sebagai
+satuan yang dapat dihitung, membedakannya dari satuan lain, lalu
+mengartikulasikan hubungan numeriknya. Konstruksi numerik dengan demikian
+memiliki dasar objektif, tetapi tidak identik dengan struktur eksistensi
+itu sendiri.
+
+Analisis Husserl dalam *Philosophy of Arithmetic* membantu menjelaskan
+bagaimana konsep bilangan terbentuk melalui aktivitas menghimpun isi-isi
+yang dibedakan dalam kesadaran. Karya itu merupakan karya awal yang
+kemudian dikritik sebagai psikologistik dan ditinggalkan Husserl sendiri.
+Artikel ini memakainya secara terbatas, hanya untuk analisis penghimpunan
+satuan, dan tidak mengambil kesimpulan psikologistiknya. Kerangka artikel
+ini bergerak lebih jauh dengan menempatkan aktivitas tersebut dalam
+hubungan dengan prioritas eksistensi: pembentukan bilangan bukan tindakan
+mental yang terlepas dari realitas, melainkan artikulasi intelektual atas
+determinasi yang terlebih dahulu hadir dalam realitas.[^5]
+
+*5. Gradasi eksistensi dan hubungan kesatuan dengan keragaman*
+
+Gagasan gradasi eksistensi menyediakan kerangka metafisis untuk memahami
+hubungan antara kesatuan dan keragaman. Dalam filsafat Mulla Sadra, prinsip
+keasalan eksistensi (a=E1=B9=A3=C4=81lat al-wuj=C5=ABd) menempatkan eksiste=
+nsi sebagai
+realitas fundamental, sedangkan prinsip gradasi eksistensi (tashk=C4=ABk
+al-wuj=C5=ABd) menjelaskan perbedaan tingkat dan intensitas eksistensial.
+
+Melalui prinsip tersebut, eksistensi dipahami sebagai realitas yang
+memiliki tingkat intensitas, kesempurnaan, prioritas, dan posterioritas
+yang berbeda. Keragaman tidak harus dipahami sebagai kumpulan realitas yang
+sepenuhnya terpisah. Eksistensi merupakan dasar kesamaan sekaligus
+perbedaan di antara segala sesuatu yang ada.[^6]
+
+Perspektif ini membantu menjelaskan mengapa kesatuan dan kejamakan tidak
+harus diperlakukan sebagai dua kenyataan yang saling meniadakan. Kesatuan
+eksistensial tidak menghapus keragaman determinasi, sedangkan keragaman
+tidak harus dipahami sebagai keterpisahan mutlak pada tingkat realitas yang
+paling mendasar.
+
+Namun, prinsip gradasi eksistensi tidak boleh langsung disamakan dengan
+klaim bahwa seluruh perbedaan eksternal merupakan ilusi. Para penafsir
+Mulla Sadra berbeda pendapat mengenai implikasi prinsip kesatuan dan
+gradasi eksistensi, termasuk sejauh mana tahap akhir pemikirannya bergerak
+dari gradasi menuju kesatuan personal wujud. Artikel ini tidak bertumpu
+pada penafsiran yang meniadakan keragaman konkret. Fokusnya adalah prinsip
+bahwa eksistensi merupakan landasan realitas, sementara determinasi dan
+tingkat eksistensial menjelaskan keragaman yang hadir di dalamnya.[^7]
+
+Dalam kerangka tersebut, akal mengenali determinasi dan membentuk konsep
+tentang satuan. Akal tidak menciptakan eksistensi, tetapi mengartikulasikan
+realitas melalui konsep, identitas, dan perbedaan. Penetapan numerik
+berlangsung pada tingkat artikulasi intelektual, sedangkan dasar yang
+memungkinkan artikulasi tersebut tetap berada pada realitas yang mendahului
+tindakan pengenalan.
+
+Implikasinya bagi filsafat matematika cukup mendasar. Struktur matematika
+tidak dapat dijadikan fondasi terakhir bagi keberadaan. Matematika
+mengartikulasikan aspek kuantitatif, formal, dan relasional dari realitas,
+sedangkan ontologi menelaah dasar keberadaan dan determinasi yang
+memungkinkan artikulasi itu berlangsung. Karena persoalan pokok matematika
+berada di dalam telaah ontologis itu, matematika sendiri merupakan bagian
+darinya, sebagaimana diuraikan pada bagian berikut.
+
+*6. Matematika sebagai bagian dari ontologi dan metafisika*
+
+Matematika berkembang melalui abstraksi atas kuantitas, struktur,
+identitas, dan relasi. Ia mengartikulasikan aspek-aspek tertentu dari
+realitas menjadi konsep yang dapat diolah secara formal. Dalam aritmetika,
+satuan dihimpun melalui operasi penjumlahan, dibandingkan melalui relasi,
+dan ditempatkan dalam urutan tertentu. Dalam cabang matematika lain,
+abstraksi berkembang menjadi fungsi, ruang, struktur aljabar, dan berbagai
+sistem formal.
+
+Bilangan satu merupakan konsep numerik tentang satuan. Bilangan dua
+menyatakan dua satuan yang dibedakan dan dihimpun. Bilangan tiga menyatakan
+kejamakan tiga satuan. Operasi aritmetika mengembangkan hubungan
+antarsatuan tersebut berdasarkan aturan tertentu.
+
+Nol memperlihatkan kemampuan akal mengembangkan konstruksi formal yang
+tidak sama dengan satuan konkret. Nol menyatakan ketiadaan kuantitas dalam
+konteks tertentu dan berfungsi sebagai penanda posisi dalam sistem bilangan
+posisional. Nol bukan kesatuan eksistensial, bukan unit pertama, dan bukan
+syarat ontologis bagi keberadaan angka satu.
+
+Matematika modern tidak berhenti pada penghitungan objek konkret. Bilangan
+negatif, rasional, irasional, kompleks, fungsi, ruang, dan struktur abstrak
+lainnya memperlihatkan perluasan matematika melampaui operasi menghitung
+benda-benda yang dapat diamati. Tesis artikel ini tidak menyatakan bahwa
+seluruh matematika dapat direduksi menjadi penghitungan satuan konkret.
+Yang ditegaskan adalah bahwa semua perluasan itu tetap merupakan artikulasi
+akal atas kuantitas, struktur, dan relasi, yaitu determinasi-determinasi
+yang pada akhirnya bertumpu pada persoalan kesatuan, identitas, dan
+kejamakan.
+
+Dalam filsafat matematika, terdapat beberapa pandangan mengenai status
+ontologis objek matematis. Platonisme matematis berpendapat bahwa objek
+matematika memiliki keberadaan abstrak yang independen dari pikiran dan
+praktik manusia. Konstruktivisme, dalam berbagai bentuknya, menekankan
+peran konstruksi intelektual dalam pembentukan objek dan pengetahuan
+matematis. Strukturalisme memandang matematika terutama sebagai kajian
+tentang struktur dan posisi relasional, bukan semata-mata tentang objek
+yang berdiri sendiri.[^8] Perbedaan pandangan ini menunjukkan bahwa status
+bilangan tidak dapat diselesaikan hanya dengan menganggapnya sebagai simbol
+atau hasil kesepakatan.
+
+Artikel ini tidak bermaksud menuntaskan perdebatan tersebut. Namun,
+perdebatan itu sendiri adalah perdebatan ontologis, karena yang
+dipersoalkan adalah cara berada objek matematis, cara manusia
+mengetahuinya, dan dasar kebenarannya. Persoalan tentang satuan, identitas,
+perbedaan, kejamakan, kuantitas, dan relasi bukan persoalan di luar
+ontologi yang kemudian dikaitkan dengannya. Persoalan-persoalan itu adalah
+persoalan ontologi sendiri.
+
+Tradisi filsafat Islam menempatkan persoalan ini pada tempat yang sama. Ibn
+Sina membahas yang satu dan yang banyak sebagai ketentuan yang melekat pada
+maujud sebagai maujud, dalam bagian metafisika *al-Shif=C4=81=E2=80=99*, bu=
+kan dalam
+disiplin yang terpisah.[^9] Memang dalam klasifikasi klasik matematika
+disebut ilmu tersendiri karena metodenya yang formal. Tetapi klasifikasi
+tersebut menyangkut perbedaan metode, bukan perbedaan pokok persoalan.
+Pokok persoalan matematika, yakni kesatuan dan kejamakan, adalah persoalan
+metafisika. Dengan demikian, matematika adalah bagian dari ontologi dan
+metafisika.
+
+Matematika memang memiliki otonomi formal, yakni dapat mengembangkan
+teorema berdasarkan aturan internalnya tanpa setiap saat merujuk kepada
+benda konkret. Namun, otonomi formal itu adalah otonomi metode di dalam
+suatu bagian ontologi, bukan kemandirian ontologis. Dari bagian ontologi
+inilah algoritma lahir sebagai prosedur untuk mengolah struktur matematis,
+dan dari algoritma lahir sistem kecerdasan buatan.
+
+*7. Algoritma sebagai formalisasi prosedural*
+
+Jika matematika mengartikulasikan struktur kuantitatif dan relasional,
+algoritma menyusun langkah-langkah untuk mengolah representasi berdasarkan
+aturan tertentu. Algoritma merupakan prosedur sistematis yang dirancang
+agar suatu persoalan dapat ditangani melalui rangkaian instruksi yang
+terdefinisi.
+
+Dalam ilmu komputer, algoritma lazim dijelaskan melalui karakteristik
+seperti kejelasan instruksi, masukan, keluaran, keterlaksanaan, dan
+penyelesaian dalam sejumlah langkah yang terbatas untuk algoritma yang
+dirancang berhenti. Knuth memberikan pembahasan sistematis mengenai konsep
+ini.[^10]
+
+Algoritma tidak selalu berupa operasi numerik. Prosedur pencarian,
+pengurutan, pengenalan pola, dan pengolahan simbol dapat melibatkan operasi
+yang tidak secara langsung berupa penghitungan angka. Namun, algoritma
+tetap mengandaikan representasi yang dapat diproses dan aturan yang
+menentukan bagaimana operasi dilakukan.
+
+Sebagai contoh, algoritma penghitungan menerima masukan yang telah
+dikodekan sebagai satuan, menjalankan instruksi berdasarkan aturan
+tertentu, lalu menghasilkan keluaran. Sebelum operasi berlangsung, objek
+yang dihitung harus terlebih dahulu direpresentasikan dalam format yang
+dapat dikenali sistem. Algoritma dengan demikian tidak langsung berhadapan
+dengan realitas sebagaimana adanya, melainkan dengan representasi yang
+telah disusun agar dapat diolah.
+
+Di sinilah posisi algoritma dapat ditentukan. Algoritma bukan sumber
+eksistensi, kesadaran, atau matematika. Ia adalah produk yang muncul dari
+matematika, yakni formalisasi prosedural yang mengoperasikan representasi
+berdasarkan instruksi dan aturan. Jika matematika menyediakan struktur
+formal, algoritma menyediakan tata cara operasional untuk mengolah struktur
+tersebut.
+
+Hubungan ini bersifat fondasional, bukan identitas. Matematika mengkaji
+struktur formal, kuantitas, dan relasi, sedangkan algoritma merumuskan
+prosedur untuk menyelesaikan persoalan melalui langkah-langkah tertentu.
+Tidak semua objek matematika dapat dihitung melalui algoritma efektif, dan
+tidak semua algoritma merupakan operasi numerik. Pembedaan ini mencegah
+reduksi matematika menjadi prosedur komputasi.
+
+*8. Kecerdasan buatan sebagai sistem pengolahan representasi*
+
+Kecerdasan buatan berada pada tingkat komputasional yang lebih kompleks.
+Sistem AI modern menggunakan model matematis, algoritma, data, optimasi,
+dan teknik pembelajaran mesin untuk menghasilkan prediksi, klasifikasi,
+rekomendasi, atau keputusan. Kerangka kerja NIST mendefinisikan sistem AI
+sebagai sistem rekayasa atau berbasis mesin yang, untuk tujuan tertentu,
+menghasilkan keluaran seperti prediksi, rekomendasi, dan keputusan yang
+dapat memengaruhi lingkungan nyata maupun virtual.[^11]
+
+Sistem AI tidak secara langsung mengolah realitas sebagaimana realitas itu
+sendiri. Sistem tersebut mengolah representasi yang diperoleh melalui data,
+sensor, teks, gambar, suara, atau bentuk masukan lainnya. Dalam sistem
+pengenalan gambar, misalnya, objek eksternal ditangkap melalui kamera,
+dikonversi menjadi data digital, lalu diproses oleh model komputasional
+yang menghasilkan klasifikasi berdasarkan representasi yang tersedia.
+
+Hal serupa terjadi pada model bahasa. Teks diproses melalui representasi
+numerik yang memungkinkan model mengenali pola hubungan dan menghasilkan
+rangkaian teks. Model dapat menghasilkan jawaban yang relevan, koheren, dan
+kompleks. Namun, keluaran tersebut merupakan hasil pengolahan representasi
+berdasarkan struktur model, data pelatihan, dan proses komputasional yang
+digunakan.
+
+Penjelasan ini tidak berarti bahwa AI hanya merupakan kalkulator sederhana.
+Sistem pembelajaran mesin dapat membangun representasi internal yang
+kompleks, menyesuaikan parameter melalui optimasi terhadap fungsi tujuan,
+dan menghasilkan keluaran yang tidak ditentukan melalui satu daftar
+instruksi eksplisit. Kompleksitas tersebut memperlihatkan bahwa AI memiliki
+kemampuan komputasional yang tidak dapat disederhanakan menjadi pelaksanaan
+instruksi tunggal.
+
+Meskipun demikian, kompleksitas komputasional tidak menghapus
+ketergantungan sistem pada konstruksi representasi, model matematis,
+prosedur komputasi, perangkat keras, energi, dan infrastruktur material.
+Setiap lapisannya, mulai dari data, arsitektur model, fungsi tujuan, hingga
+cara keluarannya dibaca, berasal dari keputusan dan konstruksi manusia.
+Data yang digunakan juga diperoleh melalui proses pengumpulan, pemilihan,
+pengodean, dan pengorganisasian.
+
+AI dengan demikian berada pada tingkat pengolahan representasi. Ia dapat
+menghasilkan keluaran yang melampaui bentuk masukan secara langsung, tetapi
+tetap beroperasi dalam sistem komputasional yang memiliki batas arsitektur,
+data, tujuan, dan metode pemodelan.
+
+*9. Kecerdasan buatan sebagai produk aktivitas kesadaran*
+
+Hubungan antara eksistensi, kesadaran, matematika, algoritma, dan AI dapat
+dirumuskan sebagai tatanan ketergantungan fondasional. Eksistensi
+mendahului kesadaran secara ontologis. Kesadaran memungkinkan realitas
+hadir bagi subjek. Aktivitas kognitif mengidentifikasi determinasi,
+membentuk konsep, dan menetapkan satuan. Dari penetapan satuan itu muncul
+matematika, sebagai bagian ontologi yang mengartikulasikan kuantitas dan
+relasi. Dari matematika muncul algoritma, sebagai prosedur untuk mengolah
+representasi. Dari algoritma, bersama data dan perangkat keras, muncul AI.
+Matematika, algoritma, dan AI dengan demikian adalah produk yang berurutan,
+dan masing-masing mengandaikan yang mendahuluinya.
+
+Setiap mata rantai mengandaikan mata rantai sebelumnya, dan tidak
+sebaliknya. AI tidak melahirkan matematika, tetapi matematika melahirkan
+kemungkinan AI. Algoritma tidak melahirkan kesadaran, tetapi kesadaran
+melahirkan algoritma. AI adalah produk kesadaran, bukan pemilik atau
+sumbernya dalam pengertian asal-usul. Ia adalah artefak, yaitu sesuatu yang
+diwujudkan oleh aktivitas intelektual dan diarahkan oleh tujuan-tujuan yang
+berasal dari subjek yang sadar.
+
+Urutan ini bukan kronologi sejarah yang kaku. Matematika, algoritma, dan
+teknologi komputasi berkembang melalui proses historis yang saling
+memengaruhi. AI dapat membantu manusia menemukan pola matematis, menguji
+dugaan, menyusun pembuktian, atau menghasilkan metode komputasi baru.
+Karena itu, tidak tepat menyatakan bahwa pengembangan pengetahuan
+berlangsung hanya dari manusia menuju mesin tanpa kemungkinan umpan balik.
+
+Namun, hubungan timbal balik dalam kegiatan ilmiah tidak menghapus
+ketergantungan fondasional. AI dapat membantu mengembangkan matematika,
+tetapi kemampuan itu mengandaikan sistem representasi, struktur formal,
+perangkat komputasi, dan tujuan penelitian yang telah dibangun manusia. AI
+dapat menghasilkan dugaan baru, tetapi validitas matematisnya tetap
+memerlukan pemeriksaan berdasarkan aturan pembuktian dan standar rasional
+yang berlaku. AI dapat memengaruhi perkembangan pengetahuan, tetapi tidak
+menjadi sumber ontologis bagi eksistensi yang memungkinkan pengetahuan itu
+sendiri.
+
+Dalam kerangka ini, makna yang dikandung sistem AI bersifat turunan. Simbol
+yang diolahnya bermakna karena telah diberi makna oleh manusia yang
+merancang representasinya dan manusia yang membaca keluarannya. John
+Searle, melalui argumen Chinese Room, membedakan manipulasi simbol
+berdasarkan aturan formal dari pemahaman semantik. Seseorang dapat
+mengikuti instruksi untuk memanipulasi simbol dalam bahasa yang tidak
+dipahaminya, tetapi menghasilkan rangkaian simbol yang tampak benar bagi
+pengamat luar. Searle sendiri membedakan intensionalitas intrinsik dari
+intensionalitas turunan, dan pembedaan itu sejalan dengan arah
+ketergantungan yang dikemukakan artikel ini.[^12]
+
+Argumen Searle tidak menyelesaikan seluruh perdebatan tentang AI. Salah
+satu tanggapan yang dikenal adalah systems reply, yang menyatakan bahwa
+pemahaman mungkin tidak berada pada individu yang menjalankan aturan,
+melainkan pada keseluruhan sistem. Artikel ini tidak menggantungkan
+tesisnya pada penyelesaian perdebatan tersebut. Apa pun kedudukan
+pemrosesan informasi mesin terhadap kesadaran, urutan ontologisnya tidak
+berubah: sistem komputasional hadir setelah kesadaran, matematika, dan
+algoritma, bukan sebelum atau di atasnya.
+
+Kemampuan AI menghasilkan kalimat tentang kesatuan eksistensial,
+ketakterbatasan, Tuhan, atau kesadaran perlu dipahami dalam konteks ini.
+Kalimat-kalimat itu tersusun dari bahan yang telah diartikulasikan oleh
+kesadaran manusia melalui bahasa, konsep, dan tulisan. Kemampuan menyusun
+penjelasan tentang rasa sakit tidak identik dengan mengalami rasa sakit,
+dan kemampuan menyusun argumentasi tentang eksistensi tidak identik dengan
+kehadiran eksistensi itu bagi subjek. Pembedaan ini bukan penilaian atas
+masa depan teknologi, melainkan penegasan tentang apa yang diolah sistem
+tersebut: representasi hasil abstraksi, bukan realitas yang diabstraksikan.
+
+Karena itu, klaim bahwa AI merupakan produk aktivitas kesadaran tidak
+dimaksudkan untuk merendahkan kemampuan komputasionalnya. Klaim tersebut
+menempatkan AI pada kedudukan yang tepat: sebagai hasil rekayasa
+intelektual yang memiliki kemampuan operasional kompleks, tetapi tetap
+mengandaikan realitas, struktur matematis, representasi, dan tujuan yang
+memungkinkan keberadaannya.
+
+*10. Reduksi realitas menjadi data*
+
+Salah satu kecenderungan dalam perkembangan teknologi digital adalah
+memperlakukan realitas seolah-olah dapat direduksi menjadi data. Segala
+sesuatu diupayakan agar dapat diukur, dikodekan, diklasifikasikan, dan
+diolah melalui sistem komputasional. Pendekatan ini menghasilkan manfaat
+besar bagi penelitian, industri, pendidikan, kesehatan, dan pengambilan
+keputusan. Data memungkinkan manusia mengidentifikasi pola, membangun
+model, membuat prediksi, serta menguji hipotesis.
+
+Namun, data tidak identik dengan realitas yang direpresentasikannya. Data
+diperoleh melalui proses seleksi, pengukuran, pengodean, dan abstraksi, dan
+setiap proses tersebut memilih aspek tertentu dari realitas berdasarkan
+tujuan dan metode pengamatan. Luciano Floridi menekankan pentingnya tingkat
+abstraksi dalam pembentukan model informasi. Model tidak menghadirkan
+seluruh kenyataan sekaligus, melainkan menentukan objek, variabel, dan
+relasi yang relevan bagi suatu tujuan analisis.[^13]
+
+Peta bukan wilayah yang dipetakan. Foto bukan objek yang difoto. Deskripsi
+tentang seseorang bukan keseluruhan keberadaan orang tersebut. Demikian
+pula, representasi numerik atas realitas bukan realitas itu sendiri.
+
+Ketika manusia mengukur sesuatu, aspek tertentu dipilih dari objek, aspek
+yang dapat diukur dikodekan menjadi data, dan karakteristik yang tidak
+relevan bagi tujuan pengukuran dikesampingkan. Akibatnya, setiap model
+komputasional memiliki batas. Model tidak mengandung seluruh realitas,
+melainkan aspek-aspek yang dapat direpresentasikan sesuai dengan tujuan dan
+metode pemodelannya.
+
+Di sinilah metafisika ontologi memberikan kritik terhadap reduksionisme
+digital. Realitas tidak dapat begitu saja disamakan dengan data. Data
+merupakan representasi, sedangkan realitas merupakan sesuatu yang
+direpresentasikan. Menjadikan hasil abstraksi sebagai fondasi terakhir
+realitas berarti membalik arah ketergantungan ontologis yang telah
+diuraikan.
+
+Kritik ini bukan penolakan terhadap teknologi atau penggunaan data. Justru
+pemahaman mengenai perbedaan antara realitas dan representasi memungkinkan
+AI digunakan secara lebih kritis dan proporsional. Semakin kompleks model
+komputasional, semakin penting pula memahami batas representasi yang
+menjadi dasar operasinya.
+
+*11. Batas epistemologis kecerdasan buatan*
+
+Jika AI mengolah representasi, persoalan berikutnya adalah bagaimana
+menilai pengetahuan yang dihasilkannya. Sistem AI dapat menghasilkan
+prediksi yang akurat dan jawaban yang berguna. Namun, keluaran tersebut
+tetap harus dievaluasi berdasarkan sumber data, metode pengolahan,
+ketepatan inferensi, dan konteks penggunaannya.
+
+Kemampuan menghasilkan jawaban tidak otomatis menjadikan setiap jawaban
+sebagai pengetahuan yang benar. Sistem dapat menghasilkan informasi keliru,
+menghubungkan hal-hal yang tidak relevan, atau menyusun pernyataan yang
+tampak meyakinkan tetapi tidak memiliki dasar memadai. Dalam model
+generatif, kelancaran bahasa dan koherensi tekstual tidak selalu sebanding
+dengan ketepatan faktual.
+
+Karena itu, perlu dibedakan antara keluaran komputasional dan justifikasi
+epistemologis. Keluaran komputasional merupakan hasil pemrosesan sistem.
+Justifikasi epistemologis berkaitan dengan alasan mengapa suatu pernyataan
+layak diterima sebagai pengetahuan. Suatu keluaran dapat berguna secara
+praktis tanpa otomatis memiliki dasar pembenaran yang memadai.
+
+Dalam perspektif ontologis, persoalan tersebut semakin mendasar. Sistem AI
+dapat memproses informasi tentang sesuatu, tetapi pemrosesan itu tidak
+dengan sendirinya menjelaskan hubungan sistem dengan realitas yang
+direpresentasikan. Hubungan itu dijembatani oleh subjek yang sadar, yaitu
+pihak yang merancang representasi, memeriksa sumber data, menilai validitas
+inferensi, dan memastikan kesesuaian keluaran dengan kenyataan.
+
+AI dengan demikian perlu dinilai bukan hanya berdasarkan kemampuan
+menghasilkan keluaran, tetapi juga berdasarkan ketepatan representasi,
+validitas inferensi, keterlacakan sumber, dan batas epistemologisnya.
+Kerangka manajemen risiko AI yang dikembangkan NIST memperlihatkan bahwa
+pengembangan dan penggunaan AI membutuhkan evaluasi terhadap keandalan,
+validitas, keamanan, transparansi, dan akuntabilitas sistem.[^14]
+
+Batas epistemologis ini tidak berarti bahwa AI tidak dapat berkontribusi
+pada pengetahuan. AI dapat memperluas kemampuan manusia dalam menemukan
+pola, mengolah data, dan menguji kemungkinan. Namun, kontribusi tersebut
+harus dibedakan dari klaim bahwa sistem komputasional menjadi sumber
+pengetahuan yang mandiri dari realitas dan aktivitas penilaian manusia.
+
+*12. Kebaruan, implikasi, dan agenda penelitian*
+
+Kebaruan artikel ini terletak pada penyusunan hubungan antara metafisika
+ontologi, pembentukan bilangan, matematika, algoritma, dan kecerdasan
+buatan dalam satu kerangka ketergantungan fondasional. Artikel ini tidak
+sekadar menghubungkan filsafat Mulla Sadra dengan teknologi AI, tetapi
+mengajukan satu jalur argumentasi yang dimulai dari pembedaan kesatuan
+eksistensial dan kesatuan numerik.
+
+Pertama, artikel ini menempatkan kesatuan eksistensial sebagai persoalan
+yang mendahului pembentukan satuan numerik, dan menegaskan bahwa
+matematika, karena persoalan pokoknya bersifat ontologis, merupakan bagian
+dari ontologi dan metafisika. Bilangan tidak diperlakukan sebagai fakta
+dasar yang berdiri sendiri, tetapi sebagai artikulasi intelektual atas
+determinasi realitas yang dikenali dan dibedakan oleh akal.
+
+Kedua, artikel ini menjelaskan pembentukan kejamakan numerik sebagai
+aktivitas kognitif yang memiliki dasar objektif. Akal tidak menciptakan
+perbedaan realitas secara sewenang-wenang, tetapi menetapkan determinasi
+tertentu sebagai satuan yang dapat dihitung. Pembedaan antara dasar
+objektif dan artikulasi mental ini memungkinkan hubungan antara realitas
+dan konstruksi matematis dijelaskan tanpa jatuh ke dalam realisme naif
+maupun konstruktivisme yang sepenuhnya subjektif.
+
+Ketiga, artikel ini menyusun urutan produk dari bagian ontologi tersebut:
+matematika, algoritma, dan AI. Ketergantungan fondasional itu dibedakan
+dari hubungan timbal balik dalam perkembangan ilmu, sehingga arah
+ketergantungan ontologis tidak disamakan dengan kronologi sejarah atau
+seluruh proses produksi pengetahuan.
+
+Keempat, artikel ini menempatkan AI sebagai produk aktivitas kesadaran.
+Penempatan ini tidak bergantung pada penyelesaian perdebatan tentang
+pengalaman subjektif mesin. Fokusnya adalah bahwa sistem AI mengandaikan
+realitas, aktivitas konseptual, struktur formal, prosedur komputasional,
+dan infrastruktur material yang mendahuluinya.
+
+Kerangka tersebut memiliki beberapa implikasi filosofis. Secara ontologis,
+representasi matematis dan komputasional tidak dapat disamakan dengan
+realitas yang direpresentasikan. Struktur formal dapat memiliki otonomi
+internal, tetapi otonomi itu tidak menjadikannya fondasi terakhir
+keberadaan. Secara epistemologis, kemampuan menghasilkan keluaran perlu
+dibedakan dari kemampuan memberikan justifikasi pengetahuan. Secara
+filosofis-teknologis, kemampuan komputasional AI perlu diakui tanpa
+menjadikannya ukuran tunggal kecerdasan atau sumber terakhir pengetahuan.
+Secara metodologis, kerangka ini membuka dialog lebih lanjut antara
+metafisika Islam, filsafat matematika, filsafat pikiran, dan ilmu komputer.
+
+Penelitian berikutnya dapat menguji lebih rinci hubungan antara a=E1=B9=A3=
+=C4=81lat
+al-wuj=C5=ABd, tashk=C4=ABk al-wuj=C5=ABd, kuiditas, dan abstraksi matemati=
+s, serta
+merumuskan struktur ketergantungan antarmata rantai secara lebih presisi
+dalam kerangka gradasi wujud. Beberapa pertanyaan tetap terbuka. Bagaimana
+status ontologis bilangan jika pembentukan satuan numerik melibatkan
+aktivitas akal, sementara struktur matematis memiliki validitas yang tidak
+bergantung pada kehendak individual? Bagaimana hubungan antara ilmu hudhuri
+dan pengetahuan representasional dapat digunakan untuk membedakan
+pengalaman sadar dari pemrosesan informasi? Dan sejauh mana struktur
+matematis dapat merepresentasikan eksistensi tanpa mereduksinya menjadi
+kuantitas?
+
+*13. Kesimpulan*
+
+Hubungan antara metafisika ontologi, matematika, algoritma, dan kecerdasan
+buatan tidak dapat dipahami hanya melalui aspek teknis komputasi. Di balik
+sistem komputasional terdapat struktur konseptual yang mengandaikan
+kesatuan, identitas, perbedaan, kuantitas, dan relasi, dan seluruhnya
+adalah persoalan ontologis.
+
+Eksistensi secara ontologis mendahului persepsi dan kesadaran manusia.
+Kesatuan eksistensial bukan angka satu, bukan unit pertama, dan bukan hasil
+penggabungan bagian-bagian. Ia merupakan kesederhanaan realitas yang tidak
+memperoleh kesatuannya melalui komposisi numerik. Melalui persepsi dan
+aktivitas intelektual, manusia mengenali determinasi, menetapkan batas
+konseptual berdasarkan kuiditas, dan membentuk satuan-satuan yang dapat
+dihitung. Angka satu, dua, tiga, dan seterusnya merupakan artikulasi
+numerik atas satuan-satuan tersebut. Artikulasi itu memiliki dasar objektif
+dalam determinasi realitas, tetapi tidak identik dengan struktur eksistensi
+itu sendiri.
+
+Matematika, sebagai bagian dari ontologi dan metafisika, mengembangkan
+artikulasi tersebut menjadi sistem formal yang mengolah kuantitas,
+struktur, dan relasi. Matematika memiliki otonomi formal, tetapi otonomi
+itu adalah otonomi metode dan bukan kemandirian ontologis. Algoritma muncul
+dari matematika sebagai prosedur untuk mengolah representasi berdasarkan
+instruksi dan aturan tertentu, dan AI muncul dari algoritma, data, dan
+perangkat keras sebagai sistem pengolahan representasi yang menghasilkan
+prediksi, klasifikasi, rekomendasi, serta respons.
+
+Karena itu, kecerdasan buatan adalah produk aktivitas kesadaran. Ia berada
+di hilir rantai ontologis: eksistensi, kesadaran, konsep, bilangan,
+matematika, algoritma, lalu kecerdasan buatan. Meskipun AI dapat membantu
+mengembangkan pengetahuan dan menghasilkan temuan baru, kontribusi tersebut
+tidak membalik ketergantungan fondasionalnya. Matematika dan algoritma
+bukan fondasi terakhir keberadaan, dan kecerdasan komputasional tidak dapat
+dijadikan penjelasan bagi kesadaran dan realitas yang memungkinkan
+komputasi itu sendiri.
+
+Dengan demikian, metafisika ontologi memiliki kedudukan fundamental dalam
+filsafat kecerdasan buatan. Ia memungkinkan manusia memahami bahwa
+representasi bukan realitas, pengolahan informasi bukan keseluruhan
+pengetahuan, dan kecanggihan komputasi bukan fondasi terakhir keberadaan.
+Persoalan terdalam AI bukan hanya seberapa jauh mesin mampu mengolah
+informasi, melainkan bagaimana kemampuan tersebut ditempatkan dalam
+keseluruhan hubungan antara eksistensi, kesadaran, pengetahuan, dan
+realitas.
+
+*Catatan Kaki*
+
+[^1]: Edmund Husserl, *Philosophy of Arithmetic: Psychological and Logical
+Investigations with Supplementary Texts from 1887=E2=80=931901*, trans. Dal=
+las
+Willard (Dordrecht: Kluwer Academic Publishers, 2003); Immanuel Kant, *Crit=
+ique
+of Pure Reason*, trans. and ed. Paul Guyer and Allen W. Wood (Cambridge:
+Cambridge University Press, 1998). Husserl mengkaji pembentukan konsep
+bilangan melalui aktivitas kesadaran, sedangkan Kant menempatkan bilangan
+dalam kerangka sintesis dan skematisasi. Keduanya memiliki proyek filosofis
+yang berbeda dan tidak diperlakukan sebagai teori yang identik.
+
+[^2]: John R. Searle, "Minds, Brains, and Programs," *Behavioral and Brain
+Sciences* 3, no. 3 (1980): 417=E2=80=93457.
+
+[^3]: Ibrahim Kalin, *Knowledge in Later Islamic Philosophy: Mulla Sadra on
+Existence, Intellect, and Intuition* (Oxford: Oxford University Press,
+2010), khususnya pembahasan tentang teori pengetahuan Sadra dan pengetahuan
+melalui kehadiran.
+
+[^4]: Aristotle, *Metaphysics*, dalam *The Complete Works of Aristotle*,
+ed. Jonathan Barnes, 2 vols. (Princeton, NJ: Princeton University Press,
+1984); Euclid, *The Thirteen Books of Euclid's Elements*, trans. Thomas L.
+Heath, vol. 2 (Cambridge: Cambridge University Press, 1908), Book VII,
+Definitions 1=E2=80=932.
+
+[^5]: Husserl, *Philosophy of Arithmetic*. Pembahasan Husserl digunakan
+sebagai rujukan bagi analisis aktivitas menghimpun satuan dalam pembentukan
+konsep bilangan, bukan sebagai bukti bahwa seluruh struktur matematika
+merupakan konstruksi subjektif.
+
+[^6]: Ibrahim Kalin, *Mull=C4=81 =E1=B9=A2adr=C4=81* (Oxford: Oxford Univer=
+sity Press, 2014),
+khususnya pembahasan tentang a=E1=B9=A3=C4=81lat al-wuj=C5=ABd dan tashk=C4=
+=ABk al-wuj=C5=ABd. Untuk
+teks primer, lihat Mulla Sadra, *al-=E1=B8=A4ikmah al-Muta=E2=80=98=C4=81li=
+yah f=C4=AB al-Asf=C4=81r
+al-=E2=80=98Aqliyyah al-Arba=E2=80=98ah* (Beirut: D=C4=81r I=E1=B8=A5y=C4=
+=81=E2=80=99 al-Tur=C4=81th al-=E2=80=98Arab=C4=AB,
+1981=E2=80=931989); untuk latar biografis dan intelektual, lihat Seyyed Hos=
+sein
+Nasr, *Sadr al-Din Shirazi and His Transcendent Theosophy: Background, Life
+and Works* (Tehran: Imperial Iranian Academy of Philosophy, 1978).
+
+[^7]: Sajjad H. Rizvi, "Mulla Sadra," *Stanford Encyclopedia of Philosophy*=
+.
+Pembahasan mengenai gradasi, kesatuan, dan keragaman eksistensi
+memperlihatkan kompleksitas penafsiran ontologi Sadra. Artikel ini
+menggunakan prinsip keasalan dan gradasi eksistensi tanpa menjadikan salah
+satu tafsir monistis sebagai premis.
+
+[^8]: =C3=98ystein Linnebo, "Platonism in the Philosophy of Mathematics," *=
+Stanford
+Encyclopedia of Philosophy*; Erich Reck dan Georg Schiemer, "Structuralism
+in the Philosophy of Mathematics," *Stanford Encyclopedia of Philosophy*.
+
+[^9]: Ibn Sina, *al-Shif=C4=81=E2=80=99: al-Il=C4=81hiyy=C4=81t*, pembahasa=
+n tentang yang satu dan
+yang banyak; terjemahan Inggris: Avicenna, *The Metaphysics of The Healing*=
+,
+trans. Michael E. Marmura (Provo, UT: Brigham Young University Press, 2005)=
+.
+
+[^10]: Donald E. Knuth, *The Art of Computer Programming*, vol. 1, *Fundame=
+ntal
+Algorithms*, 3rd ed. (Reading, MA: Addison-Wesley, 1997).
+
+[^11]: National Institute of Standards and Technology, *Artificial
+Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1
+(Gaithersburg, MD: NIST, 2023).
+
+[^12]: Searle, "Minds, Brains, and Programs." Artikel ini menggunakan
+argumen tersebut untuk membedakan manipulasi simbol dari pemahaman dan
+untuk memperkuat arah ketergantungan, bukan untuk menyatakan bahwa
+perdebatan tentang kesadaran mesin telah selesai.
+
+[^13]: Luciano Floridi, *The Philosophy of Information* (Oxford: Oxford
+University Press, 2011). Floridi mengembangkan metode tingkat abstraksi
+(levels of abstraction) untuk menjelaskan bagaimana model menentukan
+aspek-aspek tertentu dari objek yang dianalisis.
+
+[^14]: NIST, *AI RMF 1.0*. Kerangka tersebut membahas karakteristik AI yang
+dapat dipercaya, termasuk validitas, keandalan, keamanan, transparansi,
+keterjelasan, dan akuntabilitas.
+
+*Daftar Pustaka*
+
+Aristotle. *The Complete Works of Aristotle*. Edited by Jonathan Barnes. 2
+vols. Princeton, NJ: Princeton University Press, 1984.
+
+Euclid. *The Thirteen Books of Euclid's Elements*. Translated by Thomas L.
+Heath. Vol. 2. Cambridge: Cambridge University Press, 1908.
+
+Floridi, Luciano. *The Philosophy of Information*. Oxford: Oxford
+University Press, 2011.
+
+Husserl, Edmund. *Philosophy of Arithmetic: Psychological and Logical
+Investigations with Supplementary Texts from 1887=E2=80=931901*. Translated=
+ by
+Dallas Willard. Dordrecht: Kluwer Academic Publishers, 2003.
+
+Ibn Sina (Avicenna). *The Metaphysics of The Healing*. Translated by
+Michael E. Marmura. Provo, UT: Brigham Young University Press, 2005.
+
+Kalin, Ibrahim. *Knowledge in Later Islamic Philosophy: Mulla Sadra on
+Existence, Intellect, and Intuition*. Oxford: Oxford University Press, 2010=
+.
+
+=E2=80=94=E2=80=94=E2=80=94. *Mull=C4=81 =E1=B9=A2adr=C4=81*. Oxford: Oxfor=
+d University Press, 2014.
+
+Kant, Immanuel. *Critique of Pure Reason*. Translated and edited by Paul
+Guyer and Allen W. Wood. Cambridge: Cambridge University Press, 1998.
+
+Knuth, Donald E. *The Art of Computer Programming*. Vol. 1, *Fundamental
+Algorithms*. 3rd ed. Reading, MA: Addison-Wesley, 1997.
+
+Linnebo, =C3=98ystein. "Platonism in the Philosophy of Mathematics." *Stanf=
+ord
+Encyclopedia of Philosophy*.
+
+Mulla Sadra. *al-=E1=B8=A4ikmah al-Muta=E2=80=98=C4=81liyah f=C4=AB al-Asf=
+=C4=81r al-=E2=80=98Aqliyyah al-Arba=E2=80=98ah*.
+Beirut: D=C4=81r I=E1=B8=A5y=C4=81=E2=80=99 al-Tur=C4=81th al-=E2=80=98Arab=
+=C4=AB, 1981=E2=80=931989.
+
+Nasr, Seyyed Hossein. *Sadr al-Din Shirazi and His Transcendent Theosophy:
+Background, Life and Works*. Tehran: Imperial Iranian Academy of
+Philosophy, 1978.
+
+National Institute of Standards and Technology. *Artificial Intelligence
+Risk Management Framework (AI RMF 1.0)*. NIST AI 100-1. Gaithersburg, MD:
+NIST, 2023. https://doi.org/10.6028/NIST.AI.100-1.
+
+Reck, Erich, and Georg Schiemer. "Structuralism in the Philosophy of
+Mathematics." *Stanford Encyclopedia of Philosophy*.
+
+Rizvi, Sajjad H. "Mulla Sadra." *Stanford Encyclopedia of Philosophy*.
+
+Searle, John R. "Minds, Brains, and Programs." *Behavioral and Brain
+Sciences* 3, no. 3 (1980): 417=E2=80=93457.
+------------------------------
+
+*Catatan di luar naskah (jangan ikut diunggah):*
+
+   1. *Arah dikembalikan.* Matematika adalah bagian ontologi dan
+   metafisika, dan urutan produknya matematika, algoritma, AI, berakar pada
+   kesadaran. Kalimat "tidak harus diklasifikasikan sebagai cabang metafisi=
+ka"
+   dari versi sebelumnya sudah dihapus. Bagian 6 kini memberi alasan klasik=
+:
+   klasifikasi tradisional memisahkan matematika karena metodenya, bukan
+   karena pokok persoalannya.
+   2. *Bagian 9 mempertahankan netralitas atas kesadaran mesin* dengan
+   rumusan "dalam pengertian asal-usul". Dari kerangka Anda, ini cukup untu=
+k
+   menopang tesis tanpa membuka front perdebatan kesadaran. Kalau Anda ingi=
+n
+   klaim yang lebih tegas bahwa mesin tidak memiliki kesadaran, bagian itu
+   perlu argumen tersendiri, dan bisa saya susun.
+   3. *Rujukan yang perlu Anda verifikasi:*
+      - Entri SEP tentang strukturalisme saya tulis atas nama Reck dan
+      Schiemer (sebelumnya tertulis Shapiro). Mohon cek, termasuk
+tanggal revisi
+      tiap entri SEP.
+      - Catatan kaki 9 (Ibn Sina) belum memuat nomor maqalah, bab, dan
+      halaman. Edisi Marmura tahun 2005 juga perlu dicek. Lengkapi dari edi=
+si
+      yang Anda pegang.
+      - Catatan kaki 4, 6, dan 7 belum memuat nomor halaman, dan saya tidak
+      menebaknya.
+   4. *Husserl:* kalimat pengakuan tentang kritik psikologisme sudah
+   dimasukkan di Bagian 4 untuk menutup celah reviewer.
+   5. *Satu hal yang saya tambahkan sendiri:* klaim bahwa Aristoteles
+   memakai pemahaman bilangan sebagai kejamakan satuan (catatan kaki 4)
+   merujuk *Metaphysics* secara umum. Sebaiknya Anda tambahkan buku dan
+   bagian yang tepat.
+
+--0000000000003efaef0662a625f5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"font-size:inherit"><p style=3D"font-size:inherit">DARI METAFI=
+SIKA ONTOLOGI MENUJU KECERDASAN BUATAN</p>
+<p style=3D"font-size:inherit">Kesatuan Eksistensial, Matematika sebagai Ba=
+gian Ontologi, Algoritma, dan Kecerdasan Buatan sebagai Produk Aktivitas Ke=
+sadaran</p>
+<p style=3D"font-size:inherit"><strong>Abstrak</strong></p>
+<p style=3D"font-size:inherit">Perkembangan kecerdasan buatan (Artificial I=
+ntelligence/AI) menghadirkan kemampuan mesin untuk mengolah informasi, meng=
+enali pola, menyelesaikan persoalan matematis, dan menghasilkan respons yan=
+g menyerupai aktivitas intelektual manusia. Namun, kemampuan komputasional =
+tersebut belum menjawab persoalan mendasar mengenai landasan ontologis mate=
+matika, algoritma, dan kecerdasan. Artikel ini mengajukan tesis bahwa matem=
+atika merupakan bagian dari ontologi dan metafisika, karena persoalan pokok=
+nya, yakni kesatuan, kejamakan, identitas, dan kuantitas, adalah persoalan =
+tentang eksistensi. Eksistensi mendahului persepsi dan kesadaran manusia. K=
+esatuan eksistensial merupakan kesederhanaan realitas yang bukan angka satu=
+ dan tidak tersusun dari satuan-satuan numerik. Melalui persepsi dan aktivi=
+tas kognitif, manusia mengenali determinasi, menetapkan batas berdasarkan k=
+uiditas, dan membentuk satuan-satuan yang diartikulasikan sebagai bilangan.=
+ Dari artikulasi itu matematika berkembang sebagai bagian ontologi, dari ma=
+tematika muncul algoritma sebagai prosedur operasional, dan dari algoritma =
+muncul AI sebagai sistem pengolahan representasi. Dengan mendialogkan metaf=
+isika Mulla Sadra, filsafat matematika, dan filsafat komputasi, artikel ini=
+ membangun kerangka ketergantungan fondasional yang menempatkan matematika,=
+ algoritma, dan AI sebagai produk yang berurutan dari aktivitas kesadaran a=
+tas realitas. AI adalah produk kesadaran, bukan pemula, dan arah ketergantu=
+ngan itu tidak dapat dibalik. Kebaruan artikel terletak pada penelusuran hu=
+bungan antara kesatuan eksistensial dan pembentukan satuan numerik sebagai =
+fondasi untuk memahami matematika, algoritma, dan AI dalam satu kerangka ar=
+gumentasi.</p>
+<p style=3D"font-size:inherit"><strong>Kata kunci:</strong> metafisika onto=
+logi, kesatuan eksistensial, pembentukan bilangan, matematika, algoritma, k=
+ecerdasan buatan, kesadaran, Mulla Sadra.</p>
+<p style=3D"font-size:inherit"><strong>1. Pendahuluan</strong></p>
+<p style=3D"font-size:inherit">Kecerdasan buatan telah mengubah cara manusi=
+a memproduksi, mengolah, dan menggunakan pengetahuan. Mesin kini mampu meng=
+enali objek, menerjemahkan bahasa, menghasilkan tulisan, menganalisis data,=
+ menyelesaikan persoalan matematis, dan memberikan rekomendasi. Perkembanga=
+n tersebut memperlihatkan peningkatan kemampuan komputasional sekaligus mem=
+perluas wilayah aktivitas yang sebelumnya dianggap sebagai ciri khas kecerd=
+asan manusia.</p>
+<p style=3D"font-size:inherit">Namun, keberhasilan teknologis itu menyisaka=
+n persoalan filosofis yang lebih mendasar. Apa yang memungkinkan matematika=
+ dan algoritma hadir sebagai struktur yang dapat dioperasikan mesin? Dari m=
+ana konsep bilangan dan satuan memperoleh landasannya? Di manakah kedudukan=
+ sistem yang mengolah representasi dalam tatanan realitas?</p>
+<p style=3D"font-size:inherit">Pertanyaan tersebut tidak cukup dijawab mela=
+lui kajian teknis mengenai perangkat keras, perangkat lunak, jaringan saraf=
+, atau model pembelajaran mesin. Kajian teknis menjelaskan bagaimana sistem=
+ komputasional dirancang dan dijalankan, tetapi belum dengan sendirinya men=
+jelaskan landasan ontologis yang memungkinkan objek, kuantitas, identitas, =
+perbedaan, dan relasi menjadi sesuatu yang dapat direpresentasikan serta di=
+olah.</p>
+<p style=3D"font-size:inherit">Persoalan itu membawa pembahasan kepada kedu=
+dukan matematika dalam ontologi. Sebelum sesuatu dihitung, sesuatu itu haru=
+s dapat dikenali sebagai satuan. Sebelum beberapa satuan dihimpun menjadi k=
+ejamakan, harus terdapat pembedaan yang memungkinkan satuan-satuan tersebut=
+ dikenali sebagai berbeda. Penghitungan dengan demikian mengandaikan persoa=
+lan yang lebih mendasar daripada operasi aritmetika, yakni bagaimana kesatu=
+an dan kejamakan dimungkinkan. Persoalan kesatuan dan kejamakan itu sendiri=
+ adalah persoalan ontologis.</p>
+<p style=3D"font-size:inherit">Dalam filsafat matematika, status objek mate=
+matis telah dibahas melalui berbagai pendekatan. Platonisme matematis menem=
+patkan objek matematika sebagai entitas abstrak yang tidak bergantung pada =
+aktivitas mental manusia. Intuisionisme dan konstruktivisme, dengan ragam p=
+erbedaannya, memberikan tempat lebih besar kepada aktivitas konstruksi mate=
+matis. Husserl menelusuri pembentukan konsep bilangan melalui aktivitas men=
+ghimpun satuan-satuan dalam kesadaran, sedangkan Kant menjelaskan bilangan =
+melalui sintesis dan skematisasi dalam aktivitas subjek yang mengetahui.[^1=
+] Perdebatan tersebut memperlihatkan bahwa asal-usul dan status bilangan ti=
+dak dapat diselesaikan hanya dengan menjelaskan penggunaan simbol atau atur=
+an penghitungan.</p>
+<p style=3D"font-size:inherit">Di sisi lain, filsafat kecerdasan buatan leb=
+ih banyak memperdebatkan hubungan antara komputasi, representasi, pemahaman=
+, dan kesadaran. Argumen Chinese Room yang dikemukakan John Searle, misalny=
+a, mempertanyakan apakah manipulasi simbol berdasarkan aturan formal dengan=
+ sendirinya menghasilkan pemahaman semantik.[^2] Perdebatan tersebut pentin=
+g, tetapi tidak menjawab pertanyaan yang lebih awal, yaitu apa landasan ont=
+ologis yang memungkinkan simbol, bilangan, struktur matematis, dan prosedur=
+ algoritmis dibentuk.</p>
+<p style=3D"font-size:inherit">Di sinilah letak kesenjangan yang hendak dii=
+si artikel ini. Metafisika Mulla Sadra tentang keasalan dan gradasi eksiste=
+nsi, filsafat matematika tentang status bilangan, dan filsafat komputasi te=
+ntang algoritma dan AI umumnya berkembang dalam medan pembahasan yang berbe=
+da. Artikel ini tidak mengklaim bahwa bidang-bidang tersebut belum pernah d=
+ihubungkan, dan tradisi filsafat Islam sendiri telah membahas kesatuan dan =
+kejamakan sebagai persoalan metafisika. Kebaruan yang diajukan lebih khusus=
+, yaitu penyusunan kerangka ketergantungan fondasional yang berangkat dari =
+kesatuan eksistensial dan pembentukan kejamakan numerik, kemudian menempatk=
+an matematika sebagai bagian ontologi, serta algoritma dan AI sebagai produ=
+k berurutan darinya.</p>
+<p style=3D"font-size:inherit">Artikel ini mengajukan tiga pertanyaan. Pert=
+ama, bagaimana kesatuan eksistensial berhubungan dengan pembentukan satuan =
+dan kejamakan numerik? Kedua, mengapa matematika harus dipahami sebagai bag=
+ian dari ontologi dan metafisika, dan bagaimana algoritma serta AI muncul d=
+arinya? Ketiga, bagaimana kedudukan AI dapat dipahami sebagai sistem yang m=
+engolah representasi tanpa menyamakan representasi dengan realitas yang dir=
+epresentasikan?</p>
+<p style=3D"font-size:inherit">Tesis utamanya adalah bahwa AI merupakan pro=
+duk aktivitas kesadaran, bukan pemilik atau sumbernya dalam pengertian asal=
+-usul. AI mengandaikan struktur matematis, prosedur algoritmis, representas=
+i data, perangkat keras, dan infrastruktur material yang dibangun melalui a=
+ktivitas manusia. Ketergantungan ini tidak berarti bahwa perkembangan penge=
+tahuan berlangsung satu arah saja. AI dapat membantu menemukan pola, menguj=
+i dugaan, dan mengembangkan pengetahuan matematis. Yang tidak dapat dibalik=
+ adalah urutan ketergantungan fondasionalnya: AI tidak menjadi landasan ont=
+ologis bagi eksistensi, kesadaran, atau kemungkinan matematika.</p>
+<p style=3D"font-size:inherit"><strong>2. Eksistensi mendahului persepsi da=
+n kesadaran</strong></p>
+<p style=3D"font-size:inherit">Pembahasan tentang pengetahuan harus dimulai=
+ dengan membedakan keberadaan dari pengenalan. Sesuatu tidak memperoleh keb=
+eradaannya hanya karena dipersepsi. Sebaliknya, persepsi mengandaikan sesua=
+tu yang dapat hadir sebagai objek pengenalan. Jika keberadaan realitas sepe=
+nuhnya digantungkan kepada persepsi manusia, realitas akan direduksi menjad=
+i aktivitas subjek. Pandangan semacam itu mengabaikan perbedaan antara sesu=
+atu yang ada dan sesuatu yang diketahui.</p>
+<p style=3D"font-size:inherit">Eksistensi secara ontologis mendahului kesad=
+aran manusia. Kesadaran tidak menciptakan keberadaan dari ketiadaan. Kesada=
+ran merupakan bagian dari realitas dan sekaligus kondisi yang memungkinkan =
+realitas hadir bagi subjek dalam pengalaman pengenalan. Prioritas eksistens=
+i terhadap kesadaran bukan urutan waktu, melainkan urutan fondasional. Eksi=
+stensi tidak harus menunggu manusia menyadarinya agar dapat berada.</p>
+<p style=3D"font-size:inherit">Perlu dibedakan antara kesadaran primordial =
+dan pengetahuan konseptual. Pengetahuan konseptual mengandaikan citra, kons=
+ep, gagasan, atau representasi tentang sesuatu. Seseorang mengenali objek m=
+elalui karakteristik yang dapat diidentifikasi dan diartikulasikan dalam pi=
+kirannya. Kesadaran primordial, sebagaimana digunakan dalam artikel ini, me=
+nunjuk kepada kondisi prakonseptual yang memungkinkan kehadiran dan pengena=
+lan berlangsung sebelum realitas dirumuskan menjadi konsep-konsep diskursif=
+.</p>
+<p style=3D"font-size:inherit">Istilah ini tidak dimaksudkan sebagai teori =
+psikologis tentang tahap perkembangan kesadaran, dan tidak langsung disamak=
+an dengan ilmu hudhuri. Kesadaran primordial menunjuk kepada kondisi mendas=
+ar yang memungkinkan keterbukaan subjek terhadap realitas, sedangkan ilmu h=
+udhuri dalam filsafat Islam menunjuk kepada pengetahuan melalui kehadiran o=
+bjek yang diketahui pada subjek, tanpa perantaraan representasi konseptual =
+sebagaimana dalam ilmu husuli.</p>
+<p style=3D"font-size:inherit">Pembedaan ini penting ketika pemikiran Mulla=
+ Sadra digunakan sebagai kerangka. Dalam filsafatnya, pengetahuan bukan sek=
+adar hubungan eksternal antara subjek dan objek, melainkan berakar pada wuj=
+ud itu sendiri: semakin intens suatu wujud, semakin hadir ia bagi dirinya.[=
+^3] Namun, gagasan ini tidak berarti bahwa seluruh pengetahuan manusia bers=
+ifat langsung, atau bahwa setiap aktivitas konseptual identik dengan ilmu h=
+udhuri.</p>
+<p style=3D"font-size:inherit">Kesadaran manusia dengan demikian tidak dite=
+mpatkan di luar eksistensi. Ia merupakan bagian dari tatanan eksistensial y=
+ang memungkinkan realitas dikenali dan diartikulasikan. Dari sini dapat dip=
+ahami mengapa matematika dan komputasi tidak dapat dijadikan titik awal unt=
+uk menjelaskan seluruh pengetahuan. Keduanya mengandaikan aktivitas pengena=
+lan dan pembentukan representasi yang lebih dahulu berlangsung dalam kehidu=
+pan intelektual manusia.</p>
+<p style=3D"font-size:inherit"><strong>3. Kesatuan eksistensial dan keseder=
+hanaan realitas</strong></p>
+<p style=3D"font-size:inherit">Sebelum membicarakan angka satu, dua, tiga, =
+dan seterusnya, perlu dibedakan dua pengertian kesatuan. Dalam pengertian n=
+umerik, satu merupakan unit yang dapat dihitung, dibandingkan, dan ditempat=
+kan dalam suatu deret bilangan. Kesatuan eksistensial memiliki pengertian b=
+erbeda. Ia bukan angka satu, bukan unit pertama, dan bukan satu objek di an=
+tara objek-objek lainnya.</p>
+<p style=3D"font-size:inherit">Dalam tradisi filsafat Islam, pembedaan ini =
+dikenal sebagai perbedaan antara kesatuan hakiki (wa=E1=B8=A5dah =E1=B8=A5a=
+q=C4=ABqiyyah) dan kesatuan numerik (wa=E1=B8=A5dah =E2=80=98adadiyyah). Ke=
+satuan numerik adalah kesatuan yang menjadi pangkal penghitungan. Kesatuan =
+hakiki, dalam pengertian metafisis yang digunakan di sini, tidak menjadi an=
+ggota deret bilangan mana pun dan tidak memperoleh kesatuannya melalui pene=
+tapan akal sebagai unit yang dihitung.</p>
+<p style=3D"font-size:inherit">Kesatuan eksistensial merupakan landasan yan=
+g mendahului penetapan numerik. Ia bersifat sederhana (simple) dalam penger=
+tian metafisis, yakni tidak memperoleh kesatuannya melalui penggabungan bag=
+ian-bagian. Ia bukan hasil penjumlahan beberapa unit dan tidak memerlukan a=
+ngka satu untuk menjadi satu. Kesederhanaan ini tidak berarti bahwa realita=
+s konkret tidak memiliki struktur atau determinasi. Maksudnya, kesatuan pad=
+a tingkat fundamental tidak dijelaskan sebagai hasil penjumlahan sejumlah u=
+nit yang telah ada sebelumnya.</p>
+<p style=3D"font-size:inherit">Karena itu, pernyataan bahwa yang ada secara=
+ fundamental adalah satu harus dipahami secara ontologis, bukan aritmetis. =
+Satu dalam pengertian ini berarti kesatuan eksistensial, bukan bilangan yan=
+g memiliki posisi dalam sistem penghitungan.</p>
+<p style=3D"font-size:inherit">Kesatuan eksistensial juga tidak boleh dibay=
+angkan sebagai objek raksasa yang mencakup seluruh objek lain. Pemahaman de=
+mikian masih menempatkannya dalam kategori objek dan keseluruhan kuantitati=
+f. Kesatuan yang dibicarakan di sini menunjuk kepada prioritas eksistensi s=
+ebagai landasan realitas, bukan kepada suatu benda yang menempati ruang dan=
+ dapat dihitung.</p>
+<p style=3D"font-size:inherit">Ketakterbatasan metafisis dalam konteks ini =
+harus dibedakan dari infinity matematis. Ketakterhinggaan matematis merupak=
+an konsep formal yang digunakan dalam pembahasan deret, limit, himpunan, da=
+n struktur matematis lainnya. Ketakterbatasan metafisis tidak menunjuk kepa=
+da jumlah yang sangat besar atau deret bilangan yang tidak berujung. Ia men=
+unjuk kepada realitas yang tidak memperoleh kesatuannya melalui komposisi n=
+umerik, dan karena itu tidak berada dalam kategori kuantitas yang dapat dih=
+itung.</p>
+<p style=3D"font-size:inherit">Pembedaan ini tidak dimaksudkan untuk menyam=
+akan kesatuan eksistensial dengan satu entitas individual yang meniadakan s=
+eluruh keragaman aktual. Kesatuan yang dimaksud merupakan prinsip fondasion=
+al untuk memahami keberadaan, sedangkan keragaman konkret tetap dijelaskan =
+melalui determinasi dan tingkat eksistensial masing-masing.</p>
+<p style=3D"font-size:inherit"><strong>4. Pembentukan kejamakan melalui akt=
+ivitas kognitif</strong></p>
+<p style=3D"font-size:inherit">Jika eksistensi mendahului persepsi dan kesa=
+tuan eksistensial mendahului penetapan numerik, bagaimana kejamakan kemudia=
+n dikenal?</p>
+<p style=3D"font-size:inherit">Persepsi menghadirkan realitas kepada subjek=
+, tetapi pengenalan tidak berhenti pada penerimaan inderawi. Akal mengident=
+ifikasi karakteristik, mengenali determinasi, membedakan sesuatu dari yang =
+lain, dan menetapkan batas konseptual. Melalui aktivitas tersebut, realitas=
+ dikenali sebagai sesuatu yang memiliki identitas tertentu.</p>
+<p style=3D"font-size:inherit">Kuiditas memiliki peran penting dalam proses=
+ ini. Kuiditas berkaitan dengan pertanyaan mengenai apa sesuatu itu. Melalu=
+i determinasi kuiditatif, akal mengenali karakteristik yang memungkinkan se=
+suatu dibedakan dari yang lain. Namun, kuiditas tidak identik dengan eksist=
+ensi. Eksistensi berkaitan dengan keberadaan, sedangkan kuiditas berkaitan =
+dengan determinasi konseptual mengenai sesuatu. Dalam kerangka a=E1=B9=A3=
+=C4=81lat al-wuj=C5=ABd, kuiditas bukan sumber keberadaan, meskipun berfung=
+si penting dalam pengenalan dan artikulasi intelektual.</p>
+<p style=3D"font-size:inherit">Dasar objektif penetapan satuan dapat dijela=
+skan dalam kerangka Sadra. Kuiditas diabstraksi akal dari batas-batas (=E1=
+=B8=A5ud=C5=ABd) wujud pada tingkat-tingkat gradasinya. Karena batas-batas =
+itu nyata pada tingkat wujud, batas konseptual yang ditetapkan akal tidak m=
+uncul secara sewenang-wenang. Meskipun demikian, tindakan menjadikan sesuat=
+u sebagai unit yang dihitung tetap merupakan aktivitas intelektual.</p>
+<p style=3D"font-size:inherit">Pembentukan satuan numerik berlangsung melal=
+ui beberapa operasi konseptual. Akal mengenali sesuatu, menetapkan batas ya=
+ng relevan, memperlakukannya sebagai satu unit, lalu membedakannya dari uni=
+t lain. Ketika unit-unit tersebut dihimpun atau diurutkan, terbentuklah kon=
+sep kejamakan numerik. Pemahaman ini sejalan dengan tradisi klasik yang mem=
+ahami bilangan sebagai kejamakan satuan, sebagaimana tampak pada Aristotele=
+s dan pada definisi Euclid tentang unit dan bilangan.[^4]</p>
+<p style=3D"font-size:inherit">Analogi sebuah semangka dapat membantu menje=
+laskan proses ini, meskipun tidak sepenuhnya tepat. Semangka merupakan obje=
+k yang telah memiliki batas dan dapat dipotong secara fisik. Ketika akal me=
+mperlakukannya sebagai satu objek, berlangsung penetapan konseptual atas sa=
+tuan. Jika semangka dipotong menjadi beberapa bagian dan setiap bagian dipe=
+rlakukan sebagai unit tersendiri, masing-masing bagian tetap dihitung sebag=
+ai satu. Bagian pertama adalah satu, bagian kedua juga satu, dan bagian ket=
+iga demikian pula.</p>
+<p style=3D"font-size:inherit">Angka dua muncul ketika akal menghimpun dua =
+satuan yang dibedakan. Angka tiga muncul ketika akal menghimpun tiga satuan=
+. Tidak ada substansi numerik bernama dua yang secara khusus berada pada ba=
+gian kedua, sebagaimana tidak ada substansi numerik bernama tiga yang berad=
+a pada bagian ketiga. Keduanya merupakan artikulasi numerik atas satuan-sat=
+uan yang dibedakan dan dihimpun oleh akal, atau atas posisi dalam suatu uru=
+tan.</p>
+<p style=3D"font-size:inherit">Dengan demikian, angka satu, dua, tiga, dan =
+seterusnya tidak boleh disamakan dengan kesatuan eksistensial. Angka satu m=
+erupakan konsep numerik tentang unit, sedangkan kesatuan eksistensial menda=
+hului pembentukan unit numerik tersebut.</p>
+<p style=3D"font-size:inherit">Pernyataan bahwa kejamakan numerik melibatka=
+n aktivitas mental tidak berarti bahwa seluruh perbedaan di luar pikiran me=
+rupakan khayalan. Realitas memiliki determinasi dan perbedaan. Yang berlang=
+sung melalui aktivitas akal adalah tindakan menetapkan determinasi tertentu=
+ sebagai satuan yang dapat dihitung, membedakannya dari satuan lain, lalu m=
+engartikulasikan hubungan numeriknya. Konstruksi numerik dengan demikian me=
+miliki dasar objektif, tetapi tidak identik dengan struktur eksistensi itu =
+sendiri.</p>
+<p style=3D"font-size:inherit">Analisis Husserl dalam <em>Philosophy of Ari=
+thmetic</em> membantu menjelaskan bagaimana konsep bilangan terbentuk melal=
+ui aktivitas menghimpun isi-isi yang dibedakan dalam kesadaran. Karya itu m=
+erupakan karya awal yang kemudian dikritik sebagai psikologistik dan diting=
+galkan Husserl sendiri. Artikel ini memakainya secara terbatas, hanya untuk=
+ analisis penghimpunan satuan, dan tidak mengambil kesimpulan psikologistik=
+nya. Kerangka artikel ini bergerak lebih jauh dengan menempatkan aktivitas =
+tersebut dalam hubungan dengan prioritas eksistensi: pembentukan bilangan b=
+ukan tindakan mental yang terlepas dari realitas, melainkan artikulasi inte=
+lektual atas determinasi yang terlebih dahulu hadir dalam realitas.[^5]</p>
+<p style=3D"font-size:inherit"><strong>5. Gradasi eksistensi dan hubungan k=
+esatuan dengan keragaman</strong></p>
+<p style=3D"font-size:inherit">Gagasan gradasi eksistensi menyediakan keran=
+gka metafisis untuk memahami hubungan antara kesatuan dan keragaman. Dalam =
+filsafat Mulla Sadra, prinsip keasalan eksistensi (a=E1=B9=A3=C4=81lat al-w=
+uj=C5=ABd) menempatkan eksistensi sebagai realitas fundamental, sedangkan p=
+rinsip gradasi eksistensi (tashk=C4=ABk al-wuj=C5=ABd) menjelaskan perbedaa=
+n tingkat dan intensitas eksistensial.</p>
+<p style=3D"font-size:inherit">Melalui prinsip tersebut, eksistensi dipaham=
+i sebagai realitas yang memiliki tingkat intensitas, kesempurnaan, priorita=
+s, dan posterioritas yang berbeda. Keragaman tidak harus dipahami sebagai k=
+umpulan realitas yang sepenuhnya terpisah. Eksistensi merupakan dasar kesam=
+aan sekaligus perbedaan di antara segala sesuatu yang ada.[^6]</p>
+<p style=3D"font-size:inherit">Perspektif ini membantu menjelaskan mengapa =
+kesatuan dan kejamakan tidak harus diperlakukan sebagai dua kenyataan yang =
+saling meniadakan. Kesatuan eksistensial tidak menghapus keragaman determin=
+asi, sedangkan keragaman tidak harus dipahami sebagai keterpisahan mutlak p=
+ada tingkat realitas yang paling mendasar.</p>
+<p style=3D"font-size:inherit">Namun, prinsip gradasi eksistensi tidak bole=
+h langsung disamakan dengan klaim bahwa seluruh perbedaan eksternal merupak=
+an ilusi. Para penafsir Mulla Sadra berbeda pendapat mengenai implikasi pri=
+nsip kesatuan dan gradasi eksistensi, termasuk sejauh mana tahap akhir pemi=
+kirannya bergerak dari gradasi menuju kesatuan personal wujud. Artikel ini =
+tidak bertumpu pada penafsiran yang meniadakan keragaman konkret. Fokusnya =
+adalah prinsip bahwa eksistensi merupakan landasan realitas, sementara dete=
+rminasi dan tingkat eksistensial menjelaskan keragaman yang hadir di dalamn=
+ya.[^7]</p>
+<p style=3D"font-size:inherit">Dalam kerangka tersebut, akal mengenali dete=
+rminasi dan membentuk konsep tentang satuan. Akal tidak menciptakan eksiste=
+nsi, tetapi mengartikulasikan realitas melalui konsep, identitas, dan perbe=
+daan. Penetapan numerik berlangsung pada tingkat artikulasi intelektual, se=
+dangkan dasar yang memungkinkan artikulasi tersebut tetap berada pada reali=
+tas yang mendahului tindakan pengenalan.</p>
+<p style=3D"font-size:inherit">Implikasinya bagi filsafat matematika cukup =
+mendasar. Struktur matematika tidak dapat dijadikan fondasi terakhir bagi k=
+eberadaan. Matematika mengartikulasikan aspek kuantitatif, formal, dan rela=
+sional dari realitas, sedangkan ontologi menelaah dasar keberadaan dan dete=
+rminasi yang memungkinkan artikulasi itu berlangsung. Karena persoalan poko=
+k matematika berada di dalam telaah ontologis itu, matematika sendiri merup=
+akan bagian darinya, sebagaimana diuraikan pada bagian berikut.</p>
+<p style=3D"font-size:inherit"><strong>6. Matematika sebagai bagian dari on=
+tologi dan metafisika</strong></p>
+<p style=3D"font-size:inherit">Matematika berkembang melalui abstraksi atas=
+ kuantitas, struktur, identitas, dan relasi. Ia mengartikulasikan aspek-asp=
+ek tertentu dari realitas menjadi konsep yang dapat diolah secara formal. D=
+alam aritmetika, satuan dihimpun melalui operasi penjumlahan, dibandingkan =
+melalui relasi, dan ditempatkan dalam urutan tertentu. Dalam cabang matemat=
+ika lain, abstraksi berkembang menjadi fungsi, ruang, struktur aljabar, dan=
+ berbagai sistem formal.</p>
+<p style=3D"font-size:inherit">Bilangan satu merupakan konsep numerik tenta=
+ng satuan. Bilangan dua menyatakan dua satuan yang dibedakan dan dihimpun. =
+Bilangan tiga menyatakan kejamakan tiga satuan. Operasi aritmetika mengemba=
+ngkan hubungan antarsatuan tersebut berdasarkan aturan tertentu.</p>
+<p style=3D"font-size:inherit">Nol memperlihatkan kemampuan akal mengembang=
+kan konstruksi formal yang tidak sama dengan satuan konkret. Nol menyatakan=
+ ketiadaan kuantitas dalam konteks tertentu dan berfungsi sebagai penanda p=
+osisi dalam sistem bilangan posisional. Nol bukan kesatuan eksistensial, bu=
+kan unit pertama, dan bukan syarat ontologis bagi keberadaan angka satu.</p=
+>
+<p style=3D"font-size:inherit">Matematika modern tidak berhenti pada penghi=
+tungan objek konkret. Bilangan negatif, rasional, irasional, kompleks, fung=
+si, ruang, dan struktur abstrak lainnya memperlihatkan perluasan matematika=
+ melampaui operasi menghitung benda-benda yang dapat diamati. Tesis artikel=
+ ini tidak menyatakan bahwa seluruh matematika dapat direduksi menjadi peng=
+hitungan satuan konkret. Yang ditegaskan adalah bahwa semua perluasan itu t=
+etap merupakan artikulasi akal atas kuantitas, struktur, dan relasi, yaitu =
+determinasi-determinasi yang pada akhirnya bertumpu pada persoalan kesatuan=
+, identitas, dan kejamakan.</p>
+<p style=3D"font-size:inherit">Dalam filsafat matematika, terdapat beberapa=
+ pandangan mengenai status ontologis objek matematis. Platonisme matematis =
+berpendapat bahwa objek matematika memiliki keberadaan abstrak yang indepen=
+den dari pikiran dan praktik manusia. Konstruktivisme, dalam berbagai bentu=
+knya, menekankan peran konstruksi intelektual dalam pembentukan objek dan p=
+engetahuan matematis. Strukturalisme memandang matematika terutama sebagai =
+kajian tentang struktur dan posisi relasional, bukan semata-mata tentang ob=
+jek yang berdiri sendiri.[^8] Perbedaan pandangan ini menunjukkan bahwa sta=
+tus bilangan tidak dapat diselesaikan hanya dengan menganggapnya sebagai si=
+mbol atau hasil kesepakatan.</p>
+<p style=3D"font-size:inherit">Artikel ini tidak bermaksud menuntaskan perd=
+ebatan tersebut. Namun, perdebatan itu sendiri adalah perdebatan ontologis,=
+ karena yang dipersoalkan adalah cara berada objek matematis, cara manusia =
+mengetahuinya, dan dasar kebenarannya. Persoalan tentang satuan, identitas,=
+ perbedaan, kejamakan, kuantitas, dan relasi bukan persoalan di luar ontolo=
+gi yang kemudian dikaitkan dengannya. Persoalan-persoalan itu adalah persoa=
+lan ontologi sendiri.</p>
+<p style=3D"font-size:inherit">Tradisi filsafat Islam menempatkan persoalan=
+ ini pada tempat yang sama. Ibn Sina membahas yang satu dan yang banyak seb=
+agai ketentuan yang melekat pada maujud sebagai maujud, dalam bagian metafi=
+sika <em>al-Shif=C4=81=E2=80=99</em>, bukan dalam disiplin yang terpisah.[^=
+9] Memang dalam klasifikasi klasik matematika disebut ilmu tersendiri karen=
+a metodenya yang formal. Tetapi klasifikasi tersebut menyangkut perbedaan m=
+etode, bukan perbedaan pokok persoalan. Pokok persoalan matematika, yakni k=
+esatuan dan kejamakan, adalah persoalan metafisika. Dengan demikian, matema=
+tika adalah bagian dari ontologi dan metafisika.</p>
+<p style=3D"font-size:inherit">Matematika memang memiliki otonomi formal, y=
+akni dapat mengembangkan teorema berdasarkan aturan internalnya tanpa setia=
+p saat merujuk kepada benda konkret. Namun, otonomi formal itu adalah otono=
+mi metode di dalam suatu bagian ontologi, bukan kemandirian ontologis. Dari=
+ bagian ontologi inilah algoritma lahir sebagai prosedur untuk mengolah str=
+uktur matematis, dan dari algoritma lahir sistem kecerdasan buatan.</p>
+<p style=3D"font-size:inherit"><strong>7. Algoritma sebagai formalisasi pro=
+sedural</strong></p>
+<p style=3D"font-size:inherit">Jika matematika mengartikulasikan struktur k=
+uantitatif dan relasional, algoritma menyusun langkah-langkah untuk mengola=
+h representasi berdasarkan aturan tertentu. Algoritma merupakan prosedur si=
+stematis yang dirancang agar suatu persoalan dapat ditangani melalui rangka=
+ian instruksi yang terdefinisi.</p>
+<p style=3D"font-size:inherit">Dalam ilmu komputer, algoritma lazim dijelas=
+kan melalui karakteristik seperti kejelasan instruksi, masukan, keluaran, k=
+eterlaksanaan, dan penyelesaian dalam sejumlah langkah yang terbatas untuk =
+algoritma yang dirancang berhenti. Knuth memberikan pembahasan sistematis m=
+engenai konsep ini.[^10]</p>
+<p style=3D"font-size:inherit">Algoritma tidak selalu berupa operasi numeri=
+k. Prosedur pencarian, pengurutan, pengenalan pola, dan pengolahan simbol d=
+apat melibatkan operasi yang tidak secara langsung berupa penghitungan angk=
+a. Namun, algoritma tetap mengandaikan representasi yang dapat diproses dan=
+ aturan yang menentukan bagaimana operasi dilakukan.</p>
+<p style=3D"font-size:inherit">Sebagai contoh, algoritma penghitungan mener=
+ima masukan yang telah dikodekan sebagai satuan, menjalankan instruksi berd=
+asarkan aturan tertentu, lalu menghasilkan keluaran. Sebelum operasi berlan=
+gsung, objek yang dihitung harus terlebih dahulu direpresentasikan dalam fo=
+rmat yang dapat dikenali sistem. Algoritma dengan demikian tidak langsung b=
+erhadapan dengan realitas sebagaimana adanya, melainkan dengan representasi=
+ yang telah disusun agar dapat diolah.</p>
+<p style=3D"font-size:inherit">Di sinilah posisi algoritma dapat ditentukan=
+. Algoritma bukan sumber eksistensi, kesadaran, atau matematika. Ia adalah =
+produk yang muncul dari matematika, yakni formalisasi prosedural yang mengo=
+perasikan representasi berdasarkan instruksi dan aturan. Jika matematika me=
+nyediakan struktur formal, algoritma menyediakan tata cara operasional untu=
+k mengolah struktur tersebut.</p>
+<p style=3D"font-size:inherit">Hubungan ini bersifat fondasional, bukan ide=
+ntitas. Matematika mengkaji struktur formal, kuantitas, dan relasi, sedangk=
+an algoritma merumuskan prosedur untuk menyelesaikan persoalan melalui lang=
+kah-langkah tertentu. Tidak semua objek matematika dapat dihitung melalui a=
+lgoritma efektif, dan tidak semua algoritma merupakan operasi numerik. Pemb=
+edaan ini mencegah reduksi matematika menjadi prosedur komputasi.</p>
+<p style=3D"font-size:inherit"><strong>8. Kecerdasan buatan sebagai sistem =
+pengolahan representasi</strong></p>
+<p style=3D"font-size:inherit">Kecerdasan buatan berada pada tingkat komput=
+asional yang lebih kompleks. Sistem AI modern menggunakan model matematis, =
+algoritma, data, optimasi, dan teknik pembelajaran mesin untuk menghasilkan=
+ prediksi, klasifikasi, rekomendasi, atau keputusan. Kerangka kerja NIST me=
+ndefinisikan sistem AI sebagai sistem rekayasa atau berbasis mesin yang, un=
+tuk tujuan tertentu, menghasilkan keluaran seperti prediksi, rekomendasi, d=
+an keputusan yang dapat memengaruhi lingkungan nyata maupun virtual.[^11]</=
+p>
+<p style=3D"font-size:inherit">Sistem AI tidak secara langsung mengolah rea=
+litas sebagaimana realitas itu sendiri. Sistem tersebut mengolah representa=
+si yang diperoleh melalui data, sensor, teks, gambar, suara, atau bentuk ma=
+sukan lainnya. Dalam sistem pengenalan gambar, misalnya, objek eksternal di=
+tangkap melalui kamera, dikonversi menjadi data digital, lalu diproses oleh=
+ model komputasional yang menghasilkan klasifikasi berdasarkan representasi=
+ yang tersedia.</p>
+<p style=3D"font-size:inherit">Hal serupa terjadi pada model bahasa. Teks d=
+iproses melalui representasi numerik yang memungkinkan model mengenali pola=
+ hubungan dan menghasilkan rangkaian teks. Model dapat menghasilkan jawaban=
+ yang relevan, koheren, dan kompleks. Namun, keluaran tersebut merupakan ha=
+sil pengolahan representasi berdasarkan struktur model, data pelatihan, dan=
+ proses komputasional yang digunakan.</p>
+<p style=3D"font-size:inherit">Penjelasan ini tidak berarti bahwa AI hanya =
+merupakan kalkulator sederhana. Sistem pembelajaran mesin dapat membangun r=
+epresentasi internal yang kompleks, menyesuaikan parameter melalui optimasi=
+ terhadap fungsi tujuan, dan menghasilkan keluaran yang tidak ditentukan me=
+lalui satu daftar instruksi eksplisit. Kompleksitas tersebut memperlihatkan=
+ bahwa AI memiliki kemampuan komputasional yang tidak dapat disederhanakan =
+menjadi pelaksanaan instruksi tunggal.</p>
+<p style=3D"font-size:inherit">Meskipun demikian, kompleksitas komputasiona=
+l tidak menghapus ketergantungan sistem pada konstruksi representasi, model=
+ matematis, prosedur komputasi, perangkat keras, energi, dan infrastruktur =
+material. Setiap lapisannya, mulai dari data, arsitektur model, fungsi tuju=
+an, hingga cara keluarannya dibaca, berasal dari keputusan dan konstruksi m=
+anusia. Data yang digunakan juga diperoleh melalui proses pengumpulan, pemi=
+lihan, pengodean, dan pengorganisasian.</p>
+<p style=3D"font-size:inherit">AI dengan demikian berada pada tingkat pengo=
+lahan representasi. Ia dapat menghasilkan keluaran yang melampaui bentuk ma=
+sukan secara langsung, tetapi tetap beroperasi dalam sistem komputasional y=
+ang memiliki batas arsitektur, data, tujuan, dan metode pemodelan.</p>
+<p style=3D"font-size:inherit"><strong>9. Kecerdasan buatan sebagai produk =
+aktivitas kesadaran</strong></p>
+<p style=3D"font-size:inherit">Hubungan antara eksistensi, kesadaran, matem=
+atika, algoritma, dan AI dapat dirumuskan sebagai tatanan ketergantungan fo=
+ndasional. Eksistensi mendahului kesadaran secara ontologis. Kesadaran memu=
+ngkinkan realitas hadir bagi subjek. Aktivitas kognitif mengidentifikasi de=
+terminasi, membentuk konsep, dan menetapkan satuan. Dari penetapan satuan i=
+tu muncul matematika, sebagai bagian ontologi yang mengartikulasikan kuanti=
+tas dan relasi. Dari matematika muncul algoritma, sebagai prosedur untuk me=
+ngolah representasi. Dari algoritma, bersama data dan perangkat keras, munc=
+ul AI. Matematika, algoritma, dan AI dengan demikian adalah produk yang ber=
+urutan, dan masing-masing mengandaikan yang mendahuluinya.</p>
+<p style=3D"font-size:inherit">Setiap mata rantai mengandaikan mata rantai =
+sebelumnya, dan tidak sebaliknya. AI tidak melahirkan matematika, tetapi ma=
+tematika melahirkan kemungkinan AI. Algoritma tidak melahirkan kesadaran, t=
+etapi kesadaran melahirkan algoritma. AI adalah produk kesadaran, bukan pem=
+ilik atau sumbernya dalam pengertian asal-usul. Ia adalah artefak, yaitu se=
+suatu yang diwujudkan oleh aktivitas intelektual dan diarahkan oleh tujuan-=
+tujuan yang berasal dari subjek yang sadar.</p>
+<p style=3D"font-size:inherit">Urutan ini bukan kronologi sejarah yang kaku=
+. Matematika, algoritma, dan teknologi komputasi berkembang melalui proses =
+historis yang saling memengaruhi. AI dapat membantu manusia menemukan pola =
+matematis, menguji dugaan, menyusun pembuktian, atau menghasilkan metode ko=
+mputasi baru. Karena itu, tidak tepat menyatakan bahwa pengembangan pengeta=
+huan berlangsung hanya dari manusia menuju mesin tanpa kemungkinan umpan ba=
+lik.</p>
+<p style=3D"font-size:inherit">Namun, hubungan timbal balik dalam kegiatan =
+ilmiah tidak menghapus ketergantungan fondasional. AI dapat membantu mengem=
+bangkan matematika, tetapi kemampuan itu mengandaikan sistem representasi, =
+struktur formal, perangkat komputasi, dan tujuan penelitian yang telah diba=
+ngun manusia. AI dapat menghasilkan dugaan baru, tetapi validitas matematis=
+nya tetap memerlukan pemeriksaan berdasarkan aturan pembuktian dan standar =
+rasional yang berlaku. AI dapat memengaruhi perkembangan pengetahuan, tetap=
+i tidak menjadi sumber ontologis bagi eksistensi yang memungkinkan pengetah=
+uan itu sendiri.</p>
+<p style=3D"font-size:inherit">Dalam kerangka ini, makna yang dikandung sis=
+tem AI bersifat turunan. Simbol yang diolahnya bermakna karena telah diberi=
+ makna oleh manusia yang merancang representasinya dan manusia yang membaca=
+ keluarannya. John Searle, melalui argumen Chinese Room, membedakan manipul=
+asi simbol berdasarkan aturan formal dari pemahaman semantik. Seseorang dap=
+at mengikuti instruksi untuk memanipulasi simbol dalam bahasa yang tidak di=
+pahaminya, tetapi menghasilkan rangkaian simbol yang tampak benar bagi peng=
+amat luar. Searle sendiri membedakan intensionalitas intrinsik dari intensi=
+onalitas turunan, dan pembedaan itu sejalan dengan arah ketergantungan yang=
+ dikemukakan artikel ini.[^12]</p>
+<p style=3D"font-size:inherit">Argumen Searle tidak menyelesaikan seluruh p=
+erdebatan tentang AI. Salah satu tanggapan yang dikenal adalah systems repl=
+y, yang menyatakan bahwa pemahaman mungkin tidak berada pada individu yang =
+menjalankan aturan, melainkan pada keseluruhan sistem. Artikel ini tidak me=
+nggantungkan tesisnya pada penyelesaian perdebatan tersebut. Apa pun kedudu=
+kan pemrosesan informasi mesin terhadap kesadaran, urutan ontologisnya tida=
+k berubah: sistem komputasional hadir setelah kesadaran, matematika, dan al=
+goritma, bukan sebelum atau di atasnya.</p>
+<p style=3D"font-size:inherit">Kemampuan AI menghasilkan kalimat tentang ke=
+satuan eksistensial, ketakterbatasan, Tuhan, atau kesadaran perlu dipahami =
+dalam konteks ini. Kalimat-kalimat itu tersusun dari bahan yang telah diart=
+ikulasikan oleh kesadaran manusia melalui bahasa, konsep, dan tulisan. Kema=
+mpuan menyusun penjelasan tentang rasa sakit tidak identik dengan mengalami=
+ rasa sakit, dan kemampuan menyusun argumentasi tentang eksistensi tidak id=
+entik dengan kehadiran eksistensi itu bagi subjek. Pembedaan ini bukan peni=
+laian atas masa depan teknologi, melainkan penegasan tentang apa yang diola=
+h sistem tersebut: representasi hasil abstraksi, bukan realitas yang diabst=
+raksikan.</p>
+<p style=3D"font-size:inherit">Karena itu, klaim bahwa AI merupakan produk =
+aktivitas kesadaran tidak dimaksudkan untuk merendahkan kemampuan komputasi=
+onalnya. Klaim tersebut menempatkan AI pada kedudukan yang tepat: sebagai h=
+asil rekayasa intelektual yang memiliki kemampuan operasional kompleks, tet=
+api tetap mengandaikan realitas, struktur matematis, representasi, dan tuju=
+an yang memungkinkan keberadaannya.</p>
+<p style=3D"font-size:inherit"><strong>10. Reduksi realitas menjadi data</s=
+trong></p>
+<p style=3D"font-size:inherit">Salah satu kecenderungan dalam perkembangan =
+teknologi digital adalah memperlakukan realitas seolah-olah dapat direduksi=
+ menjadi data. Segala sesuatu diupayakan agar dapat diukur, dikodekan, dikl=
+asifikasikan, dan diolah melalui sistem komputasional. Pendekatan ini mengh=
+asilkan manfaat besar bagi penelitian, industri, pendidikan, kesehatan, dan=
+ pengambilan keputusan. Data memungkinkan manusia mengidentifikasi pola, me=
+mbangun model, membuat prediksi, serta menguji hipotesis.</p>
+<p style=3D"font-size:inherit">Namun, data tidak identik dengan realitas ya=
+ng direpresentasikannya. Data diperoleh melalui proses seleksi, pengukuran,=
+ pengodean, dan abstraksi, dan setiap proses tersebut memilih aspek tertent=
+u dari realitas berdasarkan tujuan dan metode pengamatan. Luciano Floridi m=
+enekankan pentingnya tingkat abstraksi dalam pembentukan model informasi. M=
+odel tidak menghadirkan seluruh kenyataan sekaligus, melainkan menentukan o=
+bjek, variabel, dan relasi yang relevan bagi suatu tujuan analisis.[^13]</p=
+>
+<p style=3D"font-size:inherit">Peta bukan wilayah yang dipetakan. Foto buka=
+n objek yang difoto. Deskripsi tentang seseorang bukan keseluruhan keberada=
+an orang tersebut. Demikian pula, representasi numerik atas realitas bukan =
+realitas itu sendiri.</p>
+<p style=3D"font-size:inherit">Ketika manusia mengukur sesuatu, aspek terte=
+ntu dipilih dari objek, aspek yang dapat diukur dikodekan menjadi data, dan=
+ karakteristik yang tidak relevan bagi tujuan pengukuran dikesampingkan. Ak=
+ibatnya, setiap model komputasional memiliki batas. Model tidak mengandung =
+seluruh realitas, melainkan aspek-aspek yang dapat direpresentasikan sesuai=
+ dengan tujuan dan metode pemodelannya.</p>
+<p style=3D"font-size:inherit">Di sinilah metafisika ontologi memberikan kr=
+itik terhadap reduksionisme digital. Realitas tidak dapat begitu saja disam=
+akan dengan data. Data merupakan representasi, sedangkan realitas merupakan=
+ sesuatu yang direpresentasikan. Menjadikan hasil abstraksi sebagai fondasi=
+ terakhir realitas berarti membalik arah ketergantungan ontologis yang tela=
+h diuraikan.</p>
+<p style=3D"font-size:inherit">Kritik ini bukan penolakan terhadap teknolog=
+i atau penggunaan data. Justru pemahaman mengenai perbedaan antara realitas=
+ dan representasi memungkinkan AI digunakan secara lebih kritis dan propors=
+ional. Semakin kompleks model komputasional, semakin penting pula memahami =
+batas representasi yang menjadi dasar operasinya.</p>
+<p style=3D"font-size:inherit"><strong>11. Batas epistemologis kecerdasan b=
+uatan</strong></p>
+<p style=3D"font-size:inherit">Jika AI mengolah representasi, persoalan ber=
+ikutnya adalah bagaimana menilai pengetahuan yang dihasilkannya. Sistem AI =
+dapat menghasilkan prediksi yang akurat dan jawaban yang berguna. Namun, ke=
+luaran tersebut tetap harus dievaluasi berdasarkan sumber data, metode peng=
+olahan, ketepatan inferensi, dan konteks penggunaannya.</p>
+<p style=3D"font-size:inherit">Kemampuan menghasilkan jawaban tidak otomati=
+s menjadikan setiap jawaban sebagai pengetahuan yang benar. Sistem dapat me=
+nghasilkan informasi keliru, menghubungkan hal-hal yang tidak relevan, atau=
+ menyusun pernyataan yang tampak meyakinkan tetapi tidak memiliki dasar mem=
+adai. Dalam model generatif, kelancaran bahasa dan koherensi tekstual tidak=
+ selalu sebanding dengan ketepatan faktual.</p>
+<p style=3D"font-size:inherit">Karena itu, perlu dibedakan antara keluaran =
+komputasional dan justifikasi epistemologis. Keluaran komputasional merupak=
+an hasil pemrosesan sistem. Justifikasi epistemologis berkaitan dengan alas=
+an mengapa suatu pernyataan layak diterima sebagai pengetahuan. Suatu kelua=
+ran dapat berguna secara praktis tanpa otomatis memiliki dasar pembenaran y=
+ang memadai.</p>
+<p style=3D"font-size:inherit">Dalam perspektif ontologis, persoalan terseb=
+ut semakin mendasar. Sistem AI dapat memproses informasi tentang sesuatu, t=
+etapi pemrosesan itu tidak dengan sendirinya menjelaskan hubungan sistem de=
+ngan realitas yang direpresentasikan. Hubungan itu dijembatani oleh subjek =
+yang sadar, yaitu pihak yang merancang representasi, memeriksa sumber data,=
+ menilai validitas inferensi, dan memastikan kesesuaian keluaran dengan ken=
+yataan.</p>
+<p style=3D"font-size:inherit">AI dengan demikian perlu dinilai bukan hanya=
+ berdasarkan kemampuan menghasilkan keluaran, tetapi juga berdasarkan ketep=
+atan representasi, validitas inferensi, keterlacakan sumber, dan batas epis=
+temologisnya. Kerangka manajemen risiko AI yang dikembangkan NIST memperlih=
+atkan bahwa pengembangan dan penggunaan AI membutuhkan evaluasi terhadap ke=
+andalan, validitas, keamanan, transparansi, dan akuntabilitas sistem.[^14]<=
+/p>
+<p style=3D"font-size:inherit">Batas epistemologis ini tidak berarti bahwa =
+AI tidak dapat berkontribusi pada pengetahuan. AI dapat memperluas kemampua=
+n manusia dalam menemukan pola, mengolah data, dan menguji kemungkinan. Nam=
+un, kontribusi tersebut harus dibedakan dari klaim bahwa sistem komputasion=
+al menjadi sumber pengetahuan yang mandiri dari realitas dan aktivitas peni=
+laian manusia.</p>
+<p style=3D"font-size:inherit"><strong>12. Kebaruan, implikasi, dan agenda =
+penelitian</strong></p>
+<p style=3D"font-size:inherit">Kebaruan artikel ini terletak pada penyusuna=
+n hubungan antara metafisika ontologi, pembentukan bilangan, matematika, al=
+goritma, dan kecerdasan buatan dalam satu kerangka ketergantungan fondasion=
+al. Artikel ini tidak sekadar menghubungkan filsafat Mulla Sadra dengan tek=
+nologi AI, tetapi mengajukan satu jalur argumentasi yang dimulai dari pembe=
+daan kesatuan eksistensial dan kesatuan numerik.</p>
+<p style=3D"font-size:inherit">Pertama, artikel ini menempatkan kesatuan ek=
+sistensial sebagai persoalan yang mendahului pembentukan satuan numerik, da=
+n menegaskan bahwa matematika, karena persoalan pokoknya bersifat ontologis=
+, merupakan bagian dari ontologi dan metafisika. Bilangan tidak diperlakuka=
+n sebagai fakta dasar yang berdiri sendiri, tetapi sebagai artikulasi intel=
+ektual atas determinasi realitas yang dikenali dan dibedakan oleh akal.</p>
+<p style=3D"font-size:inherit">Kedua, artikel ini menjelaskan pembentukan k=
+ejamakan numerik sebagai aktivitas kognitif yang memiliki dasar objektif. A=
+kal tidak menciptakan perbedaan realitas secara sewenang-wenang, tetapi men=
+etapkan determinasi tertentu sebagai satuan yang dapat dihitung. Pembedaan =
+antara dasar objektif dan artikulasi mental ini memungkinkan hubungan antar=
+a realitas dan konstruksi matematis dijelaskan tanpa jatuh ke dalam realism=
+e naif maupun konstruktivisme yang sepenuhnya subjektif.</p>
+<p style=3D"font-size:inherit">Ketiga, artikel ini menyusun urutan produk d=
+ari bagian ontologi tersebut: matematika, algoritma, dan AI. Ketergantungan=
+ fondasional itu dibedakan dari hubungan timbal balik dalam perkembangan il=
+mu, sehingga arah ketergantungan ontologis tidak disamakan dengan kronologi=
+ sejarah atau seluruh proses produksi pengetahuan.</p>
+<p style=3D"font-size:inherit">Keempat, artikel ini menempatkan AI sebagai =
+produk aktivitas kesadaran. Penempatan ini tidak bergantung pada penyelesai=
+an perdebatan tentang pengalaman subjektif mesin. Fokusnya adalah bahwa sis=
+tem AI mengandaikan realitas, aktivitas konseptual, struktur formal, prosed=
+ur komputasional, dan infrastruktur material yang mendahuluinya.</p>
+<p style=3D"font-size:inherit">Kerangka tersebut memiliki beberapa implikas=
+i filosofis. Secara ontologis, representasi matematis dan komputasional tid=
+ak dapat disamakan dengan realitas yang direpresentasikan. Struktur formal =
+dapat memiliki otonomi internal, tetapi otonomi itu tidak menjadikannya fon=
+dasi terakhir keberadaan. Secara epistemologis, kemampuan menghasilkan kelu=
+aran perlu dibedakan dari kemampuan memberikan justifikasi pengetahuan. Sec=
+ara filosofis-teknologis, kemampuan komputasional AI perlu diakui tanpa men=
+jadikannya ukuran tunggal kecerdasan atau sumber terakhir pengetahuan. Seca=
+ra metodologis, kerangka ini membuka dialog lebih lanjut antara metafisika =
+Islam, filsafat matematika, filsafat pikiran, dan ilmu komputer.</p>
+<p style=3D"font-size:inherit">Penelitian berikutnya dapat menguji lebih ri=
+nci hubungan antara a=E1=B9=A3=C4=81lat al-wuj=C5=ABd, tashk=C4=ABk al-wuj=
+=C5=ABd, kuiditas, dan abstraksi matematis, serta merumuskan struktur keter=
+gantungan antarmata rantai secara lebih presisi dalam kerangka gradasi wuju=
+d. Beberapa pertanyaan tetap terbuka. Bagaimana status ontologis bilangan j=
+ika pembentukan satuan numerik melibatkan aktivitas akal, sementara struktu=
+r matematis memiliki validitas yang tidak bergantung pada kehendak individu=
+al? Bagaimana hubungan antara ilmu hudhuri dan pengetahuan representasional=
+ dapat digunakan untuk membedakan pengalaman sadar dari pemrosesan informas=
+i? Dan sejauh mana struktur matematis dapat merepresentasikan eksistensi ta=
+npa mereduksinya menjadi kuantitas?</p>
+<p style=3D"font-size:inherit"><strong>13. Kesimpulan</strong></p>
+<p style=3D"font-size:inherit">Hubungan antara metafisika ontologi, matemat=
+ika, algoritma, dan kecerdasan buatan tidak dapat dipahami hanya melalui as=
+pek teknis komputasi. Di balik sistem komputasional terdapat struktur konse=
+ptual yang mengandaikan kesatuan, identitas, perbedaan, kuantitas, dan rela=
+si, dan seluruhnya adalah persoalan ontologis.</p>
+<p style=3D"font-size:inherit">Eksistensi secara ontologis mendahului perse=
+psi dan kesadaran manusia. Kesatuan eksistensial bukan angka satu, bukan un=
+it pertama, dan bukan hasil penggabungan bagian-bagian. Ia merupakan kesede=
+rhanaan realitas yang tidak memperoleh kesatuannya melalui komposisi numeri=
+k. Melalui persepsi dan aktivitas intelektual, manusia mengenali determinas=
+i, menetapkan batas konseptual berdasarkan kuiditas, dan membentuk satuan-s=
+atuan yang dapat dihitung. Angka satu, dua, tiga, dan seterusnya merupakan =
+artikulasi numerik atas satuan-satuan tersebut. Artikulasi itu memiliki das=
+ar objektif dalam determinasi realitas, tetapi tidak identik dengan struktu=
+r eksistensi itu sendiri.</p>
+<p style=3D"font-size:inherit">Matematika, sebagai bagian dari ontologi dan=
+ metafisika, mengembangkan artikulasi tersebut menjadi sistem formal yang m=
+engolah kuantitas, struktur, dan relasi. Matematika memiliki otonomi formal=
+, tetapi otonomi itu adalah otonomi metode dan bukan kemandirian ontologis.=
+ Algoritma muncul dari matematika sebagai prosedur untuk mengolah represent=
+asi berdasarkan instruksi dan aturan tertentu, dan AI muncul dari algoritma=
+, data, dan perangkat keras sebagai sistem pengolahan representasi yang men=
+ghasilkan prediksi, klasifikasi, rekomendasi, serta respons.</p>
+<p style=3D"font-size:inherit">Karena itu, kecerdasan buatan adalah produk =
+aktivitas kesadaran. Ia berada di hilir rantai ontologis: eksistensi, kesad=
+aran, konsep, bilangan, matematika, algoritma, lalu kecerdasan buatan. Mesk=
+ipun AI dapat membantu mengembangkan pengetahuan dan menghasilkan temuan ba=
+ru, kontribusi tersebut tidak membalik ketergantungan fondasionalnya. Matem=
+atika dan algoritma bukan fondasi terakhir keberadaan, dan kecerdasan kompu=
+tasional tidak dapat dijadikan penjelasan bagi kesadaran dan realitas yang =
+memungkinkan komputasi itu sendiri.</p>
+<p style=3D"font-size:inherit">Dengan demikian, metafisika ontologi memilik=
+i kedudukan fundamental dalam filsafat kecerdasan buatan. Ia memungkinkan m=
+anusia memahami bahwa representasi bukan realitas, pengolahan informasi buk=
+an keseluruhan pengetahuan, dan kecanggihan komputasi bukan fondasi terakhi=
+r keberadaan. Persoalan terdalam AI bukan hanya seberapa jauh mesin mampu m=
+engolah informasi, melainkan bagaimana kemampuan tersebut ditempatkan dalam=
+ keseluruhan hubungan antara eksistensi, kesadaran, pengetahuan, dan realit=
+as.</p>
+<p style=3D"font-size:inherit"><strong>Catatan Kaki</strong></p>
+<p style=3D"font-size:inherit">[^1]: Edmund Husserl, <em>Philosophy of Arit=
+hmetic: Psychological and Logical Investigations with Supplementary Texts f=
+rom 1887=E2=80=931901</em>, trans. Dallas Willard (Dordrecht: Kluwer Academ=
+ic Publishers, 2003); Immanuel Kant, <em>Critique of Pure Reason</em>, tran=
+s. and ed. Paul Guyer and Allen W. Wood (Cambridge: Cambridge University Pr=
+ess, 1998). Husserl mengkaji pembentukan konsep bilangan melalui aktivitas =
+kesadaran, sedangkan Kant menempatkan bilangan dalam kerangka sintesis dan =
+skematisasi. Keduanya memiliki proyek filosofis yang berbeda dan tidak dipe=
+rlakukan sebagai teori yang identik.</p>
+<p style=3D"font-size:inherit">[^2]: John R. Searle, &quot;Minds, Brains, a=
+nd Programs,&quot; <em>Behavioral and Brain Sciences</em> 3, no. 3 (1980): =
+417=E2=80=93457.</p>
+<p style=3D"font-size:inherit">[^3]: Ibrahim Kalin, <em>Knowledge in Later =
+Islamic Philosophy: Mulla Sadra on Existence, Intellect, and Intuition</em>=
+ (Oxford: Oxford University Press, 2010), khususnya pembahasan tentang teor=
+i pengetahuan Sadra dan pengetahuan melalui kehadiran.</p>
+<p style=3D"font-size:inherit">[^4]: Aristotle, <em>Metaphysics</em>, dalam=
+ <em>The Complete Works of Aristotle</em>, ed. Jonathan Barnes, 2 vols. (Pr=
+inceton, NJ: Princeton University Press, 1984); Euclid, <em>The Thirteen Bo=
+oks of Euclid&#39;s Elements</em>, trans. Thomas L. Heath, vol. 2 (Cambridg=
+e: Cambridge University Press, 1908), Book VII, Definitions 1=E2=80=932.</p=
+>
+<p style=3D"font-size:inherit">[^5]: Husserl, <em>Philosophy of Arithmetic<=
+/em>. Pembahasan Husserl digunakan sebagai rujukan bagi analisis aktivitas =
+menghimpun satuan dalam pembentukan konsep bilangan, bukan sebagai bukti ba=
+hwa seluruh struktur matematika merupakan konstruksi subjektif.</p>
+<p style=3D"font-size:inherit">[^6]: Ibrahim Kalin, <em>Mull=C4=81 =E1=B9=
+=A2adr=C4=81</em> (Oxford: Oxford University Press, 2014), khususnya pembah=
+asan tentang a=E1=B9=A3=C4=81lat al-wuj=C5=ABd dan tashk=C4=ABk al-wuj=C5=
+=ABd. Untuk teks primer, lihat Mulla Sadra, <em>al-=E1=B8=A4ikmah al-Muta=
+=E2=80=98=C4=81liyah f=C4=AB al-Asf=C4=81r al-=E2=80=98Aqliyyah al-Arba=E2=
+=80=98ah</em> (Beirut: D=C4=81r I=E1=B8=A5y=C4=81=E2=80=99 al-Tur=C4=81th a=
+l-=E2=80=98Arab=C4=AB, 1981=E2=80=931989); untuk latar biografis dan intele=
+ktual, lihat Seyyed Hossein Nasr, <em>Sadr al-Din Shirazi and His Transcend=
+ent Theosophy: Background, Life and Works</em> (Tehran: Imperial Iranian Ac=
+ademy of Philosophy, 1978).</p>
+<p style=3D"font-size:inherit">[^7]: Sajjad H. Rizvi, &quot;Mulla Sadra,&qu=
+ot; <em>Stanford Encyclopedia of Philosophy</em>. Pembahasan mengenai grada=
+si, kesatuan, dan keragaman eksistensi memperlihatkan kompleksitas penafsir=
+an ontologi Sadra. Artikel ini menggunakan prinsip keasalan dan gradasi eks=
+istensi tanpa menjadikan salah satu tafsir monistis sebagai premis.</p>
+<p style=3D"font-size:inherit">[^8]: =C3=98ystein Linnebo, &quot;Platonism =
+in the Philosophy of Mathematics,&quot; <em>Stanford Encyclopedia of Philos=
+ophy</em>; Erich Reck dan Georg Schiemer, &quot;Structuralism in the Philos=
+ophy of Mathematics,&quot; <em>Stanford Encyclopedia of Philosophy</em>.</p=
+>
+<p style=3D"font-size:inherit">[^9]: Ibn Sina, <em>al-Shif=C4=81=E2=80=99: =
+al-Il=C4=81hiyy=C4=81t</em>, pembahasan tentang yang satu dan yang banyak; =
+terjemahan Inggris: Avicenna, <em>The Metaphysics of The Healing</em>, tran=
+s. Michael E. Marmura (Provo, UT: Brigham Young University Press, 2005).</p=
+>
+<p style=3D"font-size:inherit">[^10]: Donald E. Knuth, <em>The Art of Compu=
+ter Programming</em>, vol. 1, <em>Fundamental Algorithms</em>, 3rd ed. (Rea=
+ding, MA: Addison-Wesley, 1997).</p>
+<p style=3D"font-size:inherit">[^11]: National Institute of Standards and T=
+echnology, <em>Artificial Intelligence Risk Management Framework (AI RMF 1.=
+0)</em>, NIST AI 100-1 (Gaithersburg, MD: NIST, 2023).</p>
+<p style=3D"font-size:inherit">[^12]: Searle, &quot;Minds, Brains, and Prog=
+rams.&quot; Artikel ini menggunakan argumen tersebut untuk membedakan manip=
+ulasi simbol dari pemahaman dan untuk memperkuat arah ketergantungan, bukan=
+ untuk menyatakan bahwa perdebatan tentang kesadaran mesin telah selesai.</=
+p>
+<p style=3D"font-size:inherit">[^13]: Luciano Floridi, <em>The Philosophy o=
+f Information</em> (Oxford: Oxford University Press, 2011). Floridi mengemb=
+angkan metode tingkat abstraksi (levels of abstraction) untuk menjelaskan b=
+agaimana model menentukan aspek-aspek tertentu dari objek yang dianalisis.<=
+/p>
+<p style=3D"font-size:inherit">[^14]: NIST, <em>AI RMF 1.0</em>. Kerangka t=
+ersebut membahas karakteristik AI yang dapat dipercaya, termasuk validitas,=
+ keandalan, keamanan, transparansi, keterjelasan, dan akuntabilitas.</p>
+<p style=3D"font-size:inherit"><strong>Daftar Pustaka</strong></p>
+<p style=3D"font-size:inherit">Aristotle. <em>The Complete Works of Aristot=
+le</em>. Edited by Jonathan Barnes. 2 vols. Princeton, NJ: Princeton Univer=
+sity Press, 1984.</p>
+<p style=3D"font-size:inherit">Euclid. <em>The Thirteen Books of Euclid&#39=
+;s Elements</em>. Translated by Thomas L. Heath. Vol. 2. Cambridge: Cambrid=
+ge University Press, 1908.</p>
+<p style=3D"font-size:inherit">Floridi, Luciano. <em>The Philosophy of Info=
+rmation</em>. Oxford: Oxford University Press, 2011.</p>
+<p style=3D"font-size:inherit">Husserl, Edmund. <em>Philosophy of Arithmeti=
+c: Psychological and Logical Investigations with Supplementary Texts from 1=
+887=E2=80=931901</em>. Translated by Dallas Willard. Dordrecht: Kluwer Acad=
+emic Publishers, 2003.</p>
+<p style=3D"font-size:inherit">Ibn Sina (Avicenna). <em>The Metaphysics of =
+The Healing</em>. Translated by Michael E. Marmura. Provo, UT: Brigham Youn=
+g University Press, 2005.</p>
+<p style=3D"font-size:inherit">Kalin, Ibrahim. <em>Knowledge in Later Islam=
+ic Philosophy: Mulla Sadra on Existence, Intellect, and Intuition</em>. Oxf=
+ord: Oxford University Press, 2010.</p>
+<p style=3D"font-size:inherit">=E2=80=94=E2=80=94=E2=80=94. <em>Mull=C4=81 =
+=E1=B9=A2adr=C4=81</em>. Oxford: Oxford University Press, 2014.</p>
+<p style=3D"font-size:inherit">Kant, Immanuel. <em>Critique of Pure Reason<=
+/em>. Translated and edited by Paul Guyer and Allen W. Wood. Cambridge: Cam=
+bridge University Press, 1998.</p>
+<p style=3D"font-size:inherit">Knuth, Donald E. <em>The Art of Computer Pro=
+gramming</em>. Vol. 1, <em>Fundamental Algorithms</em>. 3rd ed. Reading, MA=
+: Addison-Wesley, 1997.</p>
+<p style=3D"font-size:inherit">Linnebo, =C3=98ystein. &quot;Platonism in th=
+e Philosophy of Mathematics.&quot; <em>Stanford Encyclopedia of Philosophy<=
+/em>.</p>
+<p style=3D"font-size:inherit">Mulla Sadra. <em>al-=E1=B8=A4ikmah al-Muta=
+=E2=80=98=C4=81liyah f=C4=AB al-Asf=C4=81r al-=E2=80=98Aqliyyah al-Arba=E2=
+=80=98ah</em>. Beirut: D=C4=81r I=E1=B8=A5y=C4=81=E2=80=99 al-Tur=C4=81th a=
+l-=E2=80=98Arab=C4=AB, 1981=E2=80=931989.</p>
+<p style=3D"font-size:inherit">Nasr, Seyyed Hossein. <em>Sadr al-Din Shiraz=
+i and His Transcendent Theosophy: Background, Life and Works</em>. Tehran: =
+Imperial Iranian Academy of Philosophy, 1978.</p>
+<p style=3D"font-size:inherit">National Institute of Standards and Technolo=
+gy. <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>=
+. NIST AI 100-1. Gaithersburg, MD: NIST, 2023. <a href=3D"https://doi.org/1=
+0.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a>.</p>
+<p style=3D"font-size:inherit">Reck, Erich, and Georg Schiemer. &quot;Struc=
+turalism in the Philosophy of Mathematics.&quot; <em>Stanford Encyclopedia =
+of Philosophy</em>.</p>
+<p style=3D"font-size:inherit">Rizvi, Sajjad H. &quot;Mulla Sadra.&quot; <e=
+m>Stanford Encyclopedia of Philosophy</em>.</p>
+<p style=3D"font-size:inherit">Searle, John R. &quot;Minds, Brains, and Pro=
+grams.&quot; <em>Behavioral and Brain Sciences</em> 3, no. 3 (1980): 417=E2=
+=80=93457.</p>
+<hr style=3D"font-size:inherit">
+<p style=3D"font-size:inherit"><strong>Catatan di luar naskah (jangan ikut =
+diunggah):</strong></p>
+<ol style=3D"font-size:inherit"><li><strong>Arah dikembalikan.</strong> Mat=
+ematika adalah bagian ontologi dan metafisika, dan urutan produknya matemat=
+ika, algoritma, AI, berakar pada kesadaran. Kalimat &quot;tidak harus dikla=
+sifikasikan sebagai cabang metafisika&quot; dari versi sebelumnya sudah dih=
+apus. Bagian 6 kini memberi alasan klasik: klasifikasi tradisional memisahk=
+an matematika karena metodenya, bukan karena pokok persoalannya.</li><li><s=
+trong>Bagian 9 mempertahankan netralitas atas kesadaran mesin</strong> deng=
+an rumusan &quot;dalam pengertian asal-usul&quot;. Dari kerangka Anda, ini =
+cukup untuk menopang tesis tanpa membuka front perdebatan kesadaran. Kalau =
+Anda ingin klaim yang lebih tegas bahwa mesin tidak memiliki kesadaran, bag=
+ian itu perlu argumen tersendiri, dan bisa saya susun.</li><li><strong>Ruju=
+kan yang perlu Anda verifikasi:</strong>
+<ul><li>Entri SEP tentang strukturalisme saya tulis atas nama Reck dan Schi=
+emer (sebelumnya tertulis Shapiro). Mohon cek, termasuk tanggal revisi tiap=
+ entri SEP.</li><li>Catatan kaki 9 (Ibn Sina) belum memuat nomor maqalah, b=
+ab, dan halaman. Edisi Marmura tahun 2005 juga perlu dicek. Lengkapi dari e=
+disi yang Anda pegang.</li><li>Catatan kaki 4, 6, dan 7 belum memuat nomor =
+halaman, dan saya tidak menebaknya.</li></ul>
+</li><li><strong>Husserl:</strong> kalimat pengakuan tentang kritik psikolo=
+gisme sudah dimasukkan di Bagian 4 untuk menutup celah reviewer.</li><li><s=
+trong>Satu hal yang saya tambahkan sendiri:</strong> klaim bahwa Aristotele=
+s memakai pemahaman bilangan sebagai kejamakan satuan (catatan kaki 4) meru=
+juk <em>Metaphysics</em> secara umum. Sebaiknya Anda tambahkan buku dan bag=
+ian yang tepat.</li></ol>
+</div>
+
+--0000000000003efaef0662a625f5--

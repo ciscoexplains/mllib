@@ -1,0 +1,672 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp1409940wrx;
+        Sat, 12 Dec 2026 11:59:29 -0800 (PST)
+X-Received: by 2002:ac2:4c53:0:b0:5c5:f18:294e with SMTP id 2adb3069b0e04-5c5160916a7mr522220e87.30.1797105569325;
+        Sat, 12 Dec 2026 11:59:29 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797105569; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=ZLuVwb5FeAQxeeUQD6FJxvrfPCWs/eM5wjF98ZDT41BJFFajDwdM8GzCOZiL7nsaWm
+         ReUKc1OWgEHKPe3KnrlkGNgWK955BpJYbIxsAvDJeYW2PvwQtJO5OXATUx6fyksDSYBt
+         8bBPyL9mMgMGu+P3YNCVQ5s1zJ8H5immxNPr+3Z6XnBXwhguPJSaOYez3WWEHqxn8/JO
+         mM9QrxQCwYb4WUOUIeXaXQ4NdC1xjrTMHtE30L98coae2PHpw81dmnQldnnZAmW4aOh+
+         LuWWjzZuvV3QAVhnInnPfNvCMr30PSY0jsmCA3BEzUSAb5IegaQhz264d3jVNU0kArps
+         TxvA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=8pnSqSJWopoLgiN3ZLNJie1Wh9RMAe6ejXwx3S9z7Mw=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=Bo/TbZ5xi669l7/Md51v5hV3LpSTgr+vh0KPOiw7vThEWTqSor3TvLz45qbuj4CaL/
+         MPbWIwl9wGMi/srG/Y9ycfrKQrLxVUHKxDM2SoELErdnUIdKe6/54oPsoAxJ05QRyy2P
+         FMtojTl5CpnF+0EGMRfcnz3JCeE2t8Q2BgzXJTXiQFJ343S9VdJpgxyhYrvVdRVwNlUi
+         GfUyB4DwN1sPkvnBV0qa5miVZ1heN8HureFlq1sXFhTtZRbS7yUw6yLNd4HZb0BhHbva
+         OQpNSBgQuaeH5rMgo6ggQrDSbJ6COULgYEyorxiIlSIhXUiSRXqHAaVMK7njt8cokOpk
+         M4Bg==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=NyOMp6w0;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 38308e7fff4ca-3b5156193aasor1508961fa.5.2026.12.12.11.59.29
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Sat, 12 Dec 2026 11:59:29 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=NyOMp6w0;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797105569; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fzzuGK0eeyC0EfmfcBXbFdmq5u3WOSG3JEZVbLvqEOTZOhjf0k1Q+kepHDau+p+Lhz
+         vog7zIoMBFU0GPLH7cjFNwRVGB9ySwQcbt7xpyGQ/4bLv4znYslPhYWgjrakLXXH3Fho
+         QFAuoeUbuLp2P7O06z6bke/OZbzVuIje8Iy2Tnr1h32yhmLZoL3zR8mRtDaebE/RhH9w
+         VV5tubMTTAxUlc0neomAMLLwYGJ6Z240bOsRgITY05NAR35RF/8uJtJjrJtg7KeN60HI
+         pdPLzk69uAMlUfGnvJ9lK1N2Ad2Sp4t6b7aExo45BrdUAnKKJEKTzBp5Clw4QdM6jgTd
+         oSqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=8pnSqSJWopoLgiN3ZLNJie1Wh9RMAe6ejXwx3S9z7Mw=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=kUthktusdc5L88j6x5mR7KbUScyXn2IN6+YOFlK2yEdoRUTMzCde8cX7P+0mgA0xhd
+         OzofV3xCVfvcexd+B3m9gyKNfEmGYZzM5WcgWBy8YeGmsAMqva+zRDkQqH8sFqlnG0zP
+         7LL/Bx+aJIskOq3hczsVTgJoC9lGPSCOLRD1Z1qVH19KgztQ5/7yLDTNGR2qe6WnSdOx
+         j+9EoO/Tr/Px65si1JQcd8HGFzOzdyCxQM+eSWIbtytuh8G5aGuOfg8H9uCLtfOu6cVb
+         6wWuibxqB1cHTbiwT4B4QmL4sCqAn2jmRC8mjP4iMukD4M2Y+PF0hwjztBF7GheEiX4V
+         7gMw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797105569; x=1797710369; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8pnSqSJWopoLgiN3ZLNJie1Wh9RMAe6ejXwx3S9z7Mw=;
+        b=NyOMp6w0YTrJY4ojGLUjNDZK6AeVzME+tJIFl26nmlJy99KnzDNB+sBpc2f86wXDnc
+         l9C8QuDobBrcMmo3NVmbOiqOYR1IfhzERi+N95ZXIsOk6k5MXRwyFGy9SFbXV8y8c4Y6
+         RV8vp+x3WbAWnUl19P1BCySm+5wdD7X9uBf0Y4wfIAdzgCFrJhdOYwRzpFfI0++elbXD
+         cNRhU0LrXlzAD2uS3ZPxenALyHlboD6AX8eRm59r1hweUU9SnCCHC6YQtZTjh4HgfPbJ
+         4438i/0YDNferRg83MMxJRJvFSipjl4XQH+1KSAu7ylKG4+zXshLyqD2+YuvfL1PLkoX
+         T5KQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797105569; x=1797710369;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8pnSqSJWopoLgiN3ZLNJie1Wh9RMAe6ejXwx3S9z7Mw=;
+        b=Mf1zwB/Ync8JfUcT/DwT89uSCxDkOfummVdW0qB5e7UogAxafkeEfZ4rlWGm28l8hV
+         Omkg2n5tFOkYTHa8xtwHnBs2SvQ1BvSIFH1iawioiPqRQ37Iq8fsDCJD/An1Lil08dB6
+         RaV00Lyab0bcHvBW81CLW/zU+DNwy0xTrb+twpKAEnuvHwZSAJOT0L9N8j9ijoMM7ZSc
+         NqjzjdNDnHrG51KF8gfEcI4J2QJ6GIPjJkv8YY+nwMq2FGagnWP6cNkNMxazZF6AnD8h
+         g0WiqPwylWSn7r9a3wiDe6kQ64NtGlQWKTMGMQdGs/TUGLW1BW5sJ9H3nVP/ulOKbXVw
+         Jo5Q==
+X-Gm-Message-State: AB4q+uHpwVybs0hDOaQYRO23p8mVGuW/6O8ZJU1U96TfA17NU0Z3EAZu
+	pY4j3i03R6sIZHgL5BLaXUsLrSoaQDwdMTTgBczB8auKH9Fad6s/LvB9iF80zzCWWDl/hfKPqiX
+	FAGeeROJ3cdITBzrDsqQyZvIwu8+7DHYu
+X-Gm-Gg: AZFdTZc+W9JrTAU0zKrZR3mOl302m/KGRWQJsqlG+ZvhcghAx9tbmmwShPxD66dYD6h
+	WVAwM4hX5rP77GL7IPBT+j0LisSpU4L4Jy1Rr0ipI0UYp4G3k7fxiABQXJGbJ64y993giTYeXom
+	/uRvMbVwEVghwPAVwmdj40XFUeZJO8U+p+ED97QV7oQxLEt5ejyGVCgWdfu8VyZpzEyPDpqfsWy
+	JV1LBF+AqIGGwQHfI7/2wu9yJqnfP087GKzhPmfMzdFwvpRZNV41Vo/Bc7XggKDeg+IrBAOHj2A
+	gAuMlqGoljjNlAsC33nJjVMxw9XgI6lMGDvrn51Kjsuq6u1l1WiaFbT0MrY2/i6sH3lk5eVV9GA
+	Yrltfj48ZSU58MmH7HBtBc6Ym/iAnTQ==
+X-Received: by 2002:a05:651c:901:b0:3b0:cab:5379 with SMTP id
+ 38308e7fff4ca-3b45a73ad57mr5627361fa.17.1797105568646; Sat, 12 Dec 2026
+ 11:59:28 -0800 (PST)
+MIME-Version: 1.0
+References: <CAEXpEyMEz5hVzmf3FnWnbRFZV11cx-BK1hTg-z-06WbAvjkOsQ@mail.gmail.com>
+In-Reply-To: <CAEXpEyMEz5hVzmf3FnWnbRFZV11cx-BK1hTg-z-06WbAvjkOsQ@mail.gmail.com>
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sun, 13 Dec 2026 02:59:14 +0700
+X-Gm-Features: Aa3M54qczp_ZsjqBDI1K50Ns_Di-yn6bi3SHk62scyfwqJ-OezfZS_LZmomZbDM
+Message-ID: <CAEXpEyOb+ZdNyW_Gr5V+xZcmy3m4DmS50PgQPZfFbGYtn2reeg@mail.gmail.com>
+Subject: Fwd: RUH DAN ANAK: ANALISIS SEMANTIK-ONTOLOGIS ATAS DUA SEBUTAN
+ KEDEKATAN YESUS DENGAN TUHAN
+To: ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="0000000000000b0c490662753f0d"
+
+--0000000000000b0c490662753f0d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sat, 12 Dec 2026 at 07.32
+Subject: RUH DAN ANAK: ANALISIS SEMANTIK-ONTOLOGIS ATAS DUA SEBUTAN
+KEDEKATAN YESUS DENGAN TUHAN
+To: <muhsinlabib.tv@gmail.com>
+
+
+*RUH DAN ANAK: ANALISIS SEMANTIK-ONTOLOGIS ATAS DUA SEBUTAN KEDEKATAN YESUS
+DENGAN TUHAN*
+
+*Abstrak*
+
+Artikel ini menganalisis kata =E2=80=9Canak=E2=80=9D dalam sebutan =E2=80=
+=9CAnak Allah=E2=80=9D dan kata
+=E2=80=9Cruh=E2=80=9D dalam sebutan =E2=80=9CRuh dari-Nya=E2=80=9D untuk Ye=
+sus. Yang diperiksa adalah makna
+dasar dan struktur relasi yang dibawa masing-masing kata, bukan doktrin
+Kristen. Argumennya, =E2=80=9Canak=E2=80=9D (*walad*, *huios*) berakar pada=
+ relasi dua
+individu yang berasal satu dari yang lain dan tetap dua. =E2=80=9CRuh=E2=80=
+=9D (*ruh*,
+*ruach*, *pneuma*) berakar pada nafas dan daya hidup yang tidak terpisah
+dari yang dihidupinya. Karena itu, untuk menandai ketergantungan wujud pada
+sumbernya, =E2=80=9Cruh=E2=80=9D lebih selaras dengan maksudnya daripada =
+=E2=80=9Canak=E2=80=9D. Al-Qur=E2=80=99an
+sendiri membaca kata =E2=80=9Canak=E2=80=9D dalam kerangka ini (QS 6:101), =
+dan hikmah
+muta=E2=80=98aliyah memberi bahasa ontologis bagi kata =E2=80=9Cruh=E2=80=
+=9D. Artikel ini juga
+membahas batas argumennya.
+
+*Kata kunci:* Ruh Allah; Anak Allah; semantik; Mulla Sadra; ketergantungan
+wujud; kristologi Islam
+------------------------------
+
+*1. Pendahuluan*
+
+Yesus disebut dengan dua bahasa kedekatan yang berbeda. Tradisi Kristen
+menyebutnya Anak Allah. Al-Qur=E2=80=99an menyebutnya Kalimat Allah dan Ruh
+dari-Nya (QS 4:171), dan menolak sebutan anak bagi Allah. Perbedaan ini
+biasanya dibahas sebagai pertentangan doktrin. Artikel ini membahasnya
+sebagai pertanyaan tentang kata: apa yang secara logis dikerjakan kata
+=E2=80=9Canak=E2=80=9D dan kata =E2=80=9Cruh=E2=80=9D ketika dipakai untuk =
+menandai hubungan seseorang
+dengan Tuhan?
+
+Artikel ini tidak menilai benar-salahnya doktrin =E2=80=9CAnak Allah=E2=80=
+=9D. Yang
+dibandingkan adalah struktur makna dua kata. Teks al-Qur=E2=80=99an dan Alk=
+itab
+diperlakukan sebagai data, bukan sebagai premis otoritatif. Pendekatan
+semacam ini sejalan dengan perhatian filologi dan ontologi terhadap cara
+suatu kata membawa struktur relasi yang tidak sepenuhnya hilang ketika kata
+itu dipakai secara kiasan atau teologis (Lane 1863=E2=80=931893; al-Raghib
+al-Isfahani, *Mufradat*; Shirazi, *al-Asfar*).
+
+*2. Metode*
+
+Analisis dilakukan dalam tiga langkah. Pertama, menentukan makna dasar tiap
+kata, yaitu makna yang tetap terbawa ketika kata dipakai secara kiasan.
+Kedua, menentukan struktur relasi yang ditimbulkan makna dasar itu: berapa
+suku yang terlibat dan apakah ada jarak antarsuku. Ketiga, menguji struktur
+itu terhadap maksud yang hendak ditandai, yaitu ketergantungan wujud
+sesuatu pada sumbernya, dengan bahasa ontologi Mulla Sadra (*ashalat
+al-wujud*, *tasykik al-wujud*, *basith al-haqiqah*).
+
+*3. Kata =E2=80=9CAnak=E2=80=9D*
+
+Dalam bahasa Arab, *walad* berasal dari akar *w-l-d* yang bermakna
+melahirkan. Edward William Lane mencatat bahwa *walada* berarti =E2=80=9Cbr=
+ought
+forth a child=E2=80=9D atau =E2=80=9Cbegot a child=E2=80=9D, dan *walad* me=
+nunjuk pada =E2=80=9Ca child,
+son, daughter, youngling, or offspring=E2=80=9D (Lane 1863=E2=80=931893, s.=
+v. *w-l-d*).
+Dalam bahasa Yunani, *huios* adalah keturunan. Dalam bahasa Indonesia, anak
+adalah yang dilahirkan. Pada ketiganya makna dasarnya sama: individu yang
+berasal dari individu lain. Struktur yang dibawanya selalu dua suku, yang
+melahirkan dan yang dilahirkan, dan keduanya tetap dua individu berbeda
+dengan identitas masing-masing.
+
+Hal ini penting untuk satu pertanyaan: dapatkah kata yang makna dasarnya
+menegaskan dua individu dipakai untuk menandai keterhubungan tanpa jarak?
+Kata semacam itu hanya bisa dipakai untuk maksud tersebut dengan menahan
+sebagian maknanya dan membuang sebagian yang lain. Kata itu sendiri tetap
+membawa struktur dua suku.
+
+Tradisi Kristen melakukan penahanan dan pembuangan itu secara eksplisit:
+Anak dilahirkan, bukan diciptakan; kelahiran itu abadi, bukan dalam waktu;
+Anak dan Bapa sehakikat tetapi dua pribadi (Kredo Nicea-Konstantinopel
+325/381). Pemurnian ini menghapus unsur biologis dan temporal, tetapi
+struktur dua suku tidak hilang. Rumusan =E2=80=9Cdua pribadi=E2=80=9D justr=
+u menyatakannya.
+Maka sejauh yang diukur adalah keterhubungan tanpa jarak, struktur yang
+tersisa pada =E2=80=9Canak=E2=80=9D tetap dualitas.
+
+Al-Qur=E2=80=99an membaca kata ini persis pada struktur itu. QS 6:101 menol=
+ak anak
+bagi Allah dengan alasan bahwa Allah tidak memiliki pasangan (*shahibah*):
+=E2=80=9CBagaimana mungkin Dia mempunyai anak padahal Dia tidak mempunyai
+pasangan.=E2=80=9D Ibn Katsir menjelaskan bahwa anak adalah keturunan dua p=
+asangan
+yang sejenis, dan Allah tidak memiliki yang sejenis dengan-Nya (Ibn Kathir,
+tafsir QS 6:101). Al-Tabari menegaskan bahwa *walad* hanya terjadi dari
+laki-laki dan perempuan, sementara tidak layak bagi Allah memiliki
+*shahibah* (al-Tabari, *Jami=E2=80=98 al-Bayan*, pada QS 6:101). Alasan
+penolakannya ada pada struktur relasi, bukan pada kurangnya kedekatan.
+Al-Raghib al-Isfahani dalam *Mufradat* menempatkan *walad* pada ranah
+kelahiran dan keturunan, sejalan dengan pembacaan struktural ini.
+
+*4. Kata =E2=80=9CRuh=E2=80=9D*
+
+Dalam bahasa Arab, *ruh* berkerabat dengan akar *r-w-h* yang menyangkut
+tiupan dan angin. Lane mencatat bahwa *ruh* menunjuk pada =E2=80=9Cthe soul=
+,
+spirit, or vital principle=E2=80=9D dan secara asli berkaitan dengan nafas =
+yang
+menghidupi tubuh; setelah nafas itu keluar, kehidupan berhenti (Lane
+1863=E2=80=931893, s.v. *r-w-h*). Dalam bahasa Ibrani *ruach* bermakna angi=
+n,
+nafas, roh; dalam bahasa Yunani *pneuma* bermakna tiupan. Maknanya
+konsisten: daya hidup yang hadir dalam sesuatu dan membuatnya hidup.
+Struktur yang dibawanya berbeda dari =E2=80=9Canak=E2=80=9D. Ruh tidak berd=
+iri sebagai
+pihak kedua di hadapan yang dihidupinya. Yang dihidupi ada sebagai hidup
+justru sejauh ia dihidupi.
+
+Al-Qur=E2=80=99an menempatkan ruh pada ranah yang sejalan dengan itu: =E2=
+=80=9CRuh itu
+termasuk urusan (*amr*) Tuhanku=E2=80=9D (QS 17:85), dan *amr* adalah ranah
+perintah =E2=80=9CJadi!=E2=80=9D (QS 36:82). Ruh bukan hasil relasi antarin=
+dividu,
+melainkan tindakan sumber. Pada QS 4:171, Yesus disebut =E2=80=9Cruh dari-N=
+ya=E2=80=9D.
+Al-Mizan membaca ungkapan ini dengan mengaitkannya pada QS 17:85: karena
+ruh termasuk *amr*, dan Yesus disebut ruh dari-Nya, maka ia berada pada
+ranah perintah ilahi, bukan pada ranah pembagian esensi (al-Tabataba=E2=80=
+=99i,
+*al-Mizan*, pada QS 4:171). Ibn Katsir menafsirkan =E2=80=9Cruh dari-Nya=E2=
+=80=9D sebagai
+ruh yang diciptakan Allah melalui tiupan Jibril atas perintah-Nya, sehingga
+Yesus hidup oleh tindakan Allah, bukan oleh bagian dari zat Allah (Ibn
+Kathir, tafsir QS 4:171).
+
+Dalam hikmah muta=E2=80=98aliyah, struktur ini mendapat bentuk ontologis. W=
+ujud itu
+satu realitas bergradasi (*tasykik al-wujud*). Ruh dan badan bukan dua
+substansi yang berdampingan, melainkan satu realitas pada dua tingkat.
+Mulla Sadra merumuskan prinsip *jismaniyyat al-huduts wa ruhaniyyat
+al-baqa=E2=80=99*: jiwa bermula secara jasmani dan kekal secara ruhani (Shi=
+razi,
+*al-Asfar*, jilid yang membahas *ilm al-nafs*). Yang dihidupi tidak pernah
+liyan dari daya yang menghidupinya. Dengan bahasa ini, =E2=80=9Cruh=E2=80=
+=9D langsung dapat
+dianalisis sebagai ketergantungan wujud, tanpa perlu menerjemahkannya dari
+kategori sosial. Prinsip *basith al-haqiqah* (=E2=80=9Chakikat yang sederha=
+na
+adalah segala sesuatu dan bukan sesuatu pun dari mereka=E2=80=9D) menegaska=
+n bahwa
+sumber wujud tidak tersusun, sehingga tidak ada =E2=80=9Cbagian=E2=80=9D ya=
+ng dapat
+dilepaskan darinya (Shirazi, *al-Asfar*, pembahasan *basith al-haqiqah*,
+umumnya di jilid VI edisi Beirut).
+
+*5. Perbandingan Struktur*
+
+Hasilnya dapat dirumuskan dalam tiga perbedaan.
+
+   1.
+
+   *Jumlah suku.* =E2=80=9CAnak=E2=80=9D mengandaikan dua suku yang tetap b=
+erbeda,
+   sebagaimana tercermin dalam rumusan dua pribadi dalam Kredo Nicea dan da=
+lam
+   penolakan al-Qur=E2=80=99an terhadap *shahibah*. =E2=80=9CRuh=E2=80=9D t=
+idak menempatkan yang
+   dihidupi sebagai suku kedua yang berdiri sendiri; yang dihidupi ada seja=
+uh
+   menerima tindakan menghidupi.
+   2.
+
+   *Ranah asal.* =E2=80=9CAnak=E2=80=9D berasal dari ranah relasi antarindi=
+vidu (kelahiran,
+   kekerabatan), sebagaimana dicatat Lane dan al-Raghib. =E2=80=9CRuh=E2=80=
+=9D berasal dari
+   ranah keberadaan dan kehidupan itu sendiri (nafas, *amr*). Untuk
+   menandai ketergantungan wujud, simbol dari ranah wujud lebih selaras
+   daripada simbol dari ranah kekerabatan.
+   3.
+
+   *Jarak.* Pada =E2=80=9Canak=E2=80=9D, kedekatan terjadi antara dua pihak=
+ yang berjarak
+   sebagai dua. Pada =E2=80=9Cruh=E2=80=9D, tidak ada jarak antara yang men=
+ghidupi dan yang
+   dihidupi, karena keberadaan yang dihidupi adalah penerimaan atas tindaka=
+n
+   itu. Dalam bahasa Sadrian, ini sesuai dengan *tasykik al-wujud*: gradasi
+   tidak menciptakan liyan absolut antara sumber dan yang bergantung.
+
+Atas dasar tiga perbedaan ini, klaim artikel ini: untuk menandai
+ketergantungan wujud pada sumbernya, =E2=80=9Cruh=E2=80=9D lebih tepat dari=
+pada =E2=80=9Canak=E2=80=9D.
+Klaim ini bersifat semantik dan ontologis. Ia tidak mengklaim bahwa =E2=80=
+=9Cruh=E2=80=9D
+lebih benar secara wahyu, atau bahwa satu tradisi lebih tinggi dari yang
+lain.
+
+*6. Batas dan Keberatan*
+
+*Pertama, =E2=80=9Cmin-hu=E2=80=9D dapat dibaca sebagai bagian.* Partikel *=
+min* dalam =E2=80=9Cruh
+dari-Nya=E2=80=9D dapat bermakna sebagian (*tab=E2=80=98id*) atau asal (*ib=
+tida=E2=80=99 al-ghayah*).
+Pembacaan sebagian akan menimbulkan masalah yang sama beratnya dengan
+=E2=80=9Canak=E2=80=9D, yaitu pembagian esensi ilahi. Jawaban hikmah Sadria=
+n: Tuhan
+adalah *basith
+al-haqiqah*, hakikat yang sederhana dan tidak tersusun, sehingga tidak ada
+bagian yang dapat dilepas (Shirazi, *al-Asfar*). Maka *min* harus dibaca
+sebagai asal. Pembacaan ini tidak ditentukan oleh kata =E2=80=9Cruh=E2=80=
+=9D saja,
+melainkan oleh doktrin kesederhanaan Tuhan, dan artikel ini mengakui bahwa
+itu premis tambahan. Sejumlah tafsir klasik (Ibn Katsir, al-Mizan) juga
+menolak pembacaan *min* sebagai bagian esensi dan membacanya sebagai asal
+atau tindakan.
+
+*Kedua, Adam juga ditiupi =E2=80=9Cdari Ruh-Ku=E2=80=9D (QS 15:29; 38:72).*=
+ Argumen
+semantik ini memang tidak membedakan Yesus dari Adam, dan tidak dimaksudkan
+begitu. Ia membandingkan dua kata, bukan menetapkan kekhususan Yesus.
+Kekhususan itu ditandai kata lain, yaitu Kalimat, dan al-Qur=E2=80=99an sen=
+diri
+menyamakan Yesus dengan Adam dalam hal asal-usul dari perintah ilahi (QS
+3:59).
+
+*Ketiga, Roh juga ada dalam teologi Kristen.* Alkitab memakai =E2=80=9CRoh =
+Allah=E2=80=9D
+dan Trinitas memasukkan Roh Kudus sebagai pribadi ketiga. Artikel ini tidak
+membandingkan seluruh teologi, melainkan kata =E2=80=9Canak=E2=80=9D dan ka=
+ta =E2=80=9Cruh=E2=80=9D ketika
+dipakai sebagai sebutan kedekatan seseorang kepada Tuhan. Bagi tradisi yang
+memperlakukan Roh sebagai pribadi tersendiri, analisis semantik ini tidak
+berlaku otomatis pada pemakaian itu.
+
+*Keempat, hubungan Yesus dengan =E2=80=9Cruh=E2=80=9D.* Ayat 4:171 tidak me=
+nyebut Yesus
+sebagai ruh yang menghidupi sesuatu, melainkan sebagai yang bersifat =E2=80=
+=9Cruh
+dari-Nya=E2=80=9D. Analisis di atas berlaku pada struktur sebutan itu, yait=
+u hadir
+tanpa jarak dari sumbernya. Ia tidak berlaku sebagai klaim bahwa ruh itu
+sendiri adalah Tuhan atau bagian-Nya. Paragraf Sadra tentang ruh dan badan
+hanya dipakai untuk memperlihatkan struktur kata =E2=80=9Cruh=E2=80=9D, buk=
+an untuk
+menyiratkan bahwa Yesus adalah =E2=80=9Cbadan=E2=80=9D dari ruh Tuhan.
+
+*7. Simpulan*
+
+=E2=80=9CAnak=E2=80=9D dan =E2=80=9Cruh=E2=80=9D adalah dua sebutan kedekat=
+an dari ranah yang berbeda.
+=E2=80=9CAnak=E2=80=9D membawa struktur dua individu yang tetap dua, bahkan=
+ setelah
+dimurnikan, sebagaimana tercermin dalam rumusan dua pribadi dan dalam
+penolakan al-Qur=E2=80=99an terhadap *shahibah* (QS 6:101). =E2=80=9CRuh=E2=
+=80=9D membawa struktur
+daya hidup yang tidak terpisah dari yang dihidupinya, dan dalam hikmah
+muta=E2=80=98aliyah dapat dirumuskan sebagai ketergantungan wujud pada sumb=
+er
+melalui *tasykik al-wujud* dan *basith al-haqiqah*. Karena yang ditandai
+adalah ketergantungan wujud, =E2=80=9Cruh=E2=80=9D lebih selaras dengan mak=
+sud itu.
+Kesimpulan ini terbatas pada analisis kata dan bergantung pada satu premis
+tambahan, yaitu kesederhanaan hakikat Tuhan, untuk membaca *min* sebagai
+asal.
+
+*Daftar Pustaka*
+
+al-Raghib al-Isfahani. *al-Mufradat fi Gharib al-Qur=E2=80=99an*. Ed. Safwa=
+n =E2=80=98Adnan
+Dawudi. Damaskus=E2=80=93Beirut: Dar al-Qalam, 1412 H.
+
+al-Tabari, Abu Ja=E2=80=98far Muhammad ibn Jarir. *Jami=E2=80=98 al-Bayan =
+=E2=80=98an Ta=E2=80=99wil Ay
+al-Qur=E2=80=99an*. Beirut: Dar al-Fikr, berbagai edisi (tafsir QS 6:101).
+
+al-Tabataba=E2=80=99i, Muhammad Husayn. *al-Mizan fi Tafsir al-Qur=E2=80=99=
+an*. Beirut:
+Mu=E2=80=99assasat al-A=E2=80=98lami, berbagai edisi (tafsir QS 4:171 dan 1=
+7:85).
+
+Ibn Kathir, Isma=E2=80=98il ibn =E2=80=98Umar. *Tafsir al-Qur=E2=80=99an al=
+-=E2=80=98Azim*. Beirut: Dar
+al-Kutub al-=E2=80=98Ilmiyyah, berbagai edisi (tafsir QS 6:101 dan 4:171).
+
+Khalidi, Tarif. 2001. *The Muslim Jesus: Sayings and Stories in Islamic
+Literature*. Cambridge, MA: Harvard University Press.
+
+Kredo Nicea-Konstantinopel. 325/381.
+
+Lane, Edward William. 1863=E2=80=931893. *An Arabic-English Lexicon*. Londo=
+n:
+Williams and Norgate (s.v. *w-l-d* dan *r-w-h*).
+
+Shirazi, Sadr al-Din (Mulla Sadra). *al-Hikmah al-Muta=E2=80=98aliyah fi al=
+-Asfar
+al-=E2=80=98Aqliyyah al-Arba=E2=80=98ah*. Beirut: Dar Ihya=E2=80=99 al-Tura=
+th al-=E2=80=98Arabi, 1981
+(pembahasan *basith al-haqiqah*, *tasykik al-wujud*, dan *jismaniyyat
+al-huduts wa ruhaniyyat al-baqa=E2=80=99*).
+------------------------------
+
+Artikel ini sekarang dilengkapi dengan kutipan leksikal (Lane, al-Raghib),
+tafsir klasik dan modern (Ibn Katsir, al-Tabari, al-Mizan), serta rujukan
+ontologis Sadrian yang lebih eksplisit. Struktur argumen, batas, dan nada
+aslinya dipertahankan. Sitasi halaman pasti *al-Asfar* masih bergantung
+pada edisi yang dipakai; jika jurnal sasaran mensyaratkan halaman spesifik,
+saya bisa menyesuaikannya lebih lanjut.
+
+--0000000000000b0c490662753f0d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><div><br><div class=3D"gmail_quote gmail_quote_container"><d=
+iv dir=3D"ltr" class=3D"gmail_attr">---------- Forwarded message ---------<=
+br>From: <strong class=3D"gmail_sendername" dir=3D"auto">Muhsin Labib</stro=
+ng> <span dir=3D"auto">&lt;<a href=3D"mailto:labibmuhsin@gmail.com">labibmu=
+hsin@gmail.com</a>&gt;</span><br>Date: Sat, 12 Dec 2026 at 07.32<br>Subject=
+: RUH DAN ANAK: ANALISIS SEMANTIK-ONTOLOGIS ATAS DUA SEBUTAN KEDEKATAN YESU=
+S DENGAN TUHAN<br>To:  &lt;<a href=3D"mailto:muhsinlabib.tv@gmail.com">muhs=
+inlabib.tv@gmail.com</a>&gt;<br></div><br><br><div style=3D"font-size:inher=
+it"><div style=3D"font-size:inherit"><p><strong>RUH DAN ANAK: ANALISIS SEMA=
+NTIK-ONTOLOGIS ATAS DUA SEBUTAN KEDEKATAN YESUS DENGAN TUHAN</strong></p>
+<p><strong>Abstrak</strong></p>
+<p>Artikel ini menganalisis kata =E2=80=9Canak=E2=80=9D dalam sebutan =E2=
+=80=9CAnak Allah=E2=80=9D dan kata =E2=80=9Cruh=E2=80=9D dalam sebutan =E2=
+=80=9CRuh dari-Nya=E2=80=9D untuk Yesus. Yang diperiksa adalah makna dasar =
+dan struktur relasi yang dibawa masing-masing kata, bukan doktrin Kristen. =
+Argumennya, =E2=80=9Canak=E2=80=9D (<em>walad</em>, <em>huios</em>) berakar=
+ pada relasi dua individu yang berasal satu dari yang lain dan tetap dua. =
+=E2=80=9CRuh=E2=80=9D (<em>ruh</em>, <em>ruach</em>, <em>pneuma</em>) berak=
+ar pada nafas dan daya hidup yang tidak terpisah dari yang dihidupinya. Kar=
+ena itu, untuk menandai ketergantungan wujud pada sumbernya, =E2=80=9Cruh=
+=E2=80=9D lebih selaras dengan maksudnya daripada =E2=80=9Canak=E2=80=9D. A=
+l-Qur=E2=80=99an sendiri membaca kata =E2=80=9Canak=E2=80=9D dalam kerangka=
+ ini (QS 6:101), dan hikmah muta=E2=80=98aliyah memberi bahasa ontologis ba=
+gi kata =E2=80=9Cruh=E2=80=9D. Artikel ini juga membahas batas argumennya.<=
+/p>
+<p><strong>Kata kunci:</strong> Ruh Allah; Anak Allah; semantik; Mulla Sadr=
+a; ketergantungan wujud; kristologi Islam</p>
+<hr>
+<p><strong>1. Pendahuluan</strong></p>
+<p>Yesus disebut dengan dua bahasa kedekatan yang berbeda. Tradisi Kristen =
+menyebutnya Anak Allah. Al-Qur=E2=80=99an menyebutnya Kalimat Allah dan Ruh=
+ dari-Nya (QS 4:171), dan menolak sebutan anak bagi Allah. Perbedaan ini bi=
+asanya dibahas sebagai pertentangan doktrin. Artikel ini membahasnya sebaga=
+i pertanyaan tentang kata: apa yang secara logis dikerjakan kata =E2=80=9Ca=
+nak=E2=80=9D dan kata =E2=80=9Cruh=E2=80=9D ketika dipakai untuk menandai h=
+ubungan seseorang dengan Tuhan?</p>
+<p>Artikel ini tidak menilai benar-salahnya doktrin =E2=80=9CAnak Allah=E2=
+=80=9D. Yang dibandingkan adalah struktur makna dua kata. Teks al-Qur=E2=80=
+=99an dan Alkitab diperlakukan sebagai data, bukan sebagai premis otoritati=
+f. Pendekatan semacam ini sejalan dengan perhatian filologi dan ontologi te=
+rhadap cara suatu kata membawa struktur relasi yang tidak sepenuhnya hilang=
+ ketika kata itu dipakai secara kiasan atau teologis (Lane 1863=E2=80=93189=
+3; al-Raghib al-Isfahani, <em>Mufradat</em>; Shirazi, <em>al-Asfar</em>).</=
+p>
+<p><strong>2. Metode</strong></p>
+<p>Analisis dilakukan dalam tiga langkah. Pertama, menentukan makna dasar t=
+iap kata, yaitu makna yang tetap terbawa ketika kata dipakai secara kiasan.=
+ Kedua, menentukan struktur relasi yang ditimbulkan makna dasar itu: berapa=
+ suku yang terlibat dan apakah ada jarak antarsuku. Ketiga, menguji struktu=
+r itu terhadap maksud yang hendak ditandai, yaitu ketergantungan wujud sesu=
+atu pada sumbernya, dengan bahasa ontologi Mulla Sadra (<em>ashalat al-wuju=
+d</em>, <em>tasykik al-wujud</em>, <em>basith al-haqiqah</em>).</p>
+<p><strong>3. Kata =E2=80=9CAnak=E2=80=9D</strong></p>
+<p>Dalam bahasa Arab, <em>walad</em> berasal dari akar <em>w-l-d</em> yang =
+bermakna melahirkan. Edward William Lane mencatat bahwa <em>walada</em> ber=
+arti =E2=80=9Cbrought forth a child=E2=80=9D atau =E2=80=9Cbegot a child=E2=
+=80=9D, dan <em>walad</em> menunjuk pada =E2=80=9Ca child, son, daughter, y=
+oungling, or offspring=E2=80=9D (Lane 1863=E2=80=931893, s.v. <em>w-l-d</em=
+>). Dalam bahasa Yunani, <em>huios</em> adalah keturunan. Dalam bahasa Indo=
+nesia, anak adalah yang dilahirkan. Pada ketiganya makna dasarnya sama: ind=
+ividu yang berasal dari individu lain. Struktur yang dibawanya selalu dua s=
+uku, yang melahirkan dan yang dilahirkan, dan keduanya tetap dua individu b=
+erbeda dengan identitas masing-masing.</p>
+<p>Hal ini penting untuk satu pertanyaan: dapatkah kata yang makna dasarnya=
+ menegaskan dua individu dipakai untuk menandai keterhubungan tanpa jarak? =
+Kata semacam itu hanya bisa dipakai untuk maksud tersebut dengan menahan se=
+bagian maknanya dan membuang sebagian yang lain. Kata itu sendiri tetap mem=
+bawa struktur dua suku.</p>
+<p>Tradisi Kristen melakukan penahanan dan pembuangan itu secara eksplisit:=
+ Anak dilahirkan, bukan diciptakan; kelahiran itu abadi, bukan dalam waktu;=
+ Anak dan Bapa sehakikat tetapi dua pribadi (Kredo Nicea-Konstantinopel 325=
+/381). Pemurnian ini menghapus unsur biologis dan temporal, tetapi struktur=
+ dua suku tidak hilang. Rumusan =E2=80=9Cdua pribadi=E2=80=9D justru menyat=
+akannya. Maka sejauh yang diukur adalah keterhubungan tanpa jarak, struktur=
+ yang tersisa pada =E2=80=9Canak=E2=80=9D tetap dualitas.</p>
+<p>Al-Qur=E2=80=99an membaca kata ini persis pada struktur itu. QS 6:101 me=
+nolak anak bagi Allah dengan alasan bahwa Allah tidak memiliki pasangan (<e=
+m>shahibah</em>): =E2=80=9CBagaimana mungkin Dia mempunyai anak padahal Dia=
+ tidak mempunyai pasangan.=E2=80=9D Ibn Katsir menjelaskan bahwa anak adala=
+h keturunan dua pasangan yang sejenis, dan Allah tidak memiliki yang sejeni=
+s dengan-Nya (Ibn Kathir, tafsir QS 6:101). Al-Tabari menegaskan bahwa <em>=
+walad</em> hanya terjadi dari laki-laki dan perempuan, sementara tidak laya=
+k bagi Allah memiliki <em>shahibah</em> (al-Tabari, <em>Jami=E2=80=98 al-Ba=
+yan</em>, pada QS 6:101). Alasan penolakannya ada pada struktur relasi, buk=
+an pada kurangnya kedekatan. Al-Raghib al-Isfahani dalam <em>Mufradat</em> =
+menempatkan <em>walad</em> pada ranah kelahiran dan keturunan, sejalan deng=
+an pembacaan struktural ini.</p>
+<p><strong>4. Kata =E2=80=9CRuh=E2=80=9D</strong></p>
+<p>Dalam bahasa Arab, <em>ruh</em> berkerabat dengan akar <em>r-w-h</em> ya=
+ng menyangkut tiupan dan angin. Lane mencatat bahwa <em>ruh</em> menunjuk p=
+ada =E2=80=9Cthe soul, spirit, or vital principle=E2=80=9D dan secara asli =
+berkaitan dengan nafas yang menghidupi tubuh; setelah nafas itu keluar, keh=
+idupan berhenti (Lane 1863=E2=80=931893, s.v. <em>r-w-h</em>). Dalam bahasa=
+ Ibrani <em>ruach</em> bermakna angin, nafas, roh; dalam bahasa Yunani <em>=
+pneuma</em> bermakna tiupan. Maknanya konsisten: daya hidup yang hadir dala=
+m sesuatu dan membuatnya hidup. Struktur yang dibawanya berbeda dari =E2=80=
+=9Canak=E2=80=9D. Ruh tidak berdiri sebagai pihak kedua di hadapan yang dih=
+idupinya. Yang dihidupi ada sebagai hidup justru sejauh ia dihidupi.</p>
+<p>Al-Qur=E2=80=99an menempatkan ruh pada ranah yang sejalan dengan itu: =
+=E2=80=9CRuh itu termasuk urusan (<em>amr</em>) Tuhanku=E2=80=9D (QS 17:85)=
+, dan <em>amr</em> adalah ranah perintah =E2=80=9CJadi!=E2=80=9D (QS 36:82)=
+. Ruh bukan hasil relasi antarindividu, melainkan tindakan sumber. Pada QS =
+4:171, Yesus disebut =E2=80=9Cruh dari-Nya=E2=80=9D. Al-Mizan membaca ungka=
+pan ini dengan mengaitkannya pada QS 17:85: karena ruh termasuk <em>amr</em=
+>, dan Yesus disebut ruh dari-Nya, maka ia berada pada ranah perintah ilahi=
+, bukan pada ranah pembagian esensi (al-Tabataba=E2=80=99i, <em>al-Mizan</e=
+m>, pada QS 4:171). Ibn Katsir menafsirkan =E2=80=9Cruh dari-Nya=E2=80=9D s=
+ebagai ruh yang diciptakan Allah melalui tiupan Jibril atas perintah-Nya, s=
+ehingga Yesus hidup oleh tindakan Allah, bukan oleh bagian dari zat Allah (=
+Ibn Kathir, tafsir QS 4:171).</p>
+<p>Dalam hikmah muta=E2=80=98aliyah, struktur ini mendapat bentuk ontologis=
+. Wujud itu satu realitas bergradasi (<em>tasykik al-wujud</em>). Ruh dan b=
+adan bukan dua substansi yang berdampingan, melainkan satu realitas pada du=
+a tingkat. Mulla Sadra merumuskan prinsip <em>jismaniyyat al-huduts wa ruha=
+niyyat al-baqa=E2=80=99</em>: jiwa bermula secara jasmani dan kekal secara =
+ruhani (Shirazi, <em>al-Asfar</em>, jilid yang membahas <em>ilm al-nafs</em=
+>). Yang dihidupi tidak pernah liyan dari daya yang menghidupinya. Dengan b=
+ahasa ini, =E2=80=9Cruh=E2=80=9D langsung dapat dianalisis sebagai ketergan=
+tungan wujud, tanpa perlu menerjemahkannya dari kategori sosial. Prinsip <e=
+m>basith al-haqiqah</em> (=E2=80=9Chakikat yang sederhana adalah segala ses=
+uatu dan bukan sesuatu pun dari mereka=E2=80=9D) menegaskan bahwa sumber wu=
+jud tidak tersusun, sehingga tidak ada =E2=80=9Cbagian=E2=80=9D yang dapat =
+dilepaskan darinya (Shirazi, <em>al-Asfar</em>, pembahasan <em>basith al-ha=
+qiqah</em>, umumnya di jilid VI edisi Beirut).</p>
+<p><strong>5. Perbandingan Struktur</strong></p>
+<p>Hasilnya dapat dirumuskan dalam tiga perbedaan.</p>
+<ol><li><p><strong>Jumlah suku.</strong> =E2=80=9CAnak=E2=80=9D mengandaika=
+n dua suku yang tetap berbeda, sebagaimana tercermin dalam rumusan dua prib=
+adi dalam Kredo Nicea dan dalam penolakan al-Qur=E2=80=99an terhadap <em>sh=
+ahibah</em>. =E2=80=9CRuh=E2=80=9D tidak menempatkan yang dihidupi sebagai =
+suku kedua yang berdiri sendiri; yang dihidupi ada sejauh menerima tindakan=
+ menghidupi.</p>
+</li><li><p><strong>Ranah asal.</strong> =E2=80=9CAnak=E2=80=9D berasal dar=
+i ranah relasi antarindividu (kelahiran, kekerabatan), sebagaimana dicatat =
+Lane dan al-Raghib. =E2=80=9CRuh=E2=80=9D berasal dari ranah keberadaan dan=
+ kehidupan itu sendiri (nafas, <em>amr</em>). Untuk menandai ketergantungan=
+ wujud, simbol dari ranah wujud lebih selaras daripada simbol dari ranah ke=
+kerabatan.</p>
+</li><li><p><strong>Jarak.</strong> Pada =E2=80=9Canak=E2=80=9D, kedekatan =
+terjadi antara dua pihak yang berjarak sebagai dua. Pada =E2=80=9Cruh=E2=80=
+=9D, tidak ada jarak antara yang menghidupi dan yang dihidupi, karena keber=
+adaan yang dihidupi adalah penerimaan atas tindakan itu. Dalam bahasa Sadri=
+an, ini sesuai dengan <em>tasykik al-wujud</em>: gradasi tidak menciptakan =
+liyan absolut antara sumber dan yang bergantung.</p>
+</li></ol>
+<p>Atas dasar tiga perbedaan ini, klaim artikel ini: untuk menandai keterga=
+ntungan wujud pada sumbernya, =E2=80=9Cruh=E2=80=9D lebih tepat daripada =
+=E2=80=9Canak=E2=80=9D. Klaim ini bersifat semantik dan ontologis. Ia tidak=
+ mengklaim bahwa =E2=80=9Cruh=E2=80=9D lebih benar secara wahyu, atau bahwa=
+ satu tradisi lebih tinggi dari yang lain.</p>
+<p><strong>6. Batas dan Keberatan</strong></p>
+<p><em>Pertama, =E2=80=9Cmin-hu=E2=80=9D dapat dibaca sebagai bagian.</em> =
+Partikel <em>min</em> dalam =E2=80=9Cruh dari-Nya=E2=80=9D dapat bermakna s=
+ebagian (<em>tab=E2=80=98id</em>) atau asal (<em>ibtida=E2=80=99 al-ghayah<=
+/em>). Pembacaan sebagian akan menimbulkan masalah yang sama beratnya denga=
+n =E2=80=9Canak=E2=80=9D, yaitu pembagian esensi ilahi. Jawaban hikmah Sadr=
+ian: Tuhan adalah <em>basith al-haqiqah</em>, hakikat yang sederhana dan ti=
+dak tersusun, sehingga tidak ada bagian yang dapat dilepas (Shirazi, <em>al=
+-Asfar</em>). Maka <em>min</em> harus dibaca sebagai asal. Pembacaan ini ti=
+dak ditentukan oleh kata =E2=80=9Cruh=E2=80=9D saja, melainkan oleh doktrin=
+ kesederhanaan Tuhan, dan artikel ini mengakui bahwa itu premis tambahan. S=
+ejumlah tafsir klasik (Ibn Katsir, al-Mizan) juga menolak pembacaan <em>min=
+</em> sebagai bagian esensi dan membacanya sebagai asal atau tindakan.</p>
+<p><em>Kedua, Adam juga ditiupi =E2=80=9Cdari Ruh-Ku=E2=80=9D (QS 15:29; 38=
+:72).</em> Argumen semantik ini memang tidak membedakan Yesus dari Adam, da=
+n tidak dimaksudkan begitu. Ia membandingkan dua kata, bukan menetapkan kek=
+hususan Yesus. Kekhususan itu ditandai kata lain, yaitu Kalimat, dan al-Qur=
+=E2=80=99an sendiri menyamakan Yesus dengan Adam dalam hal asal-usul dari p=
+erintah ilahi (QS 3:59).</p>
+<p><em>Ketiga, Roh juga ada dalam teologi Kristen.</em> Alkitab memakai =E2=
+=80=9CRoh Allah=E2=80=9D dan Trinitas memasukkan Roh Kudus sebagai pribadi =
+ketiga. Artikel ini tidak membandingkan seluruh teologi, melainkan kata =E2=
+=80=9Canak=E2=80=9D dan kata =E2=80=9Cruh=E2=80=9D ketika dipakai sebagai s=
+ebutan kedekatan seseorang kepada Tuhan. Bagi tradisi yang memperlakukan Ro=
+h sebagai pribadi tersendiri, analisis semantik ini tidak berlaku otomatis =
+pada pemakaian itu.</p>
+<p><em>Keempat, hubungan Yesus dengan =E2=80=9Cruh=E2=80=9D.</em> Ayat 4:17=
+1 tidak menyebut Yesus sebagai ruh yang menghidupi sesuatu, melainkan sebag=
+ai yang bersifat =E2=80=9Cruh dari-Nya=E2=80=9D. Analisis di atas berlaku p=
+ada struktur sebutan itu, yaitu hadir tanpa jarak dari sumbernya. Ia tidak =
+berlaku sebagai klaim bahwa ruh itu sendiri adalah Tuhan atau bagian-Nya. P=
+aragraf Sadra tentang ruh dan badan hanya dipakai untuk memperlihatkan stru=
+ktur kata =E2=80=9Cruh=E2=80=9D, bukan untuk menyiratkan bahwa Yesus adalah=
+ =E2=80=9Cbadan=E2=80=9D dari ruh Tuhan.</p>
+<p><strong>7. Simpulan</strong></p>
+<p>=E2=80=9CAnak=E2=80=9D dan =E2=80=9Cruh=E2=80=9D adalah dua sebutan kede=
+katan dari ranah yang berbeda. =E2=80=9CAnak=E2=80=9D membawa struktur dua =
+individu yang tetap dua, bahkan setelah dimurnikan, sebagaimana tercermin d=
+alam rumusan dua pribadi dan dalam penolakan al-Qur=E2=80=99an terhadap <em=
+>shahibah</em> (QS 6:101). =E2=80=9CRuh=E2=80=9D membawa struktur daya hidu=
+p yang tidak terpisah dari yang dihidupinya, dan dalam hikmah muta=E2=80=98=
+aliyah dapat dirumuskan sebagai ketergantungan wujud pada sumber melalui <e=
+m>tasykik al-wujud</em> dan <em>basith al-haqiqah</em>. Karena yang ditanda=
+i adalah ketergantungan wujud, =E2=80=9Cruh=E2=80=9D lebih selaras dengan m=
+aksud itu. Kesimpulan ini terbatas pada analisis kata dan bergantung pada s=
+atu premis tambahan, yaitu kesederhanaan hakikat Tuhan, untuk membaca <em>m=
+in</em> sebagai asal.</p>
+<p><strong>Daftar Pustaka</strong></p>
+<p>al-Raghib al-Isfahani. <em>al-Mufradat fi Gharib al-Qur=E2=80=99an</em>.=
+ Ed. Safwan =E2=80=98Adnan Dawudi. Damaskus=E2=80=93Beirut: Dar al-Qalam, 1=
+412 H.</p>
+<p>al-Tabari, Abu Ja=E2=80=98far Muhammad ibn Jarir. <em>Jami=E2=80=98 al-B=
+ayan =E2=80=98an Ta=E2=80=99wil Ay al-Qur=E2=80=99an</em>. Beirut: Dar al-F=
+ikr, berbagai edisi (tafsir QS 6:101).</p>
+<p>al-Tabataba=E2=80=99i, Muhammad Husayn. <em>al-Mizan fi Tafsir al-Qur=E2=
+=80=99an</em>. Beirut: Mu=E2=80=99assasat al-A=E2=80=98lami, berbagai edisi=
+ (tafsir QS 4:171 dan 17:85).</p>
+<p>Ibn Kathir, Isma=E2=80=98il ibn =E2=80=98Umar. <em>Tafsir al-Qur=E2=80=
+=99an al-=E2=80=98Azim</em>. Beirut: Dar al-Kutub al-=E2=80=98Ilmiyyah, ber=
+bagai edisi (tafsir QS 6:101 dan 4:171).</p>
+<p>Khalidi, Tarif. 2001. <em>The Muslim Jesus: Sayings and Stories in Islam=
+ic Literature</em>. Cambridge, MA: Harvard University Press.</p>
+<p>Kredo Nicea-Konstantinopel. 325/381.</p>
+<p>Lane, Edward William. 1863=E2=80=931893. <em>An Arabic-English Lexicon</=
+em>. London: Williams and Norgate (s.v. <em>w-l-d</em> dan <em>r-w-h</em>).=
+</p>
+<p>Shirazi, Sadr al-Din (Mulla Sadra). <em>al-Hikmah al-Muta=E2=80=98aliyah=
+ fi al-Asfar al-=E2=80=98Aqliyyah al-Arba=E2=80=98ah</em>. Beirut: Dar Ihya=
+=E2=80=99 al-Turath al-=E2=80=98Arabi, 1981 (pembahasan <em>basith al-haqiq=
+ah</em>, <em>tasykik al-wujud</em>, dan <em>jismaniyyat al-huduts wa ruhani=
+yyat al-baqa=E2=80=99</em>).</p>
+<hr>
+<p>Artikel ini sekarang dilengkapi dengan kutipan leksikal (Lane, al-Raghib=
+), tafsir klasik dan modern (Ibn Katsir, al-Tabari, al-Mizan), serta rujuka=
+n ontologis Sadrian yang lebih eksplisit. Struktur argumen, batas, dan nada=
+ aslinya dipertahankan. Sitasi halaman pasti <em>al-Asfar</em> masih bergan=
+tung pada edisi yang dipakai; jika jurnal sasaran mensyaratkan halaman spes=
+ifik, saya bisa menyesuaikannya lebih lanjut.</p>
+</div></div>
+</div></div>
+
+--0000000000000b0c490662753f0d--

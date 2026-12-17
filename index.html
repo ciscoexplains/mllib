@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library of Muhsin Labib</title>
+  <meta name="description" content="Arsip artikel dan esai oleh Muhsin Labib.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23121212%27/%3E%3Cpath d=%27M9 7h4v15h10v3H9z%27 fill=%27%23f8f4ea%27/%3E%3C/svg%3E">
+  <meta property="og:type" content="website"><meta property="og:title" content="Library of Muhsin Labib"><meta property="og:description" content="Arsip artikel dan esai oleh Muhsin Labib.">
+</head>
+<body>
+  <div class="page page-wide">
+    <header class="site-header">
+      <h1 class="site-title"><a href="index.html">Library of Muhsin Labib</a></h1>
+      <p class="site-subtitle">Kumpulan tulisan, esai, dan catatan intelektual.</p>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Daftar Artikel</a>
+        <a href="article-map.html" title="Lihat hubungan topik antar artikel">Peta Artikel</a>
+      </nav>
+      <nav class="az-nav" aria-label="Indeks abjad">
+        <a href="#all" data-letter="all" class="az-link is-active">Semua</a>
+        <a href="#A" data-letter="A" class="az-link">A</a>
+        <a href="#B" data-letter="B" class="az-link">B</a>
+        <a href="#C" data-letter="C" class="az-link">C</a>
+        <a href="#D" data-letter="D" class="az-link">D</a>
+        <a href="#E" data-letter="E" class="az-link">E</a>
+        <a href="#F" data-letter="F" class="az-link">F</a>
+        <a href="#G" data-letter="G" class="az-link">G</a>
+        <a href="#H" data-letter="H" class="az-link">H</a>
+        <a href="#I" data-letter="I" class="az-link">I</a>
+        <a href="#J" data-letter="J" class="az-link">J</a>
+        <a href="#K" data-letter="K" class="az-link">K</a>
+        <a href="#L" data-letter="L" class="az-link">L</a>
+        <a href="#M" data-letter="M" class="az-link">M</a>
+        <a href="#N" data-letter="N" class="az-link">N</a>
+        <a href="#O" data-letter="O" class="az-link">O</a>
+        <a href="#P" data-letter="P" class="az-link">P</a>
+        <a href="#Q" data-letter="Q" class="az-link">Q</a>
+        <a href="#R" data-letter="R" class="az-link">R</a>
+        <a href="#S" data-letter="S" class="az-link">S</a>
+        <a href="#T" data-letter="T" class="az-link">T</a>
+        <a href="#U" data-letter="U" class="az-link">U</a>
+        <a href="#V" data-letter="V" class="az-link">V</a>
+        <a href="#W" data-letter="W" class="az-link">W</a>
+        <a href="#X" data-letter="X" class="az-link">X</a>
+        <a href="#Y" data-letter="Y" class="az-link">Y</a>
+        <a href="#Z" data-letter="Z" class="az-link">Z</a>
+      </nav>
+    </header>
+
+    <main class="home-layout">
+      <div class="home-main">
+        <section id="featured" class="featured" aria-labelledby="featured-heading" hidden>
+          <h2 id="featured-heading">Bacaan terbaru</h2>
+          <ul id="featured-list" class="featured-list"></ul>
+        </section>
+
+        <section class="article-catalog" aria-labelledby="catalog-heading">
+          <h2 id="catalog-heading">Daftar Artikel</h2>
+          <div class="article-search-field">
+            <label for="article-search">Cari artikel</label>
+            <input id="article-search" class="article-search" type="search" placeholder="Judul, catatan, atau topik" autocomplete="off" aria-controls="article-list">
+          </div>
+          <p id="article-status" class="article-status" role="status" aria-live="polite"></p>
+          <ul id="article-list" class="article-list"></ul>
+          <noscript>
+            <p>JavaScript mati. Buka <a href="article-map.html">Peta Artikel</a> atau aktifkan JavaScript untuk daftar otomatis.</p>
+          </noscript>
+        </section>
+      </div>
+
+      <aside class="home-side" aria-labelledby="category-heading">
+        <h2 id="category-heading">Kategori Artikel</h2>
+        <p class="category-intro">Pilih kategori untuk menyaring daftar. Filter bisa digabung dengan pencarian dan indeks abjad.</p>
+        <div id="category-list" class="category-list"></div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Library of Muhsin Labib</p>
+      <p>Arsip pribadi tulisan. Halaman ini dibuat sederhana agar fokus pada bacaan.</p>
+    </footer>
+  </div>
+
+  <script src="articles.js"></script>
+  <script>
+    (function () {
+      var list = document.getElementById('article-list');
+      var categoryList = document.getElementById('category-list');
+      var statusLine = document.getElementById('article-status');
+      var featured = document.getElementById('featured');
+      var featuredList = document.getElementById('featured-list');
+      var searchInput = document.getElementById('article-search');
+      var articles = (window.ARTICLES || []).slice().sort(function (a, b) { return b.id - a.id; });
+      var tagLabels = window.TAG_LABELS || {};
+      var links = Array.prototype.slice.call(document.querySelectorAll('.az-link'));
+
+      var CATEGORIES = [
+        { label: 'Filsafat Islam & Sadra', tags: ['sadra', 'hikmah-mutaaliyah', 'wujud', 'mahiyah', 'jiwa', 'tasawur', 'hilemorfisme', 'kategori', 'logika', 'ilmu-huduri', 'marifah', 'filsafat'] },
+        { label: 'Metafisika & Kosmologi', tags: ['metafisika', 'ontologi', 'kosmos', 'ontoekologi', 'ekologi', 'kosmologi', 'eskatologi'] },
+        { label: 'Epistemologi & Sains', tags: ['epistemologi', 'filsafat-sains', 'kausalitas', 'waktu', 'persepsi-hewan', 'saintisme', 'kolonisasi-epistemik'] },
+        { label: 'Teologi & Ketuhanan', tags: ['teologi', 'ketuhanan', 'pancasila', 'pluralisme', 'ateisme', 'teodisi', 'penafian', 'nihilisme', 'sekularisasi'] },
+        { label: 'Al-Qur\u2019an, Hadis & Tafsir', tags: ['al-quran', 'wahyu', 'hadis', 'tafsir', 'hermeneutika'] },
+        { label: 'Fikih, Hukum & Otoritas', tags: ['fikih', 'otoritas', 'keadilan'] },
+        { label: 'Etika & Nilai', tags: ['etika', 'nilai', 'akademik', 'antropos', 'kemanusiaan'] },
+        { label: 'Bahasa & Representasi', tags: ['bahasa', 'representasi'] },
+        { label: 'Kesadaran & Fenomenologi', tags: ['kesadaran', 'fenomenologi', 'non-dualitas'] },
+        { label: 'Teknologi & Media', tags: ['teknologi', 'ai', 'realitas-digital', 'pendidikan-digital', 'epistemologi-media', 'kognisi', 'kebijakan'] },
+        { label: 'Politik, Negara & Masyarakat', tags: ['politik', 'sosial', 'gender', 'keluarga', 'pendidikan', 'pancasila', 'indonesia'] },
+        { label: 'Modernitas & Kritik', tags: ['modernitas', 'hume'] },
+        { label: 'English Articles', lang: 'en', tags: [] }
+      ];
+
+      var currentLetter = 'all';
+      var currentCategory = null;
+      var query = '';
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function formatNumber(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+      function metaHtml(a) {
+        var base = esc(a.meta);
+        if (!a.words || !a.minutes) return base;
+        return base + ' &middot; &plusmn;' + formatNumber(a.words) + ' kata &middot; ' + a.minutes + ' menit baca';
+      }
+      function firstLetter(title) {
+        var t = String(title || '').trim().toUpperCase();
+        // skip leading quote/punct
+        t = t.replace(/^[^A-Z0-9À-ÖØ-Þ]+/i, '');
+        var ch = t.charAt(0).toUpperCase();
+        // normalize common accented latin to A-Z bucket
+        var map = { 'À':'A','Á':'A','Â':'A','Ä':'A','Ã':'A','Å':'A','Ç':'C','È':'E','É':'E','Ê':'E','Ë':'E','Ì':'I','Í':'I','Î':'I','Ï':'I','Ñ':'N','Ò':'O','Ó':'O','Ô':'O','Ö':'O','Õ':'O','Ù':'U','Ú':'U','Û':'U','Ü':'U','Ý':'Y','Ž':'Z','Ś':'S','Ṣ':'S','Ṭ':'T','Ḥ':'H','Ā':'A','Ī':'I','Ū':'U' };
+        return map[ch] || ch;
+      }
+      function inCategory(a, cat) {
+        if (cat.lang === 'en') return (a.meta || '').indexOf('(EN)') !== -1;
+        return (a.tags || []).some(function (t) { return cat.tags.indexOf(t) !== -1; });
+      }
+      function categoryCount(cat) {
+        return articles.filter(function (a) { return inCategory(a, cat); }).length;
+      }
+      function searchText(a) {
+        return [a.title, a.meta, a.note].concat(a.tags || []).map(function (t) {
+          return (t in tagLabels) ? tagLabels[t] : t;
+        }).join(' ').toLowerCase();
+      }
+      function matchesBase(a) {
+        if (currentCategory !== null && !inCategory(a, CATEGORIES[currentCategory])) return false;
+        if (query && searchText(a).indexOf(query) === -1) return false;
+        return true;
+      }
+      function hasFilters() {
+        return currentLetter !== 'all' || currentCategory !== null || query !== '';
+      }
+      function setActive(letter) {
+        links.forEach(function (l) {
+          var on = l.getAttribute('data-letter') === letter;
+          l.classList.toggle('is-active', on);
+          if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+        });
+      }
+      function updateAz() {
+        var counts = {};
+        var base = 0;
+        articles.forEach(function (a) {
+          if (matchesBase(a)) {
+            base++;
+            var k = firstLetter(a.title);
+            counts[k] = (counts[k] || 0) + 1;
+          }
+        });
+        links.forEach(function (l) {
+          var letter = l.getAttribute('data-letter');
+          var count = letter === 'all' ? base : (counts[letter] || 0);
+          var empty = letter !== 'all' && count === 0;
+          l.classList.toggle('is-empty', empty);
+          if (empty) {
+            l.setAttribute('aria-disabled', 'true');
+            l.setAttribute('tabindex', '-1');
+            l.setAttribute('title', 'Tidak ada artikel berawalan ' + letter);
+          } else {
+            l.removeAttribute('aria-disabled');
+            l.removeAttribute('tabindex');
+            l.removeAttribute('title');
+          }
+          l.setAttribute('aria-label', letter === 'all' ? 'Semua huruf, ' + count + ' artikel' : 'Huruf ' + letter + ', ' + count + ' artikel');
+        });
+        if (currentLetter !== 'all' && !counts[currentLetter]) {
+          currentLetter = 'all';
+          setActive('all');
+        }
+      }
+
+      function chips(a){var t=(a.tags||[]).slice(0,2).map(function(x){return '<span>'+esc(tagLabels[x]||x)+'</span>';}).join('');
+        return '<p class="article-chips"><span class="is-time">'+(a.minutes||'?')+' menit baca</span>'+t+'</p>';}
+      function card(a,note){var st=(a.shortTitle||[a.title]).join(' ');
+        return '<li><a class="article-link" href="'+esc(a.url)+'">'+esc(st)+'</a><p class="article-full">'+esc(a.title)+'</p>'+chips(a)+(note?'<p class="article-note">'+esc(a.note)+'</p>':'')+'</li>';}
+      function renderFeatured() {
+        featuredList.innerHTML = articles.slice(0, 3).map(function (a) { return card(a, false); }).join('');
+      }
+
+      function render() {
+        updateAz();
+        var filtered = articles.filter(function (a) {
+          return matchesBase(a) && (currentLetter === 'all' || firstLetter(a.title) === currentLetter);
+        });
+
+        if (!filtered.length) {
+          list.innerHTML = '<li class="empty">Tidak ada artikel yang cocok dengan filter ini. '
+            + '<button type="button" class="filter-clear" data-clear>Hapus semua filter</button></li>';
+        } else {
+          list.innerHTML = filtered.map(function (a) { return card(a, true); }).join('');
+          list.classList.remove('is-fresh'); void list.offsetWidth; list.classList.add('is-fresh');
+        }
+
+        featured.hidden = hasFilters();
+
+        var labels = [];
+        if (currentCategory !== null) labels.push('Kategori: ' + CATEGORIES[currentCategory].label);
+        if (currentLetter !== 'all') labels.push('Huruf: ' + currentLetter);
+        var term = searchInput.value.trim();
+        if (term) labels.push('Pencarian: “' + term + '”');
+
+        if (!hasFilters()) {
+          statusLine.innerHTML = articles.length + ' artikel di arsip.';
+        } else {
+          statusLine.innerHTML = 'Menampilkan ' + filtered.length + ' dari ' + articles.length + ' artikel. '
+            + '<span class="filter-labels">' + labels.map(esc).join(' · ') + '</span> '
+            + '<button type="button" class="filter-clear" data-clear>Hapus filter</button>';
+        }
+      }
+
+      function renderCategories(focusValue) {
+        var html = ['<button type="button" class="category-card'
+          + (currentCategory === null ? ' is-active' : '')
+          + '" data-category="all" aria-pressed="' + (currentCategory === null) + '"><span class="category-name">Semua Kategori</span><span class="category-count">'
+          + articles.length + ' artikel</span></button>'];
+        CATEGORIES.forEach(function (cat, i) {
+          html.push('<button type="button" class="category-card'
+            + (currentCategory === i ? ' is-active' : '')
+            + '" data-category="' + i + '" aria-pressed="' + (currentCategory === i) + '"><span class="category-name">'
+            + esc(cat.label) + '</span><span class="category-count">'
+            + categoryCount(cat) + ' artikel</span></button>');
+        });
+        categoryList.innerHTML = html.join('');
+        var buttons = categoryList.querySelectorAll('.category-card');
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-category');
+            currentCategory = val === 'all' ? null : Number(val);
+            renderCategories(val);
+            render();
+          });
+        });
+        if (focusValue !== undefined) {
+          Array.prototype.forEach.call(buttons, function (btn) {
+            if (btn.getAttribute('data-category') === String(focusValue)) btn.focus();
+          });
+        }
+      }
+
+      function apply(letter) {
+        var L = (letter || 'all').toUpperCase();
+        if (L !== 'ALL' && !/^[A-Z]$/.test(L)) L = 'all';
+        currentLetter = (L === 'ALL') ? 'all' : L;
+        setActive(currentLetter);
+        render();
+      }
+
+      function clearFilters() {
+        currentLetter = 'all';
+        currentCategory = null;
+        query = '';
+        searchInput.value = '';
+        setActive('all');
+        renderCategories();
+        render();
+        if (searchInput.focus) searchInput.focus();
+        if (history.replaceState) history.replaceState(null, '', '#all');
+      }
+
+      links.forEach(function (l) {
+        l.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (l.getAttribute('aria-disabled') === 'true') return;
+          var letter = l.getAttribute('data-letter') || 'all';
+          apply(letter);
+          var hash = letter === 'all' ? '#all' : '#' + letter;
+          if (history.replaceState) history.replaceState(null, '', hash);
+          else location.hash = hash;
+        });
+      });
+
+      searchInput.addEventListener('input', function () {
+        query = searchInput.value.trim().toLowerCase();
+        render();
+      });
+
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-clear]')) clearFilters();
+      });
+
+      renderFeatured();
+      renderCategories();
+      var init = (location.hash || '').replace('#', '').toUpperCase();
+      apply(/^[A-Z]$/.test(init) ? init : 'all');
+    })();
+  </script>
+  <script src="masthead.js" defer></script>\n</body>
+</html>

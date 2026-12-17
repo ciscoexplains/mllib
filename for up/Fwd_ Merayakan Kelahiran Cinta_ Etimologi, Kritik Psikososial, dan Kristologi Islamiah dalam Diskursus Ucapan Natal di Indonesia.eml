@@ -1,0 +1,719 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp1410044wrx;
+        Sat, 12 Dec 2026 11:59:39 -0800 (PST)
+X-Received: by 2002:a05:6512:31cf:b0:5c3:a441:2ec1 with SMTP id 2adb3069b0e04-5c5160e0fa3mr392632e87.44.1797105579446;
+        Sat, 12 Dec 2026 11:59:39 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797105579; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=datZRRllgAODJ7DnYwtCkglcyPybA14wOqN50t2SteszXkGRqQof4ol60w4cZvJcmS
+         fzI9i81ZQt6fcgD5iW4Q4L6Ydp5DUtCVqEPG9XyvXjZv44UtD9yoqeflYmsbtBBrEdbL
+         xo90AXyk5qeg7EttgruJWpwrwZl2t42PSXEdGnjjpHWHKTrv1idpvQftmjxreOQCGlpW
+         45GMWkSGOCorBf5cxrinfBlyV/TsBEBxw0Tp/WUbsSEXBRyjGw9RcSOBPzfUpGaFI2HU
+         zVIWM4rkLqebBusEQWTHZnZNJwHzaqSP3VmCn0i3vMN2alPSLTYOayWRGG1TYfJCtpdT
+         isTQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=tMr+qR1T/d0f79gF/NOrx5myFGynUUr4nJlkPGh6uIg=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=THwwu53f1AoA1VEj1uZYzJHXdFowM9QGdnisfwVmGgYoy438QeblmpbTHnTjHKw75t
+         9J9+Rcg4DIbRDhQvIkCoHE2csE5yJ5TBOFv80oZEho70k2+WzSMcXEykQsA4eNoU4Tzh
+         ANkTWAmNlauriy3o4OouUooUtcgvpvmXX4C+dfLcddYTo7EPh6UHe+i0fe5CBrQ55a6Y
+         tsbsHACYTZRB6T/Zz6oLc+98qNDFc8ZxP1EdyjPgFNp2MQh1/PDCobeTo7YXyCoS4fig
+         OzLizfrXLSHv+5W5MbYQklUB1pUEl38Pgu4728SJYL1NTimxMykpeIIjFtFzj7yxB0Zr
+         7qXg==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=aQHSHdFj;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 2adb3069b0e04-5c51afb318csor104444e87.13.2026.12.12.11.59.39
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Sat, 12 Dec 2026 11:59:39 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=aQHSHdFj;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797105579; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cAWgGZ5O0SjCU0XG3Z7tcAWyXmdxp4RdKdW1WgxeMlcIzgCVG4TpPSUxkEDttZRGOI
+         Jj3xnaw3jL4PED9W84dk5/TtVahOVTwoJYnJVk66yhgLSApeiUPoMgwialzoGPssR9Q1
+         B58J+h2esvfhnv5ppBIocp04W590Sw1hHxEWAZF7QrqdpICP5+oikZfVizXMb6IKR+nw
+         s+UEsSTWjo57GD6kS3BEW2spvC4lqyQtykkW58gX1b4qBBcA8DyiHc1Rf7dvc6T3TGqY
+         Fjcn8S4Lo4Ug/BQqS6MbZg1zJe5507HM4wPMJCmH1SVR0QCtnXaVl1XIxIflSY5nCVSV
+         VNkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=tMr+qR1T/d0f79gF/NOrx5myFGynUUr4nJlkPGh6uIg=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=p/TUFc4NQ/Nu7/2xJrPCEjYH7ABBGcDzrcDvjXiqeH90jyJYmkS+FhPXObMT1OWnbq
+         LdTjddKwZoDcuBRuNSW1WSnSp0TlTKlR+2v1lSGVEg0d/JTkTHHjDKLjH3o91tUwkCaj
+         6Ilhgroo/63sg2FmbeKNiQrFY6byWln+Cv0U0el1ezKiSSZ3w3J9WUZ3wCLG++73l2Fi
+         UWKVgqtsLsCFPh2KDjA8ubLgxLdBVKSisNnt6DIwjrf9F0pg6nwciLeB1vUmY4dHR2OO
+         /2/AeTy32aoPCNDOBD41U/UUUKKj/c3eVB8pyo18HMqpB9VtBq8YdXM4EITLZQ+KiUs+
+         Qb7w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797105579; x=1797710379; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tMr+qR1T/d0f79gF/NOrx5myFGynUUr4nJlkPGh6uIg=;
+        b=aQHSHdFjOGfpph7tilvrl0ZiEMbw4kYG7OjQZv6MlDIlzqBkZHFoZPUZjZKubviB+F
+         SKhZse9tUOxD1P+nGtDEZ4zh6NY+jdmPYAcqmqq8oxZr528jdJZodcVnOtEYFpGw0aX1
+         matj29DubuHKfFzH7Lsj43HR4MoOmdJiXoqW8eBGJ8rw0rJx/yNPT/H5XbUEdCaHt7z6
+         gEbCGL+DBl9O9ruf3n6BwFMRZykTlRTJJs8X6Y7h3FA4fu1DmQ371N/ajAvc0ck3h5TO
+         wsS6F7KeQe/P0JA/MdDQExCDnbFPT2tvwVjBL3OVFE5QL6T6qBQmIT9sRQt+Tg+r9aht
+         1cIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797105579; x=1797710379;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tMr+qR1T/d0f79gF/NOrx5myFGynUUr4nJlkPGh6uIg=;
+        b=OBXNs+evuQ4My7or/O+Bh8MIJ5lF9WuQUn6wODZSvrVmLu+HchfrZTEsutE80/G9wn
+         Qq0mOv68Gwc8LZdwO4eYndAUqgadu7XF7egWY04PjX0itIcHpjmmvJifSuOKBKxiGaZV
+         QiIS3wz7YpkoWNLi+nBd3RgvtJBhBLvJakWM3mnQAc6r71K35dFas3f5TtF4JH+4KXqF
+         evYzOnE2rYdGb5YCDA8hylhNuZ453qqS29wVp2X9z3KtRzElFbdU2OR04UDNFKeof9c5
+         1YHzJT2cumSGrGT5IIMRxKUmYLgtnLMciUTXVNktW5KgkzXEPOmrjLcFAGAdNmPxkJbz
+         XIIA==
+X-Gm-Message-State: AB4q+uF9k1ePPu976fdrKpLXcqPEKhLdYzNdKIwc30H5QCUJ6FDPTfSN
+	/JXYspQt3ZMBJJYKt6hbA2h6peXt2J/VFhvWloqUJaByrOHbxHT4BW0Czm4we6n8+mKJsNpEj1H
+	nmHhHbhoiV4Yb+xEQ1snm3SIfjW9XK3vM
+X-Gm-Gg: AZFdTZfmW8THX8YzbD4uF7oGKbH+BO/wOSVukMwx60TTz4Sfl0xQOY5E8NfM4R5/wss
+	LrfhJdgMW54vnPz1G3xcSAYpFH6sQp74zyivDHZ37nhd4OHbHxxwgYyiDmlZ+NqKKG0JDXGZCV/
+	dj/kcZ2aXFZyKcME2G7ml84obA4S5pSO/1T+lqFvOGu0CMSku66NW9Tk6BXZBu1apquBcWM2yfn
+	5/zpQD3q+iE99wJIfBmRYSZIKokcaROA+yqMxPBGbjQerXxoHW+nzJVl/OnYZwilgpimJIE9lju
+	Tm8hDDj2vgNbrY98lRXADTZA4ybhD9xZac9IiQBYn62oyJDZqhFroeivicLjwkDJJhu4oaTY7GW
+	HA4c46PKKS/leOTA4QOigZGp+leQmlg==
+X-Received: by 2002:a05:6512:baa:b0:5c1:4974:c15e with SMTP id
+ 2adb3069b0e04-5c5160f2e7amr478733e87.52.1797105578832; Sat, 12 Dec 2026
+ 11:59:38 -0800 (PST)
+MIME-Version: 1.0
+References: <CAEXpEyMS8Q90Y+7xYs22iks+o0-megDukp__dbc-702bvLNm2w@mail.gmail.com>
+In-Reply-To: <CAEXpEyMS8Q90Y+7xYs22iks+o0-megDukp__dbc-702bvLNm2w@mail.gmail.com>
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sun, 13 Dec 2026 02:59:25 +0700
+X-Gm-Features: Aa3M54ruOsuiHm6opC6GoyTEdfzrDiuwn7-yovqncuLHviA6OOA5b5_m4f_jBZg
+Message-ID: <CAEXpEyOn6mC=xqv_38BX_LpLkCgUjgrMLWO4rYTtN3dY4EiffA@mail.gmail.com>
+Subject: Fwd: Merayakan Kelahiran Cinta: Etimologi, Kritik Psikososial, dan
+ Kristologi Islamiah dalam Diskursus Ucapan Natal di Indonesia
+To: ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000a67a600662753fea"
+
+--000000000000a67a600662753fea
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sat, 12 Dec 2026 at 06.27
+Subject: Merayakan Kelahiran Cinta: Etimologi, Kritik Psikososial, dan
+Kristologi Islamiah dalam Diskursus Ucapan Natal di Indonesia
+To: <muhsinlabib.tv@gmail.com>
+
+
+# Merayakan Kelahiran Cinta: Etimologi, Kritik Psikososial, dan Kristologi
+Islamiah dalam Diskursus Ucapan Natal di Indonesia
+
+## Abstrak
+
+Polemik tahunan mengenai ucapan selamat Natal bagi umat Islam di Indonesia
+kerap terjebak pada pertentangan dalil yang kaku dan kecurigaan historis
+yang mengaburkan batas antara doktrin teologis dan etika sosial. Artikel
+ini menelaah persoalan tersebut melalui empat pendekatan: analisis
+etimologis, kritik psikososial, teologi komparatif, dan penelusuran
+Kristologi Islamiah. Dengan memetakan spektrum pendapat ulama secara
+proporsional dan membedakan konsep *Logos* dalam iman Kristiani dari
+*Kalimah* dalam Al-Qur'an, artikel ini menunjukkan bahwa penghormatan
+terhadap kelahiran Nabi Isa a.s. berakar pada sumber primer Islam (QS. Ali
+'Imran: 45; QS. An-Nisa': 171; QS. Maryam: 33). Artikel ini mengajukan
+argumen bahwa ucapan selamat Natal, bila diniatkan sebagai penghormatan
+sosial (*birr* dan *qisth*) dan tidak disertai pengakuan terhadap doktrin
+yang bertentangan dengan tauhid, dapat dipertanggungjawabkan secara
+teologis, tanpa sinkretisme akidah. Artikel ini juga mengakui bahwa
+pandangan sebaliknya merupakan hasil ijtihad yang sah.
+
+**Kata kunci:** Kristologi Islamiah, etika sosial, etimologi Natal, dialog
+lintas iman, teologi kebencian, toleransi.
+
+## 1. Pendahuluan
+
+Setiap penghujung tahun, Natal hadir sebagai momentum kebangsaan di
+Indonesia: dirayakan sebagai hari raya iman oleh umat Kristiani dan
+dinikmati sebagai hari libur nasional oleh masyarakat luas. Di tengah
+suasana itu, ruang publik hampir selalu diramaikan perdebatan tentang batas
+keterlibatan umat Islam, terutama soal keabsahan mengucapkan "Selamat
+Natal". Perdebatan ini sering berlangsung tanpa pembedaan konseptual yang
+memadai.
+
+Hal pertama yang perlu dijernihkan adalah dua kategori perbuatan yang kerap
+tercampur: **partisipasi ritual** (mengikuti upacara ibadah) dan **ekspresi
+penghormatan sosial** (menyampaikan ucapan kepada tetangga, rekan, atau
+kerabat). Pada keduanya terdapat spektrum ijtihad yang sah secara
+metodologis. Majelis Ulama Indonesia (MUI), melalui fatwa 7 Maret 1981,
+melarang umat Islam mengikuti upacara Natal bersama demi menjaga kemurnian
+akidah (MUI, 1981). Fatwa tersebut membahas keikutsertaan dalam perayaan,
+bukan ucapan. Mengenai ucapan, Ibnu Qayyim al-Jauziyyah (1997) menilai
+pemberian selamat atas syiar keagamaan nonmuslim sebagai hal yang terlarang
+karena mengandung pengakuan terhadapnya. Yusuf al-Qaradawi (2001) dan M.
+Quraish Shihab (2007) membolehkannya sebagai kebaikan sosial (*al-birr*)
+dan keadilan (*al-qisth*) kepada nonmuslim yang hidup damai.
+
+Artikel ini berangkat dari posisi yang membolehkan ucapan dengan batas
+teologis yang jelas. Argumen disusun dalam empat lapis: (1) penjernihan
+akar kata, (2) kritik atas konstruksi "teologi kebencian", (3) pemahaman
+atas teologi inkarnasi dalam iman Kristiani, dan (4) penggalian titik temu
+dalam Kristologi Islamiah. Di bagian akhir, keberatan terkuat dari
+pandangan yang berbeda dibahas dan ditanggapi.
+
+## 2. Metodologi
+
+Kajian ini bersifat kualitatif-deskriptif dengan pendekatan hermeneutika
+teologis dan analisis sosial-historis. Sumber primer meliputi Al-Qur'an,
+Injil kanonik, dan dokumen fatwa kelembagaan. Sumber sekunder meliputi
+literatur studi agama komparatif dan tasawuf, khususnya karya Tarif Khalidi
+(2001) dan Geoffrey Parrinder (1965). Analisis membedakan tiga ranah, yaitu
+leksikal-linguistik, sosiologis-historis, dan ontologis-teologis, untuk
+menghindari kekeliruan kategori (*category mistake*). Bagian 3.2 sebagian
+bertolak dari refleksi pengalaman penulis di lingkungan pendidikan
+keagamaan, sehingga bersifat ilustratif dan tidak dimaksudkan sebagai
+generalisasi empiris.
+
+## 3. Hasil dan Pembahasan
+
+### 3.1. Penjernihan Etimologis
+
+Sebagian resistensi di tingkat akar rumput bermula dari anggapan bahwa kata
+"natal" secara inheren adalah istilah ritual, seolah pelafalannya otomatis
+mengafirmasi doktrin tertentu. Anggapan ini lebih bertumpu pada kebiasaan
+populer ketimbang fakta linguistik.
+
+Secara etimologis, "natal" diserap dari bahasa Latin *natalis*, bentuk
+adjektiva dari kata kerja *nasci* yang berarti "lahir". Dalam bahasa Latin
+klasik, *dies natalis* dipakai secara luas untuk hari kelahiran seseorang,
+berdirinya sebuah kota, atau peringatan hari jadi sebuah institusi. Makna
+netral ini bertahan dalam istilah medis dan ilmiah seperti *prenatal*,
+*postnatal*, dan *neonatal*, serta dalam istilah *dies natalis* di
+perguruan tinggi.
+
+Dalam perkembangan sosial-budaya, kata "Natal" memang terasosiasi secara
+konvensional dengan peringatan kelahiran Yesus. Perubahan ranah pemakaian
+ini tidak mengubah makna dasarnya. Hal serupa terjadi pada nama hari:
+"Minggu" berasal dari bahasa Portugis *domingo* (dari Latin *dies
+Dominica*, "hari Tuhan"), dan "Sabtu" berasal dari bahasa Arab *as-sabt*
+yang berakar pada *Sabbath* dalam tradisi Yahudi. Tidak ada yang menganggap
+penyebutan nama hari itu sebagai partisipasi ritual.
+
+Meski demikian, etimologi tidak cukup untuk menjawab keberatan yang lebih
+substantif. Keberatan utama pihak yang menolak ucapan bertumpu pada makna
+pragmatis ucapan itu dalam konteks perayaan Kristiani, bukan pada asal
+katanya. Karena itu, etimologi di sini hanya berfungsi membuka kebuntuan
+awal: ia menunjukkan tidak adanya hambatan kebahasaan, dan mengarahkan
+diskusi ke wilayah psikososial dan teologis.
+
+### 3.2. Kritik Psikososial: Dekonstruksi "Teologi Kebencian"
+
+Kejernihan analisis teologis sering terdistorsi oleh memori kolektif dan
+konstruksi psikososial yang diwariskan antargenerasi. Di sebagian
+lingkungan pendidikan agama, pernah ditanamkan kecurigaan sistemik terhadap
+pemeluk agama lain, khususnya umat Kristiani. Narasinya umumnya bertumpu
+pada dua asumsi: kitab suci Kristiani telah dipalsukan secara total
+(*tahrif*), dan kekristenan semata-mata instrumen kolonialisme untuk
+memurtadkan penduduk Nusantara.
+
+Kritik ini tidak menggeneralisasi umat Islam. Banyak Muslim berhati-hati
+terhadap Natal semata-mata karena menjaga akidah, tanpa rasa benci. Yang
+dikritik adalah pola yang dapat disebut **"teologi kebencian"**: keyakinan
+yang dimantapkan lewat pemeliharaan permusuhan terhadap "yang lain" (*the
+other*), bukan lewat penguatan nalar dan argumentasi. Dalam pola ini,
+pertanyaan kritis dibungkam dengan stigma kurang ajar, sesat, atau murtad.
+Kebencian dianggap bukti kesalehan, sementara kesantunan dicurigai sebagai
+kelemahan iman. Logika eksklusif ini meluas: kategori "musuh" merembet pada
+sesama Muslim yang berbeda mazhab atau organisasi.
+
+Pembacaan sejarah yang adil menunjukkan bahwa relasi Islam dan Kristen di
+Nusantara tidak hitam-putih. Persinggungan antara misi keagamaan dan
+kekuasaan kolonial adalah fakta sejarah, tetapi ada pula rekam jejak kerja
+sama sosial, pendidikan, dan solidaritas kemanusiaan lintas iman.
+Menyederhanakan kompleksitas itu menjadi permusuhan abadi tidak adil secara
+historis dan membebani secara batin. Di era keterbukaan informasi,
+pendekatan yang anti-dialog berisiko menimbulkan dua ekstrem yang sama-sama
+bermasalah: apatisme generasi muda terhadap agama, atau radikalisasi
+terhadap teks-teks eksklusif.
+
+### 3.3. Memahami Natal dalam Iman Kristiani
+
+Penghormatan yang autentik menuntut kesediaan memahami sebuah tradisi
+sebagaimana pemeluknya memaknainya. Bagi umat Kristiani, Natal bukan
+sekadar peringatan kelahiran tokoh sejarah atau nabi besar, melainkan
+perayaan **inkarnasi**: keyakinan bahwa Allah yang transenden hadir dalam
+sejarah manusia melalui pribadi Yesus Kristus.
+
+Doktrin ini dirumuskan antara lain dalam Injil Yohanes: "Firman itu telah
+menjadi manusia, dan diam di antara kita, dan kita telah melihat
+kemuliaan-Nya" (Yohanes 1:14). Dimensi etisnya tampak dalam narasi
+kelahiran di Injil Lukas melalui nyanyian para malaikat: "Kemuliaan bagi
+Allah di tempat yang mahatinggi dan damai sejahtera di bumi di antara
+manusia yang berkenan kepada-Nya" (Lukas 2:14).
+
+Bagi seorang Muslim, doktrin inkarnasi dan ketuhanan Yesus tidak dapat
+diterima karena bertentangan dengan tauhid, yang menafikan penyatuan zat
+Tuhan dengan makhluk. Perbedaan ini mendasar dan tidak boleh dikaburkan.
+Namun, menyadari bahwa inti perayaan sahabat Kristiani adalah syukur atas
+kasih Tuhan dan harapan akan damai di bumi memungkinkan penghormatan sosial
+yang tulus tanpa berpura-pura menyetujui doktrinnya.
+
+### 3.4. Kristologi Islamiah: Batas Ontologis dan Titik Temu Profetik
+
+Khazanah Islam sendiri menyediakan bahan yang kaya untuk dialog bermartabat
+melalui **Kristologi Islamiah**, yaitu kajian tentang sosok Isa al-Masih
+dalam Al-Qur'an, hadis, serta literatur sejarah dan tasawuf. Tarif Khalidi
+dalam *The Muslim Jesus: Sayings and Stories in Islamic Literature* (2001)
+menghimpun sekitar tiga ratus ucapan dan kisah tentang Isa dari
+sumber-sumber klasik Islam, yang menampilkannya sebagai teladan zuhud dan
+pembawa kasih sayang. Geoffrey Parrinder dalam *Jesus in the Qur'an* (1965)
+menelaah kedudukan Isa dan ibundanya dalam Al-Qur'an. Maryam adalah
+satu-satunya perempuan yang disebut namanya dalam Al-Qur'an, dan namanya
+diabadikan sebagai judul surah.
+
+Al-Qur'an memuliakan Maryam dan menyebut Isa dengan gelar-gelar luhur:
+
+> "(Ingatlah), ketika para malaikat berkata: Wahai Maryam, sesungguhnya
+Allah menyampaikan kabar gembira kepadamu tentang sebuah kalimat (yang
+datang) dari-Nya, namanya al-Masih Isa putra Maryam, seorang terkemuka di
+dunia dan di akhirat, dan termasuk orang yang didekatkan (kepada Allah)."
+(QS. Ali 'Imran [3]: 45)
+
+Ayat lain menyebutnya "utusan Allah dan kalimat-Nya yang disampaikan-Nya
+kepada Maryam, dan (dengan tiupan) ruh dari-Nya" (QS. An-Nisa' [4]: 171).
+Demi kejujuran ilmiah, perlu ditegaskan bahwa lanjutan ayat yang sama
+mengingatkan Ahli Kitab agar tidak berlebihan dalam agama dan menolak
+ungkapan "(Tuhan itu) tiga". Al-Qur'an juga menegaskan bahwa perumpamaan
+Isa di sisi Allah seperti Adam, yang diciptakan dari tanah lalu difirmankan
+"Jadilah!" (QS. Ali 'Imran [3]: 59). Di titik inilah garis demarkasi
+teologis antara Islam dan Kristen, yang dipetakan pada Tabel 1.
+
+**Tabel 1. Perbandingan konseptual sosok Yesus/Isa dalam teologi Kristen
+dan Islam**
+
+| Dimensi | Teologi Kristen | Teologi Islam | Titik temu etis-sosial |
+|---|---|---|---|
+| Hakikat dan status | *Logos* (Firman) ilahi yang kekal, berinkarnasi
+menjadi manusia (Yoh. 1:14) | Hamba dan rasul Allah; "kalimat-Nya" yang
+diciptakan lewat firman "Kun" (QS. 3:45, 3:59) | Penghormatan atas kesucian
+pribadi dan misi spiritualnya |
+| "Kalimat" dan "Ruh" | Yesus sebagai pribadi kedua Trinitas; Roh Kudus
+dipahami sebagai pribadi ketiga | "Ruh dari-Nya" sebagai penyandaran yang
+memuliakan (*idhafah tasyrifiyyah*), bukan penyatuan zat | Penegasan
+dimensi spiritual yang melampaui materialisme |
+| Fungsi penyelamatan | Penebusan dosa melalui penyaliban dan kebangkitan |
+Bimbingan manusia melalui risalah kenabian dan keteladanan moral | Komitmen
+pada keselamatan moral, keadilan, dan martabat manusia |
+| Makna kelahiran | Inkarnasi dan hadirnya damai sejahtera di bumi (Luk.
+2:14) | Kelahiran seorang nabi agung yang disertai salam keselamatan (QS.
+19:33) | Poros kasih kepada Tuhan, sesama, dan seluruh makhluk |
+
+Tabel 1 menunjukkan bahwa penyamaan doktrin (sinkretisme) bukan jalan
+keluar yang valid, baik secara intelektual maupun teologis. Namun,
+perbedaan ontologis itu tidak menghapus fakta bahwa Al-Qur'an sendiri
+memuliakan kelahiran Isa dengan mengabadikan salam yang diucapkannya dari
+buaian:
+
+> "Dan semoga keselamatan dilimpahkan kepadaku, pada hari kelahiranku, pada
+hari wafatku, dan pada hari aku dibangkitkan hidup kembali." (QS. Maryam
+[19]: 33)
+
+Ayat ini sering tertukar dengan QS. Maryam [19]: 15 yang memuat salam
+serupa untuk Nabi Yahya a.s. Kedua ayat itu menunjukkan prinsip yang
+konsisten: hari kelahiran seorang nabi dipandang sebagai hari yang
+diberkahi dan layak disertai doa keselamatan.
+
+### 3.5. Keberatan dan Tanggapan
+
+Keberatan terkuat terhadap ucapan selamat Natal, sebagaimana dikemukakan
+Ibnu Qayyim (1997), adalah bahwa memberi selamat atas hari raya keagamaan
+sama dengan meridhai syiar yang di dalamnya terdapat keyakinan yang
+bertentangan dengan tauhid. Keberatan ini serius dan lahir dari
+kehati-hatian menjaga akidah, bukan dari kebencian.
+
+Tanggapan dari pihak yang membolehkan bertumpu pada tiga hal. Pertama,
+objek ucapan dapat dibedakan: yang disampaikan adalah kegembiraan atas
+sesama manusia dan doa bagi kedamaian, bukan pembenaran doktrin. Kedua,
+niat dan konteks menentukan makna ucapan, dan dalam masyarakat majemuk
+ucapan itu lazim dipahami sebagai sopan santun sosial. Ketiga, QS.
+Al-Mumtahanah [60]: 8 memerintahkan kebaikan dan keadilan kepada nonmuslim
+yang tidak memerangi, dan Al-Qur'an sendiri mengabadikan salam pada hari
+kelahiran Isa. Bagi mereka yang tetap merasa ucapan itu mengganggu
+keteguhan akidahnya, menahan diri adalah pilihan yang sah, dan sikap itu
+perlu dihormati sepanjang tidak disertai permusuhan.
+
+### 3.6. Implikasi Etis: Dari Perbedaan Doktrinal Menuju Persaudaraan
+Kewargaan
+
+Perayaan Natal dapat dibaca dalam dua horison yang berjalan beriringan.
+Bagi umat Kristiani, Natal tetap sepenuhnya hari raya inkarnasi Sang Juru
+Selamat. Bagi umat Islam dan warga bangsa secara luas, ia dapat dipahami
+secara kultural dan etis sebagai penghormatan atas kelahiran seorang nabi
+agung pembawa pesan kasih dan damai.
+
+Dalam kerangka fikih sosial, keputusan mengucapkan atau tidak mengucapkan
+"Selamat Natal" berada dalam wilayah ijtihad individu dan lembaga
+keagamaan. Bagi yang memilih menyampaikannya, landasan normatifnya adalah
+perintah untuk berbuat baik (*tabarruhum*) dan berlaku adil (*tuqsithu
+ilaihim*) kepada pemeluk agama lain yang tidak memerangi dan tidak mengusir
+umat Islam (QS. Al-Mumtahanah [60]: 8). Selama ucapan itu diniatkan sebagai
+ekspresi persaudaraan, penghormatan atas kebahagiaan sesama warga, dan doa
+bagi perdamaian, tanpa pengakuan terhadap doktrin yang bertentangan dengan
+akidah Islam, ia dapat dipahami sebagai wujud akhlak yang dewasa.
+
+## 4. Kesimpulan
+
+Polemik ucapan selamat Natal di Indonesia berakar pada pencampuran antara
+batas akidah yang bersifat teologis-eksklusif dan etika pergaulan yang
+bersifat sosial-inklusif. Penjernihan etimologis menunjukkan bahwa "natal"
+secara leksikal netral dan merujuk pada kelahiran, sehingga penolakan
+berbasis kata itu sendiri tidak memiliki dasar kebahasaan. Kritik atas
+"teologi kebencian" menegaskan bahwa kemurnian iman tidak perlu dirawat
+dengan memproduksi kecurigaan terhadap pemeluk agama lain.
+
+Dengan mendudukkan secara jujur perbedaan antara *Logos* dalam iman
+Kristiani dan *Kalimah* dalam teologi Islam, sekaligus menggali
+penghormatan Al-Qur'an terhadap kelahiran Nabi Isa a.s. (QS. Maryam: 33),
+umat Islam memiliki pijakan teologis untuk merawat harmoni sosial.
+Perbedaan pendapat ulama tentang ucapan tetap sah dan patut dihormati.
+Masyarakat majemuk tidak dituntut melebur keyakinan, tetapi mencapai
+kedewasaan beragama: teguh pada iman masing-masing, namun lapang untuk
+turut bergembira atas kebahagiaan sesama anak bangsa.
+
+## Daftar Pustaka
+
+- Al-Jauziyyah, Ibnu Qayyim. (1997). *Ahkam Ahl al-Dzimmah* (Vol. 1).
+Dammam: Ramadi li al-Nasyr.
+- Al-Qaradawi, Yusuf. (2001). *Fiqh al-Aqalliyyat al-Muslimah*. Kairo: Dar
+al-Syuruq.
+- Khalidi, Tarif. (2001). *The Muslim Jesus: Sayings and Stories in Islamic
+Literature*. Cambridge, MA: Harvard University Press.
+- Majelis Ulama Indonesia. (1981). *Fatwa tentang Perayaan Natal Bersama*
+(7 Maret 1981). Jakarta: Komisi Fatwa MUI.
+- Parrinder, Geoffrey. (1965). *Jesus in the Qur'an*. London: Faber and
+Faber.
+- Shihab, M. Quraish. (2007). *Wawasan Al-Qur'an: Tafsir Tematik atas
+Pelbagai Persoalan Umat*. Bandung: Mizan.
+- Lembaga Alkitab Indonesia. *Alkitab Terjemahan Baru*.
+- Kementerian Agama RI. *Al-Qur'an dan Terjemahnya*.
+
+---
+
+**Perubahan utama:**
+
+- Klaim berlebihan dilunakkan: "objektif dan komprehensif", "tidak
+tertandingi oleh tokoh non-nabi", dan kesimpulan abstrak yang terlalu pasti.
+- Kesalahan faktual dikoreksi: "Sabtu" berasal dari bahasa Arab *as-sabt*,
+bukan langsung dari *Sabbath*, dan baris "Ruh" di tabel tidak lagi
+menyamakan Yesus dengan Roh Kudus.
+- Ditambahkan bagian 3.5 yang menghadirkan keberatan terkuat beserta
+tanggapannya, supaya argumen lebih meyakinkan bagi pembaca yang berbeda
+pandangan.
+- Ditambahkan QS. 3:59 dan catatan keterbatasan metodologis.
+- Nomor halaman belum dicantumkan di daftar pustaka. Sebelum diterbitkan,
+sebaiknya verifikasi halaman rujukan Ibnu Qayyim, Qaradawi, Shihab, dan
+Khalidi pada edisi yang Anda pegang.
+
+--000000000000a67a600662753fea
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><div><br><div class=3D"gmail_quote gmail_quote_container"><d=
+iv dir=3D"ltr" class=3D"gmail_attr">---------- Forwarded message ---------<=
+br>From: <strong class=3D"gmail_sendername" dir=3D"auto">Muhsin Labib</stro=
+ng> <span dir=3D"auto">&lt;<a href=3D"mailto:labibmuhsin@gmail.com">labibmu=
+hsin@gmail.com</a>&gt;</span><br>Date: Sat, 12 Dec 2026 at 06.27<br>Subject=
+: Merayakan Kelahiran Cinta: Etimologi, Kritik Psikososial, dan Kristologi =
+Islamiah dalam Diskursus Ucapan Natal di Indonesia<br>To:  &lt;<a href=3D"m=
+ailto:muhsinlabib.tv@gmail.com">muhsinlabib.tv@gmail.com</a>&gt;<br></div><=
+br><br><div style=3D"font-size:inherit"># Merayakan Kelahiran Cinta: Etimol=
+ogi, Kritik Psikososial, dan Kristologi Islamiah dalam Diskursus Ucapan Nat=
+al di Indonesia<br style=3D"font-size:inherit"><br style=3D"font-size:inher=
+it">## Abstrak<br style=3D"font-size:inherit"><br style=3D"font-size:inheri=
+t">Polemik tahunan mengenai ucapan selamat Natal bagi umat Islam di Indones=
+ia kerap terjebak pada pertentangan dalil yang kaku dan kecurigaan historis=
+ yang mengaburkan batas antara doktrin teologis dan etika sosial. Artikel i=
+ni menelaah persoalan tersebut melalui empat pendekatan: analisis etimologi=
+s, kritik psikososial, teologi komparatif, dan penelusuran Kristologi Islam=
+iah. Dengan memetakan spektrum pendapat ulama secara proporsional dan membe=
+dakan konsep *Logos* dalam iman Kristiani dari *Kalimah* dalam Al-Qur&#39;a=
+n, artikel ini menunjukkan bahwa penghormatan terhadap kelahiran Nabi Isa a=
+.s. berakar pada sumber primer Islam (QS. Ali &#39;Imran: 45; QS. An-Nisa&#=
+39;: 171; QS. Maryam: 33). Artikel ini mengajukan argumen bahwa ucapan sela=
+mat Natal, bila diniatkan sebagai penghormatan sosial (*birr* dan *qisth*) =
+dan tidak disertai pengakuan terhadap doktrin yang bertentangan dengan tauh=
+id, dapat dipertanggungjawabkan secara teologis, tanpa sinkretisme akidah. =
+Artikel ini juga mengakui bahwa pandangan sebaliknya merupakan hasil ijtiha=
+d yang sah.<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">=
+**Kata kunci:** Kristologi Islamiah, etika sosial, etimologi Natal, dialog =
+lintas iman, teologi kebencian, toleransi.<br style=3D"font-size:inherit"><=
+br style=3D"font-size:inherit">## 1. Pendahuluan<br style=3D"font-size:inhe=
+rit"><br style=3D"font-size:inherit">Setiap penghujung tahun, Natal hadir s=
+ebagai momentum kebangsaan di Indonesia: dirayakan sebagai hari raya iman o=
+leh umat Kristiani dan dinikmati sebagai hari libur nasional oleh masyaraka=
+t luas. Di tengah suasana itu, ruang publik hampir selalu diramaikan perdeb=
+atan tentang batas keterlibatan umat Islam, terutama soal keabsahan menguca=
+pkan &quot;Selamat Natal&quot;. Perdebatan ini sering berlangsung tanpa pem=
+bedaan konseptual yang memadai.<br style=3D"font-size:inherit"><br style=3D=
+"font-size:inherit">Hal pertama yang perlu dijernihkan adalah dua kategori =
+perbuatan yang kerap tercampur: **partisipasi ritual** (mengikuti upacara i=
+badah) dan **ekspresi penghormatan sosial** (menyampaikan ucapan kepada tet=
+angga, rekan, atau kerabat). Pada keduanya terdapat spektrum ijtihad yang s=
+ah secara metodologis. Majelis Ulama Indonesia (MUI), melalui fatwa 7 Maret=
+ 1981, melarang umat Islam mengikuti upacara Natal bersama demi menjaga kem=
+urnian akidah (MUI, 1981). Fatwa tersebut membahas keikutsertaan dalam pera=
+yaan, bukan ucapan. Mengenai ucapan, Ibnu Qayyim al-Jauziyyah (1997) menila=
+i pemberian selamat atas syiar keagamaan nonmuslim sebagai hal yang terlara=
+ng karena mengandung pengakuan terhadapnya. Yusuf al-Qaradawi (2001) dan M.=
+ Quraish Shihab (2007) membolehkannya sebagai kebaikan sosial (*al-birr*) d=
+an keadilan (*al-qisth*) kepada nonmuslim yang hidup damai.<br style=3D"fon=
+t-size:inherit"><br style=3D"font-size:inherit">Artikel ini berangkat dari =
+posisi yang membolehkan ucapan dengan batas teologis yang jelas. Argumen di=
+susun dalam empat lapis: (1) penjernihan akar kata, (2) kritik atas konstru=
+ksi &quot;teologi kebencian&quot;, (3) pemahaman atas teologi inkarnasi dal=
+am iman Kristiani, dan (4) penggalian titik temu dalam Kristologi Islamiah.=
+ Di bagian akhir, keberatan terkuat dari pandangan yang berbeda dibahas dan=
+ ditanggapi.<br style=3D"font-size:inherit"><br style=3D"font-size:inherit"=
+>## 2. Metodologi<br style=3D"font-size:inherit"><br style=3D"font-size:inh=
+erit">Kajian ini bersifat kualitatif-deskriptif dengan pendekatan hermeneut=
+ika teologis dan analisis sosial-historis. Sumber primer meliputi Al-Qur&#3=
+9;an, Injil kanonik, dan dokumen fatwa kelembagaan. Sumber sekunder meliput=
+i literatur studi agama komparatif dan tasawuf, khususnya karya Tarif Khali=
+di (2001) dan Geoffrey Parrinder (1965). Analisis membedakan tiga ranah, ya=
+itu leksikal-linguistik, sosiologis-historis, dan ontologis-teologis, untuk=
+ menghindari kekeliruan kategori (*category mistake*). Bagian 3.2 sebagian =
+bertolak dari refleksi pengalaman penulis di lingkungan pendidikan keagamaa=
+n, sehingga bersifat ilustratif dan tidak dimaksudkan sebagai generalisasi =
+empiris.<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">## =
+3. Hasil dan Pembahasan<br style=3D"font-size:inherit"><br style=3D"font-si=
+ze:inherit">### 3.1. Penjernihan Etimologis<br style=3D"font-size:inherit">=
+<br style=3D"font-size:inherit">Sebagian resistensi di tingkat akar rumput =
+bermula dari anggapan bahwa kata &quot;natal&quot; secara inheren adalah is=
+tilah ritual, seolah pelafalannya otomatis mengafirmasi doktrin tertentu. A=
+nggapan ini lebih bertumpu pada kebiasaan populer ketimbang fakta linguisti=
+k.<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">Secara et=
+imologis, &quot;natal&quot; diserap dari bahasa Latin *natalis*, bentuk adj=
+ektiva dari kata kerja *nasci* yang berarti &quot;lahir&quot;. Dalam bahasa=
+ Latin klasik, *dies natalis* dipakai secara luas untuk hari kelahiran sese=
+orang, berdirinya sebuah kota, atau peringatan hari jadi sebuah institusi. =
+Makna netral ini bertahan dalam istilah medis dan ilmiah seperti *prenatal*=
+, *postnatal*, dan *neonatal*, serta dalam istilah *dies natalis* di pergur=
+uan tinggi.<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">=
+Dalam perkembangan sosial-budaya, kata &quot;Natal&quot; memang terasosiasi=
+ secara konvensional dengan peringatan kelahiran Yesus. Perubahan ranah pem=
+akaian ini tidak mengubah makna dasarnya. Hal serupa terjadi pada nama hari=
+: &quot;Minggu&quot; berasal dari bahasa Portugis *domingo* (dari Latin *di=
+es Dominica*, &quot;hari Tuhan&quot;), dan &quot;Sabtu&quot; berasal dari b=
+ahasa Arab *as-sabt* yang berakar pada *Sabbath* dalam tradisi Yahudi. Tida=
+k ada yang menganggap penyebutan nama hari itu sebagai partisipasi ritual.<=
+br style=3D"font-size:inherit"><br style=3D"font-size:inherit">Meski demiki=
+an, etimologi tidak cukup untuk menjawab keberatan yang lebih substantif. K=
+eberatan utama pihak yang menolak ucapan bertumpu pada makna pragmatis ucap=
+an itu dalam konteks perayaan Kristiani, bukan pada asal katanya. Karena it=
+u, etimologi di sini hanya berfungsi membuka kebuntuan awal: ia menunjukkan=
+ tidak adanya hambatan kebahasaan, dan mengarahkan diskusi ke wilayah psiko=
+sosial dan teologis.<br style=3D"font-size:inherit"><br style=3D"font-size:=
+inherit">### 3.2. Kritik Psikososial: Dekonstruksi &quot;Teologi Kebencian&=
+quot;<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">Kejern=
+ihan analisis teologis sering terdistorsi oleh memori kolektif dan konstruk=
+si psikososial yang diwariskan antargenerasi. Di sebagian lingkungan pendid=
+ikan agama, pernah ditanamkan kecurigaan sistemik terhadap pemeluk agama la=
+in, khususnya umat Kristiani. Narasinya umumnya bertumpu pada dua asumsi: k=
+itab suci Kristiani telah dipalsukan secara total (*tahrif*), dan kekristen=
+an semata-mata instrumen kolonialisme untuk memurtadkan penduduk Nusantara.=
+<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">Kritik ini =
+tidak menggeneralisasi umat Islam. Banyak Muslim berhati-hati terhadap Nata=
+l semata-mata karena menjaga akidah, tanpa rasa benci. Yang dikritik adalah=
+ pola yang dapat disebut **&quot;teologi kebencian&quot;**: keyakinan yang =
+dimantapkan lewat pemeliharaan permusuhan terhadap &quot;yang lain&quot; (*=
+the other*), bukan lewat penguatan nalar dan argumentasi. Dalam pola ini, p=
+ertanyaan kritis dibungkam dengan stigma kurang ajar, sesat, atau murtad. K=
+ebencian dianggap bukti kesalehan, sementara kesantunan dicurigai sebagai k=
+elemahan iman. Logika eksklusif ini meluas: kategori &quot;musuh&quot; mere=
+mbet pada sesama Muslim yang berbeda mazhab atau organisasi.<br style=3D"fo=
+nt-size:inherit"><br style=3D"font-size:inherit">Pembacaan sejarah yang adi=
+l menunjukkan bahwa relasi Islam dan Kristen di Nusantara tidak hitam-putih=
+. Persinggungan antara misi keagamaan dan kekuasaan kolonial adalah fakta s=
+ejarah, tetapi ada pula rekam jejak kerja sama sosial, pendidikan, dan soli=
+daritas kemanusiaan lintas iman. Menyederhanakan kompleksitas itu menjadi p=
+ermusuhan abadi tidak adil secara historis dan membebani secara batin. Di e=
+ra keterbukaan informasi, pendekatan yang anti-dialog berisiko menimbulkan =
+dua ekstrem yang sama-sama bermasalah: apatisme generasi muda terhadap agam=
+a, atau radikalisasi terhadap teks-teks eksklusif.<br style=3D"font-size:in=
+herit"><br style=3D"font-size:inherit">### 3.3. Memahami Natal dalam Iman K=
+ristiani<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">Pen=
+ghormatan yang autentik menuntut kesediaan memahami sebuah tradisi sebagaim=
+ana pemeluknya memaknainya. Bagi umat Kristiani, Natal bukan sekadar pering=
+atan kelahiran tokoh sejarah atau nabi besar, melainkan perayaan **inkarnas=
+i**: keyakinan bahwa Allah yang transenden hadir dalam sejarah manusia mela=
+lui pribadi Yesus Kristus.<br style=3D"font-size:inherit"><br style=3D"font=
+-size:inherit">Doktrin ini dirumuskan antara lain dalam Injil Yohanes: &quo=
+t;Firman itu telah menjadi manusia, dan diam di antara kita, dan kita telah=
+ melihat kemuliaan-Nya&quot; (Yohanes 1:14). Dimensi etisnya tampak dalam n=
+arasi kelahiran di Injil Lukas melalui nyanyian para malaikat: &quot;Kemuli=
+aan bagi Allah di tempat yang mahatinggi dan damai sejahtera di bumi di ant=
+ara manusia yang berkenan kepada-Nya&quot; (Lukas 2:14).<br style=3D"font-s=
+ize:inherit"><br style=3D"font-size:inherit">Bagi seorang Muslim, doktrin i=
+nkarnasi dan ketuhanan Yesus tidak dapat diterima karena bertentangan denga=
+n tauhid, yang menafikan penyatuan zat Tuhan dengan makhluk. Perbedaan ini =
+mendasar dan tidak boleh dikaburkan. Namun, menyadari bahwa inti perayaan s=
+ahabat Kristiani adalah syukur atas kasih Tuhan dan harapan akan damai di b=
+umi memungkinkan penghormatan sosial yang tulus tanpa berpura-pura menyetuj=
+ui doktrinnya.<br style=3D"font-size:inherit"><br style=3D"font-size:inheri=
+t">### 3.4. Kristologi Islamiah: Batas Ontologis dan Titik Temu Profetik<br=
+ style=3D"font-size:inherit"><br style=3D"font-size:inherit">Khazanah Islam=
+ sendiri menyediakan bahan yang kaya untuk dialog bermartabat melalui **Kri=
+stologi Islamiah**, yaitu kajian tentang sosok Isa al-Masih dalam Al-Qur&#3=
+9;an, hadis, serta literatur sejarah dan tasawuf. Tarif Khalidi dalam *The =
+Muslim Jesus: Sayings and Stories in Islamic Literature* (2001) menghimpun =
+sekitar tiga ratus ucapan dan kisah tentang Isa dari sumber-sumber klasik I=
+slam, yang menampilkannya sebagai teladan zuhud dan pembawa kasih sayang. G=
+eoffrey Parrinder dalam *Jesus in the Qur&#39;an* (1965) menelaah kedudukan=
+ Isa dan ibundanya dalam Al-Qur&#39;an. Maryam adalah satu-satunya perempua=
+n yang disebut namanya dalam Al-Qur&#39;an, dan namanya diabadikan sebagai =
+judul surah.<br style=3D"font-size:inherit"><br style=3D"font-size:inherit"=
+>Al-Qur&#39;an memuliakan Maryam dan menyebut Isa dengan gelar-gelar luhur:=
+<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">&gt; &quot;=
+(Ingatlah), ketika para malaikat berkata: Wahai Maryam, sesungguhnya Allah =
+menyampaikan kabar gembira kepadamu tentang sebuah kalimat (yang datang) da=
+ri-Nya, namanya al-Masih Isa putra Maryam, seorang terkemuka di dunia dan d=
+i akhirat, dan termasuk orang yang didekatkan (kepada Allah).&quot; (QS. Al=
+i &#39;Imran [3]: 45)<br style=3D"font-size:inherit"><br style=3D"font-size=
+:inherit">Ayat lain menyebutnya &quot;utusan Allah dan kalimat-Nya yang dis=
+ampaikan-Nya kepada Maryam, dan (dengan tiupan) ruh dari-Nya&quot; (QS. An-=
+Nisa&#39; [4]: 171). Demi kejujuran ilmiah, perlu ditegaskan bahwa lanjutan=
+ ayat yang sama mengingatkan Ahli Kitab agar tidak berlebihan dalam agama d=
+an menolak ungkapan &quot;(Tuhan itu) tiga&quot;. Al-Qur&#39;an juga menega=
+skan bahwa perumpamaan Isa di sisi Allah seperti Adam, yang diciptakan dari=
+ tanah lalu difirmankan &quot;Jadilah!&quot; (QS. Ali &#39;Imran [3]: 59). =
+Di titik inilah garis demarkasi teologis antara Islam dan Kristen, yang dip=
+etakan pada Tabel 1.<br style=3D"font-size:inherit"><br style=3D"font-size:=
+inherit">**Tabel 1. Perbandingan konseptual sosok Yesus/Isa dalam teologi K=
+risten dan Islam**<br style=3D"font-size:inherit"><br style=3D"font-size:in=
+herit">| Dimensi | Teologi Kristen | Teologi Islam | Titik temu etis-sosial=
+ |<br style=3D"font-size:inherit">|---|---|---|---|<br style=3D"font-size:i=
+nherit">| Hakikat dan status | *Logos* (Firman) ilahi yang kekal, berinkarn=
+asi menjadi manusia (Yoh. 1:14) | Hamba dan rasul Allah; &quot;kalimat-Nya&=
+quot; yang diciptakan lewat firman &quot;Kun&quot; (QS. 3:45, 3:59) | Pengh=
+ormatan atas kesucian pribadi dan misi spiritualnya |<br style=3D"font-size=
+:inherit">| &quot;Kalimat&quot; dan &quot;Ruh&quot; | Yesus sebagai pribadi=
+ kedua Trinitas; Roh Kudus dipahami sebagai pribadi ketiga | &quot;Ruh dari=
+-Nya&quot; sebagai penyandaran yang memuliakan (*idhafah tasyrifiyyah*), bu=
+kan penyatuan zat | Penegasan dimensi spiritual yang melampaui materialisme=
+ |<br style=3D"font-size:inherit">| Fungsi penyelamatan | Penebusan dosa me=
+lalui penyaliban dan kebangkitan | Bimbingan manusia melalui risalah kenabi=
+an dan keteladanan moral | Komitmen pada keselamatan moral, keadilan, dan m=
+artabat manusia |<br style=3D"font-size:inherit">| Makna kelahiran | Inkarn=
+asi dan hadirnya damai sejahtera di bumi (Luk. 2:14) | Kelahiran seorang na=
+bi agung yang disertai salam keselamatan (QS. 19:33) | Poros kasih kepada T=
+uhan, sesama, dan seluruh makhluk |<br style=3D"font-size:inherit"><br styl=
+e=3D"font-size:inherit">Tabel 1 menunjukkan bahwa penyamaan doktrin (sinkre=
+tisme) bukan jalan keluar yang valid, baik secara intelektual maupun teolog=
+is. Namun, perbedaan ontologis itu tidak menghapus fakta bahwa Al-Qur&#39;a=
+n sendiri memuliakan kelahiran Isa dengan mengabadikan salam yang diucapkan=
+nya dari buaian:<br style=3D"font-size:inherit"><br style=3D"font-size:inhe=
+rit">&gt; &quot;Dan semoga keselamatan dilimpahkan kepadaku, pada hari kela=
+hiranku, pada hari wafatku, dan pada hari aku dibangkitkan hidup kembali.&q=
+uot; (QS. Maryam [19]: 33)<br style=3D"font-size:inherit"><br style=3D"font=
+-size:inherit">Ayat ini sering tertukar dengan QS. Maryam [19]: 15 yang mem=
+uat salam serupa untuk Nabi Yahya a.s. Kedua ayat itu menunjukkan prinsip y=
+ang konsisten: hari kelahiran seorang nabi dipandang sebagai hari yang dibe=
+rkahi dan layak disertai doa keselamatan.<br style=3D"font-size:inherit"><b=
+r style=3D"font-size:inherit">### 3.5. Keberatan dan Tanggapan<br style=3D"=
+font-size:inherit"><br style=3D"font-size:inherit">Keberatan terkuat terhad=
+ap ucapan selamat Natal, sebagaimana dikemukakan Ibnu Qayyim (1997), adalah=
+ bahwa memberi selamat atas hari raya keagamaan sama dengan meridhai syiar =
+yang di dalamnya terdapat keyakinan yang bertentangan dengan tauhid. Kebera=
+tan ini serius dan lahir dari kehati-hatian menjaga akidah, bukan dari kebe=
+ncian.<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">Tangg=
+apan dari pihak yang membolehkan bertumpu pada tiga hal. Pertama, objek uca=
+pan dapat dibedakan: yang disampaikan adalah kegembiraan atas sesama manusi=
+a dan doa bagi kedamaian, bukan pembenaran doktrin. Kedua, niat dan konteks=
+ menentukan makna ucapan, dan dalam masyarakat majemuk ucapan itu lazim dip=
+ahami sebagai sopan santun sosial. Ketiga, QS. Al-Mumtahanah [60]: 8 memeri=
+ntahkan kebaikan dan keadilan kepada nonmuslim yang tidak memerangi, dan Al=
+-Qur&#39;an sendiri mengabadikan salam pada hari kelahiran Isa. Bagi mereka=
+ yang tetap merasa ucapan itu mengganggu keteguhan akidahnya, menahan diri =
+adalah pilihan yang sah, dan sikap itu perlu dihormati sepanjang tidak dise=
+rtai permusuhan.<br style=3D"font-size:inherit"><br style=3D"font-size:inhe=
+rit">### 3.6. Implikasi Etis: Dari Perbedaan Doktrinal Menuju Persaudaraan =
+Kewargaan<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">Pe=
+rayaan Natal dapat dibaca dalam dua horison yang berjalan beriringan. Bagi =
+umat Kristiani, Natal tetap sepenuhnya hari raya inkarnasi Sang Juru Selama=
+t. Bagi umat Islam dan warga bangsa secara luas, ia dapat dipahami secara k=
+ultural dan etis sebagai penghormatan atas kelahiran seorang nabi agung pem=
+bawa pesan kasih dan damai.<br style=3D"font-size:inherit"><br style=3D"fon=
+t-size:inherit">Dalam kerangka fikih sosial, keputusan mengucapkan atau tid=
+ak mengucapkan &quot;Selamat Natal&quot; berada dalam wilayah ijtihad indiv=
+idu dan lembaga keagamaan. Bagi yang memilih menyampaikannya, landasan norm=
+atifnya adalah perintah untuk berbuat baik (*tabarruhum*) dan berlaku adil =
+(*tuqsithu ilaihim*) kepada pemeluk agama lain yang tidak memerangi dan tid=
+ak mengusir umat Islam (QS. Al-Mumtahanah [60]: 8). Selama ucapan itu dinia=
+tkan sebagai ekspresi persaudaraan, penghormatan atas kebahagiaan sesama wa=
+rga, dan doa bagi perdamaian, tanpa pengakuan terhadap doktrin yang bertent=
+angan dengan akidah Islam, ia dapat dipahami sebagai wujud akhlak yang dewa=
+sa.<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">## 4. Ke=
+simpulan<br style=3D"font-size:inherit"><br style=3D"font-size:inherit">Pol=
+emik ucapan selamat Natal di Indonesia berakar pada pencampuran antara bata=
+s akidah yang bersifat teologis-eksklusif dan etika pergaulan yang bersifat=
+ sosial-inklusif. Penjernihan etimologis menunjukkan bahwa &quot;natal&quot=
+; secara leksikal netral dan merujuk pada kelahiran, sehingga penolakan ber=
+basis kata itu sendiri tidak memiliki dasar kebahasaan. Kritik atas &quot;t=
+eologi kebencian&quot; menegaskan bahwa kemurnian iman tidak perlu dirawat =
+dengan memproduksi kecurigaan terhadap pemeluk agama lain.<br style=3D"font=
+-size:inherit"><br style=3D"font-size:inherit">Dengan mendudukkan secara ju=
+jur perbedaan antara *Logos* dalam iman Kristiani dan *Kalimah* dalam teolo=
+gi Islam, sekaligus menggali penghormatan Al-Qur&#39;an terhadap kelahiran =
+Nabi Isa a.s. (QS. Maryam: 33), umat Islam memiliki pijakan teologis untuk =
+merawat harmoni sosial. Perbedaan pendapat ulama tentang ucapan tetap sah d=
+an patut dihormati. Masyarakat majemuk tidak dituntut melebur keyakinan, te=
+tapi mencapai kedewasaan beragama: teguh pada iman masing-masing, namun lap=
+ang untuk turut bergembira atas kebahagiaan sesama anak bangsa.<br style=3D=
+"font-size:inherit"><br style=3D"font-size:inherit">## Daftar Pustaka<br st=
+yle=3D"font-size:inherit"><br style=3D"font-size:inherit">- Al-Jauziyyah, I=
+bnu Qayyim. (1997). *Ahkam Ahl al-Dzimmah* (Vol. 1). Dammam: Ramadi li al-N=
+asyr.<br style=3D"font-size:inherit">- Al-Qaradawi, Yusuf. (2001). *Fiqh al=
+-Aqalliyyat al-Muslimah*. Kairo: Dar al-Syuruq.<br style=3D"font-size:inher=
+it">- Khalidi, Tarif. (2001). *The Muslim Jesus: Sayings and Stories in Isl=
+amic Literature*. Cambridge, MA: Harvard University Press.<br style=3D"font=
+-size:inherit">- Majelis Ulama Indonesia. (1981). *Fatwa tentang Perayaan N=
+atal Bersama* (7 Maret 1981). Jakarta: Komisi Fatwa MUI.<br style=3D"font-s=
+ize:inherit">- Parrinder, Geoffrey. (1965). *Jesus in the Qur&#39;an*. Lond=
+on: Faber and Faber.<br style=3D"font-size:inherit">- Shihab, M. Quraish. (=
+2007). *Wawasan Al-Qur&#39;an: Tafsir Tematik atas Pelbagai Persoalan Umat*=
+. Bandung: Mizan.<br style=3D"font-size:inherit">- Lembaga Alkitab Indonesi=
+a. *Alkitab Terjemahan Baru*.<br style=3D"font-size:inherit">- Kementerian =
+Agama RI. *Al-Qur&#39;an dan Terjemahnya*.<br style=3D"font-size:inherit"><=
+br style=3D"font-size:inherit">---<br style=3D"font-size:inherit"><br style=
+=3D"font-size:inherit">**Perubahan utama:**<br style=3D"font-size:inherit">=
+<br style=3D"font-size:inherit">- Klaim berlebihan dilunakkan: &quot;objekt=
+if dan komprehensif&quot;, &quot;tidak tertandingi oleh tokoh non-nabi&quot=
+;, dan kesimpulan abstrak yang terlalu pasti.<br style=3D"font-size:inherit=
+">- Kesalahan faktual dikoreksi: &quot;Sabtu&quot; berasal dari bahasa Arab=
+ *as-sabt*, bukan langsung dari *Sabbath*, dan baris &quot;Ruh&quot; di tab=
+el tidak lagi menyamakan Yesus dengan Roh Kudus.<br style=3D"font-size:inhe=
+rit">- Ditambahkan bagian 3.5 yang menghadirkan keberatan terkuat beserta t=
+anggapannya, supaya argumen lebih meyakinkan bagi pembaca yang berbeda pand=
+angan.<br style=3D"font-size:inherit">- Ditambahkan QS. 3:59 dan catatan ke=
+terbatasan metodologis.<br style=3D"font-size:inherit">- Nomor halaman belu=
+m dicantumkan di daftar pustaka. Sebelum diterbitkan, sebaiknya verifikasi =
+halaman rujukan Ibnu Qayyim, Qaradawi, Shihab, dan Khalidi pada edisi yang =
+Anda pegang.</div>
+</div></div>
+
+--000000000000a67a600662753fea--

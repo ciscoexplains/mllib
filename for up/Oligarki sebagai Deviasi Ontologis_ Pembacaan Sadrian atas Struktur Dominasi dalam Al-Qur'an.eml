@@ -1,0 +1,1236 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp1838267wrx;
+        Sun, 13 Dec 2026 03:31:39 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AL+hErFNRuDKjLWrDTJCn2u1FcTSutc/biiuAKmfIs8HkHlhajHRyOZKXX6SeNUhdLlP80pykfLcGe0ZJtW4H5Qq@gmail.com
+X-Received: by 2002:a05:6122:e265:b0:5f0:52d8:1b69 with SMTP id 71dfb90a1353d-5f18023cb83mr1660600e0c.23.1797161498947;
+        Sun, 13 Dec 2026 03:31:38 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797161498; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=hMm9simlYOrkHW1eATubSAFNCwDgJJKZpoA/NOGHhkaNoJI3lhmXdO2egnnfmv9eeD
+         ATq1LUwUTPyfF9hSAor1/g9XJNQwG4c1yukFNq8GfceHqWEZ6LSyk7drY7KwDbfbJLXv
+         IhlvKYDiOClyT6my+l2t7J6ctZfRVZeYJUMeLVEoCOsZNHqAGvuYvn4N+mcilqgny1Qw
+         hadc9g+GzOv5OINYhzMS0bPHoCZRG0JvPeh/EpzVp+U2s5i3ABTDTzpThrl3uQsg0LWe
+         eSk1xXiKJ45xtdhmw1ILPejIuMu3gD1D20METHbyolPTvYzv+ylsUh8HQUKiZRrt0uTV
+         oE0g==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Pd+2oxccaKSC9SfAy6cAktA6vn4SWGBczij69Pl4D2g=;
+        fh=adNBQO1txtjbIxo4xuAaa92tQoiyzJHfxH7rzBlDMGQ=;
+        b=XhJqDogKBYHovLgnmGweH7EoF2QO55LtdHD61fD64Nz/JTxK352LbTgjyFSgnkw2Nx
+         kVcokTdUUgkyHGkGNpJF8zC6ozhqN5tJ36ffVvdAhcm969l8jvy4Q2AB0MMVaV2g2ZVK
+         SsEWoFhzX8oVT577Di+cGN3bjqjDjCi3Z1BbF7EKjn4ucySqi1tvMgJ0zud55Fa87WDG
+         Var/+cxoJEObnAeTuJ8Ni8TIDqczXQ0JSqU3jQAC/yON/QVTVxiRCU48QHlYpGbbwJMM
+         8TXLHgj05lWfQSAYQhNK44/xwceYl7A1DpSs3lPaAqXMZJ1mqxYtphUA4XoL3RBlKKZD
+         Biyw==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=TPAMXdKg;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=muhsinlabib.tv@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <muhsinlabib.tv@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 71dfb90a1353d-5f187244e78sor113736e0c.5.2026.12.13.03.31.38
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Sun, 13 Dec 2026 03:31:38 -0800 (PST)
+Received-SPF: pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=TPAMXdKg;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=muhsinlabib.tv@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797161498; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UHA0ieToxTHiabpnLt/CUwSo66vhE/Dos7EvfWE2WoWh9lfYhIIAYRAtCKPnJ4NEY3
+         9yGx3e3VvpvSDq31kNlOjk0SH7FNj2LgbTUrqIGtGlJqWJmeaKAKD8niHfivZ2L9gEj2
+         msJiuFSdzyNq5CKgNnXaOrB6e7Fn/LUO6/KRG5P/6QrKD8fOmqjrgulk9Jx2rMXpV4zT
+         NtiZUAtEmInLv6A+zvUEfyKEvM4iDGFlRwk8Ph3fv2OQ78y0IY6Dy0E6SV+S3F8ns3RH
+         T4Ywa6mhczV4VeBdpDZj1/GUybyl+xLHecHL7EBX2pc35synxk2TpZeoWtD1QalZeVVK
+         Q8zQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Pd+2oxccaKSC9SfAy6cAktA6vn4SWGBczij69Pl4D2g=;
+        fh=adNBQO1txtjbIxo4xuAaa92tQoiyzJHfxH7rzBlDMGQ=;
+        b=DRJJLNF/LMFGdQdFdASw1g5e0nDQRyF6bi+FAvCa5Eeus51+iOfykVtZW8n16FsdY9
+         SdDhVXAZb3oAKSqD3R1+7Kf1bfrtdFuMKl8ZNfGH1iD/7svUy1RSvCF3QtrvQYiavSdi
+         f/dBQ9W/EGbG6OzinLVdfi76MreGX83Ya/ucBGB+KdpUDSoriSnxnxYEBdlfA7aNf5sV
+         WNzUmVI+LUUFknkRlU6YwGutnzsZMtCHV6FHIg++0UyzhKsX0MSKMIg8LkLbo8bTOsl4
+         HsAVtZOs41wy9w//pnw7RC3VmJ9NVnD2fMtTxBku93W7A+xCIpRQDvHdjMBf7+2RGsZn
+         1O3Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797161498; x=1797766298; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Pd+2oxccaKSC9SfAy6cAktA6vn4SWGBczij69Pl4D2g=;
+        b=TPAMXdKgZvnXeQDegfTOgQdW6M7M2SlGVHxNxm8Tkqw2+hs6QISwxWXM+obPEPuh5v
+         6HvAmD++yFhrGeAsCMwgKsj/rwgzZkEzvT4r/PllSjrOIUgTqfDZkK+NAkZzHPiLkX7t
+         vCS7aCv02FMFdOn2T+k7g/eV/C0PmSzfEOCKDpU4OERm/JTvJBGWFcy/xxbxs4SvDrTh
+         BDJUgNDxu9CG2zkJ+LxaX6wZs7N8cS8ZTpmqMgiyCL8AdSJNp/x6gzGKOXQkjzPkuKON
+         Z7E18BOo76ZqEAROGXNIITKiJnDy1x1Z7K19UlHeYZjmTdagejA+Vm0+oBp6uuD1yqZv
+         N/UQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797161498; x=1797766298;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pd+2oxccaKSC9SfAy6cAktA6vn4SWGBczij69Pl4D2g=;
+        b=wIdAu03NP/02cqNnjh//GJUI2Zh9Ml6ZZVTi70uqnQxBkaEgivnFSVdn8mXx0pIS6u
+         TqUqT8KmLoRZtS+/TXz++RrHscKohaTXqFId0lwFLouaTQOG4Jw1rCBgN8OJztY7cV4T
+         JZeE7m7Au2wrARF4zWOLFzLaOJZi8JuAdArsIFYT/tTMrGhIT2HHfecFxz4LqNy/M2ef
+         mxEouzFL7Jb32BcFXMWNFTI3qyjWI9PyIawMSR+zoThTco9qMtdlBhD+Qe4OC36Ytxsb
+         fhfifXiHQPQGF+UpYIkPKe2FPsqSUO/Y7D1QddwArw5wsSq/nxvhxiLzj4jG8XakTwG0
+         Ksdw==
+X-Forwarded-Encrypted: i=1; AL+hErFIOHTuXd9HM1oXKfBe0lyEhz5Qsa7PUEUJD/39dJI0M6wO+iXPsE0aFA0YXRPiGTNc4z2cVM8ko7QDbyYq@gmail.com
+X-Gm-Message-State: AB4q+uG3nEyW+O3qQDXi5fMY42U1TY2Z6pZxA9AnTwYQ4dograSYE43N
+	2u0/LvIAvBKFJOgmNsVrgRVq+pon9bOVhqLjUDPOPJzDSKZU8c6jAG/47I7VGkp47wTLAOfcNFo
+	zSrc68Ff8XvNUCFnjQiZ4E9ymzO19gqo=
+X-Gm-Gg: AZFdTZdROQ2YhTgo6vRyFiqpKBR2GwNEgG3cGhx4eQrtjhD7qOkU9yRVfwqXCZ9RFqn
+	Z0euJRO88hJmYwMPBpOK9rxwBhfP7oMd1mCSL2Xt3oakCaCG/anGAMYxv3f6H7v26/ZBzBffR91
+	Vl+AqHk+zwBVO1xsszuUPzaM/dN8NsvMN9gYtrU0W3tPkktNBFmhr1mV6muP6OJ+N8iLwMZSkls
+	5OPfZvMr5P8Or+2cR4ybGSSQbQUf59sp2Tw0K6I4+mWcVSqs4HDnM2C9aMp+Y21sme87HbRCYkp
+	XdmZIRjUt5BfzZlQw7VIMQinTnBzf6iQMvEh/jB3UckLnzTgaKw+sV2BG9bo21MLP7aOJiXT7gM
+	JvJ4pL2wGNWXO3epbGx3b4DaT8GbTj7cpo2Iq1KTEZaPVVIM+w6ZxLX8s2mCHRAXxHD5hHHCPFv
+	tf94nPPmjbje412g==
+X-Received: by 2002:a05:6123:14f:b0:5ea:e324:7c0c with SMTP id
+ 71dfb90a1353d-5f18023c63cmr1809475e0c.22.1797161497566; Sun, 13 Dec 2026
+ 03:31:37 -0800 (PST)
+MIME-Version: 1.0
+From: MULA TV <muhsinlabib.tv@gmail.com>
+Date: Sun, 13 Dec 2026 18:31:26 +0700
+X-Gm-Features: Aa3M54oJLbrRr7e0wXO7MRisoc26U8XZRDbG3Amt9v3mhWtU2xxP35eXGTbxPNI
+Message-ID: <CA+mPFPY2-WWi9NB+XpV6ZiqAyokfq6YxwS5qabbg+1sGTShOVA@mail.gmail.com>
+Subject: Oligarki sebagai Deviasi Ontologis: Pembacaan Sadrian atas Struktur
+ Dominasi dalam Al-Qur'an
+To: labibmuhsin@gmail.com, ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000aaa46006628244e3"
+
+--000000000000aaa46006628244e3
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Oligarki sebagai Deviasi Ontologis: Pembacaan Sadrian atas Struktur
+Dominasi dalam Al-Qur'an
+
+*[Nama Penulis], [Afiliasi], [Surel]*
+
+## Abstrak
+
+Artikel ini mengkaji bagaimana Al-Qur'an menggambarkan struktur oligarkis,
+yakni pemusatan akses ekonomi, otoritas politik, dan produksi makna oleh
+segelintir pihak, serta bagaimana struktur tersebut dapat dibaca secara
+filosofis melalui ontologi Mulla Sadra. Dengan pendekatan tafsir tematik
+(*maudhu'i*) yang bertumpu pada penafsiran Al-Qur'an dengan Al-Qur'an,
+analisis semantik atas istilah kunci, dan analisis konseptual-filosofis,
+kajian ini menelaah istilah *mutrafin*, *al-mala'*, *al-aradhil*,
+*al-mustakbirun*, dan *al-mustadh'afun*, ayat-ayat tentang takaran, harta
+batil, riba, dan penimbunan (*kanz*), serta narasi Fir'aun, Haman, dan
+Qarun. Argumen disusun atas premis bahwa kisah dan kategori Qur'ani
+mencerminkan pola (*sunnatullah*) yang berlaku pada umat terdahulu,
+masyarakat pada masa pewahyuan, dan masyarakat sesudahnya.
+
+Temuan utama: (1) Al-Qur'an menampilkan dominasi sebagai kerja tiga poros
+yang saling menopang, yaitu modal, kuasa politik, dan legitimasi (termasuk
+otoritas keagamaan dan pembentukan kesadaran); (2) dominasi bekerja pada
+kesadaran dan penilaian atas martabat manusia, bukan hanya pada distribusi
+materi; (3) dalam perspektif Sadrian, ketidakadilan struktural dapat
+dipahami sebagai deviasi relasi di dalam ruang wujud, ketika ukuran nilai
+manusia dilepaskan dari hakikatnya dan diganti atribut eksternal; (4) pola
+yang sama terbaca pada masyarakat Mekah yang dihadapi wahyu. Kritik Qur'ani
+menyasar kesombongan, penyalahgunaan, dan absennya daya korektif, bukan
+kekayaan atau kekuasaan itu sendiri.
+
+**Kata kunci:** oligarki; keadilan sosial; Al-Qur'an; mutrafin; al-mala';
+mustakbirun; mustadh'afun; sunnatullah; ontologi Sadrian; Ali Shariati
+
+## Abstract
+
+This article examines how the Qur'an portrays oligarchic structures,
+understood as the concentration of economic access, political authority,
+and the production of meaning in the hands of a few, and reads them
+philosophically through Mulla Sadra's ontology. Using thematic exegesis
+grounded in the interpretation of the Qur'an by the Qur'an, semantic
+analysis of key terms, and conceptual-philosophical analysis, it studies
+*mutrafin*, *al-mala'*, *al-aradhil*, *al-mustakbirun*, and
+*al-mustadh'afun*, the verses on measures and weights, unlawful
+appropriation of wealth, usury, and hoarding (*kanz*), and the narrative of
+Pharaoh, Haman, and Qarun. The argument rests on the premise that Qur'anic
+narratives and categories reflect recurring patterns (*sunnatullah*)
+applicable to earlier peoples, to the society addressed by the revelation,
+and to later societies.
+
+The article argues that (1) the Qur'an presents domination as the work of
+three mutually reinforcing axes: capital, political power, and legitimation
+(including religious authority and the shaping of consciousness); (2)
+domination operates on consciousness and on the valuation of human dignity,
+not only on material distribution; (3) in a Sadrian perspective, structural
+injustice can be understood as an ontological deviation, in which the
+measure of human worth is detached from its essence and replaced by
+external attributes; and (4) the same pattern is legible in the Meccan
+society addressed by the revelation. The Qur'anic critique targets
+arrogance, abuse, and the absence of corrective voices, not wealth or power
+as such.
+
+**Keywords:** oligarchy; social justice; Qur'an; mutrafin; al-mala';
+mustakbirun; mustadh'afun; sunnatullah; Sadrian ontology; Ali Shariati
+
+## 1. Pendahuluan
+
+Perlawanan terhadap ketimpangan, eksploitasi, dan penindasan hadir jauh
+sebelum lahirnya teori sosial modern. Pengalaman perampasan tanah,
+perbudakan, monopoli perdagangan, dan penumpukan kekayaan telah berlangsung
+lama sebelum Marx dan Engels merumuskan teori kelas, sementara kesadaran
+bahwa merampas hak sesama merupakan kezaliman telah mengakar dalam tradisi
+moral dan keagamaan.
+
+Ketika ketimpangan mengeras dan melembaga, bentuk yang kerap muncul adalah
+oligarki. Sejak Aristoteles, oligarki dipahami sebagai pemerintahan
+segelintir orang kaya demi kepentingan kelompoknya sendiri (*Politics*,
+Buku III=E2=80=93IV). Michels (1911) menyoroti kecenderungan organisasi mem=
+usat
+pada elite, sedangkan Winters (2011) menekankan bahwa inti oligarki
+terletak pada upaya mempertahankan kekayaan melalui kekuasaan. Dalam kajian
+ini, oligarki dirumuskan secara operasional sebagai pemusatan kendali oleh
+segelintir pihak atas akses ekonomi, penentuan aturan bersama, dan
+pembentukan cara pandang publik.
+
+Al-Qur'an tidak menggunakan istilah oligarki, kapitalisme, feodalisme,
+borjuasi, maupun proletariat. Namun ia memuat istilah dan narasi yang
+menyingkap gejala inti dominasi: kemewahan yang menolak kebenaran, elite
+yang merendahkan pengikut kaum lemah, manipulasi takaran, riba, penimbunan
+harta, perampasan harta secara batil, dan penguasa yang memengaruhi
+kesadaran masyarakatnya.
+
+Kajian ini dirumuskan melalui tiga pertanyaan penelitian. Pertama,
+bagaimana Al-Qur'an menggambarkan struktur dan mekanisme dominasi tersebut?
+Kedua, apa nilai tambah pembacaan berbasis ontologi Sadrian dibandingkan
+pembacaan sosiologis atau teologis yang telah ada? Ketiga, sejauh mana pola
+Qur'ani itu terbaca pada masyarakat Mekah yang pertama kali dihadapi wahyu,
+dan apa implikasinya bagi masyarakat sesudahnya?
+
+Dua proposisi diajukan. Pertama, **model tiga poros**: dominasi bekerja
+melalui jalinan modal, kuasa politik, dan legitimasi yang saling
+mengukuhkan. Kedua, **tesis deviasi ontologis**: ketidakadilan struktural
+mencerminkan penyimpangan relasi dan ukuran martabat manusia di dalam ruang
+wujud, karena martabat manusia tidak bersumber dari harta, kedudukan,
+maupun klaim kesakralan.
+
+## 2. Tinjauan Pustaka dan Posisi Penelitian
+
+Kajian dimensi sosial-ekonomi Al-Qur'an memiliki tradisi yang mapan. Qutb
+(1949) menempatkan keadilan sosial sebagai poros ajaran Islam. Engineer
+(1990) dan Esack (1997) mengembangkan teologi pembebasan Islam dengan
+menekankan keberpihakan teks pada *mustadh'afun*. Rahman (1980) menegaskan
+keadilan sosial-ekonomi sebagai tema utama Al-Qur'an, sementara Izutsu
+(2002) menyediakan kerangka analisis semantik atas konsep etis-religius
+Qur'ani. Di Indonesia, gagasan serupa berkembang dalam wacana Islam
+transformatif, antara lain melalui Kuntowijoyo (1991).
+
+Rujukan terpenting bagi kajian ini adalah Ali Shariati. Dalam *On the
+Sociology of Islam*, Shariati (1979) membaca kisah Qabil dan Habil sebagai
+simbol awal ketegangan antara kepemilikan privat dan tatanan komunal. Dalam
+karya-karya lain ia merumuskan trilogi simbol penindasan: Fir'aun sebagai
+kekuasaan politik dan paksaan, Qarun sebagai kekayaan, dan Bal'am sebagai
+otoritas keagamaan yang melayani kekuasaan, serta mengaitkan dominasi
+ekonomi (*zar*) dengan manipulasi simbolik (*tazwir*) (Shariati,
+[verifikasi judul, tahun, hlm.]). Secara eksplisit ia menegaskan bahwa
+[kutipan langsung maksimal dua kalimat, hlm. __].
+
+Untuk latar sosial-ekonomi Mekah, historiografi modern terbelah antara Watt
+(1953), yang menyoroti krisis sosial-ekonomi masyarakat Quraisy menjelang
+kenabian, dan Crone (1987), yang meragukan skala perdagangan jarak jauh
+Mekah. Perbedaan ini menjadi catatan metodologis pada bagian 5.11.
+
+Ontologi Sadrian, dengan prinsip primasi wujud (*ashalat al-wujud*),
+gradasi wujud (*tasykik al-wujud*), dan gerak substansial (*al-harakah
+al-jawhariyyah*) (Sadra, 1981), lebih sering dibahas dalam kerangka
+metafisika atau teodisi, seperti pada Muthahhari (2002), ketimbang
+diterapkan langsung pada anatomi dominasi sosial-politik.
+
+Dari pemetaan ini tampak ruang kajian yang belum banyak digarap: menyatukan
+analisis semantik istilah dominasi Qur'ani ke dalam satu model dan
+mengartikulasikannya lewat kerangka Sadrian untuk menjelaskan mengapa
+dominasi merupakan deviasi, bukan sekadar ketimpangan distribusi. Penilaian
+ini bertumpu pada literatur yang dikenal penulis dan perlu diuji melalui
+penelusuran pustaka yang lebih sistematis. **Kontribusi artikel ini adalah
+(1) model tiga poros yang memetakan istilah-istilah Qur'ani ke dalam
+struktur modal=E2=80=93kuasa=E2=80=93legitimasi, dan (2) tesis deviasi onto=
+logis yang
+menjelaskan dominasi sebagai salah-letak ukuran martabat manusia.**
+Perbedaan dengan Shariati diuraikan pada bagian 5.7.
+
+## 3. Kerangka Konseptual
+
+### 3.1 Oligarki dan hegemoni
+
+Selain definisi operasional di atas, kajian ini memakai konsep hegemoni
+Gramsci (1971) sebagai perangkat pembanding. Dalam kerangka ini, dominasi
+bertahan bukan hanya melalui paksaan atau aturan formal, tetapi juga
+melalui pembentukan persetujuan, kebiasaan, dan cara pandang yang membuat
+ketimpangan tampak wajar. Konsep ini mempertajam pembacaan atas mekanisme
+sosio-kultural tanpa menggantikan kategori analisis yang bersumber dari
+Al-Qur'an.
+
+### 3.2 Ontologi Sadrian dan keadilan
+
+Tiga prinsip ontologi Mulla Sadra menjadi pijakan. Pertama, primasi wujud:
+realitas hakiki adalah wujud, sehingga segala relasi, termasuk relasi
+kuasa, ekonomi, dan legitimasi, berlangsung di dalam tatanan wujud. Kedua,
+gradasi wujud: wujud adalah satu realitas dengan tingkat intensitas yang
+beragam. Gradasi ini berkaitan dengan kesempurnaan eksistensial dan
+spiritual-moral, dan tidak dapat dijadikan dasar legitimasi hierarki kelas
+atau keturunan. Ketiga, kejahatan bersifat privatif (*'adami*): ia bukan
+substansi positif yang berdiri sendiri, melainkan ketiadaan kesempurnaan
+yang semestinya.
+
+Dalam tradisi filsafat dan etika Islam, kezaliman dirumuskan sebagai
+meletakkan sesuatu bukan pada tempatnya (*wadh' al-syai' fi ghairi
+mahallihi*), dan keadilan sebagai memberikan hak kepada yang berhak.
+Muthahhari (2002) menguraikan keadilan antara lain sebagai keseimbangan,
+non-diskriminasi, perlindungan hak, dan pemberian wujud sesuai kapasitas.
+Dari perpaduan rumusan itu, kajian ini memperkenalkan istilah **deviasi
+ontologis** sebagai konstruksi analitis penulis, bukan istilah baku para
+filsuf Sadrian. Istilah ini menunjuk penyimpangan relasi dan ukuran
+martabat manusia: ketika nilai, hak, dan kelayakan manusia ditentukan oleh
+atribut eksternal (harta, kedudukan, keturunan, atau klaim sakral) yang
+tidak menyentuh hakikat kemanusiaannya.
+
+### 3.3 Al-Qur'an sebagai cermin lintas zaman
+
+Kajian ini berangkat dari premis bahwa kisah dan kategori sosial dalam
+Al-Qur'an tidak terbatas pada konteks historis partikularnya. Al-Qur'an
+menegaskan bahwa kisah umat terdahulu memuat pelajaran (*'ibrah*) bagi
+orang berakal (QS. Yusuf [12]: 111), mengajak manusia berjalan di bumi
+untuk melihat akibat para pendusta karena telah berlaku sunnah-sunnah Allah
+(QS. Ali 'Imran [3]: 137), dan menyatakan bahwa tidak akan ditemukan
+perubahan pada sunnatullah (QS. Fathir [35]: 43; Al-Ahzab [33]: 62).
+
+Sejalan dengan kaidah usul bahwa pelajaran diambil dari keumuman lafaz,
+bukan dari kekhususan sebab, istilah seperti *mutrafin*, *al-mala'*, dan
+*mustakbirun* dibaca sebagai tipe sosial dan pola relasi yang dapat
+berulang. Pendekatan ini memungkinkan pembacaan struktural atas teks tanpa
+mengikat argumen pada riwayat historis tertentu.
+
+## 4. Metode
+
+Penelitian ini bersifat kualitatif-konseptual dan ditempuh melalui empat
+tahap. Pertama, tafsir tematik (*maudhu'i*) dengan menghimpun ayat
+berdasarkan istilah kunci (*mutrafin*, *al-mala'*, *al-aradhil*,
+*al-mustakbirun*, *al-mustadh'afun*), istilah ekonomi (*tatfif*, *mizan*,
+*riba*, *kanz*, *akl al-amwal bil-bathil*), serta narasi kenabian dan
+kekuasaan (Nuh, Syu'aib, Thalut, dan Musa=E2=80=93Fir'aun=E2=80=93Haman=E2=
+=80=93Qarun). Kedua,
+analisis semantik ala Izutsu (2002) untuk menelusuri medan makna dan relasi
+antarkonsep. Ketiga, analisis konseptual-filosofis yang mengaitkan temuan
+tekstual dengan ontologi Sadrian dan membandingkannya dengan Marx dan
+Gramsci. Keempat, uji kecocokan model pada gambaran masyarakat Mekah dalam
+ayat-ayat Al-Qur'an.
+
+Seluruh tahap bertumpu pada penafsiran Al-Qur'an dengan Al-Qur'an (*tafsir
+al-Qur'an bil-Qur'an*): makna istilah dan pola dirumuskan dari
+penggunaannya di berbagai ayat. Sebab turun ayat dan riwayat sejarah tidak
+dipakai sebagai dasar pembuktian. Rujukan historiografi modern digunakan
+sebatas latar umum, dan kajian ini tidak mengklaim rekonstruksi
+historis-empiris atas Mekah abad ke-7 maupun analisis rezim kontemporer
+tertentu. Seluruh ayat perlu dicocokkan dengan mushaf dan terjemahan resmi
+saat naskah difinalkan.
+
+## 5. Hasil dan Pembahasan
+
+### 5.1 *Mutrafin*: kemewahan dan reproduksi privilese
+
+*Mutrafin* berakar pada *t-r-f*, yang merujuk pada kelapangan hidup dan
+kemewahan. Kelompok ini berulang kali tampil sebagai pihak pertama yang
+menolak seruan para utusan (QS. Saba' [34]: 34), dan penolakan itu
+dibungkus pembelaan atas tradisi leluhur (QS. Az-Zukhruf [43]: 23). Ayat
+lain menambahkan dimensi tanggung jawab sosial: orang-orang zalim hanya
+mementingkan kenikmatan dan kemewahan yang diberikan kepada mereka,
+sedangkan orang berkeutamaan yang mencegah kerusakan hanya sedikit (QS. Hud
+[11]: 116).
+
+Dua hal menonjol. Pertama, penolakan terhadap kebenaran berkait dengan
+kepentingan mempertahankan privilese yang sudah dinikmati. Kedua, kritik
+Qur'ani tidak berhenti pada perilaku konsumtif kaum berada, tetapi juga
+menyoroti melemahnya daya korektif di tengah masyarakat. QS. Al-Isra' [17]:
+16 sering dikutip dalam kaitan ini, tetapi lafaz *amarna* memiliki variasi
+penafsiran dan qira'at (*ammarna*), sehingga ayat ini diperlakukan sebagai
+penguat tematik, bukan dasar tunggal.
+
+### 5.2 *Al-Mala'*: elite dan otoritas sosial
+
+*Al-mala'* menunjuk kalangan pemuka yang berpengaruh membentuk keputusan
+dan opini publik. Dalam kisah Nuh, mereka menolak risalah bukan dengan
+menguji substansinya, melainkan dengan merendahkan status sosial para
+pengikutnya (QS. Hud [11]: 27). Pola serupa tampak pada kisah Thalut: para
+pemuka Bani Israil keberatan atas pengangkatannya karena ia tidak diberi
+kelimpahan harta (QS. Al-Baqarah [2]: 247), sehingga kelayakan memimpin
+diukur dengan kekayaan. Kaum Quraisy pun mempersoalkan mengapa wahyu tidak
+turun kepada tokoh besar dari salah satu dua kota (QS. Az-Zukhruf [43]: 31)=
+.
+
+Pola ini menyingkap cara berpikir hierarkis: keabsahan klaim dinilai dari
+kedudukan pembicara, bukan dari kebenaran isinya. Otoritas sosial dan
+politik berfungsi menyaring gagasan yang dianggap mengganggu tatanan elite.
+
+### 5.3 *Al-Aradhil*: stigma sebagai instrumen
+
+Ungkapan *aradziluna* (QS. Hud [11]: 27) dan *al-aradzalun* (QS.
+Asy-Syu'ara' [26]: 111) menggambarkan pelabelan "rendah" yang disematkan
+pihak dominan kepada pengikut para nabi. Al-Qur'an tidak mengukuhkan label
+itu sebagai kebenaran objektif, melainkan mencatatnya sebagai cara pandang
+kelompok yang merasa unggul, dan menetapkan takwa sebagai ukuran kemuliaan
+(QS. Al-Hujurat [49]: 13). Stigma berfungsi merendahkan posisi tawar
+kelompok lemah agar ketimpangan tampak sepadan dengan kapasitas mereka.
+Secara konseptual, kerendahan posisi ekonomi atau status sosial tidak
+identik dengan kerendahan martabat kemanusiaan.
+
+### 5.4 *Al-Mustakbirun* dan *al-mustadh'afun*: dominasi atas kesadaran
+
+QS. Saba' [34]: 31=E2=80=9333 memuat dialog antara pihak yang dilemahkan da=
+n pihak
+yang menyombongkan diri. Pihak yang dilemahkan menyalahkan pihak yang
+menyombongkan diri atas penolakan mereka terhadap kebenaran; pihak yang
+menyombongkan diri membantah telah menghalangi; pihak yang dilemahkan
+membalas bahwa yang menghalangi adalah tipu daya siang dan malam.
+
+Relasi ini memiliki dua sisi. Pertama, dominasi tidak hanya bekerja melalui
+paksaan atau penguasaan aset, tetapi juga melalui pembentukan kesadaran dan
+orientasi sikap. Kedua, Al-Qur'an mempertahankan tanggung jawab moral kedua
+pihak: elite memikul beban kesombongannya, sementara pihak yang lemah tidak
+sepenuhnya kehilangan agensi moral. Pada saat yang sama, Al-Qur'an
+menyatakan keberpihakan untuk mengangkat kaum yang tertindas menjadi
+pemimpin dan pewaris (QS. Al-Qashash [28]: 5).
+
+Dibandingkan hegemoni Gramsci (1971), ada kemiripan dalam cara dominasi
+menanamkan kewajaran sosial. Perbedaannya terletak pada horizon
+pertanggungjawaban: dalam Al-Qur'an, kesadaran dan tindakan manusia tetap
+berada dalam ruang pertanggungjawaban etis dan ilahi, sehingga determinisme
+struktural tidak menghapus agensi moral.
+
+### 5.5 Anatomi ekonomi: takaran, harta batil, riba, dan penimbunan
+
+Kritik Qur'ani atas ketimpangan ekonomi tampak pada empat kategori yang
+saling melengkapi.
+
+**Takaran dan timbangan.** QS. Al-Muthaffifin [83]: 1=E2=80=936 mengecam pr=
+aktik
+menuntut penuh ketika menerima tetapi mengurangi ketika memberi. Ayat-ayat
+lain menghubungkan keadilan timbangan dengan tatanan ciptaan dan larangan
+merugikan hak manusia serta membuat kerusakan (QS. Ar-Rahman [55]: 7=E2=80=
+=939; Hud
+[11]: 84=E2=80=9385; Asy-Syu'ara' [26]: 181=E2=80=93183; Al-An'am [6]: 152;=
+ Al-Isra' [17]:
+35). Membaca standar ganda ini sebagai pola struktural pengambilan nilai
+yang timpang adalah perluasan analogis (ijtihad penafsiran) atas prinsip
+keadilan pertukaran.
+
+**Harta batil dan suap.** QS. Al-Baqarah [2]: 188 melarang memakan harta
+orang lain dengan cara batil dan menyuap pihak berwenang untuk merampas
+harta orang lain, sementara QS. An-Nisa' [4]: 29 menegaskan prinsip
+kerelaan dalam transaksi yang sah. Perampasan ekonomi dengan demikian dapat
+berlangsung melalui manipulasi lembaga dan hukum.
+
+**Riba.** Ayat-ayat riba (QS. Al-Baqarah [2]: 275=E2=80=93279; Ali 'Imran [=
+3]: 130)
+menegaskan batas keadilan berupa tidak menzalimi dan tidak dizalimi. Fokus
+kajian pada aspek eksploitasi terhadap pihak yang terdesak sejalan dengan
+pembacaan modern seperti Rahman (1980), dan tidak menegasikan rumusan fikih
+yang lebih luas tentang transaksi ribawi.
+
+**Penimbunan dan sirkulasi.** QS. At-Taubah [9]: 34=E2=80=9335 memperingatk=
+an
+mereka yang menimbun emas dan perak tanpa menafkahkannya di jalan Allah.
+QS. Al-Hasyr [59]: 7 merumuskan prinsip agar harta tidak hanya beredar di
+kalangan orang kaya. Dalam konteks ayatnya, rumusan ini berbicara tentang
+pembagian *fay'*, dan penggeneralisasiannya sebagai kaidah pemerataan
+merupakan pembacaan yang lazim namun perlu dinyatakan sebagai generalisasi.
+Kecaman atas pengabaian anak yatim dan orang miskin serta kecintaan
+berlebihan pada harta ditegaskan dalam QS. Al-Fajr [89]: 17=E2=80=9320, dan=
+ hak
+peminta serta yang tidak meminta dalam harta orang kaya dalam QS.
+Adz-Dzariyat [51]: 19.
+
+### 5.6 Agama sebagai penopang atau pengoreksi kekuasaan
+
+QS. At-Taubah [9]: 34 menunjukkan bahwa penyimpangan ekonomi dan kekuasaan
+dapat berkelindan dengan otoritas keagamaan: banyak dari para rabi dan
+rahib memakan harta manusia dengan cara batil dan menghalangi dari jalan
+Allah. Ayat ini menyasar sebagian pemuka agama, bukan agama itu sendiri.
+QS. Al-Ma'un [107]: 1=E2=80=933 bahkan menegaskan bahwa pengabaian terhadap=
+ anak
+yatim dan orang miskin adalah tanda pendustaan agama.
+
+Dalam bahasa Shariati, pemanfaatan simbol keagamaan untuk membenarkan
+kekuasaan dan kepentingan disebut fungsi Bal'am. Dengan premis lintas
+zaman, peringatan ini berlaku bagi setiap komunitas keagamaan, termasuk
+komunitas Muslim, agar otoritas moral dan simbolik tidak berubah menjadi
+stempel pembenar penumpukan harta dan dominasi.
+
+### 5.7 Model tiga poros: Fir'aun, Haman, dan Qarun
+
+Narasi Musa menghadirkan gambaran paling komprehensif tentang keterkaitan
+antar-poros dominasi. **Fir'aun** merepresentasikan kuasa politik dan klaim
+otoritas absolut (QS. Az-Zukhruf [43]: 51; Ghafir [40]: 29), memecah belah
+masyarakat dan menindas satu golongan (QS. Al-Qashash [28]: 4), serta
+memengaruhi kesadaran kaumnya hingga mereka patuh (QS. Az-Zukhruf [43]:
+54). **Haman** tampil sebagai aparatur pelaksana proyek kekuasaan, termasuk
+pembangunan menara (QS. Ghafir [40]: 36=E2=80=9337; Al-Qashash [28]: 38). *=
+*Qarun**
+merepresentasikan akumulasi modal yang kunci-kunci perbendaharaannya
+memberatkan sekelompok orang kuat, disertai kesombongan yang menisbahkan
+kekayaan itu kepada ilmunya sendiri (QS. Al-Qashash [28]: 76=E2=80=9378). K=
+etiganya
+disebut bersama sebagai penolak seruan kebenaran (QS. Al-'Ankabut [29]: 39;
+Ghafir [40]: 23=E2=80=9324).
+
+Model ini terinspirasi trilogi Shariati (Fir'aun, Qarun, Bal'am), tetapi
+berbeda dalam tiga hal. Pertama, poros ketiga dirumuskan lebih luas sebagai
+legitimasi, yang mencakup pemanfaatan otoritas keagamaan (QS. At-Taubah
+[9]: 34; lih. QS. Al-A'raf [7]: 175=E2=80=93176, yang menurut tradisi tafsi=
+r
+dikaitkan dengan Bal'am meskipun Al-Qur'an tidak menyebut namanya)
+sekaligus pembentukan makna oleh kelompok *mustakbirun*. Kedua, Haman
+diangkat sebagai penanda aparatur teknokratis-birokratis yang menopang
+proyek kuasa, sebagai pengembangan analitis penulis dan bukan bagian dari
+rumusan Shariati. Ketiga, tiap poros dipetakan ke medan semantik Qur'ani
+(*mutrafin* dan Qarun pada dimensi modal dan privilese; *al-mala'* serta
+Fir'aun=E2=80=93Haman pada dimensi kuasa dan aparatur; *mustakbirun* dan ot=
+oritas
+simbolik pada dimensi legitimasi) lalu dibaca ulang melalui ontologi
+Sadrian.
+
+Kisah Qarun juga menunjukkan bahwa kritik tidak diarahkan pada harta
+sebagai benda, melainkan pada kesombongan, penolakan atas sumber karunia,
+dan perusakan tatanan sosial. Hal ini tercermin dalam nasihat agar anugerah
+dimanfaatkan untuk akhirat tanpa melupakan bagian di dunia, berbuat baik,
+dan tidak berbuat kerusakan (QS. Al-Qashash [28]: 77).
+
+### 5.8 Pembacaan Sadrian: ketidakadilan sebagai deviasi ontologis
+
+Benang merah seluruh temuan di atas adalah bahwa dominasi oligarkis bekerja
+melalui dua operasi: menetapkan ukuran nilai manusia berdasarkan atribut
+eksternal (harta, kedudukan, keturunan) dan mengaburkan ukuran hakiki
+(ketakwaan, integritas, dan kebenaran). Dalam kerangka Sadrian, pola ini
+dapat dibaca dalam empat langkah yang berurutan.
+
+Pertama, karena wujud meliputi seluruh realitas, relasi kuasa dan dominasi
+tidak berada di luar tatanan wujud, melainkan merupakan bentuk relasi
+tertentu di dalamnya. Kedua, manusia memiliki martabat dan fitrah (QS.
+Ar-Rum [30]: 30; Al-Isra' [17]: 70) yang tidak diberikan atau dihapus oleh
+besarnya harta maupun kekuasaan politik. Ketiga, sebagaimana kejahatan
+bersifat privatif, dominasi dapat dipahami sebagai berkurangnya relasi yang
+semestinya adil dan memuliakan, yang tereduksi menjadi relasi penguasaan
+dan penundukan. Keempat, gradasi wujud menunjukkan perbedaan intensitas
+kesempurnaan eksistensial dan spiritual-moral, bukan pembenaran bagi
+hierarki kelas atau hak istimewa berbasis harta dan garis keturunan.
+Mengklaim keunggulan mutlak atas dasar kekayaan atau kuasa merupakan
+kesalahan menempatkan ukuran nilai, yakni deviasi ontologis.
+
+Dibandingkan pendekatan sosiologis yang banyak menjelaskan bagaimana
+struktur dominasi bertahan, pembacaan Sadrian menjelaskan mengapa dominasi
+merupakan penyimpangan mendasar: ia merancukan ukuran hakiki dengan atribut
+sekunder. Implikasinya, pergantian elite semata (sirkulasi elite) tanpa
+membongkar ukuran martabat manusia hanya mengulang struktur dominasi dalam
+wajah baru.
+
+### 5.9 Dialog dengan Marx
+
+Marx menganalisis ketimpangan melalui relasi produksi dan konflik kelas,
+dan dalam *Contribution to the Critique of Hegel's Philosophy of Right*
+(1844) menggambarkan agama dalam dua sisi: ungkapan penderitaan sekaligus
+penghibur atau pelegitimasi kondisi yang menindas. Kajian ini bertemu
+dengan Marx pada pengamatan bahwa wacana dan institusi keagamaan dapat
+berfungsi melegitimasi ketimpangan.
+
+Landasan keduanya berbeda. Analisis Marx bertumpu pada materialisme
+historis dan konflik kelas, sedangkan pembacaan Qur'ani-Sadrian bertumpu
+pada martabat manusia yang tidak tereduksi ke relasi produksi. Mengakui
+konsentrasi modal dan persekongkolan kuasa tidak mengharuskan penerimaan
+determinisme materialis, sebagaimana penolakan atas materialisme dialektis
+tidak menghapus kenyataan eksploitasi ekonomi.
+
+### 5.10 Batasan dan keberatan
+
+Tiga keberatan potensial perlu dijawab agar posisi kajian tetap
+proporsional. Pertama, apakah kritik ini anti-kekayaan? Tidak. Al-Qur'an
+memandang harta sebagai karunia (QS. Al-Jumu'ah [62]: 10) dan menampilkan
+figur berkuasa atau berkecukupan yang adil dan bertanggung jawab, seperti
+Sulaiman (QS. An-Naml [27]; Shad [38]: 35=E2=80=9340) dan Yusuf yang mengel=
+ola
+perbendaharaan negeri (QS. Yusuf [12]: 55). Yang dikritik adalah
+penimbunan, kesombongan, pemerasan, dan penyalahgunaan.
+
+Kedua, apakah seluruh *al-mala'* tercela? Tidak. Istilah ini deskriptif
+tentang kelompok pemuka, dan sikap mereka terhadap kebenaranlah yang
+menentukan penilaian etisnya.
+
+Ketiga, apakah pembacaan struktural melampaui makna literal ayat? Pembacaan
+atas ayat takaran, riba, dan sirkulasi harta sebagai pola struktural adalah
+pembacaan analogis yang melengkapi makna etis dan fikih, bukan
+menggantikannya.
+
+### 5.11 Uji kecocokan: masyarakat Mekah yang dihadapi wahyu
+
+Untuk menguji daya jelajah model, analisis diarahkan pada gambaran
+masyarakat Mekah dalam ayat-ayat Al-Qur'an. Istilah analitis seperti "elite
+saudagar-rentenir" atau "kapitalisme merkantil awal" dipakai hati-hati agar
+terhindar dari anakronisme.
+
+Dari sisi ekonomi, Al-Qur'an menyebut lembah Mekah sebagai lembah tanpa
+tanaman (QS. Ibrahim [14]: 37) dan menyinggung perjalanan dagang musim
+dingin dan musim panas beserta rasa aman yang menopangnya (QS. Quraisy
+[106]). Perbedaan pandangan sejarawan mengenai skala perdagangan jarak jauh
+(Watt, 1953; Crone, 1987) menjadi catatan bahwa argumen kajian ini tidak
+bergantung pada estimasi kuantitatif perdagangan tersebut.
+
+Dalam penggambaran elite penentang, muncul tokoh yang merasa unggul karena
+harta dan keturunan (QS. Saba' [34]: 35), menolak ayat kebenaran setelah
+memperoleh kelimpahan harta (QS. Al-Muddatsir [74]: 11=E2=80=9315; Al-Qalam=
+ [68]:
+10=E2=80=9314), dan mengandalkan kekayaan yang tidak bermanfaat baginya (QS=
+.
+Al-Lahab [111]: 2). Kecaman juga diarahkan kepada pihak yang menumpuk dan
+menghitung harta (QS. Al-Humazah [104]), berlawanan dengan seruan menempuh
+jalan yang mendaki, yaitu memerdekakan budak dan memberi makan orang miskin
+(QS. Al-Balad [90]: 11=E2=80=9316).
+
+Di sisi lain, ayat-ayat Makkiyah merekam tekanan terhadap kelompok lemah.
+Nabi diperintahkan tidak mengusir orang beriman yang menyeru Tuhannya pagi
+dan petang, disertai pertanyaan sinis kalangan berstatus tinggi tentang
+siapa yang diberi karunia Allah (QS. Al-An'am [6]: 52=E2=80=9353), dan
+diperintahkan bersabar bersama mereka serta tidak silau oleh perhiasan
+dunia (QS. Al-Kahf [18]: 28). Keringanan bagi orang yang dipaksa
+mengucapkan kekufuran sementara hatinya tetap beriman (QS. An-Nahl [16]:
+106) mencerminkan tekanan nyata atas kelompok yang tidak berdaya. Penolakan
+elite tidak semata teologis, tetapi juga berkaitan dengan kekhawatiran
+terganggunya posisi sosial, ekonomi, dan kultus mereka (QS. Al-Qashash
+[28]: 57; Shad [38]: 6).
+
+Motif penolakan elite bersifat majemuk, memadukan kepentingan ekonomi,
+gengsi kesukuan, dan otoritas kultus, sehingga tidak tepat direduksi
+menjadi satu faktor ekonomi. Uji ini berfungsi menunjukkan konsistensi
+kategori Qur'ani dalam membaca struktur relasi pada masyarakat yang pertama
+kali disapa wahyu, bukan sebagai pembuktian historis.
+
+### 5.12 Kesinambungan lintas zaman
+
+Berdasarkan premis keumuman pelajaran dan sunnatullah, pola dominasi yang
+sama dapat muncul kembali dalam bentuk berbeda pada periode berikutnya,
+termasuk di tengah masyarakat Muslim. Pada tatanan feodal, penguasaan tanah
+dan garis keturunan menonjol; pada tatanan ekonomi modern, penguasaan
+modal, korporasi, jaringan distribusi, dan teknologi berperan besar.
+Persoalan pokoknya berulang: siapa menguasai akses, siapa menetapkan
+aturan, dan atas dasar apa nilai manusia diukur.
+
+Dasar argumen tetap ayat-ayat: prinsip agar harta tidak hanya beredar di
+antara orang-orang kaya (QS. Al-Hasyr [59]: 7), peringatan atas penimbunan
+(QS. At-Taubah [9]: 34=E2=80=9335), dan seruan agar ada pihak yang mencegah
+kerusakan di tengah masyarakat (QS. Hud [11]: 116).[^1]
+
+## 6. Implikasi
+
+Secara teoretis, model tiga poros menyediakan kerangka diagnostik melalui
+tiga pertanyaan kunci: siapa mengendalikan akses ekonomi (modal), siapa
+menetapkan aturan dan kebijakan (kuasa), dan siapa membentuk makna serta
+ukuran nilai manusia (legitimasi). Secara metodologis, pembacaan Sadrian
+memberi kedalaman ontologis pada kajian keadilan sosial, sementara premis
+sunnatullah dan keumuman lafaz memungkinkan pembacaan lintas zaman tanpa
+bergantung pada rekonstruksi riwayat tertentu.
+
+Secara praktis, menghadapi kecenderungan oligarkis menuntut kerja pada tiga
+ranah sekaligus: pemerataan akses dan distribusi sumber daya, transparansi
+dan akuntabilitas pengambilan keputusan publik, serta pembenahan ukuran
+martabat manusia di ruang sosial maupun keagamaan, termasuk menjaga ruang
+bagi suara korektif. Kajian lanjutan dapat menguji model ini pada konteks
+historis atau kontemporer yang lebih spesifik dan membandingkannya lebih
+mendalam dengan Qutb, Shariati, dan Engineer.
+
+## 7. Simpulan
+
+Al-Qur'an menyingkap dominasi sebagai jalinan kemewahan yang enggan
+dikoreksi, elite yang mengukur kebenaran dengan status sosial, perendahan
+terhadap kelompok lemah, praktik ekonomi eksploitatif, serta legitimasi
+yang membuat ketimpangan tampak wajar. Pola ini terbaca pada narasi umat
+terdahulu dan pada masyarakat Mekah yang dihadapi wahyu, serta berpotensi
+berulang pada masyarakat sesudahnya sebagai bagian dari sunnatullah.
+
+Dalam kerangka Sadrian, ketidakadilan struktural itu dapat dipahami sebagai
+deviasi ontologis: penempatan hak dan martabat manusia bukan pada
+tempatnya. Karena itu keadilan tidak cukup diwujudkan melalui pergantian
+elite, melainkan menuntut pembongkaran ukuran yang menjadikan kekayaan,
+kekuasaan, dan otoritas keagamaan sebagai dasar merendahkan manusia lain.
+Perbedaan kapasitas, harta, dan kedudukan dapat ada, tetapi martabat hakiki
+manusia tidak boleh direduksi menjadi hak istimewa yang menundukkan
+kehidupan sesama.
+
+## Catatan
+
+[^1]: Dalam tradisi sejarah Islam, sikap Abu Dzar al-Ghifari yang mengecam
+penimbunan harta dan mendesak penyalurannya kepada yang membutuhkan, dengan
+merujuk antara lain pada QS. At-Taubah [9]: 34=E2=80=9335, sering dijadikan
+ilustrasi kesinambungan kritik semacam ini. Rincian riwayatnya tidak
+dijadikan dasar argumen dalam artikel ini.
+
+## Daftar Pustaka
+
+Aristoteles. *Politics* (Buku III=E2=80=93IV).
+
+Crone, P. (1987). *Meccan Trade and the Rise of Islam*. Princeton:
+Princeton University Press.
+
+Engineer, A. A. (1990). *Islam and Liberation Theology: Essays on
+Liberative Elements in Islam*. New Delhi: Sterling Publishers.
+
+Esack, F. (1997). *Qur'an, Liberation and Pluralism*. Oxford: Oneworld.
+
+Gramsci, A. (1971). *Selections from the Prison Notebooks*. Ed. dan terj.
+Q. Hoare & G. N. Smith. New York: International Publishers.
+
+Izutsu, T. (2002). *Ethico-Religious Concepts in the Qur'an*. Montreal:
+McGill-Queen's University Press.
+
+Kuntowijoyo. (1991). *Paradigma Islam: Interpretasi untuk Aksi*. Bandung:
+Mizan.
+
+Marx, K. (1844). *Contribution to the Critique of Hegel's Philosophy of
+Right* (Pengantar).
+
+Michels, R. (1911). *Zur Soziologie des Parteiwesens in der modernen
+Demokratie*. Leipzig: Klinkhardt.
+
+Muthahhari, M. (2002). *Keadilan Ilahi* (terj. Indonesia dari *'Adl-e
+Ilahi*). [Verifikasi penerbit dan edisi].
+
+Qutb, S. (1949). *Al-'Adalah al-Ijtima'iyyah fi al-Islam*. Kairo.
+
+Rahman, F. (1980). *Major Themes of the Qur'an*. Minneapolis: Bibliotheca
+Islamica.
+
+Sadra, M. (1981). *Al-Hikmah al-Muta'aliyah fi al-Asfar al-'Aqliyyah
+al-Arba'ah*. Beirut: Dar Ihya' al-Turath al-'Arabi.
+
+Shariati, A. (1979). *On the Sociology of Islam*. Terj. H. Algar. Berkeley:
+Mizan Press.
+
+Shariati, A. [Karya terkait trilogi Fir'aun=E2=80=93Qarun=E2=80=93Bal'am da=
+n
+*zar*/*tazwir*; verifikasi judul, tahun, dan halaman].
+
+Watt, W. M. (1953). *Muhammad at Mecca*. Oxford: Clarendon Press.
+
+Winters, J. A. (2011). *Oligarchy*. Cambridge: Cambridge University Press.
+
+--000000000000aaa46006628244e3
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div dir=3D"auto">Oligarki sebagai Deviasi Ontologis: Pem=
+bacaan Sadrian atas Struktur Dominasi dalam Al-Qur&#39;an</div><div dir=3D"=
+auto"><br></div><div dir=3D"auto">*[Nama Penulis], [Afiliasi], [Surel]*</di=
+v><div dir=3D"auto"><br></div><div dir=3D"auto">## Abstrak</div><div dir=3D=
+"auto"><br></div><div dir=3D"auto">Artikel ini mengkaji bagaimana Al-Qur&#3=
+9;an menggambarkan struktur oligarkis, yakni pemusatan akses ekonomi, otori=
+tas politik, dan produksi makna oleh segelintir pihak, serta bagaimana stru=
+ktur tersebut dapat dibaca secara filosofis melalui ontologi Mulla Sadra. D=
+engan pendekatan tafsir tematik (*maudhu&#39;i*) yang bertumpu pada penafsi=
+ran Al-Qur&#39;an dengan Al-Qur&#39;an, analisis semantik atas istilah kunc=
+i, dan analisis konseptual-filosofis, kajian ini menelaah istilah *mutrafin=
+*, *al-mala&#39;*, *al-aradhil*, *al-mustakbirun*, dan *al-mustadh&#39;afun=
+*, ayat-ayat tentang takaran, harta batil, riba, dan penimbunan (*kanz*), s=
+erta narasi Fir&#39;aun, Haman, dan Qarun. Argumen disusun atas premis bahw=
+a kisah dan kategori Qur&#39;ani mencerminkan pola (*sunnatullah*) yang ber=
+laku pada umat terdahulu, masyarakat pada masa pewahyuan, dan masyarakat se=
+sudahnya.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Temuan utama: =
+(1) Al-Qur&#39;an menampilkan dominasi sebagai kerja tiga poros yang saling=
+ menopang, yaitu modal, kuasa politik, dan legitimasi (termasuk otoritas ke=
+agamaan dan pembentukan kesadaran); (2) dominasi bekerja pada kesadaran dan=
+ penilaian atas martabat manusia, bukan hanya pada distribusi materi; (3) d=
+alam perspektif Sadrian, ketidakadilan struktural dapat dipahami sebagai de=
+viasi relasi di dalam ruang wujud, ketika ukuran nilai manusia dilepaskan d=
+ari hakikatnya dan diganti atribut eksternal; (4) pola yang sama terbaca pa=
+da masyarakat Mekah yang dihadapi wahyu. Kritik Qur&#39;ani menyasar kesomb=
+ongan, penyalahgunaan, dan absennya daya korektif, bukan kekayaan atau keku=
+asaan itu sendiri.</div><div dir=3D"auto"><br></div><div dir=3D"auto">**Kat=
+a kunci:** oligarki; keadilan sosial; Al-Qur&#39;an; mutrafin; al-mala&#39;=
+; mustakbirun; mustadh&#39;afun; sunnatullah; ontologi Sadrian; Ali Shariat=
+i</div><div dir=3D"auto"><br></div><div dir=3D"auto">## Abstract</div><div =
+dir=3D"auto"><br></div><div dir=3D"auto">This article examines how the Qur&=
+#39;an portrays oligarchic structures, understood as the concentration of e=
+conomic access, political authority, and the production of meaning in the h=
+ands of a few, and reads them philosophically through Mulla Sadra&#39;s ont=
+ology. Using thematic exegesis grounded in the interpretation of the Qur&#3=
+9;an by the Qur&#39;an, semantic analysis of key terms, and conceptual-phil=
+osophical analysis, it studies *mutrafin*, *al-mala&#39;*, *al-aradhil*, *a=
+l-mustakbirun*, and *al-mustadh&#39;afun*, the verses on measures and weigh=
+ts, unlawful appropriation of wealth, usury, and hoarding (*kanz*), and the=
+ narrative of Pharaoh, Haman, and Qarun. The argument rests on the premise =
+that Qur&#39;anic narratives and categories reflect recurring patterns (*su=
+nnatullah*) applicable to earlier peoples, to the society addressed by the =
+revelation, and to later societies.</div><div dir=3D"auto"><br></div><div d=
+ir=3D"auto">The article argues that (1) the Qur&#39;an presents domination =
+as the work of three mutually reinforcing axes: capital, political power, a=
+nd legitimation (including religious authority and the shaping of conscious=
+ness); (2) domination operates on consciousness and on the valuation of hum=
+an dignity, not only on material distribution; (3) in a Sadrian perspective=
+, structural injustice can be understood as an ontological deviation, in wh=
+ich the measure of human worth is detached from its essence and replaced by=
+ external attributes; and (4) the same pattern is legible in the Meccan soc=
+iety addressed by the revelation. The Qur&#39;anic critique targets arrogan=
+ce, abuse, and the absence of corrective voices, not wealth or power as suc=
+h.</div><div dir=3D"auto"><br></div><div dir=3D"auto">**Keywords:** oligarc=
+hy; social justice; Qur&#39;an; mutrafin; al-mala&#39;; mustakbirun; mustad=
+h&#39;afun; sunnatullah; Sadrian ontology; Ali Shariati</div><div dir=3D"au=
+to"><br></div><div dir=3D"auto">## 1. Pendahuluan</div><div dir=3D"auto"><b=
+r></div><div dir=3D"auto">Perlawanan terhadap ketimpangan, eksploitasi, dan=
+ penindasan hadir jauh sebelum lahirnya teori sosial modern. Pengalaman per=
+ampasan tanah, perbudakan, monopoli perdagangan, dan penumpukan kekayaan te=
+lah berlangsung lama sebelum Marx dan Engels merumuskan teori kelas, sement=
+ara kesadaran bahwa merampas hak sesama merupakan kezaliman telah mengakar =
+dalam tradisi moral dan keagamaan.</div><div dir=3D"auto"><br></div><div di=
+r=3D"auto">Ketika ketimpangan mengeras dan melembaga, bentuk yang kerap mun=
+cul adalah oligarki. Sejak Aristoteles, oligarki dipahami sebagai pemerinta=
+han segelintir orang kaya demi kepentingan kelompoknya sendiri (*Politics*,=
+ Buku III=E2=80=93IV). Michels (1911) menyoroti kecenderungan organisasi me=
+musat pada elite, sedangkan Winters (2011) menekankan bahwa inti oligarki t=
+erletak pada upaya mempertahankan kekayaan melalui kekuasaan. Dalam kajian =
+ini, oligarki dirumuskan secara operasional sebagai pemusatan kendali oleh =
+segelintir pihak atas akses ekonomi, penentuan aturan bersama, dan pembentu=
+kan cara pandang publik.</div><div dir=3D"auto"><br></div><div dir=3D"auto"=
+>Al-Qur&#39;an tidak menggunakan istilah oligarki, kapitalisme, feodalisme,=
+ borjuasi, maupun proletariat. Namun ia memuat istilah dan narasi yang meny=
+ingkap gejala inti dominasi: kemewahan yang menolak kebenaran, elite yang m=
+erendahkan pengikut kaum lemah, manipulasi takaran, riba, penimbunan harta,=
+ perampasan harta secara batil, dan penguasa yang memengaruhi kesadaran mas=
+yarakatnya.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Kajian ini d=
+irumuskan melalui tiga pertanyaan penelitian. Pertama, bagaimana Al-Qur&#39=
+;an menggambarkan struktur dan mekanisme dominasi tersebut? Kedua, apa nila=
+i tambah pembacaan berbasis ontologi Sadrian dibandingkan pembacaan sosiolo=
+gis atau teologis yang telah ada? Ketiga, sejauh mana pola Qur&#39;ani itu =
+terbaca pada masyarakat Mekah yang pertama kali dihadapi wahyu, dan apa imp=
+likasinya bagi masyarakat sesudahnya?</div><div dir=3D"auto"><br></div><div=
+ dir=3D"auto">Dua proposisi diajukan. Pertama, **model tiga poros**: domina=
+si bekerja melalui jalinan modal, kuasa politik, dan legitimasi yang saling=
+ mengukuhkan. Kedua, **tesis deviasi ontologis**: ketidakadilan struktural =
+mencerminkan penyimpangan relasi dan ukuran martabat manusia di dalam ruang=
+ wujud, karena martabat manusia tidak bersumber dari harta, kedudukan, maup=
+un klaim kesakralan.</div><div dir=3D"auto"><br></div><div dir=3D"auto">## =
+2. Tinjauan Pustaka dan Posisi Penelitian</div><div dir=3D"auto"><br></div>=
+<div dir=3D"auto">Kajian dimensi sosial-ekonomi Al-Qur&#39;an memiliki trad=
+isi yang mapan. Qutb (1949) menempatkan keadilan sosial sebagai poros ajara=
+n Islam. Engineer (1990) dan Esack (1997) mengembangkan teologi pembebasan =
+Islam dengan menekankan keberpihakan teks pada *mustadh&#39;afun*. Rahman (=
+1980) menegaskan keadilan sosial-ekonomi sebagai tema utama Al-Qur&#39;an, =
+sementara Izutsu (2002) menyediakan kerangka analisis semantik atas konsep =
+etis-religius Qur&#39;ani. Di Indonesia, gagasan serupa berkembang dalam wa=
+cana Islam transformatif, antara lain melalui Kuntowijoyo (1991).</div><div=
+ dir=3D"auto"><br></div><div dir=3D"auto">Rujukan terpenting bagi kajian in=
+i adalah Ali Shariati. Dalam *On the Sociology of Islam*, Shariati (1979) m=
+embaca kisah Qabil dan Habil sebagai simbol awal ketegangan antara kepemili=
+kan privat dan tatanan komunal. Dalam karya-karya lain ia merumuskan trilog=
+i simbol penindasan: Fir&#39;aun sebagai kekuasaan politik dan paksaan, Qar=
+un sebagai kekayaan, dan Bal&#39;am sebagai otoritas keagamaan yang melayan=
+i kekuasaan, serta mengaitkan dominasi ekonomi (*zar*) dengan manipulasi si=
+mbolik (*tazwir*) (Shariati, [verifikasi judul, tahun, hlm.]). Secara ekspl=
+isit ia menegaskan bahwa [kutipan langsung maksimal dua kalimat, hlm. __].<=
+/div><div dir=3D"auto"><br></div><div dir=3D"auto">Untuk latar sosial-ekono=
+mi Mekah, historiografi modern terbelah antara Watt (1953), yang menyoroti =
+krisis sosial-ekonomi masyarakat Quraisy menjelang kenabian, dan Crone (198=
+7), yang meragukan skala perdagangan jarak jauh Mekah. Perbedaan ini menjad=
+i catatan metodologis pada bagian 5.11.</div><div dir=3D"auto"><br></div><d=
+iv dir=3D"auto">Ontologi Sadrian, dengan prinsip primasi wujud (*ashalat al=
+-wujud*), gradasi wujud (*tasykik al-wujud*), dan gerak substansial (*al-ha=
+rakah al-jawhariyyah*) (Sadra, 1981), lebih sering dibahas dalam kerangka m=
+etafisika atau teodisi, seperti pada Muthahhari (2002), ketimbang diterapka=
+n langsung pada anatomi dominasi sosial-politik.</div><div dir=3D"auto"><br=
+></div><div dir=3D"auto">Dari pemetaan ini tampak ruang kajian yang belum b=
+anyak digarap: menyatukan analisis semantik istilah dominasi Qur&#39;ani ke=
+ dalam satu model dan mengartikulasikannya lewat kerangka Sadrian untuk men=
+jelaskan mengapa dominasi merupakan deviasi, bukan sekadar ketimpangan dist=
+ribusi. Penilaian ini bertumpu pada literatur yang dikenal penulis dan perl=
+u diuji melalui penelusuran pustaka yang lebih sistematis. **Kontribusi art=
+ikel ini adalah (1) model tiga poros yang memetakan istilah-istilah Qur&#39=
+;ani ke dalam struktur modal=E2=80=93kuasa=E2=80=93legitimasi, dan (2) tesi=
+s deviasi ontologis yang menjelaskan dominasi sebagai salah-letak ukuran ma=
+rtabat manusia.** Perbedaan dengan Shariati diuraikan pada bagian 5.7.</div=
+><div dir=3D"auto"><br></div><div dir=3D"auto">## 3. Kerangka Konseptual</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">### 3.1 Oligarki dan hegem=
+oni</div><div dir=3D"auto"><br></div><div dir=3D"auto">Selain definisi oper=
+asional di atas, kajian ini memakai konsep hegemoni Gramsci (1971) sebagai =
+perangkat pembanding. Dalam kerangka ini, dominasi bertahan bukan hanya mel=
+alui paksaan atau aturan formal, tetapi juga melalui pembentukan persetujua=
+n, kebiasaan, dan cara pandang yang membuat ketimpangan tampak wajar. Konse=
+p ini mempertajam pembacaan atas mekanisme sosio-kultural tanpa menggantika=
+n kategori analisis yang bersumber dari Al-Qur&#39;an.</div><div dir=3D"aut=
+o"><br></div><div dir=3D"auto">### 3.2 Ontologi Sadrian dan keadilan</div><=
+div dir=3D"auto"><br></div><div dir=3D"auto">Tiga prinsip ontologi Mulla Sa=
+dra menjadi pijakan. Pertama, primasi wujud: realitas hakiki adalah wujud, =
+sehingga segala relasi, termasuk relasi kuasa, ekonomi, dan legitimasi, ber=
+langsung di dalam tatanan wujud. Kedua, gradasi wujud: wujud adalah satu re=
+alitas dengan tingkat intensitas yang beragam. Gradasi ini berkaitan dengan=
+ kesempurnaan eksistensial dan spiritual-moral, dan tidak dapat dijadikan d=
+asar legitimasi hierarki kelas atau keturunan. Ketiga, kejahatan bersifat p=
+rivatif (*&#39;adami*): ia bukan substansi positif yang berdiri sendiri, me=
+lainkan ketiadaan kesempurnaan yang semestinya.</div><div dir=3D"auto"><br>=
+</div><div dir=3D"auto">Dalam tradisi filsafat dan etika Islam, kezaliman d=
+irumuskan sebagai meletakkan sesuatu bukan pada tempatnya (*wadh&#39; al-sy=
+ai&#39; fi ghairi mahallihi*), dan keadilan sebagai memberikan hak kepada y=
+ang berhak. Muthahhari (2002) menguraikan keadilan antara lain sebagai kese=
+imbangan, non-diskriminasi, perlindungan hak, dan pemberian wujud sesuai ka=
+pasitas. Dari perpaduan rumusan itu, kajian ini memperkenalkan istilah **de=
+viasi ontologis** sebagai konstruksi analitis penulis, bukan istilah baku p=
+ara filsuf Sadrian. Istilah ini menunjuk penyimpangan relasi dan ukuran mar=
+tabat manusia: ketika nilai, hak, dan kelayakan manusia ditentukan oleh atr=
+ibut eksternal (harta, kedudukan, keturunan, atau klaim sakral) yang tidak =
+menyentuh hakikat kemanusiaannya.</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">### 3.3 Al-Qur&#39;an sebagai cermin lintas zaman</div><div dir=
+=3D"auto"><br></div><div dir=3D"auto">Kajian ini berangkat dari premis bahw=
+a kisah dan kategori sosial dalam Al-Qur&#39;an tidak terbatas pada konteks=
+ historis partikularnya. Al-Qur&#39;an menegaskan bahwa kisah umat terdahul=
+u memuat pelajaran (*&#39;ibrah*) bagi orang berakal (QS. Yusuf [12]: 111),=
+ mengajak manusia berjalan di bumi untuk melihat akibat para pendusta karen=
+a telah berlaku sunnah-sunnah Allah (QS. Ali &#39;Imran [3]: 137), dan meny=
+atakan bahwa tidak akan ditemukan perubahan pada sunnatullah (QS. Fathir [3=
+5]: 43; Al-Ahzab [33]: 62).</div><div dir=3D"auto"><br></div><div dir=3D"au=
+to">Sejalan dengan kaidah usul bahwa pelajaran diambil dari keumuman lafaz,=
+ bukan dari kekhususan sebab, istilah seperti *mutrafin*, *al-mala&#39;*, d=
+an *mustakbirun* dibaca sebagai tipe sosial dan pola relasi yang dapat beru=
+lang. Pendekatan ini memungkinkan pembacaan struktural atas teks tanpa meng=
+ikat argumen pada riwayat historis tertentu.</div><div dir=3D"auto"><br></d=
+iv><div dir=3D"auto">## 4. Metode</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">Penelitian ini bersifat kualitatif-konseptual dan ditempuh melalu=
+i empat tahap. Pertama, tafsir tematik (*maudhu&#39;i*) dengan menghimpun a=
+yat berdasarkan istilah kunci (*mutrafin*, *al-mala&#39;*, *al-aradhil*, *a=
+l-mustakbirun*, *al-mustadh&#39;afun*), istilah ekonomi (*tatfif*, *mizan*,=
+ *riba*, *kanz*, *akl al-amwal bil-bathil*), serta narasi kenabian dan keku=
+asaan (Nuh, Syu&#39;aib, Thalut, dan Musa=E2=80=93Fir&#39;aun=E2=80=93Haman=
+=E2=80=93Qarun). Kedua, analisis semantik ala Izutsu (2002) untuk menelusur=
+i medan makna dan relasi antarkonsep. Ketiga, analisis konseptual-filosofis=
+ yang mengaitkan temuan tekstual dengan ontologi Sadrian dan membandingkann=
+ya dengan Marx dan Gramsci. Keempat, uji kecocokan model pada gambaran masy=
+arakat Mekah dalam ayat-ayat Al-Qur&#39;an.</div><div dir=3D"auto"><br></di=
+v><div dir=3D"auto">Seluruh tahap bertumpu pada penafsiran Al-Qur&#39;an de=
+ngan Al-Qur&#39;an (*tafsir al-Qur&#39;an bil-Qur&#39;an*): makna istilah d=
+an pola dirumuskan dari penggunaannya di berbagai ayat. Sebab turun ayat da=
+n riwayat sejarah tidak dipakai sebagai dasar pembuktian. Rujukan historiog=
+rafi modern digunakan sebatas latar umum, dan kajian ini tidak mengklaim re=
+konstruksi historis-empiris atas Mekah abad ke-7 maupun analisis rezim kont=
+emporer tertentu. Seluruh ayat perlu dicocokkan dengan mushaf dan terjemaha=
+n resmi saat naskah difinalkan.</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">## 5. Hasil dan Pembahasan</div><div dir=3D"auto"><br></div><div =
+dir=3D"auto">### 5.1 *Mutrafin*: kemewahan dan reproduksi privilese</div><d=
+iv dir=3D"auto"><br></div><div dir=3D"auto">*Mutrafin* berakar pada *t-r-f*=
+, yang merujuk pada kelapangan hidup dan kemewahan. Kelompok ini berulang k=
+ali tampil sebagai pihak pertama yang menolak seruan para utusan (QS. Saba&=
+#39; [34]: 34), dan penolakan itu dibungkus pembelaan atas tradisi leluhur =
+(QS. Az-Zukhruf [43]: 23). Ayat lain menambahkan dimensi tanggung jawab sos=
+ial: orang-orang zalim hanya mementingkan kenikmatan dan kemewahan yang dib=
+erikan kepada mereka, sedangkan orang berkeutamaan yang mencegah kerusakan =
+hanya sedikit (QS. Hud [11]: 116).</div><div dir=3D"auto"><br></div><div di=
+r=3D"auto">Dua hal menonjol. Pertama, penolakan terhadap kebenaran berkait =
+dengan kepentingan mempertahankan privilese yang sudah dinikmati. Kedua, kr=
+itik Qur&#39;ani tidak berhenti pada perilaku konsumtif kaum berada, tetapi=
+ juga menyoroti melemahnya daya korektif di tengah masyarakat. QS. Al-Isra&=
+#39; [17]: 16 sering dikutip dalam kaitan ini, tetapi lafaz *amarna* memili=
+ki variasi penafsiran dan qira&#39;at (*ammarna*), sehingga ayat ini diperl=
+akukan sebagai penguat tematik, bukan dasar tunggal.</div><div dir=3D"auto"=
+><br></div><div dir=3D"auto">### 5.2 *Al-Mala&#39;*: elite dan otoritas sos=
+ial</div><div dir=3D"auto"><br></div><div dir=3D"auto">*Al-mala&#39;* menun=
+juk kalangan pemuka yang berpengaruh membentuk keputusan dan opini publik. =
+Dalam kisah Nuh, mereka menolak risalah bukan dengan menguji substansinya, =
+melainkan dengan merendahkan status sosial para pengikutnya (QS. Hud [11]: =
+27). Pola serupa tampak pada kisah Thalut: para pemuka Bani Israil keberata=
+n atas pengangkatannya karena ia tidak diberi kelimpahan harta (QS. Al-Baqa=
+rah [2]: 247), sehingga kelayakan memimpin diukur dengan kekayaan. Kaum Qur=
+aisy pun mempersoalkan mengapa wahyu tidak turun kepada tokoh besar dari sa=
+lah satu dua kota (QS. Az-Zukhruf [43]: 31).</div><div dir=3D"auto"><br></d=
+iv><div dir=3D"auto">Pola ini menyingkap cara berpikir hierarkis: keabsahan=
+ klaim dinilai dari kedudukan pembicara, bukan dari kebenaran isinya. Otori=
+tas sosial dan politik berfungsi menyaring gagasan yang dianggap mengganggu=
+ tatanan elite.</div><div dir=3D"auto"><br></div><div dir=3D"auto">### 5.3 =
+*Al-Aradhil*: stigma sebagai instrumen</div><div dir=3D"auto"><br></div><di=
+v dir=3D"auto">Ungkapan *aradziluna* (QS. Hud [11]: 27) dan *al-aradzalun* =
+(QS. Asy-Syu&#39;ara&#39; [26]: 111) menggambarkan pelabelan &quot;rendah&q=
+uot; yang disematkan pihak dominan kepada pengikut para nabi. Al-Qur&#39;an=
+ tidak mengukuhkan label itu sebagai kebenaran objektif, melainkan mencatat=
+nya sebagai cara pandang kelompok yang merasa unggul, dan menetapkan takwa =
+sebagai ukuran kemuliaan (QS. Al-Hujurat [49]: 13). Stigma berfungsi merend=
+ahkan posisi tawar kelompok lemah agar ketimpangan tampak sepadan dengan ka=
+pasitas mereka. Secara konseptual, kerendahan posisi ekonomi atau status so=
+sial tidak identik dengan kerendahan martabat kemanusiaan.</div><div dir=3D=
+"auto"><br></div><div dir=3D"auto">### 5.4 *Al-Mustakbirun* dan *al-mustadh=
+&#39;afun*: dominasi atas kesadaran</div><div dir=3D"auto"><br></div><div d=
+ir=3D"auto">QS. Saba&#39; [34]: 31=E2=80=9333 memuat dialog antara pihak ya=
+ng dilemahkan dan pihak yang menyombongkan diri. Pihak yang dilemahkan meny=
+alahkan pihak yang menyombongkan diri atas penolakan mereka terhadap kebena=
+ran; pihak yang menyombongkan diri membantah telah menghalangi; pihak yang =
+dilemahkan membalas bahwa yang menghalangi adalah tipu daya siang dan malam=
+.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Relasi ini memiliki du=
+a sisi. Pertama, dominasi tidak hanya bekerja melalui paksaan atau penguasa=
+an aset, tetapi juga melalui pembentukan kesadaran dan orientasi sikap. Ked=
+ua, Al-Qur&#39;an mempertahankan tanggung jawab moral kedua pihak: elite me=
+mikul beban kesombongannya, sementara pihak yang lemah tidak sepenuhnya keh=
+ilangan agensi moral. Pada saat yang sama, Al-Qur&#39;an menyatakan keberpi=
+hakan untuk mengangkat kaum yang tertindas menjadi pemimpin dan pewaris (QS=
+. Al-Qashash [28]: 5).</div><div dir=3D"auto"><br></div><div dir=3D"auto">D=
+ibandingkan hegemoni Gramsci (1971), ada kemiripan dalam cara dominasi mena=
+namkan kewajaran sosial. Perbedaannya terletak pada horizon pertanggungjawa=
+ban: dalam Al-Qur&#39;an, kesadaran dan tindakan manusia tetap berada dalam=
+ ruang pertanggungjawaban etis dan ilahi, sehingga determinisme struktural =
+tidak menghapus agensi moral.</div><div dir=3D"auto"><br></div><div dir=3D"=
+auto">### 5.5 Anatomi ekonomi: takaran, harta batil, riba, dan penimbunan</=
+div><div dir=3D"auto"><br></div><div dir=3D"auto">Kritik Qur&#39;ani atas k=
+etimpangan ekonomi tampak pada empat kategori yang saling melengkapi.</div>=
+<div dir=3D"auto"><br></div><div dir=3D"auto">**Takaran dan timbangan.** QS=
+. Al-Muthaffifin [83]: 1=E2=80=936 mengecam praktik menuntut penuh ketika m=
+enerima tetapi mengurangi ketika memberi. Ayat-ayat lain menghubungkan kead=
+ilan timbangan dengan tatanan ciptaan dan larangan merugikan hak manusia se=
+rta membuat kerusakan (QS. Ar-Rahman [55]: 7=E2=80=939; Hud [11]: 84=E2=80=
+=9385; Asy-Syu&#39;ara&#39; [26]: 181=E2=80=93183; Al-An&#39;am [6]: 152; A=
+l-Isra&#39; [17]: 35). Membaca standar ganda ini sebagai pola struktural pe=
+ngambilan nilai yang timpang adalah perluasan analogis (ijtihad penafsiran)=
+ atas prinsip keadilan pertukaran.</div><div dir=3D"auto"><br></div><div di=
+r=3D"auto">**Harta batil dan suap.** QS. Al-Baqarah [2]: 188 melarang memak=
+an harta orang lain dengan cara batil dan menyuap pihak berwenang untuk mer=
+ampas harta orang lain, sementara QS. An-Nisa&#39; [4]: 29 menegaskan prins=
+ip kerelaan dalam transaksi yang sah. Perampasan ekonomi dengan demikian da=
+pat berlangsung melalui manipulasi lembaga dan hukum.</div><div dir=3D"auto=
+"><br></div><div dir=3D"auto">**Riba.** Ayat-ayat riba (QS. Al-Baqarah [2]:=
+ 275=E2=80=93279; Ali &#39;Imran [3]: 130) menegaskan batas keadilan berupa=
+ tidak menzalimi dan tidak dizalimi. Fokus kajian pada aspek eksploitasi te=
+rhadap pihak yang terdesak sejalan dengan pembacaan modern seperti Rahman (=
+1980), dan tidak menegasikan rumusan fikih yang lebih luas tentang transaks=
+i ribawi.</div><div dir=3D"auto"><br></div><div dir=3D"auto">**Penimbunan d=
+an sirkulasi.** QS. At-Taubah [9]: 34=E2=80=9335 memperingatkan mereka yang=
+ menimbun emas dan perak tanpa menafkahkannya di jalan Allah. QS. Al-Hasyr =
+[59]: 7 merumuskan prinsip agar harta tidak hanya beredar di kalangan orang=
+ kaya. Dalam konteks ayatnya, rumusan ini berbicara tentang pembagian *fay&=
+#39;*, dan penggeneralisasiannya sebagai kaidah pemerataan merupakan pembac=
+aan yang lazim namun perlu dinyatakan sebagai generalisasi. Kecaman atas pe=
+ngabaian anak yatim dan orang miskin serta kecintaan berlebihan pada harta =
+ditegaskan dalam QS. Al-Fajr [89]: 17=E2=80=9320, dan hak peminta serta yan=
+g tidak meminta dalam harta orang kaya dalam QS. Adz-Dzariyat [51]: 19.</di=
+v><div dir=3D"auto"><br></div><div dir=3D"auto">### 5.6 Agama sebagai penop=
+ang atau pengoreksi kekuasaan</div><div dir=3D"auto"><br></div><div dir=3D"=
+auto">QS. At-Taubah [9]: 34 menunjukkan bahwa penyimpangan ekonomi dan keku=
+asaan dapat berkelindan dengan otoritas keagamaan: banyak dari para rabi da=
+n rahib memakan harta manusia dengan cara batil dan menghalangi dari jalan =
+Allah. Ayat ini menyasar sebagian pemuka agama, bukan agama itu sendiri. QS=
+. Al-Ma&#39;un [107]: 1=E2=80=933 bahkan menegaskan bahwa pengabaian terhad=
+ap anak yatim dan orang miskin adalah tanda pendustaan agama.</div><div dir=
+=3D"auto"><br></div><div dir=3D"auto">Dalam bahasa Shariati, pemanfaatan si=
+mbol keagamaan untuk membenarkan kekuasaan dan kepentingan disebut fungsi B=
+al&#39;am. Dengan premis lintas zaman, peringatan ini berlaku bagi setiap k=
+omunitas keagamaan, termasuk komunitas Muslim, agar otoritas moral dan simb=
+olik tidak berubah menjadi stempel pembenar penumpukan harta dan dominasi.<=
+/div><div dir=3D"auto"><br></div><div dir=3D"auto">### 5.7 Model tiga poros=
+: Fir&#39;aun, Haman, dan Qarun</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">Narasi Musa menghadirkan gambaran paling komprehensif tentang ket=
+erkaitan antar-poros dominasi. **Fir&#39;aun** merepresentasikan kuasa poli=
+tik dan klaim otoritas absolut (QS. Az-Zukhruf [43]: 51; Ghafir [40]: 29), =
+memecah belah masyarakat dan menindas satu golongan (QS. Al-Qashash [28]: 4=
+), serta memengaruhi kesadaran kaumnya hingga mereka patuh (QS. Az-Zukhruf =
+[43]: 54). **Haman** tampil sebagai aparatur pelaksana proyek kekuasaan, te=
+rmasuk pembangunan menara (QS. Ghafir [40]: 36=E2=80=9337; Al-Qashash [28]:=
+ 38). **Qarun** merepresentasikan akumulasi modal yang kunci-kunci perbenda=
+haraannya memberatkan sekelompok orang kuat, disertai kesombongan yang meni=
+sbahkan kekayaan itu kepada ilmunya sendiri (QS. Al-Qashash [28]: 76=E2=80=
+=9378). Ketiganya disebut bersama sebagai penolak seruan kebenaran (QS. Al-=
+&#39;Ankabut [29]: 39; Ghafir [40]: 23=E2=80=9324).</div><div dir=3D"auto">=
+<br></div><div dir=3D"auto">Model ini terinspirasi trilogi Shariati (Fir&#3=
+9;aun, Qarun, Bal&#39;am), tetapi berbeda dalam tiga hal. Pertama, poros ke=
+tiga dirumuskan lebih luas sebagai legitimasi, yang mencakup pemanfaatan ot=
+oritas keagamaan (QS. At-Taubah [9]: 34; lih. QS. Al-A&#39;raf [7]: 175=E2=
+=80=93176, yang menurut tradisi tafsir dikaitkan dengan Bal&#39;am meskipun=
+ Al-Qur&#39;an tidak menyebut namanya) sekaligus pembentukan makna oleh kel=
+ompok *mustakbirun*. Kedua, Haman diangkat sebagai penanda aparatur teknokr=
+atis-birokratis yang menopang proyek kuasa, sebagai pengembangan analitis p=
+enulis dan bukan bagian dari rumusan Shariati. Ketiga, tiap poros dipetakan=
+ ke medan semantik Qur&#39;ani (*mutrafin* dan Qarun pada dimensi modal dan=
+ privilese; *al-mala&#39;* serta Fir&#39;aun=E2=80=93Haman pada dimensi kua=
+sa dan aparatur; *mustakbirun* dan otoritas simbolik pada dimensi legitimas=
+i) lalu dibaca ulang melalui ontologi Sadrian.</div><div dir=3D"auto"><br><=
+/div><div dir=3D"auto">Kisah Qarun juga menunjukkan bahwa kritik tidak diar=
+ahkan pada harta sebagai benda, melainkan pada kesombongan, penolakan atas =
+sumber karunia, dan perusakan tatanan sosial. Hal ini tercermin dalam nasih=
+at agar anugerah dimanfaatkan untuk akhirat tanpa melupakan bagian di dunia=
+, berbuat baik, dan tidak berbuat kerusakan (QS. Al-Qashash [28]: 77).</div=
+><div dir=3D"auto"><br></div><div dir=3D"auto">### 5.8 Pembacaan Sadrian: k=
+etidakadilan sebagai deviasi ontologis</div><div dir=3D"auto"><br></div><di=
+v dir=3D"auto">Benang merah seluruh temuan di atas adalah bahwa dominasi ol=
+igarkis bekerja melalui dua operasi: menetapkan ukuran nilai manusia berdas=
+arkan atribut eksternal (harta, kedudukan, keturunan) dan mengaburkan ukura=
+n hakiki (ketakwaan, integritas, dan kebenaran). Dalam kerangka Sadrian, po=
+la ini dapat dibaca dalam empat langkah yang berurutan.</div><div dir=3D"au=
+to"><br></div><div dir=3D"auto">Pertama, karena wujud meliputi seluruh real=
+itas, relasi kuasa dan dominasi tidak berada di luar tatanan wujud, melaink=
+an merupakan bentuk relasi tertentu di dalamnya. Kedua, manusia memiliki ma=
+rtabat dan fitrah (QS. Ar-Rum [30]: 30; Al-Isra&#39; [17]: 70) yang tidak d=
+iberikan atau dihapus oleh besarnya harta maupun kekuasaan politik. Ketiga,=
+ sebagaimana kejahatan bersifat privatif, dominasi dapat dipahami sebagai b=
+erkurangnya relasi yang semestinya adil dan memuliakan, yang tereduksi menj=
+adi relasi penguasaan dan penundukan. Keempat, gradasi wujud menunjukkan pe=
+rbedaan intensitas kesempurnaan eksistensial dan spiritual-moral, bukan pem=
+benaran bagi hierarki kelas atau hak istimewa berbasis harta dan garis ketu=
+runan. Mengklaim keunggulan mutlak atas dasar kekayaan atau kuasa merupakan=
+ kesalahan menempatkan ukuran nilai, yakni deviasi ontologis.</div><div dir=
+=3D"auto"><br></div><div dir=3D"auto">Dibandingkan pendekatan sosiologis ya=
+ng banyak menjelaskan bagaimana struktur dominasi bertahan, pembacaan Sadri=
+an menjelaskan mengapa dominasi merupakan penyimpangan mendasar: ia merancu=
+kan ukuran hakiki dengan atribut sekunder. Implikasinya, pergantian elite s=
+emata (sirkulasi elite) tanpa membongkar ukuran martabat manusia hanya meng=
+ulang struktur dominasi dalam wajah baru.</div><div dir=3D"auto"><br></div>=
+<div dir=3D"auto">### 5.9 Dialog dengan Marx</div><div dir=3D"auto"><br></d=
+iv><div dir=3D"auto">Marx menganalisis ketimpangan melalui relasi produksi =
+dan konflik kelas, dan dalam *Contribution to the Critique of Hegel&#39;s P=
+hilosophy of Right* (1844) menggambarkan agama dalam dua sisi: ungkapan pen=
+deritaan sekaligus penghibur atau pelegitimasi kondisi yang menindas. Kajia=
+n ini bertemu dengan Marx pada pengamatan bahwa wacana dan institusi keagam=
+aan dapat berfungsi melegitimasi ketimpangan.</div><div dir=3D"auto"><br></=
+div><div dir=3D"auto">Landasan keduanya berbeda. Analisis Marx bertumpu pad=
+a materialisme historis dan konflik kelas, sedangkan pembacaan Qur&#39;ani-=
+Sadrian bertumpu pada martabat manusia yang tidak tereduksi ke relasi produ=
+ksi. Mengakui konsentrasi modal dan persekongkolan kuasa tidak mengharuskan=
+ penerimaan determinisme materialis, sebagaimana penolakan atas materialism=
+e dialektis tidak menghapus kenyataan eksploitasi ekonomi.</div><div dir=3D=
+"auto"><br></div><div dir=3D"auto">### 5.10 Batasan dan keberatan</div><div=
+ dir=3D"auto"><br></div><div dir=3D"auto">Tiga keberatan potensial perlu di=
+jawab agar posisi kajian tetap proporsional. Pertama, apakah kritik ini ant=
+i-kekayaan? Tidak. Al-Qur&#39;an memandang harta sebagai karunia (QS. Al-Ju=
+mu&#39;ah [62]: 10) dan menampilkan figur berkuasa atau berkecukupan yang a=
+dil dan bertanggung jawab, seperti Sulaiman (QS. An-Naml [27]; Shad [38]: 3=
+5=E2=80=9340) dan Yusuf yang mengelola perbendaharaan negeri (QS. Yusuf [12=
+]: 55). Yang dikritik adalah penimbunan, kesombongan, pemerasan, dan penyal=
+ahgunaan.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Kedua, apakah =
+seluruh *al-mala&#39;* tercela? Tidak. Istilah ini deskriptif tentang kelom=
+pok pemuka, dan sikap mereka terhadap kebenaranlah yang menentukan penilaia=
+n etisnya.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Ketiga, apaka=
+h pembacaan struktural melampaui makna literal ayat? Pembacaan atas ayat ta=
+karan, riba, dan sirkulasi harta sebagai pola struktural adalah pembacaan a=
+nalogis yang melengkapi makna etis dan fikih, bukan menggantikannya.</div><=
+div dir=3D"auto"><br></div><div dir=3D"auto">### 5.11 Uji kecocokan: masyar=
+akat Mekah yang dihadapi wahyu</div><div dir=3D"auto"><br></div><div dir=3D=
+"auto">Untuk menguji daya jelajah model, analisis diarahkan pada gambaran m=
+asyarakat Mekah dalam ayat-ayat Al-Qur&#39;an. Istilah analitis seperti &qu=
+ot;elite saudagar-rentenir&quot; atau &quot;kapitalisme merkantil awal&quot=
+; dipakai hati-hati agar terhindar dari anakronisme.</div><div dir=3D"auto"=
+><br></div><div dir=3D"auto">Dari sisi ekonomi, Al-Qur&#39;an menyebut lemb=
+ah Mekah sebagai lembah tanpa tanaman (QS. Ibrahim [14]: 37) dan menyinggun=
+g perjalanan dagang musim dingin dan musim panas beserta rasa aman yang men=
+opangnya (QS. Quraisy [106]). Perbedaan pandangan sejarawan mengenai skala =
+perdagangan jarak jauh (Watt, 1953; Crone, 1987) menjadi catatan bahwa argu=
+men kajian ini tidak bergantung pada estimasi kuantitatif perdagangan terse=
+but.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Dalam penggambaran =
+elite penentang, muncul tokoh yang merasa unggul karena harta dan keturunan=
+ (QS. Saba&#39; [34]: 35), menolak ayat kebenaran setelah memperoleh kelimp=
+ahan harta (QS. Al-Muddatsir [74]: 11=E2=80=9315; Al-Qalam [68]: 10=E2=80=
+=9314), dan mengandalkan kekayaan yang tidak bermanfaat baginya (QS. Al-Lah=
+ab [111]: 2). Kecaman juga diarahkan kepada pihak yang menumpuk dan menghit=
+ung harta (QS. Al-Humazah [104]), berlawanan dengan seruan menempuh jalan y=
+ang mendaki, yaitu memerdekakan budak dan memberi makan orang miskin (QS. A=
+l-Balad [90]: 11=E2=80=9316).</div><div dir=3D"auto"><br></div><div dir=3D"=
+auto">Di sisi lain, ayat-ayat Makkiyah merekam tekanan terhadap kelompok le=
+mah. Nabi diperintahkan tidak mengusir orang beriman yang menyeru Tuhannya =
+pagi dan petang, disertai pertanyaan sinis kalangan berstatus tinggi tentan=
+g siapa yang diberi karunia Allah (QS. Al-An&#39;am [6]: 52=E2=80=9353), da=
+n diperintahkan bersabar bersama mereka serta tidak silau oleh perhiasan du=
+nia (QS. Al-Kahf [18]: 28). Keringanan bagi orang yang dipaksa mengucapkan =
+kekufuran sementara hatinya tetap beriman (QS. An-Nahl [16]: 106) mencermin=
+kan tekanan nyata atas kelompok yang tidak berdaya. Penolakan elite tidak s=
+emata teologis, tetapi juga berkaitan dengan kekhawatiran terganggunya posi=
+si sosial, ekonomi, dan kultus mereka (QS. Al-Qashash [28]: 57; Shad [38]: =
+6).</div><div dir=3D"auto"><br></div><div dir=3D"auto">Motif penolakan elit=
+e bersifat majemuk, memadukan kepentingan ekonomi, gengsi kesukuan, dan oto=
+ritas kultus, sehingga tidak tepat direduksi menjadi satu faktor ekonomi. U=
+ji ini berfungsi menunjukkan konsistensi kategori Qur&#39;ani dalam membaca=
+ struktur relasi pada masyarakat yang pertama kali disapa wahyu, bukan seba=
+gai pembuktian historis.</div><div dir=3D"auto"><br></div><div dir=3D"auto"=
+>### 5.12 Kesinambungan lintas zaman</div><div dir=3D"auto"><br></div><div =
+dir=3D"auto">Berdasarkan premis keumuman pelajaran dan sunnatullah, pola do=
+minasi yang sama dapat muncul kembali dalam bentuk berbeda pada periode ber=
+ikutnya, termasuk di tengah masyarakat Muslim. Pada tatanan feodal, penguas=
+aan tanah dan garis keturunan menonjol; pada tatanan ekonomi modern, pengua=
+saan modal, korporasi, jaringan distribusi, dan teknologi berperan besar. P=
+ersoalan pokoknya berulang: siapa menguasai akses, siapa menetapkan aturan,=
+ dan atas dasar apa nilai manusia diukur.</div><div dir=3D"auto"><br></div>=
+<div dir=3D"auto">Dasar argumen tetap ayat-ayat: prinsip agar harta tidak h=
+anya beredar di antara orang-orang kaya (QS. Al-Hasyr [59]: 7), peringatan =
+atas penimbunan (QS. At-Taubah [9]: 34=E2=80=9335), dan seruan agar ada pih=
+ak yang mencegah kerusakan di tengah masyarakat (QS. Hud [11]: 116).[^1]</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">## 6. Implikasi</div><div =
+dir=3D"auto"><br></div><div dir=3D"auto">Secara teoretis, model tiga poros =
+menyediakan kerangka diagnostik melalui tiga pertanyaan kunci: siapa mengen=
+dalikan akses ekonomi (modal), siapa menetapkan aturan dan kebijakan (kuasa=
+), dan siapa membentuk makna serta ukuran nilai manusia (legitimasi). Secar=
+a metodologis, pembacaan Sadrian memberi kedalaman ontologis pada kajian ke=
+adilan sosial, sementara premis sunnatullah dan keumuman lafaz memungkinkan=
+ pembacaan lintas zaman tanpa bergantung pada rekonstruksi riwayat tertentu=
+.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Secara praktis, mengha=
+dapi kecenderungan oligarkis menuntut kerja pada tiga ranah sekaligus: peme=
+rataan akses dan distribusi sumber daya, transparansi dan akuntabilitas pen=
+gambilan keputusan publik, serta pembenahan ukuran martabat manusia di ruan=
+g sosial maupun keagamaan, termasuk menjaga ruang bagi suara korektif. Kaji=
+an lanjutan dapat menguji model ini pada konteks historis atau kontemporer =
+yang lebih spesifik dan membandingkannya lebih mendalam dengan Qutb, Sharia=
+ti, dan Engineer.</div><div dir=3D"auto"><br></div><div dir=3D"auto">## 7. =
+Simpulan</div><div dir=3D"auto"><br></div><div dir=3D"auto">Al-Qur&#39;an m=
+enyingkap dominasi sebagai jalinan kemewahan yang enggan dikoreksi, elite y=
+ang mengukur kebenaran dengan status sosial, perendahan terhadap kelompok l=
+emah, praktik ekonomi eksploitatif, serta legitimasi yang membuat ketimpang=
+an tampak wajar. Pola ini terbaca pada narasi umat terdahulu dan pada masya=
+rakat Mekah yang dihadapi wahyu, serta berpotensi berulang pada masyarakat =
+sesudahnya sebagai bagian dari sunnatullah.</div><div dir=3D"auto"><br></di=
+v><div dir=3D"auto">Dalam kerangka Sadrian, ketidakadilan struktural itu da=
+pat dipahami sebagai deviasi ontologis: penempatan hak dan martabat manusia=
+ bukan pada tempatnya. Karena itu keadilan tidak cukup diwujudkan melalui p=
+ergantian elite, melainkan menuntut pembongkaran ukuran yang menjadikan kek=
+ayaan, kekuasaan, dan otoritas keagamaan sebagai dasar merendahkan manusia =
+lain. Perbedaan kapasitas, harta, dan kedudukan dapat ada, tetapi martabat =
+hakiki manusia tidak boleh direduksi menjadi hak istimewa yang menundukkan =
+kehidupan sesama.</div><div dir=3D"auto"><br></div><div dir=3D"auto">## Cat=
+atan</div><div dir=3D"auto"><br></div><div dir=3D"auto">[^1]: Dalam tradisi=
+ sejarah Islam, sikap Abu Dzar al-Ghifari yang mengecam penimbunan harta da=
+n mendesak penyalurannya kepada yang membutuhkan, dengan merujuk antara lai=
+n pada QS. At-Taubah [9]: 34=E2=80=9335, sering dijadikan ilustrasi kesinam=
+bungan kritik semacam ini. Rincian riwayatnya tidak dijadikan dasar argumen=
+ dalam artikel ini.</div><div dir=3D"auto"><br></div><div dir=3D"auto">## D=
+aftar Pustaka</div><div dir=3D"auto"><br></div><div dir=3D"auto">Aristotele=
+s. *Politics* (Buku III=E2=80=93IV).</div><div dir=3D"auto"><br></div><div =
+dir=3D"auto">Crone, P. (1987). *Meccan Trade and the Rise of Islam*. Prince=
+ton: Princeton University Press.</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">Engineer, A. A. (1990). *Islam and Liberation Theology: Essays on=
+ Liberative Elements in Islam*. New Delhi: Sterling Publishers.</div><div d=
+ir=3D"auto"><br></div><div dir=3D"auto">Esack, F. (1997). *Qur&#39;an, Libe=
+ration and Pluralism*. Oxford: Oneworld.</div><div dir=3D"auto"><br></div><=
+div dir=3D"auto">Gramsci, A. (1971). *Selections from the Prison Notebooks*=
+. Ed. dan terj. Q. Hoare &amp; G. N. Smith. New York: International Publish=
+ers.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Izutsu, T. (2002). =
+*Ethico-Religious Concepts in the Qur&#39;an*. Montreal: McGill-Queen&#39;s=
+ University Press.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Kunto=
+wijoyo. (1991). *Paradigma Islam: Interpretasi untuk Aksi*. Bandung: Mizan.=
+</div><div dir=3D"auto"><br></div><div dir=3D"auto">Marx, K. (1844). *Contr=
+ibution to the Critique of Hegel&#39;s Philosophy of Right* (Pengantar).</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">Michels, R. (1911). *Zur S=
+oziologie des Parteiwesens in der modernen Demokratie*. Leipzig: Klinkhardt=
+.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Muthahhari, M. (2002).=
+ *Keadilan Ilahi* (terj. Indonesia dari *&#39;Adl-e Ilahi*). [Verifikasi pe=
+nerbit dan edisi].</div><div dir=3D"auto"><br></div><div dir=3D"auto">Qutb,=
+ S. (1949). *Al-&#39;Adalah al-Ijtima&#39;iyyah fi al-Islam*. Kairo.</div><=
+div dir=3D"auto"><br></div><div dir=3D"auto">Rahman, F. (1980). *Major Them=
+es of the Qur&#39;an*. Minneapolis: Bibliotheca Islamica.</div><div dir=3D"=
+auto"><br></div><div dir=3D"auto">Sadra, M. (1981). *Al-Hikmah al-Muta&#39;=
+aliyah fi al-Asfar al-&#39;Aqliyyah al-Arba&#39;ah*. Beirut: Dar Ihya&#39; =
+al-Turath al-&#39;Arabi.</div><div dir=3D"auto"><br></div><div dir=3D"auto"=
+>Shariati, A. (1979). *On the Sociology of Islam*. Terj. H. Algar. Berkeley=
+: Mizan Press.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Shariati,=
+ A. [Karya terkait trilogi Fir&#39;aun=E2=80=93Qarun=E2=80=93Bal&#39;am dan=
+ *zar*/*tazwir*; verifikasi judul, tahun, dan halaman].</div><div dir=3D"au=
+to"><br></div><div dir=3D"auto">Watt, W. M. (1953). *Muhammad at Mecca*. Ox=
+ford: Clarendon Press.</div><div dir=3D"auto"><br></div><div dir=3D"auto">W=
+inters, J. A. (2011). *Oligarchy*. Cambridge: Cambridge University Press.</=
+div></div>
+
+--000000000000aaa46006628244e3--

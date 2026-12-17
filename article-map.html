@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peta Artikel — Library of Muhsin Labib</title>
+  <meta name="description" content="Peta relasi topik antar artikel di Library of Muhsin Labib.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .map-wrap { margin: 1.5rem 0 2rem; border: 1px solid var(--rule); background: var(--paper-raised); padding: 1rem; overflow-x: auto; }
+    .map-svg { width: 100%; height: auto; display: block; }
+    .map-note { font-size: 0.9rem; color: var(--muted); text-align: center; margin: 0.75rem 0 0; }
+    .legend { margin: 1.5rem 0; padding: 0; list-style: none; columns: 2; column-gap: 2.5rem; }
+    .legend li { margin: 0.7rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); font-size: 0.94rem; break-inside: avoid; }
+    .legend .link-label { color: var(--muted); font-style: italic; }
+    .node-label { font-family: var(--serif); fill: var(--ink); }
+    .node-sub { font-family: var(--serif); fill: var(--muted); }
+    .node-index { font-family: var(--serif); fill: var(--muted); font-size: 10px; letter-spacing: 0.08em; }
+    .node-title { pointer-events: none; }
+    .map-edge { stroke: #8a7f72; stroke-width: 1.2; opacity: 0; transition: opacity 0.15s; }
+    .map-edge.is-strong { stroke-width: 1.8; }
+    .map-edge.is-on { opacity: 0.8; }
+    .map-node rect { transition: fill 0.15s, stroke 0.15s, opacity 0.15s; }
+    .map-node a { text-decoration: none; outline: none; }
+    .map-node a:focus-visible rect { stroke: var(--accent); stroke-width: 2.8; }
+    .map-node.is-dim { opacity: 0.3; }
+    .map-node.is-related rect { stroke: var(--accent); stroke-width: 2; fill: var(--paper-bright); }
+    .map-node.is-focus rect,
+    .map-node:focus-within rect { stroke: var(--accent); stroke-width: 2.6; fill: var(--paper-bright); }
+    .map-node:hover rect { stroke: var(--accent); stroke-width: 2.2; }
+    .small { font-size: 0.92rem; }
+    .empty { color: var(--muted); font-style: italic; }
+    @media (max-width: 760px) {
+      .legend { columns: 1; }
+      .map-svg { min-width: 820px; }
+    }
+  .map-node rect{fill:var(--paper);stroke:var(--muted)}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23121212%27/%3E%3Cpath d=%27M9 7h4v15h10v3H9z%27 fill=%27%23f8f4ea%27/%3E%3C/svg%3E">
+  <meta property="og:type" content="website"><meta property="og:title" content="Peta Artikel — Library of Muhsin Labib"><meta property="og:description" content="Peta relasi topik antar artikel di Library of Muhsin Labib.">
+</head>
+<body>
+  <div class="page page-wide">
+    <header class="site-header">
+      <h1 class="site-title"><a href="index.html">Library of Muhsin Labib</a></h1>
+      <p class="site-subtitle">Kumpulan tulisan, esai, dan catatan intelektual.</p>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html" title="Kembali ke daftar artikel">Daftar Artikel</a>
+        <a href="article-map.html" title="Lihat hubungan topik antar artikel">Peta Artikel</a>
+      </nav>
+      <nav class="az-nav" aria-label="Indeks abjad">
+        <a href="index.html#all" class="az-link">Semua</a>
+        <a href="index.html#A" class="az-link">A</a>
+        <a href="index.html#B" class="az-link">B</a>
+        <a href="index.html#C" class="az-link">C</a>
+        <a href="index.html#D" class="az-link">D</a>
+        <a href="index.html#E" class="az-link">E</a>
+        <a href="index.html#F" class="az-link">F</a>
+        <a href="index.html#G" class="az-link">G</a>
+        <a href="index.html#H" class="az-link">H</a>
+        <a href="index.html#I" class="az-link">I</a>
+        <a href="index.html#J" class="az-link">J</a>
+        <a href="index.html#K" class="az-link">K</a>
+        <a href="index.html#L" class="az-link">L</a>
+        <a href="index.html#M" class="az-link">M</a>
+        <a href="index.html#N" class="az-link">N</a>
+        <a href="index.html#O" class="az-link">O</a>
+        <a href="index.html#P" class="az-link">P</a>
+        <a href="index.html#Q" class="az-link">Q</a>
+        <a href="index.html#R" class="az-link">R</a>
+        <a href="index.html#S" class="az-link">S</a>
+        <a href="index.html#T" class="az-link">T</a>
+        <a href="index.html#U" class="az-link">U</a>
+        <a href="index.html#V" class="az-link">V</a>
+        <a href="index.html#W" class="az-link">W</a>
+        <a href="index.html#X" class="az-link">X</a>
+        <a href="index.html#Y" class="az-link">Y</a>
+        <a href="index.html#Z" class="az-link">Z</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Peta Artikel: topik yang saling terhubung</h2>
+      <p class="small">Setiap kartu adalah satu artikel. Arahkan kursor atau fokuskan kartu untuk melihat garis relasi ke artikel lain yang berbagi topik; klik kartu untuk membuka artikel.</p>
+
+      <div class="map-wrap">
+        <svg id="mapSvg" class="map-svg" viewBox="0 0 920 620" role="group" aria-label="Peta relasi antar artikel"></svg>
+        <p class="map-note">Garis disembunyikan agar peta tetap lapang. Saat sebuah kartu disorot, garis solid menandai relasi kuat (2+ topik sama) dan garis tipis menandai relasi silang (1 topik sama).</p>
+      </div>
+
+      <h2>Relasi Topik</h2>
+      <ul id="legend" class="legend"></ul>
+    </main>
+
+    <footer class="footer">
+      <p>Library of Muhsin Labib</p>
+      <p><a href="index.html">Kembali ke daftar artikel</a></p>
+    </footer>
+  </div>
+
+  <script src="articles.js"></script>
+  <script>
+    (function () {
+      var articles = (window.ARTICLES || []).slice().sort(function (a, b) { return a.id - b.id; });
+      var tagLabels = window.TAG_LABELS || {};
+      var svg = document.getElementById('mapSvg');
+      var legend = document.getElementById('legend');
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function labelTag(t) { return tagLabels[t] || t; }
+
+      var n = articles.length;
+
+      // keep source order (ascending id) so the grid is stable between visits
+      var ordered = articles.slice();
+
+      var cols = n <= 4 ? 1 : n <= 8 ? 2 : n <= 15 ? 3 : 4;
+      var cardW = 206, cardH = 108, gapX = 24, gapY = 20, pad = 22;
+      var rows = Math.max(1, Math.ceil(n / cols));
+      var W = pad * 2 + cols * cardW + (cols - 1) * gapX;
+      var H = pad * 2 + rows * cardH + (rows - 1) * gapY;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+      var pos = {};
+      ordered.forEach(function (a, i) {
+        var col = i % cols;
+        var row = Math.floor(i / cols);
+        var x = pad + col * (cardW + gapX);
+        var y = pad + row * (cardH + gapY);
+        pos[a.id] = { x: x, y: y, cx: x + cardW / 2, cy: y + cardH / 2, a: a };
+      });
+
+      // relations by shared tags
+      var edges = [];
+      for (var i = 0; i < articles.length; i++) {
+        for (var j = i + 1; j < articles.length; j++) {
+          var A = articles[i], B = articles[j];
+          var shared = (A.tags || []).filter(function (t) { return (B.tags || []).indexOf(t) !== -1; });
+          if (shared.length) edges.push({ a: A, b: B, shared: shared, strong: shared.length >= 2 });
+        }
+      }
+
+      // keep only each node's strongest links; these are what hover reveals
+      var kept = [], seenEdge = {};
+      articles.forEach(function (A) {
+        edges.filter(function (e) { return e.a.id === A.id || e.b.id === A.id; })
+          .sort(function (x, y) { return y.shared.length - x.shared.length; })
+          .slice(0, 3)
+          .forEach(function (e) {
+            var key = e.a.id < e.b.id ? e.a.id + '-' + e.b.id : e.b.id + '-' + e.a.id;
+            if (!seenEdge[key]) { seenEdge[key] = true; kept.push(e); }
+          });
+      });
+      edges = kept;
+
+      var related = {};
+      edges.forEach(function (e) {
+        (related[e.a.id] = related[e.a.id] || {})[e.b.id] = true;
+        (related[e.b.id] = related[e.b.id] || {})[e.a.id] = true;
+      });
+
+      var out = [];
+      out.push('<defs><filter id="paperShadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity="0.08"/></filter></defs>');
+
+      // edges first, invisible until a card is highlighted
+      edges.forEach(function (e) {
+        var p1 = pos[e.a.id], p2 = pos[e.b.id];
+        out.push('<line class="map-edge' + (e.strong ? ' is-strong' : '') + '" data-a="' + e.a.id + '" data-b="' + e.b.id + '" x1="' + p1.cx + '" y1="' + p1.cy + '" x2="' + p2.cx + '" y2="' + p2.cy + '"/>');
+      });
+
+      // card grid
+      ordered.forEach(function (a) {
+        var p = pos[a.id];
+        var title = a.shortTitle || [a.title];
+        var line1 = esc(String(title[0] || '').slice(0, 26));
+        var line2 = title[1] ? esc(String(title[1]).slice(0, 26)) : '';
+        var tags = (a.tags || []).slice(0, 2).map(labelTag).join(' · ');
+        out.push('<g class="map-node" data-id="' + a.id + '">');
+        out.push('<a href="' + esc(a.url) + '" aria-label="' + esc(a.title) + '">');
+        out.push('<rect x="' + p.x + '" y="' + p.y + '" width="' + cardW + '" height="' + cardH + '" rx="8" fill="#f8f4ea" stroke="var(--muted)" stroke-width="1.4" filter="url(#paperShadow)"/>');
+        out.push('<text class="node-index" x="' + (p.x + 12) + '" y="' + (p.y + 20) + '">' + (a.id < 10 ? '0' + a.id : a.id) + '</text>');
+        out.push('<text class="node-label node-title" x="' + (p.x + 12) + '" y="' + (p.y + 46) + '" font-size="14">' + line1 + '</text>');
+        if (line2) out.push('<text class="node-label node-title" x="' + (p.x + 12) + '" y="' + (p.y + 64) + '" font-size="13">' + line2 + '</text>');
+        out.push('<text class="node-sub" x="' + (p.x + 12) + '" y="' + (p.y + cardH - 14) + '" font-size="10.5">' + esc(tags) + '</text>');
+        out.push('</a></g>');
+      });
+
+      if (!articles.length) {
+        out.push('<text x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle" class="node-label" font-size="16">Belum ada artikel.</text>');
+      }
+
+      svg.innerHTML = out.join('');
+
+      var nodeEls = Array.prototype.slice.call(svg.querySelectorAll('.map-node'));
+      var edgeEls = Array.prototype.slice.call(svg.querySelectorAll('.map-edge'));
+
+      function clearHighlight() {
+        nodeEls.forEach(function (el) { el.classList.remove('is-focus', 'is-related', 'is-dim'); });
+        edgeEls.forEach(function (el) { el.classList.remove('is-on'); });
+      }
+      function highlight(id) {
+        var rel = related[id] || {};
+        nodeEls.forEach(function (el) {
+          var nid = el.getAttribute('data-id');
+          var focus = nid === String(id);
+          var isRelated = !!rel[nid];
+          el.classList.toggle('is-focus', focus);
+          el.classList.toggle('is-related', !focus && isRelated);
+          el.classList.toggle('is-dim', !focus && !isRelated);
+        });
+        edgeEls.forEach(function (el) {
+          var on = el.getAttribute('data-a') === String(id) || el.getAttribute('data-b') === String(id);
+          el.classList.toggle('is-on', on);
+        });
+      }
+      nodeEls.forEach(function (el) {
+        var id = el.getAttribute('data-id');
+        el.addEventListener('mouseenter', function () { highlight(id); });
+        el.addEventListener('mouseleave', clearHighlight);
+        el.addEventListener('focusin', function () { highlight(id); });
+        el.addEventListener('focusout', clearHighlight);
+      });
+
+      // textual index of relations
+      if (!edges.length) {
+        legend.innerHTML = '<li class="empty">Belum ada relasi topik. Tambah tag yang sama pada dua artikel untuk membuat koneksi.</li>';
+      } else {
+        edges.sort(function (x, y) { return y.shared.length - x.shared.length || y.b.id - y.a.id; });
+        legend.innerHTML = edges.map(function (e) {
+          var shared = e.shared.map(labelTag).join(', ');
+          return '<li><strong>' + esc(e.a.shortTitle ? e.a.shortTitle.join(' ') : e.a.title) + ' &harr; ' + esc(e.b.shortTitle ? e.b.shortTitle.join(' ') : e.b.title) + '</strong> '
+            + '<span class="link-label">(' + (e.strong ? 'kuat' : 'silang') + ')</span><br>'
+            + '<span class="link-label">Topik bersama: ' + esc(shared) + '</span></li>';
+        }).join('');
+      }
+    })();
+  </script>
+<script>
+(function(){var A={};(window.ARTICLES||[]).forEach(function(a){A[a.id]=a;});
+var K=[['ai','Teknologi & AI',['ai','teknologi','pendidikan-digital','epistemologi-media','realitas-digital']],['teologi','Teologi, Al-Qur\u2019an & Fikih',['teologi','ateisme','ketuhanan','teodisi','al-quran','wahyu','hadis','tafsir','fikih','otoritas','eskatologi']],
+['sains','Sains & epistemologi',['filsafat-sains','saintisme','kausalitas','kolonisasi-epistemik','epistemologi','ilmu-huduri','hermeneutika','logika']],['sadra','Sadra & metafisika',['sadra','hikmah-mutaaliyah','wujud','mahiyah','metafisika','ontologi','jiwa','kesadaran','fenomenologi']],['lain','Etika, Politik & Lainnya',[]]];
+function kl(a){for(var i=0;i<K.length;i++){if((a.tags||[]).some(function(t){return K[i][2].indexOf(t)>-1;}))return K[i][0];}return 'lain';}
+var wrap=document.querySelector('.map-wrap');if(!wrap)return;
+var used={};document.querySelectorAll('.map-node').forEach(function(n){var a=A[n.getAttribute('data-id')];if(a){var k=kl(a);used[k]=1;n.classList.add('cl-'+k);}});
+var key=document.createElement('ul');key.className='map-key';key.setAttribute('aria-label','Warna kluster topik');
+key.innerHTML=K.filter(function(k){return used[k[0]];}).map(function(k){return '<li><i style="background:var(--c-'+k[0]+')"></i>'+k[1]+'</li>';}).join('');
+var sum=document.createElement('p');sum.className='map-summary';sum.setAttribute('aria-live','polite');
+var def='Arahkan kursor atau fokuskan satu kartu untuk membaca ringkasannya.';sum.textContent=def;
+wrap.parentNode.insertBefore(key,wrap);wrap.parentNode.insertBefore(sum,wrap.nextSibling);
+function show(n){var a=A[n.getAttribute('data-id')];if(a){sum.innerHTML='<strong>'+(a.shortTitle||[a.title]).join(' ')+'</strong> ('+a.minutes+' menit baca): '+a.note;}}
+document.querySelectorAll('.map-node').forEach(function(n){n.addEventListener('mouseenter',function(){show(n);});n.addEventListener('focusin',function(){show(n);});n.addEventListener('mouseleave',function(){sum.textContent=def;});});
+})();
+</script>
+  <script src="masthead.js" defer></script>\n</body>
+</html>

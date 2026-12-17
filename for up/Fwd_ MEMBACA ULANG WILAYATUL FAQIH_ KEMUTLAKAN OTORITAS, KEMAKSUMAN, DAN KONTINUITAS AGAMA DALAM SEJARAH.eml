@@ -1,0 +1,779 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp1410440wrx;
+        Sat, 12 Dec 2026 12:00:20 -0800 (PST)
+X-Received: by 2002:a05:6512:308b:b0:5c3:a5f6:6407 with SMTP id 2adb3069b0e04-5c515f6104cmr522813e87.33.1797105620446;
+        Sat, 12 Dec 2026 12:00:20 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797105620; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=OMwnLwp+W+f7AEyG8OFBweZXVxQ6etyh6YIR5MP8iMuigiu5tXY9kuM2aciHh0kP34
+         GpMi7mpSTtSYVQ5uVOG2p1jSV2cw6H1QwMdUGUFTmRLCOdD7lwSJkDTuD4Yta8oVKTeS
+         NragVTrmBlYxJuto27SXrR1A9DYKsmxAJocVuAwt65wh9mB+L8Qo5ETWGq0bsO7TIMP6
+         dff4z+wqcqimxs3NRTxx2LD93mnTqD8F1zOlhj/CPbuHsxEf29utKB5gkEm4d64lgAES
+         LzylBijFKtCgaply0z4cqY08Fbg0q2n5MD6ItrOzFnQME318c01x5LTqTjktUgCIni8M
+         iMXw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=ylsG7zjyimGHt6rJJ6Q1ph2fzDJQ4oQyOQhzA5Gpkwc=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=WeMZuU33byK56KMPAkCtG+2XbhsFZ2WevYt0B+6/npFmB+UhLWvahf0j/ENxRT+HTc
+         IckaT1G7BsKCBrasu63XaVaBLu3CFy5fP7BZ2UvA6fWgIVQti/k9nHikPhVP8y8fBqy6
+         j0QYvIk9Y7XxUz2aumPGHgsVUYumgB+vJt2OLjJ75Pnfz0IbVzEUnodINrFr8feeCwWx
+         QTRQqX1Xp4gGAVgLcxKC5YoQdSYwLfXXxc/Xbyhi1Rk3EhJHAjxymqLcxUXBbz9h+As2
+         GoBX4bTgiZRvJtjfD0s+UwKQGFFM0ndH2t6RGd0fP9sa4RwJkbFbZM74x8SrvrXpixua
+         8PoQ==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=mZUiVWei;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 2adb3069b0e04-5c51b0c4c18sor108238e87.9.2026.12.12.12.00.20
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Sat, 12 Dec 2026 12:00:20 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=mZUiVWei;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797105620; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L0z9x8EuOjEUKyXX4pP5CmH8haUCQ2qkKHfmbqeeVPkBr31rtUeTDhpqfSYdNiHRmB
+         xTcmjaqZjw6xYw5U36gR+CkbPxzVCsHrhG3ZVrwg4X6mLN+y1a8XBXcUnxYIfUbRmFGm
+         4unXMQvUm4c92/nwJ0Ky6gECct08sBYPD0wZv8TMuocbjXQylLNv7V4jlc+OPcFvtZe7
+         L4FvxXGZ76aa6prq37ap5F1GjEKz3zKTbNYZw2ApMfcUOV81OtPho1uIbY/rJp79OJbe
+         sdt0AOhMbGbObjVglLlq+YPA7ryhWXGQ/+3vNYc4L3lxeXtq2tC0MZrbxc2cgP4vPhTg
+         WDJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=ylsG7zjyimGHt6rJJ6Q1ph2fzDJQ4oQyOQhzA5Gpkwc=;
+        fh=zkPkOKz/oyKC5gDY9rRAYcf+aGrbDm947ya/GFYQaZI=;
+        b=bXwc+Zvm2zMOV0gMdkBnraaGZjinVvGDXHoTmqH7yB/GmSimI4qEjeKQJz9KPLndSH
+         7WAEFjAbRNuyydlY3kIva2/Rx8Ry8YwYPhiLoLqX8P1Xkz07ur9RqVT1lLrcWkalxRl6
+         iSB266SO6J/yKtzJi+9qdlgly1holSwgd0Yu93K8dEZ/mDq2L1oTxy0JFNuWEu+DO5D6
+         Qq2YtNfAhD9hBiqwWLFSTNIsZQCwNrXmnoOYnztWUF+c7aHwb+AJJ/PBzqshTNvJ2wOB
+         fTRttjRLGwu417VipBm5nSWKUfA6mrC/mF+ZKf6yewSMsQ9ckwttLbGCFQdCiNbTTiQd
+         5X0Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797105620; x=1797710420; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ylsG7zjyimGHt6rJJ6Q1ph2fzDJQ4oQyOQhzA5Gpkwc=;
+        b=mZUiVWeiLYtMtoGyx5HVxazn5Fvndv28r7AaTI+KT+iDNA6BJSY4GyKB02J0yIcWns
+         z9xK2VdbVdAaynIeeGt8gQvYP97Qom0FgRwha/is3q9pvC0jD4Bw4JLV+ttwM+Bd3Zt4
+         M4W7G+ZpmId5tQnvXIZq1mAZYJOUXYtxqSbWfBrrioqhOsMfFVX8dimNujZ6fGPyStuD
+         zlAd00AYYb7ktH2R3mMzhwOT4RG90bff64Oo3UFFdIsAwHkfRw6yiuJeVFhtxIKJq4m0
+         RtvuNcDqj/mYhVZoa1Up5lt4DF0zLYEcHISwMWFfs19K7EoVYfigaLpeWLi8mqDeLmIN
+         Czvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797105620; x=1797710420;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ylsG7zjyimGHt6rJJ6Q1ph2fzDJQ4oQyOQhzA5Gpkwc=;
+        b=l0QjXIRmLMWldx6VjMn5uYoKJcdL0Jl1o7L5RqY5eXKHRnXd5SHiXdO/LE3a1xHYnv
+         IW4ckc4AmfGw0ghCpz8Fq2aHxgFPG7BDBE17UYXRgBvER23rNS5GiU1Kp3CC6LCCiXaT
+         wjnfbfUzVfzcPZ8CzVMyHjMrijujN0uXzGw15RvT32Ehlh5/sCpl4i1A8Hf6Ig/iOvhW
+         MTq9f0iLl5jj+JmHlzlxUMf4kX1lKQ+6WfpEr0N2LiIny5OAV3Ij0RKJGE18aPFkzsQg
+         3GSuAEUJ/R6lUuBkkKJcDyBsEMmAeReUulCGXhshZ4CEBYLATAmb9uiUvcfgB0/zpbQy
+         Yihg==
+X-Gm-Message-State: AB4q+uE7mESLRAUdpbuszpWb2fFV0Pb0QVnJpDmuQTOS1vvV8KFeZpoT
+	Ar5RC1+fvKdesSnYlHQ4qT3+vjo+PZQNI5/g4qF2b2I0ax0dO2NT3eFJKunSiOyDmZc0ocSI1iR
+	50UM9l0tKkY0PR+tnThHjAK/Jw5oFdyNK
+X-Gm-Gg: AZFdTZdNa/qXgz1apscSGqVuVlXsxF2ygeLliRM1lP62bW3us4A1O4oreN3Za7inwCH
+	Ha4/ReO3NYO7+6thy7IDVukN9tbWP1a4wlBoIG0ye6k+OcDt8plicvO6sSwEWvF5Lj9uQ/WEMkC
+	hmpSxsoqYRKtEPlYTQEYafZDMBIvWnzxaRrfOEJmJlv2CR4DmNHsjcvGcEFze7o1BJ0UA2AgSaX
+	rK8vWIhzFVP5JA2AL7nes3XhSOxTiXh6ZQKDjT+sVe0KjKtBlmbu2gmZpG25QVPf6+tiYvt1/n0
+	tsAFh3NymYSWIQ2u2nvxumfuiMl5Qo8eWGXX5P7Q/Jd9kzvOntfx6a2l582uMhIOEcNTrPwYQ1i
+	cZWUbCIGE0hKLqiszMKSrcem9xqXToTfbB5/AvR9lpl3Fk9c9GBnI
+X-Received: by 2002:a05:6512:3052:b0:5bf:b9e2:f69 with SMTP id
+ 2adb3069b0e04-5c515f6072emr519477e87.26.1797105619745; Sat, 12 Dec 2026
+ 12:00:19 -0800 (PST)
+MIME-Version: 1.0
+References: <CAEXpEyMvwSLrNGrHurms+PtM5yZz6iCw4YF6Ni+VAc1gX2nE4w@mail.gmail.com>
+In-Reply-To: <CAEXpEyMvwSLrNGrHurms+PtM5yZz6iCw4YF6Ni+VAc1gX2nE4w@mail.gmail.com>
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sun, 13 Dec 2026 03:00:06 +0700
+X-Gm-Features: Aa3M54rihPGGHNMgOsxwOR3pn8FHnyz9j78Kv_bM40LnGTRUyZHDn_Vx6kEiBBs
+Message-ID: <CAEXpEyMQ58LjqKvFsTJYP14=11suYXhXTfOCksgbz4LuOJfY4Q@mail.gmail.com>
+Subject: Fwd: MEMBACA ULANG WILAYATUL FAQIH: KEMUTLAKAN OTORITAS, KEMAKSUMAN,
+ DAN KONTINUITAS AGAMA DALAM SEJARAH
+To: ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="00000000000016c09e0662754268"
+
+--00000000000016c09e0662754268
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sun, 6 Dec 2026 at 00.52
+Subject: MEMBACA ULANG WILAYATUL FAQIH: KEMUTLAKAN OTORITAS, KEMAKSUMAN,
+DAN KONTINUITAS AGAMA DALAM SEJARAH
+To: <muhsinlabib.tv@gmail.com>
+
+
+*MEMBACA ULANG WILAYATUL FAQIH: KEMUTLAKAN OTORITAS, KEMAKSUMAN, DAN
+KONTINUITAS AGAMA DALAM SEJARAH*
+
+*Abstrak* Perdebatan teologis-politik mengenai konsep *Wilayatul
+Faqih* (*wil=C4=81yat
+al-faq=C4=ABh*) dalam pemikiran Islam Syiah Imamiyah kerap terjebak pada
+penyamaan kategoris antara kemutlakan otoritas dan doktrin kemaksuman (
+*=E2=80=98i=E1=B9=A3mah*). Penolakan terhadap otoritas politik *faq=C4=ABh*=
+ sering bertumpu pada
+premis bahwa sosok yang tidak maksum tidak layak menyandang kewenangan
+mutlak. Artikel ini mengkaji ulang premis tersebut melalui analisis
+konseptual dan teologis-filosofis dengan membedakan secara tegas tiga
+kategori: kemutlakan daya ikat otoritas, keterbatasan cakupan kewenangan,
+serta kemaksuman pemegang otoritas. Selain itu, artikel ini memisahkan
+secara analitis antara *Wilayatul Faqih* sebagai sistem atau tatanan
+otoritas dan Wali Faqih sebagai aktor pelaksana di dalamnya, sekaligus
+mengontraskannya dengan kedudukan intrinsik Nabi dan para Imam sebagai
+sumber hukum dan otoritas. Dengan pendekatan kualitatif-analitis berbasis
+kajian konseptual, tulisan ini berargumen bahwa persoalan mendasar *Wilayat=
+ul
+Faqih* bukan sekadar kelayakan personal pemegang kekuasaan, melainkan
+keberlangsungan fungsi otoritatif agama dalam mengatur kehidupan kolektif
+manusia secara berkelanjutan di luar fase kehadiran politik sosok maksum.
+
+*Kata kunci:* *Wilayatul Faqih*, kemaksuman, daya ikat otoritas, ijtihad,
+kontinuitas agama
+1. Pendahuluan
+
+Dalam diskursus pemikiran politik dan teologi Islam Syiah Imamiyah,
+konsep *Wilayatul
+Faqih* (*wil=C4=81yat al-faq=C4=ABh*) menempati posisi yang strategis sekal=
+igus
+kontroversial (Enayat, 2005; Arjomand, 1988). Salah satu titik perdebatan
+paling mendasar menyangkut relasi antara kemutlakan otoritas dan doktrin
+kemaksuman (*=E2=80=98i=E1=B9=A3mah*). Sejumlah ulama dan pemikir yang meno=
+lak *Wilayatul
+Faqih*=E2=80=94khususnya dalam rumusan *wil=C4=81yah mu=E1=B9=ADlaqah* yang=
+ berimplikasi luas
+pada ranah sosio-politik=E2=80=94berargumen bahwa pemberian otoritas mutlak=
+ kepada
+seorang *faq=C4=ABh* bertentangan dengan prinsip kemaksuman yang secara
+doktrinal hanya melekat pada Nabi Muhammad saw. dan dua belas Imam
+(al-Mu=E1=BA=93affar, 2000; Kadivar, 1998). Secara deduktif, argumen terseb=
+ut
+tampak lugas: bagaimana mungkin figur yang tidak maksum memiliki kewenangan
+mutlak, apabila kemutlakan otoritas dipandang hanya patut disandang oleh
+figur maksum? (Montazeri, 1988).
+
+Pada tataran permukaan, keberatan ini terkesan konsisten secara teologis.
+Namun, penelusuran lebih cermat menunjukkan adanya ambiguitas konseptual
+mengenai hakikat "otoritas mutlak" itu sendiri (Khomeini, 1970/2002; Javadi
+Amoli, 2009). Kekaburan istilah tersebut sering menyebabkan perdebatan
+berlangsung pada level yang tidak sepadan=E2=80=94mencampuradukkan sifat me=
+ngikat
+suatu keputusan, luas wilayah mandat, kualitas epistemologis sumber hukum,
+serta kualitas personal pelaksana kekuasaan.
+
+Artikel ini bertujuan mengurai kekaburan konseptual tersebut melalui
+pembacaan ulang atas *Wilayatul Faqih*. Secara spesifik, tulisan ini
+menelaah tiga isu utama: (1) pembedaan antara kemutlakan daya ikat dan
+keterbatasan cakupan kewenangan; (2) relasi kategoris antara
+kemaksuman, *Wilayatul
+Faqih*, Wali Faqih, dan otoritas Nabi serta para Imam; serta (3) implikasi
+konsep tersebut terhadap kontinuitas agama sebagai sistem pengaturan
+kehidupan bersama dan relasinya dengan penerimaan sosial-politik.
+2. Metode Penelitian
+
+Penelitian ini menggunakan pendekatan kualitatif-analitis dengan metode
+kajian konseptual (*conceptual analysis*) dan analisis teologis-filosofis
+terhadap teks-teks utama fikih politik (*al-fiqh al-siy=C4=81s=C4=AB*) sert=
+a teologi (
+*kal=C4=81m*) Syiah Imamiyah. Bahan kajian utama bersumber dari kerangka ar=
+gumen
+doktrinal dan teoretis mengenai *Wilayatul Faqih*=E2=80=94baik dari kalanga=
+n
+pendukung otoritas politik *faq=C4=ABh* seperti Ruhollah Khomeini (1970/200=
+2)
+dan Abdullah Javadi Amoli (2009), maupun kalangan pengkritiknya seperti
+Mohsen Kadivar (1998) dan Hussein-Ali Montazeri (1988)=E2=80=94yang dibaca =
+bersama
+teori umum mengenai otoritas dan legitimasi kelembagaan (Weber, 1978; Raz,
+1986).
+
+Analisis dilakukan melalui tiga tahap: pertama, dekonstruksi istilah
+"otoritas mutlak" guna memisahkan dimensi daya ikat (*binding force*) dari
+dimensi cakupan mandat; kedua, pemetaan perbedaan kategoris dan
+epistemologis antara Nabi/Imam, sistem *Wilayatul Faqih*, dan aktor Wali
+Faqih; dan ketiga, pengujian konsekuensi sistemik atas tesis tersebut
+terhadap keberlangsungan otoritas keagamaan dalam sejarah sosial-politik
+manusia.
+3. Hasil dan Pembahasan 3.1 Kemutlakan Daya Ikat dan Keterbatasan Cakupan
+Kewenangan
+
+Kesalahan yang kerap muncul dalam perdebatan mengenai otoritas adalah
+menyamakan "kemutlakan otoritas" dengan "keluasan kewenangan tanpa batas".
+Dalam kerangka filsafat hukum dan teori otoritas, istilah *mutlak* merujuk
+pada *daya ikat* (*binding force* atau *=E1=B8=A5ujjiyyah* praktis) suatu k=
+eputusan
+sah terhadap pihak-pihak yang berada di dalam lingkup otoritas tersebut
+(Raz, 1986). Suatu otoritas yang keputusannya dapat diabaikan atau ditolak
+secara sepihak oleh subjek yang berada di bawah kewenangannya pada
+hakikatnya telah kehilangan substansi otoritasnya. Kewenangan kehilangan
+makna operasional apabila pihak yang dikenai kewenangan memiliki kebebasan
+sepihak untuk menerima atau menolaknya tanpa implikasi normatif maupun
+organisasional (Weber, 1978).
+
+Karakteristik daya ikat ini bukan fenomena yang eksklusif dalam teori
+politik keagamaan. Dalam organisasi modern seperti perusahaan, direktur
+memiliki otoritas yang mengikat terhadap bawahan dalam urusan yang masuk
+dalam mandat dan tanggung jawabnya; arahannya bukan sekadar opini yang
+boleh dipertimbangkan atau diabaikan sesuka hati. Prinsip fungsional yang
+sama bekerja dalam keluarga, lembaga pendidikan, asosiasi, dan struktur
+pemerintahan. Setiap tatanan yang menuntut koordinasi dan ketertiban
+memerlukan daya ikat agar fungsi sistemnya dapat berjalan.
+
+Oleh sebab itu, kemutlakan otoritas harus dibedakan secara tegas dari luas
+cakupan kewenangan:
+
+   1. *Kemutlakan daya ikat:* Keputusan yang dikeluarkan secara sah dalam
+   batas kewenangan memiliki sifat mengikat dan tidak dapat dibatalkan seca=
+ra
+   sepihak oleh subjek di bawahnya (Khomeini, 1988, sebagaimana dikutip dal=
+am
+   Algar, 2002).
+   2. *Keterbatasan cakupan:* Wilayah berlakunya otoritas dibatasi oleh
+   bidang, fungsi, dan mandat tertentu=E2=80=94seperti urusan publik (*al-u=
+m=C5=ABr
+   al-=E2=80=98=C4=81mmah*) dan kemaslahatan sosial (*ma=E1=B9=A3la=E1=B8=
+=A5ah*)=E2=80=94bukan kekuasaan atas
+   segala urusan personal tanpa batas (Mesbah Yazdi, 2001).
+
+Dengan kerangka ini, otoritas dapat bersifat mutlak dalam daya ikatnya
+sekaligus terbatas dalam cakupan bidangnya. Kemutlakan otoritas merupakan
+prasyarat struktural bagi berfungsinya sistem otoritas apa pun; tanpa daya
+ikat, kewenangan menjadi hampa dan sistem kehilangan kapasitas untuk
+menjalankan fungsinya.
+3.2 Kemaksuman, Sistem *Wilayatul Faqih*, dan Aktor Wali Faqih
+
+Kekeliruan berikutnya terjadi ketika kemutlakan otoritas langsung
+diidentikkan dengan kemaksuman pemegangnya. Keduanya berada pada kategori
+analitis yang berlainan. Kemaksuman (*=E2=80=98i=E1=B9=A3mah*) menyangkut k=
+ualitas
+ontologis dan epistemologis Nabi dan para Imam dalam doktrin Syiah
+Imamiyah=E2=80=94yakni keterjagaan dari kesalahan dan dosa dalam menerima,
+menyampaikan, serta menafsirkan wahyu (al-Mu=E1=BA=93affar, 2000; Tabataba'=
+i,
+1975)=E2=80=94sedangkan kemutlakan otoritas menyangkut sifat mengikat dari
+kewenangan yang dijalankan.
+
+Seorang pemegang otoritas tidak harus maksum untuk memiliki kewenangan yang
+mengikat secara mutlak (Javadi Amoli, 2009). Daya ikat yang mengikat tidak
+dengan sendirinya meniadakan kemungkinan terjadinya kekeliruan manusiawi.
+Dalam praktik kelembagaan dan yurisprudensi Islam sendiri, keputusan hakim =
+(
+*q=C4=81=E1=B8=8D=C4=AB*) atau komandan yang sah tetap wajib dipatuhi meski=
+pun mereka bukan
+sosok maksum, selama keputusan tersebut berada dalam koridor mandat dan
+prosedur yang sah (al-Nar=C4=81q=C4=AB, 1996).
+
+Selain itu, pembedaan analitis perlu ditegakkan antara *Wilayatul Faqih*
+dan *Wali Faqih*. Keduanya tidak identik:
+
+   - *Wilayatul Faqih* merujuk pada sistem, institusi, atau tatanan
+   otoritas yang menjadi landasan legitimasi sekaligus kerangka batas
+   kewenangan (Javadi Amoli, 2009).
+   - *Wali Faqih* merujuk pada subjek atau pemegang otoritas yang berada di
+   dalam sistem tersebut dan menjalankan kewenangan berdasarkan mandat sist=
+em
+   itu=E2=80=94bukan sistem itu sendiri.
+
+Posisi ini kontras dengan kedudukan Nabi dan para Imam dalam teologi Syiah
+Imamiyah. Dalam konstruksi teologis tersebut, Nabi dan para Imam bukan
+sekadar pelaksana dari suatu sistem otoritas eksternal, melainkan sumber
+otoritas itu sendiri (*a=E1=B9=A3l al-wil=C4=81yah*) (Tabataba'i, 1975). Ot=
+oritas mereka
+tidak bersumber dari tatanan di atas mereka, melainkan menjadi bagian
+konstitutif dari fondasi normatif dan hukum agama.
+3.3 Sumber Epistemologis, Legitimasi, dan Gradasi Otoritas
+
+Perbedaan antara Nabi/Imam dan Wali Faqih semakin tampak apabila ditinjau
+dari sumber epistemologis dan basis legitimasinya.
+Dimensi Analisis Nabi & Para Imam Wali Faqih (*Mujtahid*)
+*Kedudukan Teologis-Struktural* Sumber otoritas dan hukum (*a=E1=B9=A3l
+al-wil=C4=81yah*) Pelaksana
+otoritas di dalam sistem (*al-wil=C4=81yah al-i=E2=80=98tib=C4=81riyyah*)
+*Sumber Epistemologis* Pengetahuan maksum / wahyu & *wil=C4=81yah*
+intrinsik Penalaran
+*ijtih=C4=81d* berbasis dalil dan metodologi
+*Sifat Hasil Penalaran* Kepastian normatif/teologis (*=E2=80=98ilm qa=E1=B9=
+=AD=E2=80=98=C4=AB*) Wilayah
+*=E1=BA=93ann=C4=AB* (penalaran metodologis)
+*Relasi terhadap Penerimaan Sosial* Tetap berotoritas secara intrinsik
+meski ditolak atau tanpa kekuasaan politik Memerlukan penerimaan
+sosial-politik (*maqb=C5=ABliyyah*) agar efektif sebagai kekuasaan aktual
+
+Sebagai seorang *mujtahid*, Wali Faqih merumuskan dan menerapkan hukum
+melalui proses *ijtih=C4=81d* dengan bertumpu pada dalil serta perangkat
+metodologis keilmuan (*u=E1=B9=A3=C5=ABl al-fiqh*) (al-An=E1=B9=A3=C4=81r=
+=C4=AB, 1995). Secara
+epistemologis, produk *ijtih=C4=81d* berada pada ranah *=E1=BA=93ann=C4=AB*=
+=E2=80=94yakni hasil
+penalaran metodologis yang tidak setara dengan kepastian pengetahuan maksum
+(Sachedina, 1988). Wali Faqih bukan pencipta hukum (*sh=C4=81ri=E2=80=98*) =
+dan bukan
+sumber hukum; perannya terletak pada penafsiran, penyimpulan, dan penerapan
+hukum berdasarkan kapasitas keilmuannya.
+
+Kendati demikian, perbedaan sumber legitimasi tidak dengan sendirinya
+menghapus daya ikat keputusan dalam lingkup kewenangan yang sah. Wali Faqih
+memperoleh kewenangannya melalui legitimasi normatif (*mashr=C5=AB=E2=80=98=
+iyyah*) yang
+bersumber dari otoritas yang lebih tinggi dalam tradisi keagamaan=E2=80=94m=
+elalui
+penunjukan umum (*na=E1=B9=A3b =E2=80=98=C4=81mm*) berbasis kriteria keilmu=
+an dan
+integritas=E2=80=94bukan dari dirinya sendiri (Khomeini, 1970/2002). Di tit=
+ik
+inilah terletak gradasi otoritas: otoritasnya bersifat turunan dan
+terbingkai sistem, namun tetap memiliki daya ikat dalam wilayah mandatnya.
+
+Dengan demikian, keberatan bahwa Wali Faqih tidak maksum belum memadai
+untuk menggugurkan kemutlakan daya ikat otoritasnya. Fokus kritik dan
+perancangan kelembagaan seharusnya diarahkan pada kejelasan sumber
+legitimasi, pembatasan cakupan kewenangan, serta mekanisme
+pertanggungjawaban dan pengawasan (*na=E1=BA=93=C4=81rat*), bukan menyamaka=
+n kualitas
+personal pemegang otoritas dengan sifat daya ikat keputusannya (Montazeri,
+1988; Kadivar, 1998).
+3.4 Kontinuitas Agama dalam Sejarah dan Penerimaan Masyarakat
+
+Persoalan ini melampaui perdebatan sempit mengenai kepantasan personal
+seorang *faq=C4=ABh* menduduki jabatan otoritatif; ia menyentuh isu makro
+mengenai *kontinuitas agama* sebagai sistem otoritas dalam sejarah manusia.
+
+Apabila kemutlakan otoritas hanya dapat dimiliki oleh sosok maksum,
+sementara dinamika kehidupan manusia terus berlangsung pada masa kegaiban
+Imam (*=E2=80=98a=E1=B9=A3r al-ghaybah*) dan menuntut tata kelola sosial-po=
+litik,
+pengambilan keputusan kolektif, serta penyelesaian sengketa, maka muncul
+persoalan fundamental: bagaimana agama menunaikan fungsi otoritatifnya
+ketika Nabi dan para Imam tidak hadir secara aktual dalam tampuk
+pemerintahan? (Khomeini, 1970/2002; al-Nar=C4=81q=C4=AB, 1996).
+
+Jika otoritas pemerintahan agama hanya berlaku pada periode historis ketika
+Nabi atau Imam berkuasa, lalu setelah itu agama kehilangan kapasitas untuk
+mengatur kehidupan bersama secara mengikat, implikasinya sangat besar.
+Agama berpotensi menyempit menjadi sistem otoritas yang bersifat
+episodik-historis, sementara sebagian besar perjalanan sejarah berlangsung
+di luar aktualisasi otoritas keagamaan tersebut (Enayat, 2005). Dalam
+skenario demikian, agama mungkin tetap hidup sebagai keyakinan, ritual,
+etika, dan panduan individual, tetapi kehilangan fungsi otoritatifnya dalam
+menata kehidupan publik. Padahal, kehidupan masyarakat senantiasa
+memerlukan kepemimpinan, aturan bersama, distribusi kewenangan, dan
+keputusan yang mengikat=E2=80=94hal-hal yang tidak dapat diserahkan pada me=
+kanisme
+yang keputusannya bebas ditolak secara sepihak oleh tiap individu.
+
+Dalam konteks inilah *Wilayatul Faqih* memperoleh signifikansi
+filosofisnya: sebagai ikhtiar menjaga kesinambungan fungsi otoritas
+keagamaan dalam sejarah setelah masa kehadiran aktual Nabi dan para Imam
+(Javadi Amoli, 2009). Wali Faqih bukan Nabi, bukan Imam, bukan figur
+maksum, dan bukan sumber hukum, tetapi menjalankan kewenangan berdasarkan
+legitimasi normatif dari konstruksi otoritas keagamaan.
+
+Aspek penting lainnya adalah hubungan antara legitimasi normatif (
+*mashr=C5=AB=E2=80=98iyyah*) dan penerimaan masyarakat (*maqb=C5=ABliyyah*)=
+ (Mesbah Yazdi,
+2001). Agar dapat beroperasi secara efektif dalam ruang sosial dan
+politik, *Wilayatul
+Faqih* membutuhkan penerimaan sosial-politik. Tanpa penerimaan tersebut,
+kewenangan itu mungkin tetap memiliki legitimasi normatif dalam doktrin,
+tetapi tidak terwujud sebagai kekuasaan efektif dalam praktik sosial.
+
+Sebaliknya, dalam teologi Syiah, ketiadaan penerimaan publik atau ketiadaan
+kekuasaan politik tidak menghapus otoritas intrinsik Nabi dan para Imam
+(Tabataba'i, 1975). Otoritas mereka tidak bergantung pada keberhasilan
+politik atau kepatuhan masyarakat; mereka tetap merupakan sumber otoritas
+dan hukum sekalipun ditolak. Perbedaan struktural ini menegaskan bahwa Wali
+Faqih memerlukan aktualisasi sosial-politik agar otoritasnya berfungsi
+efektif sebagai kekuasaan, sedangkan Nabi dan para Imam memiliki otoritas
+secara intrinsik.
+4. Simpulan
+
+Perdebatan mengenai *Wilayatul Faqih* sebaiknya tidak bertolak dari asumsi
+bahwa kemutlakan otoritas hanya mungkin dimiliki oleh individu yang maksum.
+Asumsi tersebut mencampuradukkan tiga kategori yang berbeda secara
+konseptual:
+
+   1. *Kemutlakan* merupakan karakter daya ikat kewenangan dalam wilayah
+   mandatnya.
+   2. *Keterbatasan* merupakan batas cakupan bidang dan fungsi kewenangan.
+   3. *Kemaksuman* merupakan kualitas epistemologis dan teologis khusus
+   yang melekat pada Nabi dan para Imam.
+
+Otoritas dapat bersifat mengikat secara mutlak tanpa pemegangnya maksum,
+dan dapat mengikat dalam batas kewenangannya tanpa cakupannya tidak
+terbatas. Pada akhirnya, pertanyaan yang lebih mendasar bukan sekadar
+apakah manusia yang tidak maksum boleh memiliki kewenangan yang mengikat,
+melainkan bagaimana agama tetap berfungsi sebagai sistem pengatur kehidupan
+bersama secara berkelanjutan ketika sosok maksum tidak hadir secara politik
+dalam sejarah. Apabila agama mengklaim sebagai tatanan yang mengatur
+kehidupan manusia, maka keberlangsungan otoritas yang mampu menjalankan
+fungsi pengaturan tersebut merupakan persoalan fundamental bagi keberlakuan
+agama itu sendiri.
+Daftar Pustaka (Format APA 7th Edition)
+
+   - Al-An=E1=B9=A3=C4=81r=C4=AB, M. (1995). *Al-Mak=C4=81sib* (Jilid 3). M=
+ajma=E2=80=98 al-Fikr al-Isl=C4=81m=C4=AB.
+   - Al-Mu=E1=BA=93affar, M. R. (2000). *=E2=80=98Aq=C4=81=E2=80=99id al-Im=
+=C4=81miyyah*. Markaz al-Ab=E1=B8=A5=C4=81th
+   al-=E2=80=98Aq=C4=81=E2=80=99idiyyah.
+   - Al-Nar=C4=81q=C4=AB, A. (1996). *=E2=80=98Aw=C4=81=E2=80=99id al-Ayy=
+=C4=81m f=C4=AB Bay=C4=81n Qaw=C4=81=E2=80=98id al-A=E1=B8=A5k=C4=81m*.
+   Maktab al-I=E2=80=98l=C4=81m al-Isl=C4=81m=C4=AB.
+   - Arjomand, S. A. (1988). *The Turban for the Crown: The Islamic
+   Revolution in Iran*. Oxford University Press.
+   - Enayat, H. (2005). *Modern Islamic Political Thought*. I.B. Tauris.
+   - Javadi Amoli, A. (2009). *Wil=C4=81yat-i Faq=C4=ABh: Wil=C4=81yat-i Fi=
+q=C4=81hat wa
+   =E2=80=98Ad=C4=81lat*. Markaz-i Nashr-i Isr=C4=81=E2=80=99.
+   - Kadivar, M. (1998). *=E1=B8=A4uk=C5=ABmat-i Wil=C4=81=E2=80=99=C4=AB*.=
+ Nashr-i Nay.
+   - Khomeini, R. (2002). Islamic Government. Dalam H. Algar (Penerj. &
+   Ed.), *Islam and Revolution: Writings and Declarations of Imam Khomeini*
+   (hlm. 27=E2=80=93166). Kegan Paul International. (Karya asli diterbitkan=
+ 1970).
+   - Mesbah Yazdi, M. T. (2001). *Pursish-h=C4=81 wa P=C4=81sukh-h=C4=81* (=
+Jilid 1=E2=80=932).
+   Mu=E2=80=99assasah-yi =C4=80m=C5=ABzish=C4=AB wa Pizh=C5=ABhish=C4=AB-yi=
+ Im=C4=81m Khumayn=C4=AB.
+   - Montazeri, H.-A. (1988). *Dir=C4=81s=C4=81t f=C4=AB Wil=C4=81yat al-Fa=
+q=C4=ABh wa Fiqh
+   al-Dawlah al-Isl=C4=81miyyah* (Jilid 1=E2=80=932). Al-Markaz al-=E2=80=
+=98=C4=80lam=C4=AB li-al-Dir=C4=81s=C4=81t
+   al-Isl=C4=81miyyah.
+   - Raz, J. (1986). *The Morality of Freedom*. Clarendon Press.
+   - Sachedina, A. A. (1988). *The Just Ruler in Shi=E2=80=98ite Islam: The
+   Comprehensive Authority of the Jurist in Imamite Jurisprudence*. Oxford
+   University Press.
+   - Tabataba'i, M. H. (1975). *Shi=E2=80=98ite Islam* (S. H. Nasr, Penerj.=
+ & Ed.).
+   State University of New York Press.
+   - Weber, M. (1978). *Economy and Society: An Outline of Interpretive
+   Sociology* (G. Roth & C. Wittich, Ed.). University of California Press.
+
+--00000000000016c09e0662754268
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><div><br><div class=3D"gmail_quote gmail_quote_container"><d=
+iv dir=3D"ltr" class=3D"gmail_attr">---------- Forwarded message ---------<=
+br>From: <strong class=3D"gmail_sendername" dir=3D"auto">Muhsin Labib</stro=
+ng> <span dir=3D"auto">&lt;<a href=3D"mailto:labibmuhsin@gmail.com">labibmu=
+hsin@gmail.com</a>&gt;</span><br>Date: Sun, 6 Dec 2026 at 00.52<br>Subject:=
+ MEMBACA ULANG WILAYATUL FAQIH: KEMUTLAKAN OTORITAS, KEMAKSUMAN, DAN KONTIN=
+UITAS AGAMA DALAM SEJARAH<br>To:  &lt;<a href=3D"mailto:muhsinlabib.tv@gmai=
+l.com">muhsinlabib.tv@gmail.com</a>&gt;<br></div><br><br><div style=3D"font=
+-size:inherit"><p style=3D"font-size:inherit"><strong>MEMBACA ULANG <em>WIL=
+AYATUL FAQIH</em>: KEMUTLAKAN OTORITAS, KEMAKSUMAN, DAN KONTINUITAS AGAMA D=
+ALAM SEJARAH</strong></p>
+<p style=3D"font-size:inherit"><strong>Abstrak</strong>
+Perdebatan teologis-politik mengenai konsep <em>Wilayatul Faqih</em> (<em>w=
+il=C4=81yat al-faq=C4=ABh</em>) dalam pemikiran Islam Syiah Imamiyah kerap =
+terjebak pada penyamaan kategoris antara kemutlakan otoritas dan doktrin ke=
+maksuman (<em>=E2=80=98i=E1=B9=A3mah</em>). Penolakan terhadap otoritas pol=
+itik <em>faq=C4=ABh</em> sering bertumpu pada premis bahwa sosok yang tidak=
+ maksum tidak layak menyandang kewenangan mutlak. Artikel ini mengkaji ulan=
+g premis tersebut melalui analisis konseptual dan teologis-filosofis dengan=
+ membedakan secara tegas tiga kategori: kemutlakan daya ikat otoritas, kete=
+rbatasan cakupan kewenangan, serta kemaksuman pemegang otoritas. Selain itu=
+, artikel ini memisahkan secara analitis antara <em>Wilayatul Faqih</em> se=
+bagai sistem atau tatanan otoritas dan Wali Faqih sebagai aktor pelaksana d=
+i dalamnya, sekaligus mengontraskannya dengan kedudukan intrinsik Nabi dan =
+para Imam sebagai sumber hukum dan otoritas. Dengan pendekatan kualitatif-a=
+nalitis berbasis kajian konseptual, tulisan ini berargumen bahwa persoalan =
+mendasar <em>Wilayatul Faqih</em> bukan sekadar kelayakan personal pemegang=
+ kekuasaan, melainkan keberlangsungan fungsi otoritatif agama dalam mengatu=
+r kehidupan kolektif manusia secara berkelanjutan di luar fase kehadiran po=
+litik sosok maksum.</p>
+<p style=3D"font-size:inherit"><strong>Kata kunci:</strong> <em>Wilayatul F=
+aqih</em>, kemaksuman, daya ikat otoritas, ijtihad, kontinuitas agama</p>
+<h3 style=3D"font-size:inherit">1. Pendahuluan</h3>
+<p style=3D"font-size:inherit">Dalam diskursus pemikiran politik dan teolog=
+i Islam Syiah Imamiyah, konsep <em>Wilayatul Faqih</em> (<em>wil=C4=81yat a=
+l-faq=C4=ABh</em>) menempati posisi yang strategis sekaligus kontroversial =
+(Enayat, 2005; Arjomand, 1988). Salah satu titik perdebatan paling mendasar=
+ menyangkut relasi antara kemutlakan otoritas dan doktrin kemaksuman (<em>=
+=E2=80=98i=E1=B9=A3mah</em>). Sejumlah ulama dan pemikir yang menolak <em>W=
+ilayatul Faqih</em>=E2=80=94khususnya dalam rumusan <em>wil=C4=81yah mu=E1=
+=B9=ADlaqah</em> yang berimplikasi luas pada ranah sosio-politik=E2=80=94be=
+rargumen bahwa pemberian otoritas mutlak kepada seorang <em>faq=C4=ABh</em>=
+ bertentangan dengan prinsip kemaksuman yang secara doktrinal hanya melekat=
+ pada Nabi Muhammad saw. dan dua belas Imam (al-Mu=E1=BA=93affar, 2000; Kad=
+ivar, 1998). Secara deduktif, argumen tersebut tampak lugas: bagaimana mung=
+kin figur yang tidak maksum memiliki kewenangan mutlak, apabila kemutlakan =
+otoritas dipandang hanya patut disandang oleh figur maksum? (Montazeri, 198=
+8).</p>
+<p style=3D"font-size:inherit">Pada tataran permukaan, keberatan ini terkes=
+an konsisten secara teologis. Namun, penelusuran lebih cermat menunjukkan a=
+danya ambiguitas konseptual mengenai hakikat &quot;otoritas mutlak&quot; it=
+u sendiri (Khomeini, 1970/2002; Javadi Amoli, 2009). Kekaburan istilah ters=
+ebut sering menyebabkan perdebatan berlangsung pada level yang tidak sepada=
+n=E2=80=94mencampuradukkan sifat mengikat suatu keputusan, luas wilayah man=
+dat, kualitas epistemologis sumber hukum, serta kualitas personal pelaksana=
+ kekuasaan.</p>
+<p style=3D"font-size:inherit">Artikel ini bertujuan mengurai kekaburan kon=
+septual tersebut melalui pembacaan ulang atas <em>Wilayatul Faqih</em>. Sec=
+ara spesifik, tulisan ini menelaah tiga isu utama: (1) pembedaan antara kem=
+utlakan daya ikat dan keterbatasan cakupan kewenangan; (2) relasi kategoris=
+ antara kemaksuman, <em>Wilayatul Faqih</em>, Wali Faqih, dan otoritas Nabi=
+ serta para Imam; serta (3) implikasi konsep tersebut terhadap kontinuitas =
+agama sebagai sistem pengaturan kehidupan bersama dan relasinya dengan pene=
+rimaan sosial-politik.</p>
+<h3 style=3D"font-size:inherit">2. Metode Penelitian</h3>
+<p style=3D"font-size:inherit">Penelitian ini menggunakan pendekatan kualit=
+atif-analitis dengan metode kajian konseptual (<em>conceptual analysis</em>=
+) dan analisis teologis-filosofis terhadap teks-teks utama fikih politik (<=
+em>al-fiqh al-siy=C4=81s=C4=AB</em>) serta teologi (<em>kal=C4=81m</em>) Sy=
+iah Imamiyah. Bahan kajian utama bersumber dari kerangka argumen doktrinal =
+dan teoretis mengenai <em>Wilayatul Faqih</em>=E2=80=94baik dari kalangan p=
+endukung otoritas politik <em>faq=C4=ABh</em> seperti Ruhollah Khomeini (19=
+70/2002) dan Abdullah Javadi Amoli (2009), maupun kalangan pengkritiknya se=
+perti Mohsen Kadivar (1998) dan Hussein-Ali Montazeri (1988)=E2=80=94yang d=
+ibaca bersama teori umum mengenai otoritas dan legitimasi kelembagaan (Webe=
+r, 1978; Raz, 1986).</p>
+<p style=3D"font-size:inherit">Analisis dilakukan melalui tiga tahap: perta=
+ma, dekonstruksi istilah &quot;otoritas mutlak&quot; guna memisahkan dimens=
+i daya ikat (<em>binding force</em>) dari dimensi cakupan mandat; kedua, pe=
+metaan perbedaan kategoris dan epistemologis antara Nabi/Imam, sistem <em>W=
+ilayatul Faqih</em>, dan aktor Wali Faqih; dan ketiga, pengujian konsekuens=
+i sistemik atas tesis tersebut terhadap keberlangsungan otoritas keagamaan =
+dalam sejarah sosial-politik manusia.</p>
+<h3 style=3D"font-size:inherit">3. Hasil dan Pembahasan</h3>
+<h4 style=3D"font-size:inherit">3.1 Kemutlakan Daya Ikat dan Keterbatasan C=
+akupan Kewenangan</h4>
+<p style=3D"font-size:inherit">Kesalahan yang kerap muncul dalam perdebatan=
+ mengenai otoritas adalah menyamakan &quot;kemutlakan otoritas&quot; dengan=
+ &quot;keluasan kewenangan tanpa batas&quot;. Dalam kerangka filsafat hukum=
+ dan teori otoritas, istilah <em>mutlak</em> merujuk pada <strong>daya ikat=
+</strong> (<em>binding force</em> atau <em>=E1=B8=A5ujjiyyah</em> praktis) =
+suatu keputusan sah terhadap pihak-pihak yang berada di dalam lingkup otori=
+tas tersebut (Raz, 1986). Suatu otoritas yang keputusannya dapat diabaikan =
+atau ditolak secara sepihak oleh subjek yang berada di bawah kewenangannya =
+pada hakikatnya telah kehilangan substansi otoritasnya. Kewenangan kehilang=
+an makna operasional apabila pihak yang dikenai kewenangan memiliki kebebas=
+an sepihak untuk menerima atau menolaknya tanpa implikasi normatif maupun o=
+rganisasional (Weber, 1978).</p>
+<p style=3D"font-size:inherit">Karakteristik daya ikat ini bukan fenomena y=
+ang eksklusif dalam teori politik keagamaan. Dalam organisasi modern sepert=
+i perusahaan, direktur memiliki otoritas yang mengikat terhadap bawahan dal=
+am urusan yang masuk dalam mandat dan tanggung jawabnya; arahannya bukan se=
+kadar opini yang boleh dipertimbangkan atau diabaikan sesuka hati. Prinsip =
+fungsional yang sama bekerja dalam keluarga, lembaga pendidikan, asosiasi, =
+dan struktur pemerintahan. Setiap tatanan yang menuntut koordinasi dan kete=
+rtiban memerlukan daya ikat agar fungsi sistemnya dapat berjalan.</p>
+<p style=3D"font-size:inherit">Oleh sebab itu, kemutlakan otoritas harus di=
+bedakan secara tegas dari luas cakupan kewenangan:</p>
+<ol style=3D"font-size:inherit"><li><strong>Kemutlakan daya ikat:</strong> =
+Keputusan yang dikeluarkan secara sah dalam batas kewenangan memiliki sifat=
+ mengikat dan tidak dapat dibatalkan secara sepihak oleh subjek di bawahnya=
+ (Khomeini, 1988, sebagaimana dikutip dalam Algar, 2002).</li><li><strong>K=
+eterbatasan cakupan:</strong> Wilayah berlakunya otoritas dibatasi oleh bid=
+ang, fungsi, dan mandat tertentu=E2=80=94seperti urusan publik (<em>al-um=
+=C5=ABr al-=E2=80=98=C4=81mmah</em>) dan kemaslahatan sosial (<em>ma=E1=B9=
+=A3la=E1=B8=A5ah</em>)=E2=80=94bukan kekuasaan atas segala urusan personal =
+tanpa batas (Mesbah Yazdi, 2001).</li></ol>
+<p style=3D"font-size:inherit">Dengan kerangka ini, otoritas dapat bersifat=
+ mutlak dalam daya ikatnya sekaligus terbatas dalam cakupan bidangnya. Kemu=
+tlakan otoritas merupakan prasyarat struktural bagi berfungsinya sistem oto=
+ritas apa pun; tanpa daya ikat, kewenangan menjadi hampa dan sistem kehilan=
+gan kapasitas untuk menjalankan fungsinya.</p>
+<h4 style=3D"font-size:inherit">3.2 Kemaksuman, Sistem <em>Wilayatul Faqih<=
+/em>, dan Aktor Wali Faqih</h4>
+<p style=3D"font-size:inherit">Kekeliruan berikutnya terjadi ketika kemutla=
+kan otoritas langsung diidentikkan dengan kemaksuman pemegangnya. Keduanya =
+berada pada kategori analitis yang berlainan. Kemaksuman (<em>=E2=80=98i=E1=
+=B9=A3mah</em>) menyangkut kualitas ontologis dan epistemologis Nabi dan pa=
+ra Imam dalam doktrin Syiah Imamiyah=E2=80=94yakni keterjagaan dari kesalah=
+an dan dosa dalam menerima, menyampaikan, serta menafsirkan wahyu (al-Mu=E1=
+=BA=93affar, 2000; Tabataba&#39;i, 1975)=E2=80=94sedangkan kemutlakan otori=
+tas menyangkut sifat mengikat dari kewenangan yang dijalankan.</p>
+<p style=3D"font-size:inherit">Seorang pemegang otoritas tidak harus maksum=
+ untuk memiliki kewenangan yang mengikat secara mutlak (Javadi Amoli, 2009)=
+. Daya ikat yang mengikat tidak dengan sendirinya meniadakan kemungkinan te=
+rjadinya kekeliruan manusiawi. Dalam praktik kelembagaan dan yurisprudensi =
+Islam sendiri, keputusan hakim (<em>q=C4=81=E1=B8=8D=C4=AB</em>) atau koman=
+dan yang sah tetap wajib dipatuhi meskipun mereka bukan sosok maksum, selam=
+a keputusan tersebut berada dalam koridor mandat dan prosedur yang sah (al-=
+Nar=C4=81q=C4=AB, 1996).</p>
+<p style=3D"font-size:inherit">Selain itu, pembedaan analitis perlu ditegak=
+kan antara <strong>Wilayatul Faqih</strong> dan <strong>Wali Faqih</strong>=
+. Keduanya tidak identik:</p>
+<ul style=3D"font-size:inherit"><li><strong><em>Wilayatul Faqih</em></stron=
+g> merujuk pada sistem, institusi, atau tatanan otoritas yang menjadi landa=
+san legitimasi sekaligus kerangka batas kewenangan (Javadi Amoli, 2009).</l=
+i><li><strong>Wali Faqih</strong> merujuk pada subjek atau pemegang otorita=
+s yang berada di dalam sistem tersebut dan menjalankan kewenangan berdasark=
+an mandat sistem itu=E2=80=94bukan sistem itu sendiri.</li></ul>
+<p style=3D"font-size:inherit">Posisi ini kontras dengan kedudukan Nabi dan=
+ para Imam dalam teologi Syiah Imamiyah. Dalam konstruksi teologis tersebut=
+, Nabi dan para Imam bukan sekadar pelaksana dari suatu sistem otoritas eks=
+ternal, melainkan sumber otoritas itu sendiri (<em>a=E1=B9=A3l al-wil=C4=81=
+yah</em>) (Tabataba&#39;i, 1975). Otoritas mereka tidak bersumber dari tata=
+nan di atas mereka, melainkan menjadi bagian konstitutif dari fondasi norma=
+tif dan hukum agama.</p>
+<h4 style=3D"font-size:inherit">3.3 Sumber Epistemologis, Legitimasi, dan G=
+radasi Otoritas</h4>
+<p style=3D"font-size:inherit">Perbedaan antara Nabi/Imam dan Wali Faqih se=
+makin tampak apabila ditinjau dari sumber epistemologis dan basis legitimas=
+inya.</p>
+<table style=3D"font-size:inherit"><tbody><tr><th>Dimensi Analisis</th><th>=
+Nabi &amp; Para Imam</th><th>Wali Faqih (<em>Mujtahid</em>)</th></tr><tr><t=
+d><strong>Kedudukan Teologis-Struktural</strong></td><td>Sumber otoritas da=
+n hukum (<em>a=E1=B9=A3l al-wil=C4=81yah</em>)</td><td>Pelaksana otoritas d=
+i dalam sistem (<em>al-wil=C4=81yah al-i=E2=80=98tib=C4=81riyyah</em>)</td>=
+</tr><tr><td><strong>Sumber Epistemologis</strong></td><td>Pengetahuan maks=
+um / wahyu &amp; <em>wil=C4=81yah</em> intrinsik</td><td>Penalaran <em>ijti=
+h=C4=81d</em> berbasis dalil dan metodologi</td></tr><tr><td><strong>Sifat =
+Hasil Penalaran</strong></td><td>Kepastian normatif/teologis (<em>=E2=80=98=
+ilm qa=E1=B9=AD=E2=80=98=C4=AB</em>)</td><td>Wilayah <em>=E1=BA=93ann=C4=AB=
+</em> (penalaran metodologis)</td></tr><tr><td><strong>Relasi terhadap Pene=
+rimaan Sosial</strong></td><td>Tetap berotoritas secara intrinsik meski dit=
+olak atau tanpa kekuasaan politik</td><td>Memerlukan penerimaan sosial-poli=
+tik (<em>maqb=C5=ABliyyah</em>) agar efektif sebagai kekuasaan aktual</td><=
+/tr></tbody></table>
+<p style=3D"font-size:inherit">Sebagai seorang <em>mujtahid</em>, Wali Faqi=
+h merumuskan dan menerapkan hukum melalui proses <em>ijtih=C4=81d</em> deng=
+an bertumpu pada dalil serta perangkat metodologis keilmuan (<em>u=E1=B9=A3=
+=C5=ABl al-fiqh</em>) (al-An=E1=B9=A3=C4=81r=C4=AB, 1995). Secara epistemol=
+ogis, produk <em>ijtih=C4=81d</em> berada pada ranah <em>=E1=BA=93ann=C4=AB=
+</em>=E2=80=94yakni hasil penalaran metodologis yang tidak setara dengan ke=
+pastian pengetahuan maksum (Sachedina, 1988). Wali Faqih bukan pencipta huk=
+um (<em>sh=C4=81ri=E2=80=98</em>) dan bukan sumber hukum; perannya terletak=
+ pada penafsiran, penyimpulan, dan penerapan hukum berdasarkan kapasitas ke=
+ilmuannya.</p>
+<p style=3D"font-size:inherit">Kendati demikian, perbedaan sumber legitimas=
+i tidak dengan sendirinya menghapus daya ikat keputusan dalam lingkup kewen=
+angan yang sah. Wali Faqih memperoleh kewenangannya melalui legitimasi norm=
+atif (<em>mashr=C5=AB=E2=80=98iyyah</em>) yang bersumber dari otoritas yang=
+ lebih tinggi dalam tradisi keagamaan=E2=80=94melalui penunjukan umum (<em>=
+na=E1=B9=A3b =E2=80=98=C4=81mm</em>) berbasis kriteria keilmuan dan integri=
+tas=E2=80=94bukan dari dirinya sendiri (Khomeini, 1970/2002). Di titik inil=
+ah terletak gradasi otoritas: otoritasnya bersifat turunan dan terbingkai s=
+istem, namun tetap memiliki daya ikat dalam wilayah mandatnya.</p>
+<p style=3D"font-size:inherit">Dengan demikian, keberatan bahwa Wali Faqih =
+tidak maksum belum memadai untuk menggugurkan kemutlakan daya ikat otoritas=
+nya. Fokus kritik dan perancangan kelembagaan seharusnya diarahkan pada kej=
+elasan sumber legitimasi, pembatasan cakupan kewenangan, serta mekanisme pe=
+rtanggungjawaban dan pengawasan (<em>na=E1=BA=93=C4=81rat</em>), bukan meny=
+amakan kualitas personal pemegang otoritas dengan sifat daya ikat keputusan=
+nya (Montazeri, 1988; Kadivar, 1998).</p>
+<h4 style=3D"font-size:inherit">3.4 Kontinuitas Agama dalam Sejarah dan Pen=
+erimaan Masyarakat</h4>
+<p style=3D"font-size:inherit">Persoalan ini melampaui perdebatan sempit me=
+ngenai kepantasan personal seorang <em>faq=C4=ABh</em> menduduki jabatan ot=
+oritatif; ia menyentuh isu makro mengenai <strong>kontinuitas agama</strong=
+> sebagai sistem otoritas dalam sejarah manusia.</p>
+<p style=3D"font-size:inherit">Apabila kemutlakan otoritas hanya dapat dimi=
+liki oleh sosok maksum, sementara dinamika kehidupan manusia terus berlangs=
+ung pada masa kegaiban Imam (<em>=E2=80=98a=E1=B9=A3r al-ghaybah</em>) dan =
+menuntut tata kelola sosial-politik, pengambilan keputusan kolektif, serta =
+penyelesaian sengketa, maka muncul persoalan fundamental: bagaimana agama m=
+enunaikan fungsi otoritatifnya ketika Nabi dan para Imam tidak hadir secara=
+ aktual dalam tampuk pemerintahan? (Khomeini, 1970/2002; al-Nar=C4=81q=C4=
+=AB, 1996).</p>
+<p style=3D"font-size:inherit">Jika otoritas pemerintahan agama hanya berla=
+ku pada periode historis ketika Nabi atau Imam berkuasa, lalu setelah itu a=
+gama kehilangan kapasitas untuk mengatur kehidupan bersama secara mengikat,=
+ implikasinya sangat besar. Agama berpotensi menyempit menjadi sistem otori=
+tas yang bersifat episodik-historis, sementara sebagian besar perjalanan se=
+jarah berlangsung di luar aktualisasi otoritas keagamaan tersebut (Enayat, =
+2005). Dalam skenario demikian, agama mungkin tetap hidup sebagai keyakinan=
+, ritual, etika, dan panduan individual, tetapi kehilangan fungsi otoritati=
+fnya dalam menata kehidupan publik. Padahal, kehidupan masyarakat senantias=
+a memerlukan kepemimpinan, aturan bersama, distribusi kewenangan, dan keput=
+usan yang mengikat=E2=80=94hal-hal yang tidak dapat diserahkan pada mekanis=
+me yang keputusannya bebas ditolak secara sepihak oleh tiap individu.</p>
+<p style=3D"font-size:inherit">Dalam konteks inilah <em>Wilayatul Faqih</em=
+> memperoleh signifikansi filosofisnya: sebagai ikhtiar menjaga kesinambung=
+an fungsi otoritas keagamaan dalam sejarah setelah masa kehadiran aktual Na=
+bi dan para Imam (Javadi Amoli, 2009). Wali Faqih bukan Nabi, bukan Imam, b=
+ukan figur maksum, dan bukan sumber hukum, tetapi menjalankan kewenangan be=
+rdasarkan legitimasi normatif dari konstruksi otoritas keagamaan.</p>
+<p style=3D"font-size:inherit">Aspek penting lainnya adalah hubungan antara=
+ legitimasi normatif (<em>mashr=C5=AB=E2=80=98iyyah</em>) dan penerimaan ma=
+syarakat (<em>maqb=C5=ABliyyah</em>) (Mesbah Yazdi, 2001). Agar dapat berop=
+erasi secara efektif dalam ruang sosial dan politik, <em>Wilayatul Faqih</e=
+m> membutuhkan penerimaan sosial-politik. Tanpa penerimaan tersebut, kewena=
+ngan itu mungkin tetap memiliki legitimasi normatif dalam doktrin, tetapi t=
+idak terwujud sebagai kekuasaan efektif dalam praktik sosial.</p>
+<p style=3D"font-size:inherit">Sebaliknya, dalam teologi Syiah, ketiadaan p=
+enerimaan publik atau ketiadaan kekuasaan politik tidak menghapus otoritas =
+intrinsik Nabi dan para Imam (Tabataba&#39;i, 1975). Otoritas mereka tidak =
+bergantung pada keberhasilan politik atau kepatuhan masyarakat; mereka teta=
+p merupakan sumber otoritas dan hukum sekalipun ditolak. Perbedaan struktur=
+al ini menegaskan bahwa Wali Faqih memerlukan aktualisasi sosial-politik ag=
+ar otoritasnya berfungsi efektif sebagai kekuasaan, sedangkan Nabi dan para=
+ Imam memiliki otoritas secara intrinsik.</p>
+<h3 style=3D"font-size:inherit">4. Simpulan</h3>
+<p style=3D"font-size:inherit">Perdebatan mengenai <em>Wilayatul Faqih</em>=
+ sebaiknya tidak bertolak dari asumsi bahwa kemutlakan otoritas hanya mungk=
+in dimiliki oleh individu yang maksum. Asumsi tersebut mencampuradukkan tig=
+a kategori yang berbeda secara konseptual:</p>
+<ol style=3D"font-size:inherit"><li><strong>Kemutlakan</strong> merupakan k=
+arakter daya ikat kewenangan dalam wilayah mandatnya.</li><li><strong>Keter=
+batasan</strong> merupakan batas cakupan bidang dan fungsi kewenangan.</li>=
+<li><strong>Kemaksuman</strong> merupakan kualitas epistemologis dan teolog=
+is khusus yang melekat pada Nabi dan para Imam.</li></ol>
+<p style=3D"font-size:inherit">Otoritas dapat bersifat mengikat secara mutl=
+ak tanpa pemegangnya maksum, dan dapat mengikat dalam batas kewenangannya t=
+anpa cakupannya tidak terbatas. Pada akhirnya, pertanyaan yang lebih mendas=
+ar bukan sekadar apakah manusia yang tidak maksum boleh memiliki kewenangan=
+ yang mengikat, melainkan bagaimana agama tetap berfungsi sebagai sistem pe=
+ngatur kehidupan bersama secara berkelanjutan ketika sosok maksum tidak had=
+ir secara politik dalam sejarah. Apabila agama mengklaim sebagai tatanan ya=
+ng mengatur kehidupan manusia, maka keberlangsungan otoritas yang mampu men=
+jalankan fungsi pengaturan tersebut merupakan persoalan fundamental bagi ke=
+berlakuan agama itu sendiri.</p>
+<h3 style=3D"font-size:inherit">Daftar Pustaka (Format APA 7th Edition)</h3=
+>
+<ul style=3D"font-size:inherit"><li>Al-An=E1=B9=A3=C4=81r=C4=AB, M. (1995).=
+ <em>Al-Mak=C4=81sib</em> (Jilid 3). Majma=E2=80=98 al-Fikr al-Isl=C4=81m=
+=C4=AB.</li><li>Al-Mu=E1=BA=93affar, M. R. (2000). <em>=E2=80=98Aq=C4=81=E2=
+=80=99id al-Im=C4=81miyyah</em>. Markaz al-Ab=E1=B8=A5=C4=81th al-=E2=80=98=
+Aq=C4=81=E2=80=99idiyyah.</li><li>Al-Nar=C4=81q=C4=AB, A. (1996). <em>=E2=
+=80=98Aw=C4=81=E2=80=99id al-Ayy=C4=81m f=C4=AB Bay=C4=81n Qaw=C4=81=E2=80=
+=98id al-A=E1=B8=A5k=C4=81m</em>. Maktab al-I=E2=80=98l=C4=81m al-Isl=C4=81=
+m=C4=AB.</li><li>Arjomand, S. A. (1988). <em>The Turban for the Crown: The =
+Islamic Revolution in Iran</em>. Oxford University Press.</li><li>Enayat, H=
+. (2005). <em>Modern Islamic Political Thought</em>. I.B. Tauris.</li><li>J=
+avadi Amoli, A. (2009). <em>Wil=C4=81yat-i Faq=C4=ABh: Wil=C4=81yat-i Fiq=
+=C4=81hat wa =E2=80=98Ad=C4=81lat</em>. Markaz-i Nashr-i Isr=C4=81=E2=80=99=
+.</li><li>Kadivar, M. (1998). <em>=E1=B8=A4uk=C5=ABmat-i Wil=C4=81=E2=80=99=
+=C4=AB</em>. Nashr-i Nay.</li><li>Khomeini, R. (2002). Islamic Government. =
+Dalam H. Algar (Penerj. &amp; Ed.), <em>Islam and Revolution: Writings and =
+Declarations of Imam Khomeini</em> (hlm. 27=E2=80=93166). Kegan Paul Intern=
+ational. (Karya asli diterbitkan 1970).</li><li>Mesbah Yazdi, M. T. (2001).=
+ <em>Pursish-h=C4=81 wa P=C4=81sukh-h=C4=81</em> (Jilid 1=E2=80=932). Mu=E2=
+=80=99assasah-yi =C4=80m=C5=ABzish=C4=AB wa Pizh=C5=ABhish=C4=AB-yi Im=C4=
+=81m Khumayn=C4=AB.</li><li>Montazeri, H.-A. (1988). <em>Dir=C4=81s=C4=81t =
+f=C4=AB Wil=C4=81yat al-Faq=C4=ABh wa Fiqh al-Dawlah al-Isl=C4=81miyyah</em=
+> (Jilid 1=E2=80=932). Al-Markaz al-=E2=80=98=C4=80lam=C4=AB li-al-Dir=C4=
+=81s=C4=81t al-Isl=C4=81miyyah.</li><li>Raz, J. (1986). <em>The Morality of=
+ Freedom</em>. Clarendon Press.</li><li>Sachedina, A. A. (1988). <em>The Ju=
+st Ruler in Shi=E2=80=98ite Islam: The Comprehensive Authority of the Juris=
+t in Imamite Jurisprudence</em>. Oxford University Press.</li><li>Tabataba&=
+#39;i, M. H. (1975). <em>Shi=E2=80=98ite Islam</em> (S. H. Nasr, Penerj. &a=
+mp; Ed.). State University of New York Press.</li><li>Weber, M. (1978). <em=
+>Economy and Society: An Outline of Interpretive Sociology</em> (G. Roth &a=
+mp; C. Wittich, Ed.). University of California Press.</li></ul>
+</div>
+</div></div>
+
+--00000000000016c09e0662754268--

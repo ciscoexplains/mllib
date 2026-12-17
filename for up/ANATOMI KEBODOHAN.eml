@@ -1,0 +1,738 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp1795412wrx;
+        Sun, 13 Dec 2026 02:06:22 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AL+hErELvRS/TVC5KYgzyf8qOj50F+3pq9XqIlLTuFBfZZSF5OYyebJFcOMW7VzQMCPOHQLT/BsnawqWbz428fH1@gmail.com
+X-Received: by 2002:a05:651c:19a7:b0:3ae:25db:67c9 with SMTP id 38308e7fff4ca-3b45ac1d976mr8183091fa.14.1797156382630;
+        Sun, 13 Dec 2026 02:06:22 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797156382; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=kiTEmbGo4EH/pTDTBg4KZ6Xazp2tcZglZ4SbMACN2+hfBH/Q7DhCNvjWMBdMhTBl9l
+         AaP9j1tvSuwWd0mbNoS3Anrj4FbFlqJvPxkBdC4fK+1GfnA1mG3PRK/3I1w4KepLurVp
+         UFIdgZf11Ntv2QDxOnLmhO1W1Nck4AkuJRyibnES5tCzM20XpdgbU81LPpgHGej/7aTq
+         5PLQQoYZ5IvQh5iYmUbMHNyyihM2YmDQabENSoIkEj73OqealqBTbyYM9EHqNpFsbzG2
+         Bge5s/8zi8/2CXorhTopzNQqx3TzsNeqmIKKmAlSmMEpJKvC+m8oFDEUlpgOdEVofPFS
+         6f2A==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=0IVO5rLAHxQTInIjiyOjIZB08dAoW2stHmeFI18QQc4=;
+        fh=6gUsRrYdFslHtNNNCkfBN983e0uIgYYO+9jabdPN/XM=;
+        b=SlOHXWed7h+1Hp5B7gv9Hf6ZehvYLnNe/fGK+k0676qJoHivkqQghGX32hi8rE1Kka
+         bSiiQnpQe5MeBx1oNCKwmZEMR+6zIuT+dX9fWwwunxl4rpNCUrKhU8OHs4s3MLgq5nwb
+         giYvqdewaeB0BxjUVPCemOLWJ5IA3+DXTrTC9hIRm3utMxBMhMdq8dbcZyb3SBs/HFjq
+         cOO6gZ4otX5VRdebiR6KcfwkdMbdQ9yvzSl8jMdkjbW3Fp2bufvD1jmtXniBC3kC8X45
+         OU6erI4V05+uueKNHeIdXqtsFkz+MteL3D8lq41CCHfU3vSfafewd+hV2qFaSVOH+v5u
+         gu1A==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b="A/5D8IsX";
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <labibmuhsin@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 38308e7fff4ca-3b5160e0b8bsor2395051fa.13.2026.12.13.02.06.22
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Sun, 13 Dec 2026 02:06:22 -0800 (PST)
+Received-SPF: pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b="A/5D8IsX";
+       arc=pass (i=1);
+       spf=pass (google.com: domain of labibmuhsin@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=labibmuhsin@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797156382; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LkLDuz/h9b2STsIhfDtnPW2gb/BPgnhrOr7ajhAYWNJwMAUILM9U2UT327DNf3wCFP
+         p52QVvZzGIx2doFnme0G58XYzaaJwmIVnKrpXZ/8RBw9PVEPZcAY/Z8XzSVGdzRlcJ4M
+         tE5IPLPiN1dhNXgClIGCNpnIUdSvHE1GKIo6gCN6ICcRyAwPaH/fnynuKu2VWZ6PPEAC
+         8SBHzx0gyc5K7ct8w4Hq8pZKBuGjZgJt2M0YNqOGBXN/B+GP/o+slGb3QGwTpxi7znPa
+         3I4J6o6usge0qI9jA3KZHWG+kebnl+ZmYFjaLGo5Jkuw27htOOuf/NNOWgzI4IRisVuW
+         7SGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=0IVO5rLAHxQTInIjiyOjIZB08dAoW2stHmeFI18QQc4=;
+        fh=6gUsRrYdFslHtNNNCkfBN983e0uIgYYO+9jabdPN/XM=;
+        b=UK0cBojQTGwQNzXrBEbCyBbayRlcNjgRPt+1c7UGZ+CV0IWhAvhyQ2j0W1sJHNKB5h
+         YT2AgmEBeFfuIujw9Qn9oBORQxqHZ3UoVaocJbH3A8HTBPa1817uCj9xTqdAlq6aEsdh
+         e45RIbwZGu+Zw/Kf1mQ++EU1JRinEtGAjXXmC2KRPP0tr6GEwQ5rAwV+ZXakucwP2Sga
+         l2/X3+W1Cecm6jpR5thjcCvb53LorbdMX5UzmsICsvwuDUTJO7LgnKtmFGZGU82PeW1Y
+         3HoWEr+vHI2SlW9gLdP2JJ1KFe7EvVnQuDSRFfwc7oVIXhzh2WL3bFPtOhWkQ8O4R8Aj
+         HwhQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797156382; x=1797761182; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=0IVO5rLAHxQTInIjiyOjIZB08dAoW2stHmeFI18QQc4=;
+        b=A/5D8IsX4RsruF3xEB3m7qOBTHWmaFRRovA8x2HKW1rnwAD3NFNQ8ahrLOaPjr2VFf
+         qfbG1OCRSpr7+KBLr9VTPk9RfEPeyFx6l9wDEUX82lpQQ6xtEKbU3sq7Zhn+syh9cgAa
+         uybqXmU2/n1wTH0M9SKpuui7IxYAjan0he768tmsLlmEUBcZz/4VArelWhi5E1qcTNHC
+         mdAuWVh6tzmRQKvpCi8cGTgULHwdLexknPu1QwzyZqIDG5ajkXw7N3P4hdwtKqUG4ye4
+         3t2d6W/ohahL/3y3BVfD6BtxIgdffK55lGNqYaRWrzZ7ELAa6oWmYYrHwQm0qU3VVUyv
+         H5xA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797156382; x=1797761182;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0IVO5rLAHxQTInIjiyOjIZB08dAoW2stHmeFI18QQc4=;
+        b=tYfKXGwD+pHeVMFOO6YD/Dh8QnN47hUmb0Tdh0a0HbMpnMrnsgz9wtUy3ESptpKL4S
+         /NNxBt88XxhUi4VWdIDFTCSkb+oOgeefqW1LkVw9uCxkJ9eloQhVLbWldiBEcWpMjqc1
+         rYYUYS8ij29zchG23AnZ6AU3+zPfESBJpN7MEVVrEFuqYe1uvia/ymNRqKcTSMiNHDQA
+         caMD3fc1fhQQTHUUoTfvxM2Pv+8j05ibXq9/8pn67YEcWEwtK4ZBdJUwOo9u8SD/jcAz
+         kDu1RbfmPtnSLSReafqsd4Md6FZJ+sCP7Opn7G6tEca7O+jVN0skdUWvLlFrzAO6Jg/s
+         YFig==
+X-Forwarded-Encrypted: i=1; AL+hErFVwUtoo+em2yaHcDezLa2Rdm3xy6u+iZ2PBbnpB1ZmUEoVy4RRk8UVNVp8PX4WvPbMlk24u2Zc2cxcaQsY@gmail.com
+X-Gm-Message-State: AB4q+uEmXvjquXUdUGSZwvP9S54rkYAkwT/AJcqgTUQB8xeUDTcDjt9B
+	IKv+aOk92Md9sQdfu9jWtrrk1uictcTWdnj2+5pQXvd/iCMF5Wvq5fbnnDboNV4PZDrglaNjte2
+	/adEFi0hjzGly8Dikw1JCIXLtGM4bVA==
+X-Gm-Gg: AZFdTZdXVEPhDuhOcn9LyaK1jZAlSgnlf3RqwBl2LMT2JWGKuaPrlT4gyM97pVJFpDa
+	F4kPvLOu5/Gplzm9LBkfVXYQx90Zs6wEZlaSvuLyX4m26oeYWm9mrKeE0Xr5H07N5hElJVBK0Po
+	m2jG62nBFQQMQw2CKCjGIgoriGZIr1VkHmnDaZviL/uBuXegWprfMzWbn6zupMrx/m5wovJ06e+
+	gPTWyoY9y+S5qLwxfWYHdDPBQBqoy1pAY66lKqVwwZtx1v6XhLos9KCUUwsOhqwH8ymC+5M5V79
+	OXH6J6eaohW7Pu4dOVnDueCj0oM9FOFa8fRwfgNnR8SQlMDdX5PH7Gz9JizmiqHKDvkg6OPpyil
+	siMqACp0U7h9FmQCFPf6YoR9Upmhydg==
+X-Received: by 2002:ac2:51c8:0:b0:5c1:4f6f:564c with SMTP id
+ 2adb3069b0e04-5c5160e0badmr794395e87.39.1797156381495; Sun, 13 Dec 2026
+ 02:06:21 -0800 (PST)
+MIME-Version: 1.0
+From: Muhsin Labib <labibmuhsin@gmail.com>
+Date: Sun, 13 Dec 2026 17:06:09 +0700
+X-Gm-Features: Aa3M54rOK9eTocSbNQ46lzox7bujNxdjUc-5-j9amc9g_OLFpxLTEzpjLRfM6yc
+Message-ID: <CAEXpEyMZqaN=SqkOjShWLq1M3tkW7w4Q+o4H3RWPbUJsNhk7Zg@mail.gmail.com>
+Subject: ANATOMI KEBODOHAN
+To: muhsinlabib.tv@gmail.com, ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000b9954a06628113c4"
+
+--000000000000b9954a06628113c4
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+ANATOMI KEBODOHAN
+
+*Telaah Epistemologis atas Bentuk, Sebab, Nilai, dan Tanggung Jawab*
+
+*Abstrak*
+
+Kata *kebodohan* lazim dipahami sebagai hinaan terhadap kecerdasan
+seseorang. Artikel ini menjernihkannya sebagai istilah epistemologis, yakni
+bentuk afirmatif dari ketidaktahuan: tidak mengetahui sesuatu sebagaimana
+adanya. Melalui analisis konseptual, artikel ini memetakan kebodohan
+menurut isi, objek, kesadaran subjek, sebab, dan nilai, lalu menelaah
+agnostisisme, hubungan kebodohan dengan kesalahan dan keburukan, cara ia
+dipelihara, bentuknya di era digital dan kecerdasan artifisial, serta kapan
+ia dapat dipersalahkan. Artikel ini berargumen bahwa kesalahan dan
+keburukan dalam memilih banyak berakar pada kebodohan, baik berupa
+informasi yang tidak diperoleh, informasi salah yang diterima, maupun
+pertimbangan yang keliru. Kebodohan tidak dengan sendirinya tercela.
+Ketidaktahuan yang diakui dengan rendah hati membuka jalan belajar,
+sedangkan ketidaktahuan yang dipertahankan dengan menolak pengetahuan
+menutupnya. Pertanggungjawabannya bergantung pada kemampuan, kesempatan,
+dan alasan untuk ragu, sedangkan taruhan moral menentukan tingginya
+tuntutan kehati-hatian.
+
+*Kata kunci:* kebodohan, ketidaktahuan, agnostisisme, tanggung jawab
+epistemik, kecerdasan artifisial
+
+*Abstract*
+
+*Ignorance is often treated as an insult to one's intelligence. This
+article clarifies it as an epistemological term: not knowing something as
+it is. Using conceptual analysis, it maps ignorance according to its
+content, object, the subject's awareness, its causes, and its value, then
+examines agnosticism, the relation of ignorance to error and wrongdoing,
+how it is maintained, its forms in the age of digital media and artificial
+intelligence, and when it is culpable. It argues that many wrong choices
+are rooted in ignorance, whether as information not obtained, false
+information accepted, or mistaken weighing. Ignorance is not blameworthy in
+itself. Ignorance humbly acknowledged opens the way to learning, while
+ignorance defended by rejecting knowledge closes it. Culpability depends on
+capacity, opportunity, and reasons for doubt, while moral stakes determine
+the degree of care required.*
+
+*Keywords:* *ignorance, agnosticism, epistemic responsibility, artificial
+intelligence*
+1. Pendahuluan
+
+Kebodohan tidak selalu berwujud ketidakmampuan berpikir. Ia dapat hadir
+pada orang yang bergelar, berjabatan, dan menguasai teknologi. Seseorang
+dapat ahli dalam satu bidang tetapi keliru dalam bidang lain, atau
+mengetahui banyak hal tanpa pernah menguji keyakinannya sendiri.
+
+Perhatian terhadap persoalan ini sudah lama. Dalam *Apology* karya Plato,
+Sokrates dipandang lebih bijak karena tidak mengira dirinya tahu apa yang
+tidak ia ketahui. Di era digital, persoalannya kian mendesak karena
+informasi yang melimpah tidak dengan sendirinya menghasilkan pemahaman.
+Artikel ini menanyakan tiga hal: apa yang dimaksud dengan kebodohan, apa
+saja bentuk, sebab, dan nilainya, serta kapan seseorang bertanggung jawab
+atasnya?
+2. Metode
+
+Penelitian ini bersifat kualitatif-kepustakaan dengan analisis konseptual
+dalam empat langkah: menjernihkan pengertian kebodohan, memetakan bentuk,
+sebab, dan nilainya, menelaah hubungannya dengan kesalahan dan keburukan,
+serta merumuskan ukuran pertanggungjawaban.
+3. Pengertian Kebodohan
+
+Kata *bodoh* dalam percakapan sehari-hari sering terdengar sebagai hinaan.
+Dalam kajian ini, *kebodohan* bukan hinaan, kata kasar, atau ungkapan
+vulgar. Ia adalah istilah epistemologis, bentuk afirmatif dari
+ketidaktahuan. Menyebut seseorang bodoh dalam pengertian ini tidak berarti
+merendahkan martabat atau kecerdasannya, melainkan menyatakan bahwa ada
+sesuatu yang tidak ia ketahui.
+
+Secara epistemologis, kebodohan adalah tidak mengetahui sesuatu sebagaimana
+adanya. Dalam pengertian ini, setiap orang memiliki kebodohannya sendiri,
+dengan bidang dan tingkat yang berbeda. Seorang ahli fisika dapat bodoh
+dalam pertanian, sebagaimana seorang petani dapat bodoh dalam fisika.
+
+Karena itu, menyatakan adanya kebodohan belum sama dengan menjatuhkan
+kesalahan. Kebodohan pertama-tama adalah keterangan tentang keadaan
+pengetahuan seseorang. Tercela atau tidaknya bergantung pada sebabnya,
+sikap subjek terhadapnya, dan kesempatan yang ia miliki untuk mengetahui.
+4. Anatomi Kebodohan
+
+Kebodohan dapat dibagi menurut dasar yang berbeda, dan satu kasus dapat
+termasuk dalam beberapa pembagian sekaligus.
+4.1 Menurut Isi
+
+Ketidaktahuan dapat muncul karena informasi tidak diperoleh atau karena
+informasi yang diterima salah. Keadaan pertama adalah *kekosongan*: sesuatu
+belum sampai kepada subjek. Keadaan kedua adalah *kekeliruan*: sesuatu
+telah sampai dan diterima sebagai benar, padahal tidak menggambarkan
+kenyataan. Ia ibarat berkas rusak yang memenuhi memori tetapi tampak
+seperti data yang sah.
+
+Dalam arti yang diperluas, ada keadaan ketiga, yaitu pengetahuan yang *tida=
+k
+hadir*. Subjek memiliki informasi yang benar, tetapi tidak
+mempertimbangkannya secara semestinya ketika bertindak. Persoalannya bukan
+pada simpanan pengetahuan, melainkan pada penggunaannya.
+4.2 Menurut Objek
+
+Orang dapat belum memahami suatu konsep, atau sudah memahaminya tetapi
+belum mengetahui benar tidaknya suatu pernyataan tentangnya. Yang pertama
+menyangkut pengertian, sedangkan yang kedua menyangkut penilaian.
+4.3 Menurut Kesadaran Subjek
+
+Ketidaktahuan dapat disadari atau tidak disadari. Dalam tradisi logika,
+tidak tahu yang disadari disebut kebodohan sederhana (*jahl bas=C4=AB=E1=B9=
+=AD*). Adapun
+tidak tahu yang disertai anggapan bahwa diri sudah tahu disebut kebodohan
+berlapis (*jahl murakkab*). Yang pertama memungkinkan orang untuk belajar,
+sedangkan yang kedua menghalanginya.
+
+Karena itu, salah tahu sering lebih berbahaya daripada tidak tahu. Orang
+yang keliru tidak merasa perlu mencari, dapat menyebarkan kekeliruannya,
+dan menganggap yang berbeda sebagai salah. Informasi yang telah diralat pun
+masih dapat memengaruhi penalaran (Lewandowsky dkk., 2012).
+4.4 Menurut Sebab
+
+Sebab kebodohan dapat dibedakan menurut ada atau tidaknya pilihan subjek.
+
+Pertama, *sebab yang berada di luar pilihan*. Gangguan fungsi kognitif
+dapat membatasi kemampuan seseorang untuk memahami atau menimbang. Demikian
+pula tiadanya akses, pendidikan, dan kesempatan. Dalam keadaan ini, subjek
+tidak tahu karena syarat untuk mengetahui tidak terpenuhi.
+
+Kedua, *sebab yang melibatkan pilihan*. Seseorang dapat tidak mencari
+padahal mampu, atau menghindari kenyataan setelah menimbang untung ruginya.
+Mengetahui tampak merepotkan atau mengancam kepentingan, sedangkan tidak
+mengetahui tampak menguntungkan.
+
+Kedua jenis sebab ini dapat bertemu. Orang yang tidak pernah mendapat
+pendidikan memadai, misalnya, dapat pula tidak menyadari bahwa ada sesuatu
+yang perlu ia cari.
+4.5 Menurut Nilai
+
+Ketidaktahuan dapat dinilai positif atau negatif berdasarkan sikap subjek
+terhadapnya.
+
+*Ketidaktahuan positif* adalah ketidaktahuan yang disadari dan diakui
+dengan rendah hati. Nilai positifnya tidak terletak pada tiadanya
+pengetahuan, melainkan pada pengakuan yang membuka jalan untuk bertanya dan
+mencegah orang berbicara melampaui pengetahuannya. Karena itu, sebuah
+ungkapan yang dinisbahkan kepada Ali bin Abi Thalib menyebut perkataan
+"saya tidak tahu" sebagai setengah dari ilmu.
+
+*Ketidaktahuan negatif* adalah ketidaktahuan yang dipertahankan dengan
+menolak pengetahuan. Setiap informasi baru dicurigai, dan belajar dari
+pihak lain dianggap sebagai kehinaan atau ketundukan pada dominasi. Subjek
+lebih rela tidak tahu daripada menerima pengetahuan dari luar, serta merasa
+nyaman dengan apa yang telanjur dianggapnya benar. Kewaspadaan terhadap
+dominasi dapat beralasan, tetapi ia berubah menjadi kebodohan ketika sumber
+suatu informasi dijadikan alasan untuk tidak memeriksa isinya.
+4.6 Agnostisisme: Kerendahan Hati atau Penghentian Pencarian
+
+Agnostisisme secara harfiah berkaitan dengan tidak mengetahui. Istilah yang
+diperkenalkan T. H. Huxley ini mula-mula menekankan sikap untuk tidak
+mengaku pasti tanpa dasar yang memadai (Huxley, 1889). Dalam arti tersebut,
+ia merupakan bentuk kerendahan hati. Mengakui batas pengetahuan tidak sama
+dengan menyangkal adanya Tuhan atau realitas. Orang yang tahu batasnya
+justru mempunyai alasan untuk terus mencari.
+
+Persoalan muncul ketika agnostisisme berubah menjadi pernyataan "tidak
+tahu" yang kabur: tidak ditegaskan apa yang tidak diketahui, mengapa tidak
+diketahui, dan apakah ketidaktahuan itu bersifat sementara atau dianggap
+tidak mungkin diatasi. Pengakuan yang semula membuka pencarian lalu menjadi
+alasan untuk menghentikannya.
+
+Karena itu, agnostisisme perlu dibedakan. Jika ia menyatakan dengan jelas
+batas pengetahuan dan tetap terbuka pada penyelidikan, ia dekat dengan
+kebodohan sederhana yang bernilai positif. Jika ia menutup penyelidikan
+tanpa argumen, ia menjadi ketidaktahuan negatif. Apabila disertai keyakinan
+tak teruji bahwa tak seorang pun dapat mengetahui, ia mendekati kebodohan
+berlapis. Adapun klaim tentang batas pengetahuan yang disertai argumen
+tetap merupakan posisi filosofis yang harus diuji berdasarkan argumennya.
+5. Kebodohan, Kesalahan, dan Keburukan
+
+Kesalahan dan keburukan dalam memilih banyak berakar pada kebodohan. Orang
+terjebak dalam yang salah karena tidak dapat membedakannya dari yang benar,
+atau tidak tahu bahwa yang dipegangnya salah. Orang gagal karena tidak tahu
+bahwa jalannya tidak mengantarkannya ke tujuan. Orang merugi karena tidak
+menyadari bahwa miliknya sedang berkurang. Demikian pula keburukan: orang
+tidak tahu bahwa sesuatu tidak baik, atau bahkan menganggap yang buruk
+sebagai baik.
+
+Orang yang memilih keburukan demi keuntungan mungkin tahu bahwa
+perbuatannya dicela. Namun, ia dapat keliru menimbang: keuntungan yang
+dekat dianggap lebih bernilai daripada kerugian yang lebih besar bagi
+dirinya dan orang lain. Kebodohannya terletak pada bobot yang ia berikan.
+Meskipun demikian, penjelasan ini tidak boleh diterapkan secara otomatis
+pada setiap kasus, sebab persoalan kelemahan kehendak masih diperdebatkan
+(Davidson, 1970).
+
+Menyebut keburukan berakar pada kebodohan tidak berarti membebaskan
+pelakunya. Sejauh ia mampu mengetahui dan menimbang dengan benar tetapi
+memilih tidak melakukannya, ia tetap bertanggung jawab.
+6. Kebodohan yang Dipelihara
+
+Tidak tahu dapat berubah menjadi tidak mau tahu. Kesombongan membuat orang
+enggan bertanya karena takut kehilangan wibawa. Rasa takut direndahkan
+menghasilkan diam. Kepentingan mendorong orang menghindari data yang dapat
+mengusiknya. Keinginan mengelak dari tanggung jawab menjadikan
+ketidaktahuan sebagai tempat berlindung.
+
+Kebodohan juga dapat berpenampilan pengetahuan. Pseudosains meminjam
+istilah ilmiah tanpa metode ilmiah. Intelektualisme dekoratif mengutip nama
+dan teori untuk membangun citra, bukan untuk memahami.
+
+Sebagian ketidaktahuan diproduksi oleh pihak lain (Proctor & Schiebinger,
+2008) atau ditopang ketimpangan sosial (Medina, 2013). Karena itu,
+sumbernya tidak selalu terletak pada individu.
+7. Ilusi Pengetahuan di Era Digital dan Kecerdasan Artifisial
+
+Kemudahan mengakses informasi dapat menimbulkan rasa sudah paham. Membaca
+judul, kutipan, atau potongan video mudah disangka sebagai penguasaan
+persoalan. Dalam gelembung epistemik, suara lain tidak terdengar. Dalam
+ruang gema, suara lain terdengar tetapi sudah dibuat tidak dipercaya
+(Nguyen, 2020). Penyaringan algoritmik juga dikhawatirkan mempersempit
+paparan (Pariser, 2011), meskipun bukti empirisnya lebih beragam (Flaxman
+dkk., 2016).
+
+Kecerdasan artifisial menghadirkan bentuk ketidaktahuan yang lebih halus,
+yaitu ketika orang berhenti berpikir sendiri dan hanya menerima jawaban.
+Jawaban yang tersusun rapi mudah dianggap sudah dipahami, padahal
+memperoleh jawaban belum sama dengan mengetahui. Karena itu, pengguna perlu
+memulai dengan konsep dasar dan pertanyaannya sendiri, menyusun perintah
+dengan sadar, lalu menimbang hasilnya secara kritis. AI semestinya
+diposisikan sebagai asisten yang membantu kerja berpikir, bukan sebagai
+referensi atau narasumber yang mengambil alih penilaian. Gagasan yang
+diperoleh dengan bantuannya baru menjadi pengetahuan pengguna ketika ia
+memahami dasarnya, mampu mengujinya, dan sanggup mempertanggungjawabkannya.
+8. Tanggung Jawab atas Kebodohan
+
+Tidak semua kebodohan tercela. Perdebatan tentang *culpable ignorance*
+menunjukkan sulitnya menyalahkan orang yang sama sekali tidak menyadari
+kelalaiannya (Zimmerman, 1997). Namun, kesadaran penuh tidak harus menjadi
+syarat. Orang dapat dimintai tanggung jawab jika ia memiliki kemampuan dan
+alasan yang cukup untuk menyadarinya (Sher, 2009).
+
+Ada tiga ukuran yang dapat digunakan:
+
+   1. *Kemampuan:* apakah subjek secara wajar cakap memeriksa informasi.
+   2. *Kesempatan:* apakah sumber pembanding dapat dijangkau.
+   3. *Peringatan:* apakah ada alasan yang dapat dikenali untuk ragu.
+
+Adapun *taruhan moral* menentukan seberapa tinggi tuntutan kehati-hatian.
+Menyebarkan tuduhan atau nasihat kesehatan yang keliru menuntut pemeriksaan
+lebih ketat daripada salah mengingat hal remeh. Keterbatasan pengguna dapat
+meringankan kesalahannya tanpa membebaskan pihak yang memproduksi informasi
+salah atau menutup akses.
+9. Keluar dari Kebodohan
+
+Jalan keluarnya mengikuti bentuk dan sebabnya. Yang kosong perlu diisi.
+Yang keliru perlu dibongkar sebelum diisi. Yang tidak hadir perlu
+dihadirkan melalui pertimbangan sebelum bertindak. Keterbatasan di luar
+pilihan memerlukan bantuan, akses, dan pendidikan. Penolakan untuk tahu
+perlu dilawan dengan kerendahan hati, ketelitian, dan keterbukaan terhadap
+kritik (Zagzebski, 1996). Keterbukaan itu bukan menerima segala informasi,
+melainkan bersedia memeriksanya, dari mana pun datangnya. Jika kekeliruan
+telanjur disebarkan, koreksi diri juga mencakup meralatnya.
+10. Kesimpulan
+
+Kebodohan bukan hinaan, melainkan keadaan tidak mengetahui sesuatu
+sebagaimana adanya, yang dengan kadar dan bidang berbeda melekat pada
+setiap orang. Ia dapat berupa kekosongan atau kekeliruan, disadari atau
+tidak, dan lahir dari sebab di luar pilihan maupun dari pilihan subjek
+sendiri. Dari segi nilai, ketidaktahuan yang diakui membuka jalan belajar,
+sedangkan ketidaktahuan yang dipertahankan menutupnya. Ukuran yang sama
+berlaku bagi agnostisisme: ia bernilai sejauh menegaskan batas pengetahuan
+tanpa menghentikan pencarian. Banyak kesalahan dan keburukan berakar pada
+kebodohan, tetapi akar itu tidak dengan sendirinya menghapus tanggung
+jawab. Di era kecerdasan artifisial, tersedianya jawaban tidak menggantikan
+keharusan untuk berpikir. Langkah awal untuk keluar dari kebodohan sering
+sederhana tetapi tidak mudah, yaitu berani mengatakan, "Saya belum tahu."
+Daftar Pustaka
+
+Davidson, D. (1970). How is weakness of the will possible? Dalam J.
+Feinberg (Ed.), *Moral concepts*. Oxford: Oxford University Press.
+
+Flaxman, S., Goel, S., & Rao, J. M. (2016). Filter bubbles, echo chambers,
+and online news consumption. *Public Opinion Quarterly*, 80(S1), 298=E2=80=
+=93320.
+
+Huxley, T. H. (1889). Agnosticism. *The Nineteenth Century*, 25, 169=E2=80=
+=93194.
+
+Lewandowsky, S., Ecker, U. K. H., Seifert, C. M., Schwarz, N., & Cook, J.
+(2012). Misinformation and its correction: Continued influence and
+successful debiasing. *Psychological Science in the Public Interest*,
+13(3), 106=E2=80=93131.
+
+Medina, J. (2013). *The epistemology of resistance*. New York: Oxford
+University Press.
+
+Nguyen, C. T. (2020). Echo chambers and epistemic bubbles. *Episteme*,
+17(2), 141=E2=80=93161.
+
+Pariser, E. (2011). *The filter bubble: What the Internet is hiding from
+you*. New York: Penguin Press.
+
+Plato. (1997). Apology. Dalam J. M. Cooper (Ed.), *Complete works*.
+Indianapolis: Hackett.
+
+Proctor, R. N., & Schiebinger, L. (Ed.). (2008). *Agnotology: The making
+and unmaking of ignorance*. Stanford: Stanford University Press.
+
+Sher, G. (2009). *Who knew? Responsibility without awareness*. New York:
+Oxford University Press.
+
+Zagzebski, L. T. (1996). *Virtues of the mind*. Cambridge: Cambridge
+University Press.
+
+Zimmerman, M. J. (1997). Moral responsibility and ignorance. *Ethics*,
+107(3), 410=E2=80=93426.
+------------------------------
+
+*Di luar naskah:*
+
+   - Saya tidak menulis bahwa para filsuf rata-rata mengaku agnostik,
+   karena klaim itu terlalu umum dan mudah dipersoalkan penelaah.
+   - Karena Anda pernah membahas agnostisisme di artikel lain, rujuk
+   artikel tersebut jika sudah terbit dan hindari mengulang kalimatnya.
+   - Sumber ungkapan Ali bin Abi Thalib masih perlu dilengkapi.
+
+--000000000000b9954a06628113c4
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"font-size:inherit"><p style=3D"font-size:inherit"><span style=
+=3D"font-size:inherit">ANATOMI KEBODOHAN</span><br></p>
+<p style=3D"font-size:inherit"><strong>Telaah Epistemologis atas Bentuk, Se=
+bab, Nilai, dan Tanggung Jawab</strong></p>
+<p style=3D"font-size:inherit"><strong>Abstrak</strong></p>
+<p style=3D"font-size:inherit">Kata <em>kebodohan</em> lazim dipahami sebag=
+ai hinaan terhadap kecerdasan seseorang. Artikel ini menjernihkannya sebaga=
+i istilah epistemologis, yakni bentuk afirmatif dari ketidaktahuan: tidak m=
+engetahui sesuatu sebagaimana adanya. Melalui analisis konseptual, artikel =
+ini memetakan kebodohan menurut isi, objek, kesadaran subjek, sebab, dan ni=
+lai, lalu menelaah agnostisisme, hubungan kebodohan dengan kesalahan dan ke=
+burukan, cara ia dipelihara, bentuknya di era digital dan kecerdasan artifi=
+sial, serta kapan ia dapat dipersalahkan. Artikel ini berargumen bahwa kesa=
+lahan dan keburukan dalam memilih banyak berakar pada kebodohan, baik berup=
+a informasi yang tidak diperoleh, informasi salah yang diterima, maupun per=
+timbangan yang keliru. Kebodohan tidak dengan sendirinya tercela. Ketidakta=
+huan yang diakui dengan rendah hati membuka jalan belajar, sedangkan ketida=
+ktahuan yang dipertahankan dengan menolak pengetahuan menutupnya. Pertanggu=
+ngjawabannya bergantung pada kemampuan, kesempatan, dan alasan untuk ragu, =
+sedangkan taruhan moral menentukan tingginya tuntutan kehati-hatian.</p>
+<p style=3D"font-size:inherit"><strong>Kata kunci:</strong> kebodohan, keti=
+daktahuan, agnostisisme, tanggung jawab epistemik, kecerdasan artifisial</p=
+>
+<p style=3D"font-size:inherit"><strong><em>Abstract</em></strong></p>
+<p style=3D"font-size:inherit"><em>Ignorance is often treated as an insult =
+to one&#39;s intelligence. This article clarifies it as an epistemological =
+term: not knowing something as it is. Using conceptual analysis, it maps ig=
+norance according to its content, object, the subject&#39;s awareness, its =
+causes, and its value, then examines agnosticism, the relation of ignorance=
+ to error and wrongdoing, how it is maintained, its forms in the age of dig=
+ital media and artificial intelligence, and when it is culpable. It argues =
+that many wrong choices are rooted in ignorance, whether as information not=
+ obtained, false information accepted, or mistaken weighing. Ignorance is n=
+ot blameworthy in itself. Ignorance humbly acknowledged opens the way to le=
+arning, while ignorance defended by rejecting knowledge closes it. Culpabil=
+ity depends on capacity, opportunity, and reasons for doubt, while moral st=
+akes determine the degree of care required.</em></p>
+<p style=3D"font-size:inherit"><strong><em>Keywords:</em></strong> <em>igno=
+rance, agnosticism, epistemic responsibility, artificial intelligence</em><=
+/p>
+<h2 style=3D"font-size:inherit">1. Pendahuluan</h2>
+<p style=3D"font-size:inherit">Kebodohan tidak selalu berwujud ketidakmampu=
+an berpikir. Ia dapat hadir pada orang yang bergelar, berjabatan, dan mengu=
+asai teknologi. Seseorang dapat ahli dalam satu bidang tetapi keliru dalam =
+bidang lain, atau mengetahui banyak hal tanpa pernah menguji keyakinannya s=
+endiri.</p>
+<p style=3D"font-size:inherit">Perhatian terhadap persoalan ini sudah lama.=
+ Dalam <em>Apology</em> karya Plato, Sokrates dipandang lebih bijak karena =
+tidak mengira dirinya tahu apa yang tidak ia ketahui. Di era digital, perso=
+alannya kian mendesak karena informasi yang melimpah tidak dengan sendiriny=
+a menghasilkan pemahaman. Artikel ini menanyakan tiga hal: apa yang dimaksu=
+d dengan kebodohan, apa saja bentuk, sebab, dan nilainya, serta kapan seseo=
+rang bertanggung jawab atasnya?</p>
+<h2 style=3D"font-size:inherit">2. Metode</h2>
+<p style=3D"font-size:inherit">Penelitian ini bersifat kualitatif-kepustaka=
+an dengan analisis konseptual dalam empat langkah: menjernihkan pengertian =
+kebodohan, memetakan bentuk, sebab, dan nilainya, menelaah hubungannya deng=
+an kesalahan dan keburukan, serta merumuskan ukuran pertanggungjawaban.</p>
+<h2 style=3D"font-size:inherit">3. Pengertian Kebodohan</h2>
+<p style=3D"font-size:inherit">Kata <em>bodoh</em> dalam percakapan sehari-=
+hari sering terdengar sebagai hinaan. Dalam kajian ini, <em>kebodohan</em> =
+bukan hinaan, kata kasar, atau ungkapan vulgar. Ia adalah istilah epistemol=
+ogis, bentuk afirmatif dari ketidaktahuan. Menyebut seseorang bodoh dalam p=
+engertian ini tidak berarti merendahkan martabat atau kecerdasannya, melain=
+kan menyatakan bahwa ada sesuatu yang tidak ia ketahui.</p>
+<p style=3D"font-size:inherit">Secara epistemologis, kebodohan adalah tidak=
+ mengetahui sesuatu sebagaimana adanya. Dalam pengertian ini, setiap orang =
+memiliki kebodohannya sendiri, dengan bidang dan tingkat yang berbeda. Seor=
+ang ahli fisika dapat bodoh dalam pertanian, sebagaimana seorang petani dap=
+at bodoh dalam fisika.</p>
+<p style=3D"font-size:inherit">Karena itu, menyatakan adanya kebodohan belu=
+m sama dengan menjatuhkan kesalahan. Kebodohan pertama-tama adalah keterang=
+an tentang keadaan pengetahuan seseorang. Tercela atau tidaknya bergantung =
+pada sebabnya, sikap subjek terhadapnya, dan kesempatan yang ia miliki untu=
+k mengetahui.</p>
+<h2 style=3D"font-size:inherit">4. Anatomi Kebodohan</h2>
+<p style=3D"font-size:inherit">Kebodohan dapat dibagi menurut dasar yang be=
+rbeda, dan satu kasus dapat termasuk dalam beberapa pembagian sekaligus.</p=
+>
+<h3 style=3D"font-size:inherit">4.1 Menurut Isi</h3>
+<p style=3D"font-size:inherit">Ketidaktahuan dapat muncul karena informasi =
+tidak diperoleh atau karena informasi yang diterima salah. Keadaan pertama =
+adalah <em>kekosongan</em>: sesuatu belum sampai kepada subjek. Keadaan ked=
+ua adalah <em>kekeliruan</em>: sesuatu telah sampai dan diterima sebagai be=
+nar, padahal tidak menggambarkan kenyataan. Ia ibarat berkas rusak yang mem=
+enuhi memori tetapi tampak seperti data yang sah.</p>
+<p style=3D"font-size:inherit">Dalam arti yang diperluas, ada keadaan ketig=
+a, yaitu pengetahuan yang <em>tidak hadir</em>. Subjek memiliki informasi y=
+ang benar, tetapi tidak mempertimbangkannya secara semestinya ketika bertin=
+dak. Persoalannya bukan pada simpanan pengetahuan, melainkan pada penggunaa=
+nnya.</p>
+<h3 style=3D"font-size:inherit">4.2 Menurut Objek</h3>
+<p style=3D"font-size:inherit">Orang dapat belum memahami suatu konsep, ata=
+u sudah memahaminya tetapi belum mengetahui benar tidaknya suatu pernyataan=
+ tentangnya. Yang pertama menyangkut pengertian, sedangkan yang kedua menya=
+ngkut penilaian.</p>
+<h3 style=3D"font-size:inherit">4.3 Menurut Kesadaran Subjek</h3>
+<p style=3D"font-size:inherit">Ketidaktahuan dapat disadari atau tidak disa=
+dari. Dalam tradisi logika, tidak tahu yang disadari disebut kebodohan sede=
+rhana (<em>jahl bas=C4=AB=E1=B9=AD</em>). Adapun tidak tahu yang disertai a=
+nggapan bahwa diri sudah tahu disebut kebodohan berlapis (<em>jahl murakkab=
+</em>). Yang pertama memungkinkan orang untuk belajar, sedangkan yang kedua=
+ menghalanginya.</p>
+<p style=3D"font-size:inherit">Karena itu, salah tahu sering lebih berbahay=
+a daripada tidak tahu. Orang yang keliru tidak merasa perlu mencari, dapat =
+menyebarkan kekeliruannya, dan menganggap yang berbeda sebagai salah. Infor=
+masi yang telah diralat pun masih dapat memengaruhi penalaran (Lewandowsky =
+dkk., 2012).</p>
+<h3 style=3D"font-size:inherit">4.4 Menurut Sebab</h3>
+<p style=3D"font-size:inherit">Sebab kebodohan dapat dibedakan menurut ada =
+atau tidaknya pilihan subjek.</p>
+<p style=3D"font-size:inherit">Pertama, <em>sebab yang berada di luar pilih=
+an</em>. Gangguan fungsi kognitif dapat membatasi kemampuan seseorang untuk=
+ memahami atau menimbang. Demikian pula tiadanya akses, pendidikan, dan kes=
+empatan. Dalam keadaan ini, subjek tidak tahu karena syarat untuk mengetahu=
+i tidak terpenuhi.</p>
+<p style=3D"font-size:inherit">Kedua, <em>sebab yang melibatkan pilihan</em=
+>. Seseorang dapat tidak mencari padahal mampu, atau menghindari kenyataan =
+setelah menimbang untung ruginya. Mengetahui tampak merepotkan atau menganc=
+am kepentingan, sedangkan tidak mengetahui tampak menguntungkan.</p>
+<p style=3D"font-size:inherit">Kedua jenis sebab ini dapat bertemu. Orang y=
+ang tidak pernah mendapat pendidikan memadai, misalnya, dapat pula tidak me=
+nyadari bahwa ada sesuatu yang perlu ia cari.</p>
+<h3 style=3D"font-size:inherit">4.5 Menurut Nilai</h3>
+<p style=3D"font-size:inherit">Ketidaktahuan dapat dinilai positif atau neg=
+atif berdasarkan sikap subjek terhadapnya.</p>
+<p style=3D"font-size:inherit"><em>Ketidaktahuan positif</em> adalah ketida=
+ktahuan yang disadari dan diakui dengan rendah hati. Nilai positifnya tidak=
+ terletak pada tiadanya pengetahuan, melainkan pada pengakuan yang membuka =
+jalan untuk bertanya dan mencegah orang berbicara melampaui pengetahuannya.=
+ Karena itu, sebuah ungkapan yang dinisbahkan kepada Ali bin Abi Thalib men=
+yebut perkataan &quot;saya tidak tahu&quot; sebagai setengah dari ilmu.</p>
+<p style=3D"font-size:inherit"><em>Ketidaktahuan negatif</em> adalah ketida=
+ktahuan yang dipertahankan dengan menolak pengetahuan. Setiap informasi bar=
+u dicurigai, dan belajar dari pihak lain dianggap sebagai kehinaan atau ket=
+undukan pada dominasi. Subjek lebih rela tidak tahu daripada menerima penge=
+tahuan dari luar, serta merasa nyaman dengan apa yang telanjur dianggapnya =
+benar. Kewaspadaan terhadap dominasi dapat beralasan, tetapi ia berubah men=
+jadi kebodohan ketika sumber suatu informasi dijadikan alasan untuk tidak m=
+emeriksa isinya.</p>
+<h3 style=3D"font-size:inherit">4.6 Agnostisisme: Kerendahan Hati atau Peng=
+hentian Pencarian</h3>
+<p style=3D"font-size:inherit">Agnostisisme secara harfiah berkaitan dengan=
+ tidak mengetahui. Istilah yang diperkenalkan T. H. Huxley ini mula-mula me=
+nekankan sikap untuk tidak mengaku pasti tanpa dasar yang memadai (Huxley, =
+1889). Dalam arti tersebut, ia merupakan bentuk kerendahan hati. Mengakui b=
+atas pengetahuan tidak sama dengan menyangkal adanya Tuhan atau realitas. O=
+rang yang tahu batasnya justru mempunyai alasan untuk terus mencari.</p>
+<p style=3D"font-size:inherit">Persoalan muncul ketika agnostisisme berubah=
+ menjadi pernyataan &quot;tidak tahu&quot; yang kabur: tidak ditegaskan apa=
+ yang tidak diketahui, mengapa tidak diketahui, dan apakah ketidaktahuan it=
+u bersifat sementara atau dianggap tidak mungkin diatasi. Pengakuan yang se=
+mula membuka pencarian lalu menjadi alasan untuk menghentikannya.</p>
+<p style=3D"font-size:inherit">Karena itu, agnostisisme perlu dibedakan. Ji=
+ka ia menyatakan dengan jelas batas pengetahuan dan tetap terbuka pada peny=
+elidikan, ia dekat dengan kebodohan sederhana yang bernilai positif. Jika i=
+a menutup penyelidikan tanpa argumen, ia menjadi ketidaktahuan negatif. Apa=
+bila disertai keyakinan tak teruji bahwa tak seorang pun dapat mengetahui, =
+ia mendekati kebodohan berlapis. Adapun klaim tentang batas pengetahuan yan=
+g disertai argumen tetap merupakan posisi filosofis yang harus diuji berdas=
+arkan argumennya.</p>
+<h2 style=3D"font-size:inherit">5. Kebodohan, Kesalahan, dan Keburukan</h2>
+<p style=3D"font-size:inherit">Kesalahan dan keburukan dalam memilih banyak=
+ berakar pada kebodohan. Orang terjebak dalam yang salah karena tidak dapat=
+ membedakannya dari yang benar, atau tidak tahu bahwa yang dipegangnya sala=
+h. Orang gagal karena tidak tahu bahwa jalannya tidak mengantarkannya ke tu=
+juan. Orang merugi karena tidak menyadari bahwa miliknya sedang berkurang. =
+Demikian pula keburukan: orang tidak tahu bahwa sesuatu tidak baik, atau ba=
+hkan menganggap yang buruk sebagai baik.</p>
+<p style=3D"font-size:inherit">Orang yang memilih keburukan demi keuntungan=
+ mungkin tahu bahwa perbuatannya dicela. Namun, ia dapat keliru menimbang: =
+keuntungan yang dekat dianggap lebih bernilai daripada kerugian yang lebih =
+besar bagi dirinya dan orang lain. Kebodohannya terletak pada bobot yang ia=
+ berikan. Meskipun demikian, penjelasan ini tidak boleh diterapkan secara o=
+tomatis pada setiap kasus, sebab persoalan kelemahan kehendak masih diperde=
+batkan (Davidson, 1970).</p>
+<p style=3D"font-size:inherit">Menyebut keburukan berakar pada kebodohan ti=
+dak berarti membebaskan pelakunya. Sejauh ia mampu mengetahui dan menimbang=
+ dengan benar tetapi memilih tidak melakukannya, ia tetap bertanggung jawab=
+.</p>
+<h2 style=3D"font-size:inherit">6. Kebodohan yang Dipelihara</h2>
+<p style=3D"font-size:inherit">Tidak tahu dapat berubah menjadi tidak mau t=
+ahu. Kesombongan membuat orang enggan bertanya karena takut kehilangan wiba=
+wa. Rasa takut direndahkan menghasilkan diam. Kepentingan mendorong orang m=
+enghindari data yang dapat mengusiknya. Keinginan mengelak dari tanggung ja=
+wab menjadikan ketidaktahuan sebagai tempat berlindung.</p>
+<p style=3D"font-size:inherit">Kebodohan juga dapat berpenampilan pengetahu=
+an. Pseudosains meminjam istilah ilmiah tanpa metode ilmiah. Intelektualism=
+e dekoratif mengutip nama dan teori untuk membangun citra, bukan untuk mema=
+hami.</p>
+<p style=3D"font-size:inherit">Sebagian ketidaktahuan diproduksi oleh pihak=
+ lain (Proctor &amp; Schiebinger, 2008) atau ditopang ketimpangan sosial (M=
+edina, 2013). Karena itu, sumbernya tidak selalu terletak pada individu.</p=
+>
+<h2 style=3D"font-size:inherit">7. Ilusi Pengetahuan di Era Digital dan Kec=
+erdasan Artifisial</h2>
+<p style=3D"font-size:inherit">Kemudahan mengakses informasi dapat menimbul=
+kan rasa sudah paham. Membaca judul, kutipan, atau potongan video mudah dis=
+angka sebagai penguasaan persoalan. Dalam gelembung epistemik, suara lain t=
+idak terdengar. Dalam ruang gema, suara lain terdengar tetapi sudah dibuat =
+tidak dipercaya (Nguyen, 2020). Penyaringan algoritmik juga dikhawatirkan m=
+empersempit paparan (Pariser, 2011), meskipun bukti empirisnya lebih beraga=
+m (Flaxman dkk., 2016).</p>
+<p style=3D"font-size:inherit">Kecerdasan artifisial menghadirkan bentuk ke=
+tidaktahuan yang lebih halus, yaitu ketika orang berhenti berpikir sendiri =
+dan hanya menerima jawaban. Jawaban yang tersusun rapi mudah dianggap sudah=
+ dipahami, padahal memperoleh jawaban belum sama dengan mengetahui. Karena =
+itu, pengguna perlu memulai dengan konsep dasar dan pertanyaannya sendiri, =
+menyusun perintah dengan sadar, lalu menimbang hasilnya secara kritis. AI s=
+emestinya diposisikan sebagai asisten yang membantu kerja berpikir, bukan s=
+ebagai referensi atau narasumber yang mengambil alih penilaian. Gagasan yan=
+g diperoleh dengan bantuannya baru menjadi pengetahuan pengguna ketika ia m=
+emahami dasarnya, mampu mengujinya, dan sanggup mempertanggungjawabkannya.<=
+/p>
+<h2 style=3D"font-size:inherit">8. Tanggung Jawab atas Kebodohan</h2>
+<p style=3D"font-size:inherit">Tidak semua kebodohan tercela. Perdebatan te=
+ntang <em>culpable ignorance</em> menunjukkan sulitnya menyalahkan orang ya=
+ng sama sekali tidak menyadari kelalaiannya (Zimmerman, 1997). Namun, kesad=
+aran penuh tidak harus menjadi syarat. Orang dapat dimintai tanggung jawab =
+jika ia memiliki kemampuan dan alasan yang cukup untuk menyadarinya (Sher, =
+2009).</p>
+<p style=3D"font-size:inherit">Ada tiga ukuran yang dapat digunakan:</p>
+<ol style=3D"font-size:inherit"><li><strong>Kemampuan:</strong> apakah subj=
+ek secara wajar cakap memeriksa informasi.</li><li><strong>Kesempatan:</str=
+ong> apakah sumber pembanding dapat dijangkau.</li><li><strong>Peringatan:<=
+/strong> apakah ada alasan yang dapat dikenali untuk ragu.</li></ol>
+<p style=3D"font-size:inherit">Adapun <strong>taruhan moral</strong> menent=
+ukan seberapa tinggi tuntutan kehati-hatian. Menyebarkan tuduhan atau nasih=
+at kesehatan yang keliru menuntut pemeriksaan lebih ketat daripada salah me=
+ngingat hal remeh. Keterbatasan pengguna dapat meringankan kesalahannya tan=
+pa membebaskan pihak yang memproduksi informasi salah atau menutup akses.</=
+p>
+<h2 style=3D"font-size:inherit">9. Keluar dari Kebodohan</h2>
+<p style=3D"font-size:inherit">Jalan keluarnya mengikuti bentuk dan sebabny=
+a. Yang kosong perlu diisi. Yang keliru perlu dibongkar sebelum diisi. Yang=
+ tidak hadir perlu dihadirkan melalui pertimbangan sebelum bertindak. Keter=
+batasan di luar pilihan memerlukan bantuan, akses, dan pendidikan. Penolaka=
+n untuk tahu perlu dilawan dengan kerendahan hati, ketelitian, dan keterbuk=
+aan terhadap kritik (Zagzebski, 1996). Keterbukaan itu bukan menerima segal=
+a informasi, melainkan bersedia memeriksanya, dari mana pun datangnya. Jika=
+ kekeliruan telanjur disebarkan, koreksi diri juga mencakup meralatnya.</p>
+<h2 style=3D"font-size:inherit">10. Kesimpulan</h2>
+<p style=3D"font-size:inherit">Kebodohan bukan hinaan, melainkan keadaan ti=
+dak mengetahui sesuatu sebagaimana adanya, yang dengan kadar dan bidang ber=
+beda melekat pada setiap orang. Ia dapat berupa kekosongan atau kekeliruan,=
+ disadari atau tidak, dan lahir dari sebab di luar pilihan maupun dari pili=
+han subjek sendiri. Dari segi nilai, ketidaktahuan yang diakui membuka jala=
+n belajar, sedangkan ketidaktahuan yang dipertahankan menutupnya. Ukuran ya=
+ng sama berlaku bagi agnostisisme: ia bernilai sejauh menegaskan batas peng=
+etahuan tanpa menghentikan pencarian. Banyak kesalahan dan keburukan beraka=
+r pada kebodohan, tetapi akar itu tidak dengan sendirinya menghapus tanggun=
+g jawab. Di era kecerdasan artifisial, tersedianya jawaban tidak menggantik=
+an keharusan untuk berpikir. Langkah awal untuk keluar dari kebodohan serin=
+g sederhana tetapi tidak mudah, yaitu berani mengatakan, &quot;Saya belum t=
+ahu.&quot;</p>
+<h2 style=3D"font-size:inherit">Daftar Pustaka</h2>
+<p style=3D"font-size:inherit">Davidson, D. (1970). How is weakness of the =
+will possible? Dalam J. Feinberg (Ed.), <em>Moral concepts</em>. Oxford: Ox=
+ford University Press.</p>
+<p style=3D"font-size:inherit">Flaxman, S., Goel, S., &amp; Rao, J. M. (201=
+6). Filter bubbles, echo chambers, and online news consumption. <em>Public =
+Opinion Quarterly</em>, 80(S1), 298=E2=80=93320.</p>
+<p style=3D"font-size:inherit">Huxley, T. H. (1889). Agnosticism. <em>The N=
+ineteenth Century</em>, 25, 169=E2=80=93194.</p>
+<p style=3D"font-size:inherit">Lewandowsky, S., Ecker, U. K. H., Seifert, C=
+. M., Schwarz, N., &amp; Cook, J. (2012). Misinformation and its correction=
+: Continued influence and successful debiasing. <em>Psychological Science i=
+n the Public Interest</em>, 13(3), 106=E2=80=93131.</p>
+<p style=3D"font-size:inherit">Medina, J. (2013). <em>The epistemology of r=
+esistance</em>. New York: Oxford University Press.</p>
+<p style=3D"font-size:inherit">Nguyen, C. T. (2020). Echo chambers and epis=
+temic bubbles. <em>Episteme</em>, 17(2), 141=E2=80=93161.</p>
+<p style=3D"font-size:inherit">Pariser, E. (2011). <em>The filter bubble: W=
+hat the Internet is hiding from you</em>. New York: Penguin Press.</p>
+<p style=3D"font-size:inherit">Plato. (1997). Apology. Dalam J. M. Cooper (=
+Ed.), <em>Complete works</em>. Indianapolis: Hackett.</p>
+<p style=3D"font-size:inherit">Proctor, R. N., &amp; Schiebinger, L. (Ed.).=
+ (2008). <em>Agnotology: The making and unmaking of ignorance</em>. Stanfor=
+d: Stanford University Press.</p>
+<p style=3D"font-size:inherit">Sher, G. (2009). <em>Who knew? Responsibilit=
+y without awareness</em>. New York: Oxford University Press.</p>
+<p style=3D"font-size:inherit">Zagzebski, L. T. (1996). <em>Virtues of the =
+mind</em>. Cambridge: Cambridge University Press.</p>
+<p style=3D"font-size:inherit">Zimmerman, M. J. (1997). Moral responsibilit=
+y and ignorance. <em>Ethics</em>, 107(3), 410=E2=80=93426.</p>
+<hr style=3D"font-size:inherit">
+<p style=3D"font-size:inherit"><strong>Di luar naskah:</strong></p>
+<ul style=3D"font-size:inherit"><li>Saya tidak menulis bahwa para filsuf ra=
+ta-rata mengaku agnostik, karena klaim itu terlalu umum dan mudah dipersoal=
+kan penelaah.</li><li>Karena Anda pernah membahas agnostisisme di artikel l=
+ain, rujuk artikel tersebut jika sudah terbit dan hindari mengulang kalimat=
+nya.</li><li>Sumber ungkapan Ali bin Abi Thalib masih perlu dilengkapi.</li=
+></ul>
+</div>
+
+--000000000000b9954a06628113c4--

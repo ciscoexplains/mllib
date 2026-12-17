@@ -1,0 +1,825 @@
+Delivered-To: ciscoexplains@gmail.com
+Received: by 2002:a05:6000:1285:b0:4a6:8d5b:871a with SMTP id f5csp5417998wrx;
+        Wed, 16 Dec 2026 15:10:58 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AL+hErHtYuKm8bln+RRVwB9rqlkpzQwlPp0RhXE+pxPs1nJ6/iFKZSpEprjsqvXMb1Ar+4FzzZYqXXHgzFN2vCm4@gmail.com
+X-Received: by 2002:a05:6102:2d04:b0:7db:2bac:bb45 with SMTP id ada2fe7eead31-7dbd25da454mr2015441137.26.1797462658470;
+        Wed, 16 Dec 2026 15:10:58 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797462658; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=IWrPJatW0YZaHUerLov9GgFfBBt9rMSUH1R7QRnj6ePKVIleLrxbxEMgvSZ7s8e7p8
+         5e2ebaTh5rgyfLpx1g3m/EyQgyg3x8IzgYtGqFFlXaJRCOk9FY3d2kuo3tD/ye6UvSy3
+         YhpAp63KOgtE0VoS2Z11okGtbxk1Q8mFvw7MBs0VhzQSvaO6xCngNlLJSM190ZpdOdoj
+         17JzxsmSdRbegw+lHMY2MPuae2S40BbAF0RqAfuws4CRyXaxBaw+lAFD8xlYmeHuwx1p
+         2kSHbm/r7KlDPhpJ1wT2OPe62WsXsGjfVVoQ1tFMDe4O+DwToG3pdgon1yJRaWjgKnps
+         lfuQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=VRNBL9Su94ek1OC/wqWyycpARQVqBWZIM8SbxgO/2Zw=;
+        fh=fQmrfQErLxd0/CCkaZbrw9K3gpsVef8o52C0kAy9znc=;
+        b=owfz4LY8qaygZLGihRP8AaxpqcI5J8TdSYyRdA5D84z/X5ktzo0D8P+8P5WcOSp1ES
+         +iDuZblcGHb8XNrN3s2CW7Ldi81BvnZBosLMyiseTfVIFMxVkXwUF7kIzOURoV5dsUWv
+         GkXjcJbGF39w/Ofd8XyTrxIzh635B6HZWGGn8PprkhCtEeiKv2CozThwRgDbtlaVsyr2
+         6frFjdI+p9FjiJN2BTItLGCpPbW4yElz9DPWO0a9Pu4Cmsv5P6ejn61217zAN9uGQEnt
+         QaiA4e6ZZ6CIRtnrAPT5ULoTE2B3H9prJdgj8Ldc7nvMKtmT30VpiSX+55Tq45iA3dp2
+         4Blw==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=azEfz1d4;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=muhsinlabib.tv@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <muhsinlabib.tv@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id a1e0cc1a2514c-9a17c78db99sor2440377241.0.2026.12.16.15.10.58
+        for <ciscoexplains@gmail.com>
+        (Google Transport Security);
+        Wed, 16 Dec 2026 15:10:58 -0800 (PST)
+Received-SPF: pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=azEfz1d4;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of muhsinlabib.tv@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=muhsinlabib.tv@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797462658; cv=none;
+        d=google.com; s=arc-20260327;
+        b=T9r2TdqgmzOBi/3XM5Q2bUqsvBeOpTk17JtSqD72Yvv8ochsvBwZNbBJQPOofWpdpo
+         sEDchwOLP4ut9AuqXRaUfMQ4x9AmA4mFfzGd+oGFigrNBEbgU/cePEWR/Se8CUabJ8CN
+         gxB1b94I29ZskMELTwShmCSrdmkOGx9VIaAlQsic2oxJ3F9L9e/juMsYbsAA7hjvfvrO
+         StoGDBbfCk4YHSC8G6N2ffnh3vXHxGiPgMeIfbUZqNbTxJQFiYlMdP0BJDTOiwa6REr/
+         mrBPr+6qiilZ7zRhQaEys07zY0kiJL2I1E+vnTzIfcK6QQg3MpzjF1VUBgbTZs6JfZ/D
+         ZIPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=VRNBL9Su94ek1OC/wqWyycpARQVqBWZIM8SbxgO/2Zw=;
+        fh=fQmrfQErLxd0/CCkaZbrw9K3gpsVef8o52C0kAy9znc=;
+        b=jWzSDR8Cm1LcpEl68YAmQGmDy2bnUHfDWx8lNToiDiZYbh1/sXSylpZdlo7Kja69ln
+         q/Sv8qcNoIC6jlRhvF6dte0K3fC2plbAaT1x/Sw+mLEuw2RyC3ttGU5ATBCnBH1Fzvs4
+         5vrpNrpZtb4rZnGA0Mp3Iy3s9bmEwHF8sB+bMLx+vB/ClgX0E1vWZeq8v5RD23bafdhz
+         Itfaon8eu+pGqj7tMcmmHlXp7MrqYX7G3n0jmc7U80IMYC9n4EQz5GqaIS++WRxS9GZG
+         +tq/YWV2s66Nw1Z/Gp5eAeknX2FMCiNGSf3vk6w/P9BWxKF0z8vuN4shqa8iTOMpVzAu
+         ayHQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797462658; x=1798067458; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=VRNBL9Su94ek1OC/wqWyycpARQVqBWZIM8SbxgO/2Zw=;
+        b=azEfz1d4ss/9lKCY9PBJAKXrPJ2lxPgkLHHp1jMacC6EEZTe/I1fPikemUiBxbYaQN
+         Wbx9tQylJRIQ7rOVc5941YNojyhwVfVkAa6Rv9Ne1Dx41xRaKbVhgFDkmTT4tOY2bkSl
+         4yBs7wpy+fDoInKT+6alBnFEAD9z9zJ+7E6xk+D5Yc+UW2MMWO4kDpML7p3ymwYZFvWM
+         tz5xx0aD2yFv2fZ5eO6VulXQ360mqN3IJkgiTcjVH9CEs29YWHkqEdCfVqAo+QdnZSmM
+         ICZml0JCkS7VimBG2zLrQeMnCP2ceY0l9VQ3XdkmXik542obdD0jJGu1okt2LUfqKEPg
+         IOOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797462658; x=1798067458;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VRNBL9Su94ek1OC/wqWyycpARQVqBWZIM8SbxgO/2Zw=;
+        b=rOhPjDgm5+XIuJjGc4ZtZt1GJ6vNfYSsExxzfDw+PjdhUhNXUGnxa+ftan4EYAMBxH
+         53Sl3ifo08nIIE1CHjFmzpwUaqeBPeYB0C0qKuhLqR/MSfAHT1U2QoqbY/pepV2AlwHP
+         4moxOrFe/LzacGqGEog9TCuR1/NVP97PI5Pl1q0+/Xv0N+ggA0Xw73keRHqXuBXfsMjO
+         a2iH3JT/CvqoSFD/iLL2cgKhBymJ0iKbNF234kRv4d2EKOxUPLVjKiO32GncO4N5IcKv
+         DfRzWPSetEwBdAbyR7RTVs84iQlqrBOWeK2pfu4PS1s2sevbAFkuVRhAi0GdWkBgw1ei
+         Wclg==
+X-Forwarded-Encrypted: i=1; AL+hErErHT/1pYdp4ITUWkHgRkI8WhbGSnSRBw7udMFKwLxauTLg6MvyLKTgSMwH0OJeUAcjuQoOCYWTpREyNWIE@gmail.com
+X-Gm-Message-State: AB4q+uGagLLyfi6sN7M+GvMMzZrp7R3bGT1SUKj0YGd5SL2Kf/dRxvve
+	s9KHGsWb+2bQngmW/1BCLVfBYg+1TYgy5azxJkoG8BwdlpV73nZSqFBQZSSimHmkZkyAsiglwQH
+	ldF/+HeO5dCJ182WhzAeTyMe4F5nvQUk=
+X-Gm-Gg: AZFdTZchrIscPIjosd+tAxEgm3ldB9TlMpOSTcLLOeuMzQSiSx5pzM7m6D+4Ogfqy9G
+	3IKEvi6qDr+8JnirQFV32+8oWV3b9/+O7ITnFeGvVl3ShU+CHf7zkGVANkISc3+6i/LiW0PG52R
+	ys1d3jO6PnhhiJy71qvZTa7/9hViF650bAgN9oIHAu0iOXorBq7lKLVpVl5VBYwa2Q5Tj+Ub/+i
+	xyJPfjhLhkII0QLxwciLxqo03OZOvtYsdp00EEii/kvTubSo+XkmbeB1Vlz93oaTJONwdZmJxdj
+	HUiEQTfxQKscNwyqH3/8DnI1kyfCfVkexKDwos3JCPMX2Z3YynzJl9Z3DbbPatdJ5AIeI0MeBqG
+	PWWjqk/tQ3Cp8s4NcUFikHDzPHwJA+Qa66IXWOjSOgbzhp7/Q8Tta
+X-Received: by 2002:a05:6122:e250:b0:5f0:46f8:57eb with SMTP id
+ 71dfb90a1353d-5f1adabdc3amr1920602e0c.0.1797462657687; Wed, 16 Dec 2026
+ 15:10:57 -0800 (PST)
+MIME-Version: 1.0
+From: MULA TV <muhsinlabib.tv@gmail.com>
+Date: Thu, 17 Dec 2026 06:10:45 +0700
+X-Gm-Features: Aa3M54p-Wihua3WY4FBvrJ9OFkbALAKmGhuLapNePRRCTqBGaFmiB_zx5aJWbyg
+Message-ID: <CA+mPFPbU9v5Q8A+P0prMLt5WpXUPWkcveZDDJdgnmCtjPVMeqQ@mail.gmail.com>
+Subject: Memikirkan Zat Tuhan
+To: labibmuhsin@gmail.com, ciscoexplains@gmail.com
+Content-Type: multipart/alternative; boundary="00000000000035660d0662c863bf"
+
+--00000000000035660d0662c863bf
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+# Memikirkan Zat Tuhan: Pemetaan Objek, Tingkat Logika, dan Modalitas
+Larangan
+
+**[Nama Penulis]** =C2=B7 [Afiliasi] =C2=B7 [Surel]
+
+## Abstrak
+
+Larangan memikirkan zat Tuhan menyimpan ambiguitas: apakah zat Tuhan tidak
+bisa dipikirkan karena status objeknya, atau bisa dipikirkan tetapi tidak
+boleh karena suatu kekhawatiran? Artikel ini bertujuan menjernihkan
+ambiguitas tersebut melalui penelitian kepustakaan dan analisis konseptual
+dalam kerangka Hikmah Muta=E2=80=99aliyah. Analisis dilakukan atas tiga por=
+os:
+objek pikiran (zat atau sifat), tingkat objek (*mafhum* atau *mishdaq*),
+dan modalitas larangan (tidak bisa atau tidak boleh). Hasilnya, *mishdaq*
+zat tidak dapat dikonsepsikan karena status realitasnya, sehingga larangan
+atasnya hanya berupa penegasan kemustahilan. Sebaliknya, *mafhum* zat dapat
+dikonsepsikan, sehingga larangan atasnya memerlukan alasan.
+
+**Kata kunci:** zat Tuhan, *mafhum*, *mishdaq*, *nafs al-amr*, ilmu
+*hudhuri*
+
+## Abstract
+
+*The prohibition on thinking about the divine essence is ambiguous: is the
+essence unthinkable owing to the status of the object, or thinkable but
+forbidden out of concern? This article uses library research and conceptual
+analysis within Transcendent Theosophy along three axes: object (essence or
+attributes), level (concept or referent), and modality (impossible or
+forbidden). The reality of the essence cannot be conceived, so a
+prohibition there merely affirms impossibility. Its concept can be
+conceived, so a prohibition there requires justification.*
+
+**Keywords:** divine essence, concept, referent, reality as such,
+presential knowledge
+
+## 1. Pendahuluan
+
+### 1.1 Latar Belakang
+
+Di tengah umat Islam beredar ungkapan: pikirkanlah ciptaan Allah, jangan
+memikirkan zat-Nya. Riwayatnya tidak seragam. Sebagian versi menyertakan
+alasan bahwa manusia tidak akan mampu mengukur keagungan-Nya, sedangkan
+versi lain memperingatkan kebinasaan.=C2=B9 Salah satu versinya dinilai lem=
+ah
+oleh al-Albani.=C2=B2
+
+Perbedaan alasan itu penting. Alasan pertama mengarahkan perhatian pada
+objek yang tidak terjangkau. Alasan kedua mengarahkan perhatian pada bahaya
+bagi orang yang memikirkannya. Keduanya berbeda secara logis. Jika objeknya
+mustahil dipikirkan, tidak ada perbuatan yang bisa dilarang. Jika
+perbuatannya mungkin, larangan memerlukan alasan.
+
+Ungkapan itu sering dipahami tanpa pemilahan tersebut, lalu dipakai untuk
+menutup pembahasan rasional tentang Tuhan. Padahal ungkapan itu sendiri
+menuntut pemahaman: apa arti =E2=80=9Cmemikirkan=E2=80=9D dan apa arti =E2=
+=80=9Czat=E2=80=9D?
+
+### 1.2 Rumusan Masalah
+
+1. Apa yang dimaksud dengan memikirkan Tuhan, zat-Nya atau sifat-Nya?
+2. Apakah objek yang dimaksud berada pada tingkat *mafhum* atau *mishdaq*?
+3. Apakah persoalannya tidak bisa atau tidak boleh?
+4. Bagaimana perbedaan pengertian logika memengaruhi jawabannya?
+
+### 1.3 Tujuan dan Manfaat
+
+Tujuan artikel ini adalah menyusun penafsiran yang tidak sepihak. Ia tidak
+hendak membenarkan atau menyangkal ungkapan tersebut secara utuh. Secara
+teoretis, artikel ini diharapkan menjernihkan hubungan antara epistemologi
+dan teologi filosofis. Secara praktis, ia membantu agar perdebatan tidak
+berlangsung dengan istilah yang sama tetapi maksud yang berbeda.
+
+## 2. Tinjauan Pustaka
+
+### 2.1 Penelitian dan Tulisan Terdahulu
+
+Pembahasan terkait dapat dipilah menjadi empat kelompok. Pertama, kajian
+tentang tafakur, antara lain =E2=80=9CTafakkur dalam Perspektif Al-Qur=E2=
+=80=99an=E2=80=9D, yang
+membahas batasan tafakur, termasuk zat Allah sebagai objek.=C2=B3 Kedua, tu=
+lisan
+keagamaan populer yang membaca larangan itu sebagai pencegahan, sebab
+memikirkan zat dianggap menggiring pada keraguan.=E2=81=B4 Ketiga, kajian f=
+ilsafat
+tentang konsep Tuhan sebagai wujud mutlak.=E2=81=B5 Keempat, kajian tentang=
+ Sadra,
+misalnya telaah Legenhausen atas kritiknya terhadap mistisisme apofatik.=E2=
+=81=B6
+
+### 2.2 Celah Penelitian
+
+Dalam penelusuran awal, yang sebagian hanya menjangkau cuplikan, belum
+ditemukan kajian yang menguji larangan ini secara serentak menurut objek,
+tingkat, dan modalitasnya. Kajian tafakur bertumpu pada batasan normatif.
+Kajian filsafat ketuhanan membahas konsep Tuhan, tetapi tidak menjadikan
+struktur larangan ini sebagai persoalan pokok. Celah ini masih perlu
+diverifikasi melalui penelusuran sistematis.
+
+### 2.3 Pernyataan Kebaruan
+
+Kebaruan artikel ini terletak pada **peta tiga poros** (objek, tingkat,
+modalitas) yang dihubungkan dengan dua pengertian logika. Unsur seperti
+*mafhum*, *mishdaq*, dan *ma=E2=80=99qul tsani* berasal dari tradisi. Yang
+ditawarkan adalah susunannya untuk menentukan kapan sebuah larangan
+bermakna dan kapan tidak.
+
+## 3. Kerangka Teori
+
+**Nafs al-amr** adalah realitas sebagaimana adanya, tidak bergantung pada
+anggapan orang yang memikirkannya.
+
+**Ilmu hudhuri dan hushuli.** Pada ilmu *hudhuri*, realitas yang diketahui
+hadir langsung, seperti orang yang mengalami rasa sakitnya sendiri. Pada
+ilmu *hushuli*, sesuatu diketahui melalui representasi, seperti dokter yang
+mengetahui rasa sakit pasien lewat konsep.
+
+**Tashawwur dan tashdiq.** *Tashawwur* adalah konsepsi tanpa pembenaran.
+*Tashdiq* adalah pembenaran atas hubungan antarkonsep, dan mensyaratkan
+*tashawwur*.
+
+**Mafhum dan mishdaq.** *Mafhum* adalah makna di dalam pikiran. *Mishdaq*
+adalah realitas tempat makna itu berlaku. Konsep =E2=80=9Capi=E2=80=9D tida=
+k membakar,
+sedangkan api di luar pikiran membakar.
+
+**Ma=E2=80=99qulat.** *Ma=E2=80=99qul awwal* adalah konsep kuiditas, sepert=
+i manusia atau
+pohon. *Ma=E2=80=99qul tsani falsafi* adalah konsep seperti sebab dan kenis=
+cayaan,
+yang berlandaskan realitas. *Ma=E2=80=99qul tsani mantiqi* adalah konsep se=
+perti
+genus dan proposisi, yang berlaku pada konsep di pikiran.
+
+**Asalat al-wujud.** Menurut Sadra, yang primer di luar pikiran adalah
+wujud, sedangkan *mahiyah* adalah batas yang ditangkap akal.
+
+## 4. Metode Penelitian
+
+Penelitian ini bersifat kualitatif kepustakaan. Sumber primernya karya
+filsafat Islam serta teks riwayat terkait, sedangkan sumber sekundernya
+buku dan artikel. Analisis berlangsung dalam empat tahap: memilah istilah,
+merekonstruksi argumen, memetakan kemungkinan makna, dan mengujinya dengan
+keberatan. Kritik sanad tidak termasuk cakupan.
+
+## 5. Hasil dan Pembahasan
+
+### 5.1 Apa Arti Memikirkan?
+
+Memikirkan dalam arti konseptual berarti menghadirkan makna,
+menghubungkannya, dan menilainya. Ketika seseorang menyebut =E2=80=9CAllah=
+=E2=80=9D dengan
+memahami maknanya, ia sudah mengonsepsikan sesuatu. Bahkan ketika ia
+berkata =E2=80=9Czat Tuhan tidak dapat dipikirkan=E2=80=9D, ia telah menjad=
+ikan makna =E2=80=9Czat
+Tuhan=E2=80=9D sebagai subjek sebuah penilaian.
+
+Maka penolakan total terhadap konsepsi meruntuhkan dirinya sendiri. Orang
+tidak dapat melarang, mengingkari, atau mengagungkan sesuatu yang sama
+sekali tidak ia konsepsikan.
+
+### 5.2 Zat atau Sifat?
+
+Ada usul bahwa yang boleh dipikirkan hanya sifat-Nya. Usul ini perlu
+diperiksa.
+
+Pembedaan zat dan sifat adalah konstruksi akal. Pada realitas Tuhan tidak
+ada dua bagian, yaitu penyandang dan yang disandang. Karena itu bukan hanya
+sifat sebagai tambahan yang dinafikan, melainkan juga zat dalam arti wadah
+bagi sifat. Penegasan ini sejalan dengan *Nahj al-Balaghah*, khutbah
+pertama, tentang penafian sifat sebagai tambahan atas zat.=E2=81=B7
+
+Namun untuk menafikan pembagian itu, akal harus lebih dahulu mengonsepsikan
+zat dan sifat. Pada tingkat konsep, sifat dipikirkan bersama sesuatu yang
+disifati. Pada tingkat realitas, keduanya identik. Jadi beralih dari zat ke
+sifat tidak menyelesaikan masalah. Pertanyaan yang lebih menentukan adalah
+tingkatnya.
+
+### 5.3 *Mafhum* atau *Mishdaq*?
+
+Ungkapan =E2=80=9Czat Tuhan=E2=80=9D dapat menunjuk dua hal. Pertama, makna=
+ =E2=80=9Czat Tuhan=E2=80=9D di
+dalam pikiran. Kedua, realitas yang ditunjuk oleh makna itu.
+
+Yang pertama adalah =E2=80=9Czat=E2=80=9D menurut *haml awwali*, yaitu dari=
+ segi maknanya.
+Menurut *haml sya=E2=80=99i=E2=80=99*, ia hanyalah sebuah wujud mental, ter=
+batas seperti
+konsep lainnya. Ia bukan Zat, tetapi menunjuk kepada Zat. Keterbatasan
+konsep itu tidak berpindah kepada realitas yang ditunjuknya.
+
+### 5.4 Mengapa *Mishdaq* Tidak Terkonsepsikan?
+
+Ketidakterkonsepsian di sini berakar pada objek. Ada tiga langkah argumen.
+
+**Pertama,** realitas wujud adalah keberadaan eksternal itu sendiri. Jika
+ia pindah ke pikiran sebagaimana adanya, yang eksternal menjadi mental, dan
+ini kontradiktif.
+
+**Kedua,** benda ber-*mahiyah* dapat diketahui karena *mahiyah* yang sama
+dapat dikonsepsikan, meskipun wujud luarnya tidak berpindah. Tuhan tidak
+memiliki *mahiyah* yang membatasi wujud-Nya. Maka tidak ada kuiditas yang
+mewakili-Nya sebagaimana =E2=80=9Cmanusia=E2=80=9D mewakili individu manusi=
+a.
+
+**Ketiga,** representasi bersifat terbatas, sedangkan Wujud Wajib tidak
+terbatas. Yang terbatas tidak dapat meliputi yang tidak terbatas.
+
+Sabzawari merumuskan bahwa *mafhum* wujud sangat jelas, sedangkan
+hakikatnya sangat tersembunyi.=E2=81=B8 *Nahj al-Balaghah*, khutbah 49, jug=
+a
+membedakan dua hal: akal tidak dijangkaukan pada pembatasan sifat-Nya,
+tetapi tidak dihalangi dari kadar makrifat yang wajib.=E2=81=B9
+
+### 5.5 Dua Pengertian Logika
+
+Pernyataan =E2=80=9CTuhan tidak bisa dipahami secara logis=E2=80=9D bergant=
+ung pada arti
+logika.
+
+**Logika dalam pengertian biner** bekerja dengan memilah berdasarkan
+kuiditas: ini atau bukan ini, termasuk genus ini atau yang lain. Ia
+menetapkan batas, lalu mengenali sesuatu melalui batas itu. Wujud Mutlak
+tidak dapat ditangkap dengan cara ini. Kesimpulan tersebut hanya
+menunjukkan batas sebuah cara berpikir.
+
+**Logika dalam pengertian luas** menelusuri urutan yang memungkinkan
+pembagian itu:
+
+1. **Nafs al-amr.** Realitas ada sebagaimana adanya.
+2. **Kesadaran.** Realitas hadir pada subjek secara *hudhuri*, sebelum
+diberi nama dan kategori.
+3. **Pengetahuan hushuli.** Dari kehadiran dan pencerapan, akal membentuk
+*tashawwur* dan *tashdiq*.
+4. **Pembagian ma=E2=80=99qulat.** Akal memilah konsep yang telah diperoleh=
+nya.
+
+Urutan ini adalah urutan analitis, bukan selalu urutan waktu. Logika formal
+baru bekerja pada tahap ketiga dan keempat. Ia tidak membahas pembagian
+*hudhuri* dan *hushuli*, karena pembagian itu milik epistemologi yang
+menjadi dasarnya.
+
+### 5.6 Kedudukan Ilmu *Hudhuri*
+
+Untuk mengonsepsikan zat Tuhan pada tingkat *mafhum*, kehadiran
+realitas-Nya tidak disyaratkan. Ilmu *hudhuri* dibahas di sini untuk alasan
+lain: menunjukkan bahwa realitas tidak menjadi objek *tashawwur* maupun
+*tashdiq*, sebab yang menjadi objek keduanya adalah representasi.
+
+Jadi tidak terkonsepsikannya *mishdaq* belum berarti tidak diketahui sama
+sekali. Dalam kerangka Sadra, makhluk dapat memiliki pengenalan *hudhuri*
+terhadap Tuhan sebatas kapasitas wujudnya, tanpa meliputi-Nya.
+
+### 5.7 Konsepsi sebagai Syarat Memikirkan Ciptaan
+
+Menyebut alam sebagai =E2=80=9Cciptaan Allah=E2=80=9D adalah sebuah *tashdi=
+q*. Ia memuat
+konsep alam, penciptaan, dan Allah. Tanpa konsepsi tentang Allah, orang
+hanya memikirkan alam, bukan alam sebagai ciptaan-Nya.
+
+Konsepsi yang disyaratkan cukup dari satu segi (*bi wajhin*), misalnya
+sebagai Pencipta. Ia tidak meliputi, tetapi tetap tertuju kepada-Nya.
+Dengan demikian, ajakan memikirkan ciptaan tidak mungkin bersamaan dengan
+larangan mutlak atas segala konsepsi tentang Pencipta.
+
+### 5.8 Tidak Bisa atau Tidak Boleh?
+
+Persilangan dua pertanyaan itu menghasilkan empat kemungkinan:
+
+| Kemungkinan | Akibat bagi larangan |
+|---|---|
+| Tidak bisa dan dinyatakan dilarang | Hanya penegasan kemustahilan |
+| Tidak bisa dan tidak dilarang | Larangan tidak diperlukan |
+| Bisa tetapi dilarang | Perlu alasan |
+| Bisa dan tidak dilarang | Terbuka untuk diselidiki |
+
+Pada *mishdaq*, yang berlaku adalah dua baris pertama. Secara praktis
+keduanya sama, sebab dilarang atau tidak, perbuatannya tidak akan terjadi.
+
+Pada *mafhum*, pilihannya adalah dua baris terakhir. Jika dilarang,
+alasannya dapat berupa kekhawatiran bahwa orang yang tidak mengikuti
+jenjang berpikir menyamakan konsep dengan realitas, lalu justru menolak
+Tuhan. Alasan politik dan sebab historis juga mungkin, tetapi harus
+dibuktikan. Kekhawatiran atas sebagian orang tidak dengan sendirinya
+membenarkan larangan bagi semua orang.
+
+Selain itu, larangan atas *mafhum* tidak mungkin bersifat mutlak, sebab
+untuk menaatinya orang harus memahami apa yang dilarang. Yang secara
+koheren dapat dilarang adalah penyelidikan lebih lanjut.
+
+### 5.9 Sintesis
+
+| Objek | Dapat dikonsepsikan? | Status larangan |
+|---|---|---|
+| *Mafhum* zat | Ya | Bergantung pada alasan |
+| *Mishdaq* zat | Tidak | Penegasan batas |
+
+Sifat tidak dibuat baris tersendiri karena pada *mishdaq* identik dengan
+zat, sedangkan pada *mafhum* dipikirkan bersama yang disifati.
+
+## 6. Keberatan dan Bantahan
+
+**Keberatan 1: jika *mishdaq* tak terkonsepsikan, pernyataan tentangnya pun
+mustahil.** Penilaian berlangsung melalui konsep yang menunjuk realitas.
+Realitas itu tidak perlu pindah ke pikiran agar dapat ditunjuk.
+
+**Keberatan 2: realitas wujud apa pun tidak dapat pindah ke pikiran, lalu
+apa khususnya Tuhan?** Argumen pertama memang berlaku bagi semua wujud.
+Bedanya, benda lain memiliki *mahiyah* yang dapat dikonsepsikan, sedangkan
+Tuhan tidak.
+
+**Keberatan 3: konsep akan menjerumuskan pada *tasybih*.** Bahaya itu
+muncul bila sifat konsep dikenakan kepada realitas. Pembedaan *mafhum* dan
+*mishdaq* justru menjadi penangkalnya.
+
+**Keberatan 4: konsepsi melalui sifat sudah cukup.** Secara konseptual,
+sifat memang dapat dibedakan dari zat, sehingga keberatan ini memiliki
+bobot. Namun konsep sifat itu tetap merujuk kepada Dia, bukan kepada objek
+lain.
+
+**Keberatan 5: riwayat tidak boleh diukur dengan filsafat.** Artikel ini
+tidak menilai keabsahan riwayat dengan filsafat. Ia hanya memeriksa makna
+yang koheren dari istilah di dalamnya, sebab penafsiran apa pun sudah
+memakai penalaran.
+
+**Keberatan 6: *hudhuri* bukan proses berpikir.** Benar. Karena itu ia
+tidak dipakai sebagai bukti bahwa Zat dapat dipikirkan.
+
+## 7. Penutup
+
+### 7.1 Kesimpulan
+
+*Pertama,* pemisahan zat dan sifat bersifat konseptual, sehingga pengalihan
+dari zat ke sifat tidak cukup menjawab persoalan. *Kedua,* *mishdaq* zat
+tidak dapat dikonsepsikan karena status realitasnya, sedangkan *mafhum*-nya
+dapat. *Ketiga,* larangan hanya bermakna sebagai larangan pada wilayah yang
+mungkin dilakukan, dan di sana ia memerlukan alasan. *Keempat,* batas
+logika biner berbasis kuiditas bukan batas seluruh rasionalitas.
+
+### 7.2 Implikasi
+
+Diskusi ketuhanan perlu menyatakan lebih dahulu objek, tingkat, dan
+pengertian logika yang dipakai.
+
+### 7.3 Keterbatasan dan Saran
+
+Artikel ini belum mengkaji sanad, konteks historis, serta perbandingan
+pandangan mutakalim, filsuf, dan arif. Penelitian selanjutnya dapat
+menelusuri ketiganya, terutama alasan historis munculnya larangan.
+
+**Pendanaan:** [diisi]. **Konflik kepentingan:** [diisi].
+
+## Catatan Kaki
+
+1. Lihat himpunan versi riwayat dalam *al-Mausu=E2=80=99ah al-Haditsiyyah*,
+Dorar.net.
+2. Al-Albani, *Dha=E2=80=99if al-Jami=E2=80=99*, no. 2472, dikutip Dorar.ne=
+t.
+3. =E2=80=9CTafakkur dalam Perspektif Al-Qur=E2=80=99an=E2=80=9D, *Jurnal E=
+l-Qanuny*, [penulis,
+volume, tahun, hlm.].
+4. =E2=80=9CLarangan Berfikir tentang Dzat Allah=E2=80=9D, Alislamu.com, di=
+adaptasi dari
+karya Salim al-Hilali.
+5. Misalnya kajian dalam *Jurnal Kaca*, [judul, penulis, volume, tahun].
+6. Legenhausen, =E2=80=9CMulla Sadra=E2=80=99s Critique of Apophatic Mystic=
+ism and
+Pantheism=E2=80=9D.
+7. *Nahj al-Balaghah*, Khutbah 1.
+8. Sabzawari, *Syarh al-Manzhumah*, bagian kejelasan konsep wujud, [hlm.].
+9. *Nahj al-Balaghah*, Khutbah 49.
+
+## Daftar Pustaka
+
+Alislamu.com. =E2=80=9CLarangan Berfikir tentang Dzat Allah.=E2=80=9D
+https://www.alislamu.com/489/larangan-berfikir-tentang-dzat-allah/
+
+Dorar.net. *Al-Mausu=E2=80=99ah al-Haditsiyyah*. https://dorar.net/h/EQdiDM=
+il?sims=3D1
+; https://dorar.net/h/cjg9fTw3
+
+*Jurnal El-Qanuny*. =E2=80=9CTafakkur dalam Perspektif Al-Qur=E2=80=99an.=
+=E2=80=9D
+https://jurnal.uinsyahada.ac.id/index.php/elqanuniy/article/download/1769/1=
+524
+
+*Jurnal Kaca*.
+https://media.neliti.com/media/publications/285181-memahami-otentisitas-kon=
+sep-tuhan-05805b4a.pdf
+
+Legenhausen, Muhammad. =E2=80=9CMulla Sadra=E2=80=99s Critique of Apophatic=
+ Mysticism and
+Pantheism.=E2=80=9D https://www.al-islam.org/node/115941
+
+Al-Radhi, al-Syarif. *Nahj al-Balaghah*.
+
+Sabzawari, Hadi. *Syarh al-Manzhumah*.
+
+Sadr al-Din al-Syirazi. *Al-Asfar al-Arba=E2=80=99ah*. Beirut: Dar Ihya=E2=
+=80=99 al-Turats
+al-=E2=80=98Arabi, 1981.
+
+Thabathaba=E2=80=99i, Muhammad Husain. *Nihayat al-Hikmah*. Qum: Mu=E2=80=
+=99assasat
+al-Nasyr al-Islami.
+
+--00000000000035660d0662c863bf
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div dir=3D"auto"><br></div><div dir=3D"auto"># Memikirka=
+n Zat Tuhan: Pemetaan Objek, Tingkat Logika, dan Modalitas Larangan</div><d=
+iv dir=3D"auto"><br></div><div dir=3D"auto">**[Nama Penulis]** =C2=B7 [Afil=
+iasi] =C2=B7 [Surel]</div><div dir=3D"auto"><br></div><div dir=3D"auto">## =
+Abstrak</div><div dir=3D"auto"><br></div><div dir=3D"auto">Larangan memikir=
+kan zat Tuhan menyimpan ambiguitas: apakah zat Tuhan tidak bisa dipikirkan =
+karena status objeknya, atau bisa dipikirkan tetapi tidak boleh karena suat=
+u kekhawatiran? Artikel ini bertujuan menjernihkan ambiguitas tersebut mela=
+lui penelitian kepustakaan dan analisis konseptual dalam kerangka Hikmah Mu=
+ta=E2=80=99aliyah. Analisis dilakukan atas tiga poros: objek pikiran (zat a=
+tau sifat), tingkat objek (*mafhum* atau *mishdaq*), dan modalitas larangan=
+ (tidak bisa atau tidak boleh). Hasilnya, *mishdaq* zat tidak dapat dikonse=
+psikan karena status realitasnya, sehingga larangan atasnya hanya berupa pe=
+negasan kemustahilan. Sebaliknya, *mafhum* zat dapat dikonsepsikan, sehingg=
+a larangan atasnya memerlukan alasan.</div><div dir=3D"auto"><br></div><div=
+ dir=3D"auto">**Kata kunci:** zat Tuhan, *mafhum*, *mishdaq*, *nafs al-amr*=
+, ilmu *hudhuri*</div><div dir=3D"auto"><br></div><div dir=3D"auto">## Abst=
+ract</div><div dir=3D"auto"><br></div><div dir=3D"auto">*The prohibition on=
+ thinking about the divine essence is ambiguous: is the essence unthinkable=
+ owing to the status of the object, or thinkable but forbidden out of conce=
+rn? This article uses library research and conceptual analysis within Trans=
+cendent Theosophy along three axes: object (essence or attributes), level (=
+concept or referent), and modality (impossible or forbidden). The reality o=
+f the essence cannot be conceived, so a prohibition there merely affirms im=
+possibility. Its concept can be conceived, so a prohibition there requires =
+justification.*</div><div dir=3D"auto"><br></div><div dir=3D"auto">**Keywor=
+ds:** divine essence, concept, referent, reality as such, presential knowle=
+dge</div><div dir=3D"auto"><br></div><div dir=3D"auto">## 1. Pendahuluan</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">### 1.1 Latar Belakang</di=
+v><div dir=3D"auto"><br></div><div dir=3D"auto">Di tengah umat Islam bereda=
+r ungkapan: pikirkanlah ciptaan Allah, jangan memikirkan zat-Nya. Riwayatny=
+a tidak seragam. Sebagian versi menyertakan alasan bahwa manusia tidak akan=
+ mampu mengukur keagungan-Nya, sedangkan versi lain memperingatkan kebinasa=
+an.=C2=B9 Salah satu versinya dinilai lemah oleh al-Albani.=C2=B2</div><div=
+ dir=3D"auto"><br></div><div dir=3D"auto">Perbedaan alasan itu penting. Ala=
+san pertama mengarahkan perhatian pada objek yang tidak terjangkau. Alasan =
+kedua mengarahkan perhatian pada bahaya bagi orang yang memikirkannya. Kedu=
+anya berbeda secara logis. Jika objeknya mustahil dipikirkan, tidak ada per=
+buatan yang bisa dilarang. Jika perbuatannya mungkin, larangan memerlukan a=
+lasan.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Ungkapan itu seri=
+ng dipahami tanpa pemilahan tersebut, lalu dipakai untuk menutup pembahasan=
+ rasional tentang Tuhan. Padahal ungkapan itu sendiri menuntut pemahaman: a=
+pa arti =E2=80=9Cmemikirkan=E2=80=9D dan apa arti =E2=80=9Czat=E2=80=9D?</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">### 1.2 Rumusan Masalah</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">1. Apa yang dimaksud denga=
+n memikirkan Tuhan, zat-Nya atau sifat-Nya?</div><div dir=3D"auto">2. Apaka=
+h objek yang dimaksud berada pada tingkat *mafhum* atau *mishdaq*?</div><di=
+v dir=3D"auto">3. Apakah persoalannya tidak bisa atau tidak boleh?</div><di=
+v dir=3D"auto">4. Bagaimana perbedaan pengertian logika memengaruhi jawaban=
+nya?</div><div dir=3D"auto"><br></div><div dir=3D"auto">### 1.3 Tujuan dan =
+Manfaat</div><div dir=3D"auto"><br></div><div dir=3D"auto">Tujuan artikel i=
+ni adalah menyusun penafsiran yang tidak sepihak. Ia tidak hendak membenark=
+an atau menyangkal ungkapan tersebut secara utuh. Secara teoretis, artikel =
+ini diharapkan menjernihkan hubungan antara epistemologi dan teologi filoso=
+fis. Secara praktis, ia membantu agar perdebatan tidak berlangsung dengan i=
+stilah yang sama tetapi maksud yang berbeda.</div><div dir=3D"auto"><br></d=
+iv><div dir=3D"auto">## 2. Tinjauan Pustaka</div><div dir=3D"auto"><br></di=
+v><div dir=3D"auto">### 2.1 Penelitian dan Tulisan Terdahulu</div><div dir=
+=3D"auto"><br></div><div dir=3D"auto">Pembahasan terkait dapat dipilah menj=
+adi empat kelompok. Pertama, kajian tentang tafakur, antara lain =E2=80=9CT=
+afakkur dalam Perspektif Al-Qur=E2=80=99an=E2=80=9D, yang membahas batasan =
+tafakur, termasuk zat Allah sebagai objek.=C2=B3 Kedua, tulisan keagamaan p=
+opuler yang membaca larangan itu sebagai pencegahan, sebab memikirkan zat d=
+ianggap menggiring pada keraguan.=E2=81=B4 Ketiga, kajian filsafat tentang =
+konsep Tuhan sebagai wujud mutlak.=E2=81=B5 Keempat, kajian tentang Sadra, =
+misalnya telaah Legenhausen atas kritiknya terhadap mistisisme apofatik.=E2=
+=81=B6</div><div dir=3D"auto"><br></div><div dir=3D"auto">### 2.2 Celah Pen=
+elitian</div><div dir=3D"auto"><br></div><div dir=3D"auto">Dalam penelusura=
+n awal, yang sebagian hanya menjangkau cuplikan, belum ditemukan kajian yan=
+g menguji larangan ini secara serentak menurut objek, tingkat, dan modalita=
+snya. Kajian tafakur bertumpu pada batasan normatif. Kajian filsafat ketuha=
+nan membahas konsep Tuhan, tetapi tidak menjadikan struktur larangan ini se=
+bagai persoalan pokok. Celah ini masih perlu diverifikasi melalui penelusur=
+an sistematis.</div><div dir=3D"auto"><br></div><div dir=3D"auto">### 2.3 P=
+ernyataan Kebaruan</div><div dir=3D"auto"><br></div><div dir=3D"auto">Kebar=
+uan artikel ini terletak pada **peta tiga poros** (objek, tingkat, modalita=
+s) yang dihubungkan dengan dua pengertian logika. Unsur seperti *mafhum*, *=
+mishdaq*, dan *ma=E2=80=99qul tsani* berasal dari tradisi. Yang ditawarkan =
+adalah susunannya untuk menentukan kapan sebuah larangan bermakna dan kapan=
+ tidak.</div><div dir=3D"auto"><br></div><div dir=3D"auto">## 3. Kerangka T=
+eori</div><div dir=3D"auto"><br></div><div dir=3D"auto">**Nafs al-amr** ada=
+lah realitas sebagaimana adanya, tidak bergantung pada anggapan orang yang =
+memikirkannya.</div><div dir=3D"auto"><br></div><div dir=3D"auto">**Ilmu hu=
+dhuri dan hushuli.** Pada ilmu *hudhuri*, realitas yang diketahui hadir lan=
+gsung, seperti orang yang mengalami rasa sakitnya sendiri. Pada ilmu *hushu=
+li*, sesuatu diketahui melalui representasi, seperti dokter yang mengetahui=
+ rasa sakit pasien lewat konsep.</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">**Tashawwur dan tashdiq.** *Tashawwur* adalah konsepsi tanpa pemb=
+enaran. *Tashdiq* adalah pembenaran atas hubungan antarkonsep, dan mensyara=
+tkan *tashawwur*.</div><div dir=3D"auto"><br></div><div dir=3D"auto">**Mafh=
+um dan mishdaq.** *Mafhum* adalah makna di dalam pikiran. *Mishdaq* adalah =
+realitas tempat makna itu berlaku. Konsep =E2=80=9Capi=E2=80=9D tidak memba=
+kar, sedangkan api di luar pikiran membakar.</div><div dir=3D"auto"><br></d=
+iv><div dir=3D"auto">**Ma=E2=80=99qulat.** *Ma=E2=80=99qul awwal* adalah ko=
+nsep kuiditas, seperti manusia atau pohon. *Ma=E2=80=99qul tsani falsafi* a=
+dalah konsep seperti sebab dan keniscayaan, yang berlandaskan realitas. *Ma=
+=E2=80=99qul tsani mantiqi* adalah konsep seperti genus dan proposisi, yang=
+ berlaku pada konsep di pikiran.</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">**Asalat al-wujud.** Menurut Sadra, yang primer di luar pikiran a=
+dalah wujud, sedangkan *mahiyah* adalah batas yang ditangkap akal.</div><di=
+v dir=3D"auto"><br></div><div dir=3D"auto">## 4. Metode Penelitian</div><di=
+v dir=3D"auto"><br></div><div dir=3D"auto">Penelitian ini bersifat kualitat=
+if kepustakaan. Sumber primernya karya filsafat Islam serta teks riwayat te=
+rkait, sedangkan sumber sekundernya buku dan artikel. Analisis berlangsung =
+dalam empat tahap: memilah istilah, merekonstruksi argumen, memetakan kemun=
+gkinan makna, dan mengujinya dengan keberatan. Kritik sanad tidak termasuk =
+cakupan.</div><div dir=3D"auto"><br></div><div dir=3D"auto">## 5. Hasil dan=
+ Pembahasan</div><div dir=3D"auto"><br></div><div dir=3D"auto">### 5.1 Apa =
+Arti Memikirkan?</div><div dir=3D"auto"><br></div><div dir=3D"auto">Memikir=
+kan dalam arti konseptual berarti menghadirkan makna, menghubungkannya, dan=
+ menilainya. Ketika seseorang menyebut =E2=80=9CAllah=E2=80=9D dengan memah=
+ami maknanya, ia sudah mengonsepsikan sesuatu. Bahkan ketika ia berkata =E2=
+=80=9Czat Tuhan tidak dapat dipikirkan=E2=80=9D, ia telah menjadikan makna =
+=E2=80=9Czat Tuhan=E2=80=9D sebagai subjek sebuah penilaian.</div><div dir=
+=3D"auto"><br></div><div dir=3D"auto">Maka penolakan total terhadap konseps=
+i meruntuhkan dirinya sendiri. Orang tidak dapat melarang, mengingkari, ata=
+u mengagungkan sesuatu yang sama sekali tidak ia konsepsikan.</div><div dir=
+=3D"auto"><br></div><div dir=3D"auto">### 5.2 Zat atau Sifat?</div><div dir=
+=3D"auto"><br></div><div dir=3D"auto">Ada usul bahwa yang boleh dipikirkan =
+hanya sifat-Nya. Usul ini perlu diperiksa.</div><div dir=3D"auto"><br></div=
+><div dir=3D"auto">Pembedaan zat dan sifat adalah konstruksi akal. Pada rea=
+litas Tuhan tidak ada dua bagian, yaitu penyandang dan yang disandang. Kare=
+na itu bukan hanya sifat sebagai tambahan yang dinafikan, melainkan juga za=
+t dalam arti wadah bagi sifat. Penegasan ini sejalan dengan *Nahj al-Balagh=
+ah*, khutbah pertama, tentang penafian sifat sebagai tambahan atas zat.=E2=
+=81=B7</div><div dir=3D"auto"><br></div><div dir=3D"auto">Namun untuk menaf=
+ikan pembagian itu, akal harus lebih dahulu mengonsepsikan zat dan sifat. P=
+ada tingkat konsep, sifat dipikirkan bersama sesuatu yang disifati. Pada ti=
+ngkat realitas, keduanya identik. Jadi beralih dari zat ke sifat tidak meny=
+elesaikan masalah. Pertanyaan yang lebih menentukan adalah tingkatnya.</div=
+><div dir=3D"auto"><br></div><div dir=3D"auto">### 5.3 *Mafhum* atau *Mishd=
+aq*?</div><div dir=3D"auto"><br></div><div dir=3D"auto">Ungkapan =E2=80=9Cz=
+at Tuhan=E2=80=9D dapat menunjuk dua hal. Pertama, makna =E2=80=9Czat Tuhan=
+=E2=80=9D di dalam pikiran. Kedua, realitas yang ditunjuk oleh makna itu.</=
+div><div dir=3D"auto"><br></div><div dir=3D"auto">Yang pertama adalah =E2=
+=80=9Czat=E2=80=9D menurut *haml awwali*, yaitu dari segi maknanya. Menurut=
+ *haml sya=E2=80=99i=E2=80=99*, ia hanyalah sebuah wujud mental, terbatas s=
+eperti konsep lainnya. Ia bukan Zat, tetapi menunjuk kepada Zat. Keterbatas=
+an konsep itu tidak berpindah kepada realitas yang ditunjuknya.</div><div d=
+ir=3D"auto"><br></div><div dir=3D"auto">### 5.4 Mengapa *Mishdaq* Tidak Ter=
+konsepsikan?</div><div dir=3D"auto"><br></div><div dir=3D"auto">Ketidakterk=
+onsepsian di sini berakar pada objek. Ada tiga langkah argumen.</div><div d=
+ir=3D"auto"><br></div><div dir=3D"auto">**Pertama,** realitas wujud adalah =
+keberadaan eksternal itu sendiri. Jika ia pindah ke pikiran sebagaimana ada=
+nya, yang eksternal menjadi mental, dan ini kontradiktif.</div><div dir=3D"=
+auto"><br></div><div dir=3D"auto">**Kedua,** benda ber-*mahiyah* dapat dike=
+tahui karena *mahiyah* yang sama dapat dikonsepsikan, meskipun wujud luarny=
+a tidak berpindah. Tuhan tidak memiliki *mahiyah* yang membatasi wujud-Nya.=
+ Maka tidak ada kuiditas yang mewakili-Nya sebagaimana =E2=80=9Cmanusia=E2=
+=80=9D mewakili individu manusia.</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">**Ketiga,** representasi bersifat terbatas, sedangkan Wujud Wajib=
+ tidak terbatas. Yang terbatas tidak dapat meliputi yang tidak terbatas.</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">Sabzawari merumuskan bahwa=
+ *mafhum* wujud sangat jelas, sedangkan hakikatnya sangat tersembunyi.=E2=
+=81=B8 *Nahj al-Balaghah*, khutbah 49, juga membedakan dua hal: akal tidak =
+dijangkaukan pada pembatasan sifat-Nya, tetapi tidak dihalangi dari kadar m=
+akrifat yang wajib.=E2=81=B9</div><div dir=3D"auto"><br></div><div dir=3D"a=
+uto">### 5.5 Dua Pengertian Logika</div><div dir=3D"auto"><br></div><div di=
+r=3D"auto">Pernyataan =E2=80=9CTuhan tidak bisa dipahami secara logis=E2=80=
+=9D bergantung pada arti logika.</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">**Logika dalam pengertian biner** bekerja dengan memilah berdasar=
+kan kuiditas: ini atau bukan ini, termasuk genus ini atau yang lain. Ia men=
+etapkan batas, lalu mengenali sesuatu melalui batas itu. Wujud Mutlak tidak=
+ dapat ditangkap dengan cara ini. Kesimpulan tersebut hanya menunjukkan bat=
+as sebuah cara berpikir.</div><div dir=3D"auto"><br></div><div dir=3D"auto"=
+>**Logika dalam pengertian luas** menelusuri urutan yang memungkinkan pemba=
+gian itu:</div><div dir=3D"auto"><br></div><div dir=3D"auto">1. **Nafs al-a=
+mr.** Realitas ada sebagaimana adanya.</div><div dir=3D"auto">2. **Kesadara=
+n.** Realitas hadir pada subjek secara *hudhuri*, sebelum diberi nama dan k=
+ategori.</div><div dir=3D"auto">3. **Pengetahuan hushuli.** Dari kehadiran =
+dan pencerapan, akal membentuk *tashawwur* dan *tashdiq*.</div><div dir=3D"=
+auto">4. **Pembagian ma=E2=80=99qulat.** Akal memilah konsep yang telah dip=
+erolehnya.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Urutan ini ad=
+alah urutan analitis, bukan selalu urutan waktu. Logika formal baru bekerja=
+ pada tahap ketiga dan keempat. Ia tidak membahas pembagian *hudhuri* dan *=
+hushuli*, karena pembagian itu milik epistemologi yang menjadi dasarnya.</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">### 5.6 Kedudukan Ilmu *Hu=
+dhuri*</div><div dir=3D"auto"><br></div><div dir=3D"auto">Untuk mengonsepsi=
+kan zat Tuhan pada tingkat *mafhum*, kehadiran realitas-Nya tidak disyaratk=
+an. Ilmu *hudhuri* dibahas di sini untuk alasan lain: menunjukkan bahwa rea=
+litas tidak menjadi objek *tashawwur* maupun *tashdiq*, sebab yang menjadi =
+objek keduanya adalah representasi.</div><div dir=3D"auto"><br></div><div d=
+ir=3D"auto">Jadi tidak terkonsepsikannya *mishdaq* belum berarti tidak dike=
+tahui sama sekali. Dalam kerangka Sadra, makhluk dapat memiliki pengenalan =
+*hudhuri* terhadap Tuhan sebatas kapasitas wujudnya, tanpa meliputi-Nya.</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">### 5.7 Konsepsi sebagai S=
+yarat Memikirkan Ciptaan</div><div dir=3D"auto"><br></div><div dir=3D"auto"=
+>Menyebut alam sebagai =E2=80=9Cciptaan Allah=E2=80=9D adalah sebuah *tashd=
+iq*. Ia memuat konsep alam, penciptaan, dan Allah. Tanpa konsepsi tentang A=
+llah, orang hanya memikirkan alam, bukan alam sebagai ciptaan-Nya.</div><di=
+v dir=3D"auto"><br></div><div dir=3D"auto">Konsepsi yang disyaratkan cukup =
+dari satu segi (*bi wajhin*), misalnya sebagai Pencipta. Ia tidak meliputi,=
+ tetapi tetap tertuju kepada-Nya. Dengan demikian, ajakan memikirkan ciptaa=
+n tidak mungkin bersamaan dengan larangan mutlak atas segala konsepsi tenta=
+ng Pencipta.</div><div dir=3D"auto"><br></div><div dir=3D"auto">### 5.8 Tid=
+ak Bisa atau Tidak Boleh?</div><div dir=3D"auto"><br></div><div dir=3D"auto=
+">Persilangan dua pertanyaan itu menghasilkan empat kemungkinan:</div><div =
+dir=3D"auto"><br></div><div dir=3D"auto">| Kemungkinan | Akibat bagi larang=
+an |</div><div dir=3D"auto">|---|---|</div><div dir=3D"auto">| Tidak bisa d=
+an dinyatakan dilarang | Hanya penegasan kemustahilan |</div><div dir=3D"au=
+to">| Tidak bisa dan tidak dilarang | Larangan tidak diperlukan |</div><div=
+ dir=3D"auto">| Bisa tetapi dilarang | Perlu alasan |</div><div dir=3D"auto=
+">| Bisa dan tidak dilarang | Terbuka untuk diselidiki |</div><div dir=3D"a=
+uto"><br></div><div dir=3D"auto">Pada *mishdaq*, yang berlaku adalah dua ba=
+ris pertama. Secara praktis keduanya sama, sebab dilarang atau tidak, perbu=
+atannya tidak akan terjadi.</div><div dir=3D"auto"><br></div><div dir=3D"au=
+to">Pada *mafhum*, pilihannya adalah dua baris terakhir. Jika dilarang, ala=
+sannya dapat berupa kekhawatiran bahwa orang yang tidak mengikuti jenjang b=
+erpikir menyamakan konsep dengan realitas, lalu justru menolak Tuhan. Alasa=
+n politik dan sebab historis juga mungkin, tetapi harus dibuktikan. Kekhawa=
+tiran atas sebagian orang tidak dengan sendirinya membenarkan larangan bagi=
+ semua orang.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Selain itu=
+, larangan atas *mafhum* tidak mungkin bersifat mutlak, sebab untuk menaati=
+nya orang harus memahami apa yang dilarang. Yang secara koheren dapat dilar=
+ang adalah penyelidikan lebih lanjut.</div><div dir=3D"auto"><br></div><div=
+ dir=3D"auto">### 5.9 Sintesis</div><div dir=3D"auto"><br></div><div dir=3D=
+"auto">| Objek | Dapat dikonsepsikan? | Status larangan |</div><div dir=3D"=
+auto">|---|---|---|</div><div dir=3D"auto">| *Mafhum* zat | Ya | Bergantung=
+ pada alasan |</div><div dir=3D"auto">| *Mishdaq* zat | Tidak | Penegasan b=
+atas |</div><div dir=3D"auto"><br></div><div dir=3D"auto">Sifat tidak dibua=
+t baris tersendiri karena pada *mishdaq* identik dengan zat, sedangkan pada=
+ *mafhum* dipikirkan bersama yang disifati.</div><div dir=3D"auto"><br></di=
+v><div dir=3D"auto">## 6. Keberatan dan Bantahan</div><div dir=3D"auto"><br=
+></div><div dir=3D"auto">**Keberatan 1: jika *mishdaq* tak terkonsepsikan, =
+pernyataan tentangnya pun mustahil.** Penilaian berlangsung melalui konsep =
+yang menunjuk realitas. Realitas itu tidak perlu pindah ke pikiran agar dap=
+at ditunjuk.</div><div dir=3D"auto"><br></div><div dir=3D"auto">**Keberatan=
+ 2: realitas wujud apa pun tidak dapat pindah ke pikiran, lalu apa khususny=
+a Tuhan?** Argumen pertama memang berlaku bagi semua wujud. Bedanya, benda =
+lain memiliki *mahiyah* yang dapat dikonsepsikan, sedangkan Tuhan tidak.</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">**Keberatan 3: konsep akan=
+ menjerumuskan pada *tasybih*.** Bahaya itu muncul bila sifat konsep dikena=
+kan kepada realitas. Pembedaan *mafhum* dan *mishdaq* justru menjadi penang=
+kalnya.</div><div dir=3D"auto"><br></div><div dir=3D"auto">**Keberatan 4: k=
+onsepsi melalui sifat sudah cukup.** Secara konseptual, sifat memang dapat =
+dibedakan dari zat, sehingga keberatan ini memiliki bobot. Namun konsep sif=
+at itu tetap merujuk kepada Dia, bukan kepada objek lain.</div><div dir=3D"=
+auto"><br></div><div dir=3D"auto">**Keberatan 5: riwayat tidak boleh diukur=
+ dengan filsafat.** Artikel ini tidak menilai keabsahan riwayat dengan fils=
+afat. Ia hanya memeriksa makna yang koheren dari istilah di dalamnya, sebab=
+ penafsiran apa pun sudah memakai penalaran.</div><div dir=3D"auto"><br></d=
+iv><div dir=3D"auto">**Keberatan 6: *hudhuri* bukan proses berpikir.** Bena=
+r. Karena itu ia tidak dipakai sebagai bukti bahwa Zat dapat dipikirkan.</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">## 7. Penutup</div><div di=
+r=3D"auto"><br></div><div dir=3D"auto">### 7.1 Kesimpulan</div><div dir=3D"=
+auto"><br></div><div dir=3D"auto">*Pertama,* pemisahan zat dan sifat bersif=
+at konseptual, sehingga pengalihan dari zat ke sifat tidak cukup menjawab p=
+ersoalan. *Kedua,* *mishdaq* zat tidak dapat dikonsepsikan karena status re=
+alitasnya, sedangkan *mafhum*-nya dapat. *Ketiga,* larangan hanya bermakna =
+sebagai larangan pada wilayah yang mungkin dilakukan, dan di sana ia memerl=
+ukan alasan. *Keempat,* batas logika biner berbasis kuiditas bukan batas se=
+luruh rasionalitas.</div><div dir=3D"auto"><br></div><div dir=3D"auto">### =
+7.2 Implikasi</div><div dir=3D"auto"><br></div><div dir=3D"auto">Diskusi ke=
+tuhanan perlu menyatakan lebih dahulu objek, tingkat, dan pengertian logika=
+ yang dipakai.</div><div dir=3D"auto"><br></div><div dir=3D"auto">### 7.3 K=
+eterbatasan dan Saran</div><div dir=3D"auto"><br></div><div dir=3D"auto">Ar=
+tikel ini belum mengkaji sanad, konteks historis, serta perbandingan pandan=
+gan mutakalim, filsuf, dan arif. Penelitian selanjutnya dapat menelusuri ke=
+tiganya, terutama alasan historis munculnya larangan.</div><div dir=3D"auto=
+"><br></div><div dir=3D"auto">**Pendanaan:** [diisi]. **Konflik kepentingan=
+:** [diisi].</div><div dir=3D"auto"><br></div><div dir=3D"auto">## Catatan =
+Kaki</div><div dir=3D"auto"><br></div><div dir=3D"auto">1. Lihat himpunan v=
+ersi riwayat dalam *al-Mausu=E2=80=99ah al-Haditsiyyah*, Dorar.net.</div><d=
+iv dir=3D"auto">2. Al-Albani, *Dha=E2=80=99if al-Jami=E2=80=99*, no. 2472, =
+dikutip Dorar.net.</div><div dir=3D"auto">3. =E2=80=9CTafakkur dalam Perspe=
+ktif Al-Qur=E2=80=99an=E2=80=9D, *Jurnal El-Qanuny*, [penulis, volume, tahu=
+n, hlm.].</div><div dir=3D"auto">4. =E2=80=9CLarangan Berfikir tentang Dzat=
+ Allah=E2=80=9D, Alislamu.com, diadaptasi dari karya Salim al-Hilali.</div>=
+<div dir=3D"auto">5. Misalnya kajian dalam *Jurnal Kaca*, [judul, penulis, =
+volume, tahun].</div><div dir=3D"auto">6. Legenhausen, =E2=80=9CMulla Sadra=
+=E2=80=99s Critique of Apophatic Mysticism and Pantheism=E2=80=9D.</div><di=
+v dir=3D"auto">7. *Nahj al-Balaghah*, Khutbah 1.</div><div dir=3D"auto">8. =
+Sabzawari, *Syarh al-Manzhumah*, bagian kejelasan konsep wujud, [hlm.].</di=
+v><div dir=3D"auto">9. *Nahj al-Balaghah*, Khutbah 49.</div><div dir=3D"aut=
+o"><br></div><div dir=3D"auto">## Daftar Pustaka</div><div dir=3D"auto"><br=
+></div><div dir=3D"auto">Alislamu.com. =E2=80=9CLarangan Berfikir tentang D=
+zat Allah.=E2=80=9D <a href=3D"https://www.alislamu.com/489/larangan-berfik=
+ir-tentang-dzat-allah/">https://www.alislamu.com/489/larangan-berfikir-tent=
+ang-dzat-allah/</a></div><div dir=3D"auto"><br></div><div dir=3D"auto">Dora=
+r.net. *Al-Mausu=E2=80=99ah al-Haditsiyyah*. <a href=3D"https://dorar.net/h=
+/EQdiDMil?sims=3D1">https://dorar.net/h/EQdiDMil?sims=3D1</a> ; <a href=3D"=
+https://dorar.net/h/cjg9fTw3">https://dorar.net/h/cjg9fTw3</a></div><div di=
+r=3D"auto"><br></div><div dir=3D"auto">*Jurnal El-Qanuny*. =E2=80=9CTafakku=
+r dalam Perspektif Al-Qur=E2=80=99an.=E2=80=9D <a href=3D"https://jurnal.ui=
+nsyahada.ac.id/index.php/elqanuniy/article/download/1769/1524">https://jurn=
+al.uinsyahada.ac.id/index.php/elqanuniy/article/download/1769/1524</a></div=
+><div dir=3D"auto"><br></div><div dir=3D"auto">*Jurnal Kaca*. <a href=3D"ht=
+tps://media.neliti.com/media/publications/285181-memahami-otentisitas-konse=
+p-tuhan-05805b4a.pdf">https://media.neliti.com/media/publications/285181-me=
+mahami-otentisitas-konsep-tuhan-05805b4a.pdf</a></div><div dir=3D"auto"><br=
+></div><div dir=3D"auto">Legenhausen, Muhammad. =E2=80=9CMulla Sadra=E2=80=
+=99s Critique of Apophatic Mysticism and Pantheism.=E2=80=9D <a href=3D"htt=
+ps://www.al-islam.org/node/115941">https://www.al-islam.org/node/115941</a>=
+</div><div dir=3D"auto"><br></div><div dir=3D"auto">Al-Radhi, al-Syarif. *N=
+ahj al-Balaghah*.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Sabzaw=
+ari, Hadi. *Syarh al-Manzhumah*.</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">Sadr al-Din al-Syirazi. *Al-Asfar al-Arba=E2=80=99ah*. Beirut: Da=
+r Ihya=E2=80=99 al-Turats al-=E2=80=98Arabi, 1981.</div><div dir=3D"auto"><=
+br></div><div dir=3D"auto">Thabathaba=E2=80=99i, Muhammad Husain. *Nihayat =
+al-Hikmah*. Qum: Mu=E2=80=99assasat al-Nasyr al-Islami.</div></div>
+
+--00000000000035660d0662c863bf--
